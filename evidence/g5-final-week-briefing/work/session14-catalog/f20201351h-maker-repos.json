@@ -1,0 +1,18 @@
+{
+  "login": "f20201351h-maker",
+  "contributions": 20,
+  "repositories_checked": 17,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "f20201351h-maker/assignment-14-dense-to-moe-upcycling",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/f20201351h-maker/assignment-14-dense-to-moe-upcycling"
+    }
+  ],
+  "known": []
+}

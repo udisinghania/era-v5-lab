@@ -1,0 +1,18 @@
+{
+  "login": "sandeepkunkunuru",
+  "contributions": 74,
+  "repositories_checked": 44,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "sandeepkunkunuru/era-v5",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 (The School of AI) \u2014 interactive, browser-verifiable proofs and data-design assignments for building an India-first LLM. Live: https://era-v5.netlify.app",
+      "fork": false,
+      "url": "https://github.com/sandeepkunkunuru/era-v5"
+    }
+  ],
+  "known": []
+}

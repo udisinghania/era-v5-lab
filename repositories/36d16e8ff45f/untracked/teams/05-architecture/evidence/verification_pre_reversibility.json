@@ -1,0 +1,39 @@
+{
+  "snapshot_commit": "13bd540944a58b55c936d400d70120f958a38802",
+  "unit_tests": 82,
+  "skipped_tests": 0,
+  "config_errors": 0,
+  "pending_production_sizes": 35,
+  "strict_production_rejects_open": true,
+  "zero_friction_cli_verified": true,
+  "devices": {
+    "cpu": {
+      "seed_repeat_empty_diff": true,
+      "resume_15_plus_15_empty_diff": true,
+      "xai_on_off_empty_diff": true,
+      "final_models_identical": true,
+      "all_30_fixture_ce_steps_strictly_decrease": true,
+      "nan_count": 0,
+      "first_ce": 11.696767171223959,
+      "last_ce": 9.538369920518663,
+      "gpu": null,
+      "final_model_sha256": "5e18c81a87fea1e96712fd3037c4a00702c17452d526accadb941d9ae40a717c"
+    },
+    "cuda": {
+      "seed_repeat_empty_diff": true,
+      "resume_15_plus_15_empty_diff": true,
+      "xai_on_off_empty_diff": true,
+      "final_models_identical": true,
+      "all_30_fixture_ce_steps_strictly_decrease": true,
+      "nan_count": 0,
+      "first_ce": 11.696767171223959,
+      "last_ce": 9.538361443413628,
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "final_model_sha256": "288d23fc1e6e996d736a374d5ade7386b83c20b78e7430b1ea6f938e3035134b"
+    }
+  },
+  "slot_dispatch_cuda_repeat": true,
+  "source_hashes_match": true,
+  "diff_method": "Exact raw bytes + Python unified diff + native git diff --no-index; bundled MSYS GNU diff blocked by Windows named-object access",
+  "scope": "Master single-process FP32 CPU/CUDA; no mixed-backend production certification"
+}

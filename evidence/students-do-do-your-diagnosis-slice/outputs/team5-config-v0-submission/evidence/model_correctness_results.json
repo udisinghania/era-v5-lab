@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "tests_run": 9,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "torch_version": "2.5.1",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "scope": "Correctness only; forward/backward with NO optimizer updates. Correctness tests do not perform optimizer updates; seed-1234 training evidence is recorded separately."
+}

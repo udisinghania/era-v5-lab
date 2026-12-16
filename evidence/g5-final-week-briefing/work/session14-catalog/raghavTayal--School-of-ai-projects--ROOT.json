@@ -1,0 +1,36 @@
+{
+  "repo": "raghavTayal/School-of-ai-projects",
+  "path": "",
+  "url": "https://github.com/raghavTayal/School-of-ai-projects/tree/main",
+  "branch": "main",
+  "commit": "50ae0fb4bcc6226c3dca6351a87c2db018d99404",
+  "items": [
+    {
+      "name": "S2",
+      "path": "S2",
+      "contentType": "directory"
+    },
+    {
+      "name": "S7",
+      "path": "S7",
+      "contentType": "directory"
+    },
+    {
+      "name": "era-v5-session9",
+      "path": "era-v5-session9",
+      "contentType": "directory"
+    },
+    {
+      "name": ".DS_Store",
+      "path": ".DS_Store",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

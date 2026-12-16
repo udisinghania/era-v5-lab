@@ -1,0 +1,76 @@
+{
+  "repo": "thinkTinkerGreen/linear_MoE_upcycling",
+  "path": "",
+  "url": "https://github.com/thinkTinkerGreen/linear_MoE_upcycling",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "configs",
+      "path": "configs",
+      "contentType": "directory"
+    },
+    {
+      "name": "docs",
+      "path": "docs",
+      "contentType": "directory"
+    },
+    {
+      "name": "logs",
+      "path": "logs",
+      "contentType": "directory"
+    },
+    {
+      "name": "notebooks",
+      "path": "notebooks",
+      "contentType": "directory"
+    },
+    {
+      "name": "scripts",
+      "path": "scripts",
+      "contentType": "directory"
+    },
+    {
+      "name": "src",
+      "path": "src",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    },
+    {
+      "name": "PLAN.md",
+      "path": "PLAN.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "path": "pyproject.toml",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

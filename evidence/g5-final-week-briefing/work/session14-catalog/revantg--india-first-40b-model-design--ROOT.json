@@ -1,0 +1,46 @@
+{
+  "repo": "revantg/india-first-40b-model-design",
+  "path": "",
+  "url": "https://github.com/revantg/india-first-40b-model-design/tree/main",
+  "branch": "main",
+  "commit": "54bbaf74dd20fb2077189a05a513f7b3a7e5576b",
+  "items": [
+    {
+      "name": "docs",
+      "path": "docs",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-3-assignment",
+      "path": "session-3-assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "transcript",
+      "path": "transcript",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitattributes",
+      "path": ".gitattributes",
+      "contentType": "file"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "ASSIGNMENT.md",
+      "path": "ASSIGNMENT.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

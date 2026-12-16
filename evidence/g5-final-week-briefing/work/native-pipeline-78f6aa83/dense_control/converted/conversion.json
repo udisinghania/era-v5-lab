@@ -1,0 +1,169 @@
+{
+  "stage": {
+    "schema_version": 1,
+    "stage_id": "dense_control",
+    "kind": "continue",
+    "parent": {
+      "checkpoint_sha256": "3ce2d97c7a2ce45c0a8a678b6e07cc690890e46202e13ee74718ff79150a3196",
+      "manifest_sha256": "94d2db93e95f464cee32f7633b4f3d07fd2edacf587066e95b6cec70393975a4"
+    },
+    "conversion": {}
+  },
+  "conversion": {
+    "kind": "same_model_continuation",
+    "entries": [
+      {
+        "target_key": "embedding.projection.weight",
+        "source_key": "embedding.projection.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.attn.q.weight",
+        "source_key": "blocks.0.attn.q.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.attn.k.weight",
+        "source_key": "blocks.0.attn.k.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.attn.v.weight",
+        "source_key": "blocks.0.attn.v.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.attn.o.weight",
+        "source_key": "blocks.0.attn.o.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.moe.router.weight",
+        "source_key": "blocks.0.moe.router.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.0.gate.weight",
+        "source_key": "blocks.0.moe.experts.0.gate.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.0.up.weight",
+        "source_key": "blocks.0.moe.experts.0.up.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.0.down.weight",
+        "source_key": "blocks.0.moe.experts.0.down.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.attn.q.weight",
+        "source_key": "blocks.1.attn.q.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.attn.k.weight",
+        "source_key": "blocks.1.attn.k.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.attn.v.weight",
+        "source_key": "blocks.1.attn.v.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.attn.o.weight",
+        "source_key": "blocks.1.attn.o.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.moe.router.weight",
+        "source_key": "blocks.1.moe.router.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.0.gate.weight",
+        "source_key": "blocks.1.moe.experts.0.gate.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.0.up.weight",
+        "source_key": "blocks.1.moe.experts.0.up.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.0.down.weight",
+        "source_key": "blocks.1.moe.experts.0.down.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "head.W_out",
+        "source_key": "head.W_out",
+        "action": "copy"
+      },
+      {
+        "target_key": "head.tok_u",
+        "source_key": "head.tok_u",
+        "action": "copy"
+      },
+      {
+        "target_key": "head.tok_c",
+        "source_key": "head.tok_c",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.n1.weight",
+        "source_key": "blocks.0.n1.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.0.n2.weight",
+        "source_key": "blocks.0.n2.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.n1.weight",
+        "source_key": "blocks.1.n1.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "blocks.1.n2.weight",
+        "source_key": "blocks.1.n2.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "norm.weight",
+        "source_key": "norm.weight",
+        "action": "copy"
+      },
+      {
+        "target_key": "head.beta",
+        "source_key": "head.beta",
+        "action": "copy"
+      },
+      {
+        "target_key": "head.unigram",
+        "source_key": "head.unigram",
+        "action": "copy"
+      }
+    ]
+  },
+  "optimizer_migration": {
+    "copied_parameters": 27,
+    "reset_parameters": 0
+  },
+  "lineage": {
+    "parent": {
+      "checkpoint_sha256": "3ce2d97c7a2ce45c0a8a678b6e07cc690890e46202e13ee74718ff79150a3196",
+      "manifest_sha256": "94d2db93e95f464cee32f7633b4f3d07fd2edacf587066e95b6cec70393975a4"
+    },
+    "parent_stage": "dense",
+    "source_cumulative_tokens": 32,
+    "conversion_sha256": "7030c5cf1c03e691ae13132188636c15d7e813c5df4de5bfb48244d49a9afd3a",
+    "optimizer_migration": {
+      "copied_parameters": 27,
+      "reset_parameters": 0
+    }
+  }
+}

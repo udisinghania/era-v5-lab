@@ -1,0 +1,16 @@
+profile: T2  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+model:  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  d_model: 512  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  n_layers: 8  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+attention:  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  n_heads: 8  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  n_kv_heads: 2  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+moe:  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  num_routed_experts: 16  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  expert_ffn_size: 768  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+data:  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  seq_len: 2048  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+parameter_accounting:  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  instructor_approx_total: 233000000  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  actual_total: null  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026
+  status: report_actual_do_not_resize_to_match_label  # source: TSAI G5 Week-2 task note supplied 31 Oct 2026

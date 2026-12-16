@@ -1,0 +1,5 @@
+torch>=2.5,<2.6
+numpy>=1.26
+tokenizers>=0.19
+PyYAML>=6
+# Optional Linux/CUDA only: deepspeed (select a build compatible with your CUDA/PyTorch)

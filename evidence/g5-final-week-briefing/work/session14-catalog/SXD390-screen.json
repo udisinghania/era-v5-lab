@@ -1,0 +1,21 @@
+{
+  "login": "SXD390",
+  "contributions": 1,
+  "candidate_repositories": 10,
+  "repositories_screened": [
+    {
+      "repo": "SXD390/ERA-v4-decoder-only-GPT2-T",
+      "error": null,
+      "url": "https://github.com/SXD390/ERA-v4-decoder-only-GPT2-T"
+    },
+    {
+      "repo": "SXD390/ERA_CIFAR_100_ResNET_18",
+      "error": null,
+      "url": "https://github.com/SXD390/ERA_CIFAR_100_ResNET_18"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

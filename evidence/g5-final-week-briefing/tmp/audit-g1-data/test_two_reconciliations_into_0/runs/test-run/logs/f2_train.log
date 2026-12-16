@@ -1,0 +1,5 @@
+$ C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\Scripts\python.exe -I D:\github_repos\era-v5-lab\teams\01-data-a\pipeline\tests\fake_run_f2.py --inputs C:\Users\udisi\Documents\Codex\2026-11-28\g5-final-week-briefing\tmp\audit-g1-data\test_two_reconciliations_into_0\runs\test-run\deduped\train --out C:\Users\udisi\Documents\Codex\2026-11-28\g5-final-week-briefing\tmp\audit-g1-data\test_two_reconciliations_into_0\runs\test-run\final\train
+Traceback (most recent call last):
+  File "D:\github_repos\era-v5-lab\teams\01-data-a\pipeline\tests\fake_run_f2.py", line 15, in <module>
+    import pyarrow as pa
+ModuleNotFoundError: No module named 'pyarrow'

@@ -1,0 +1,41 @@
+{
+  "repo": "thinkTinkerGreen/9-BrowserAgentAutonomousWeb",
+  "path": "",
+  "url": "https://github.com/thinkTinkerGreen/9-BrowserAgentAutonomousWeb",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "__MACOSX",
+      "path": "__MACOSX",
+      "contentType": "directory"
+    },
+    {
+      "name": "code",
+      "path": "code",
+      "contentType": "directory"
+    },
+    {
+      "name": "logs",
+      "path": "logs",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "run_demo.bat",
+      "path": "run_demo.bat",
+      "contentType": "file"
+    },
+    {
+      "name": "run_demo.sh",
+      "path": "run_demo.sh",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

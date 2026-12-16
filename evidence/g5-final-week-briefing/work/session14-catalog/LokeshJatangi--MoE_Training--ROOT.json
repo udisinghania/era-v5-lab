@@ -1,0 +1,121 @@
+{
+  "repo": "LokeshJatangi/MoE_Training",
+  "path": "",
+  "url": "https://github.com/LokeshJatangi/MoE_Training",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "MoE_Clone_Lab-evidence",
+      "path": "MoE_Clone_Lab-evidence",
+      "contentType": "directory"
+    },
+    {
+      "name": "MoE_Granular_Lab-evidence",
+      "path": "MoE_Granular_Lab-evidence",
+      "contentType": "directory"
+    },
+    {
+      "name": "MoE_Routing_Followup-20261013-041132-668911",
+      "path": "MoE_Routing_Followup-20261013-041132-668911",
+      "contentType": "directory"
+    },
+    {
+      "name": "MoE_Training-results",
+      "path": "MoE_Training-results",
+      "contentType": "directory"
+    },
+    {
+      "name": "analysis",
+      "path": "analysis",
+      "contentType": "directory"
+    },
+    {
+      "name": "configs",
+      "path": "configs",
+      "contentType": "directory"
+    },
+    {
+      "name": "data",
+      "path": "data",
+      "contentType": "directory"
+    },
+    {
+      "name": "data_specs",
+      "path": "data_specs",
+      "contentType": "directory"
+    },
+    {
+      "name": "development_archive",
+      "path": "development_archive",
+      "contentType": "directory"
+    },
+    {
+      "name": "notebooks",
+      "path": "notebooks",
+      "contentType": "directory"
+    },
+    {
+      "name": "provenance",
+      "path": "provenance",
+      "contentType": "directory"
+    },
+    {
+      "name": "routing_followup",
+      "path": "routing_followup",
+      "contentType": "directory"
+    },
+    {
+      "name": "scripts",
+      "path": "scripts",
+      "contentType": "directory"
+    },
+    {
+      "name": "src",
+      "path": "src",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitattributes",
+      "path": ".gitattributes",
+      "contentType": "file"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "AGENTS.md",
+      "path": "AGENTS.md",
+      "contentType": "file"
+    },
+    {
+      "name": "Progress.md",
+      "path": "Progress.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements-lab.txt",
+      "path": "requirements-lab.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

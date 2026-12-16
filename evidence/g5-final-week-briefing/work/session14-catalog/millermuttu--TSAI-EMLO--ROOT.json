@@ -1,0 +1,58 @@
+{
+  "repo": "millermuttu/TSAI-EMLO",
+  "path": "",
+  "url": "https://github.com/millermuttu/TSAI-EMLO/tree/master",
+  "branch": "master",
+  "commit": "90da565d7d9aecc1d580ca519814b08e892b79be",
+  "items": [
+    {
+      "name": ".github/workflows",
+      "path": ".github/workflows",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": ".idea",
+      "path": ".idea",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session1",
+      "path": "Session1",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session2",
+      "path": "Session2",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session3",
+      "path": "Session3",
+      "contentType": "directory"
+    },
+    {
+      "name": "microblog",
+      "path": "microblog",
+      "contentType": "directory"
+    },
+    {
+      "name": "sagemaker_cifar100/source_dir",
+      "path": "sagemaker_cifar100/source_dir",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": ".gitignore.txt",
+      "path": ".gitignore.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

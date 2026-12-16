@@ -1,0 +1,15 @@
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -81,8 +81,10 @@
+     cfg=load_runtime(args.config,args.runtime)
+     if args.resolution is None:
+         if not args.smoke:p.error("Baseline choices pending: supply an agreed resolution file")
+-        args.resolution=Path(__file__).resolve().parents[1]/"configs/small/smoke_resolution.yaml"
+-    cfg=apply_resolution(cfg,load(args.resolution))
++        # Smoke checks use the current runtime/arm values. Development fixtures
++        # must never silently override the baseline accepted on main.
++    else:
++        cfg=apply_resolution(cfg,load(args.resolution))
+     if args.lr is not None:cfg["optim"]["lr"]=args.lr
+     if args.seed is not None:cfg["run"]["seed"]=args.seed
+     if args.smoke:

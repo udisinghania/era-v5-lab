@@ -1,0 +1,26 @@
+{
+  "login": "theschoolofai",
+  "contributions": 71,
+  "repositories_checked": 40,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "theschoolofai/S14Code",
+      "branch": "main",
+      "score": 13,
+      "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+      "fork": false,
+      "url": "https://github.com/theschoolofai/S14Code"
+    },
+    {
+      "repo": "theschoolofai/S14Proof",
+      "branch": "main",
+      "score": 13,
+      "description": "Session 14 proof/benchmark harness \u2014 verifies S14Code end-to-end (catalog, injection wall, HITL, reconnect)",
+      "fork": false,
+      "url": "https://github.com/theschoolofai/S14Proof"
+    }
+  ],
+  "known": []
+}

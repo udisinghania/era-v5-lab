@@ -1,0 +1,185 @@
+{
+ "async_save": false,
+ "branch": "main",
+ "committed_at": 1796230969.334097,
+ "env": {
+  "code_sha256": "ae00cf283e65226e474747368c7f676f6d632c214f67a65f8f93aa6e66fde1aa",
+  "config_sha256": "none",
+  "cuda": "none",
+  "embedding_policy_id": "none",
+  "git_dirty": false,
+  "git_sha": "eed66f4d590f7836b2413b985fd198cea6a0e759",
+  "git_sha_source": "git",
+  "image_digest": "unknown",
+  "nccl": "none",
+  "numpy": "2.2.6",
+  "omp_num_threads": "unset",
+  "python": "3.10.14",
+  "tokenizer_sha": "unknown",
+  "torch": "2.14.1+cpu"
+ },
+ "files": {
+  ".metadata": {
+   "bytes": 6851,
+   "sha256": "cde0350f87e4998d5aac57dc02d0c072e3b8acd4d6fe06d7a14a166e0d10c95d"
+  },
+  "__0_0.distcp": {
+   "bytes": 119930,
+   "sha256": "1a83d147d7944948df01f9c64c10a2105a65317ae558f40dfbc5328973097e8d"
+  },
+  "extra_rank0.json": {
+   "bytes": 16014,
+   "sha256": "9f6ff2a27b1fbaebed70dd23e1bd99d12f1856d21532e20cf3d1e0ffc0d50e97"
+  }
+ },
+ "frozen": {},
+ "keys": {
+  "model.e1.bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.e1.weight": [
+   [
+    16,
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.e2.bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.e2.weight": [
+   [
+    16,
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.embed.weight": [
+   [
+    256,
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.head.bias": [
+   [
+    256
+   ],
+   "torch.float32"
+  ],
+  "model.head.weight": [
+   [
+    256,
+    16
+   ],
+   "torch.float32"
+  ],
+  "optim.state.e1.bias.exp_avg": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "optim.state.e1.bias.exp_avg_sq": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "optim.state.e1.bias.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.e1.weight.buf": [
+   [
+    16,
+    16
+   ],
+   "torch.float32"
+  ],
+  "optim.state.embed.weight.buf": [
+   [
+    256,
+    16
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.bias.exp_avg": [
+   [
+    256
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.bias.exp_avg_sq": [
+   [
+    256
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.bias.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.weight.buf": [
+   [
+    256,
+    16
+   ],
+   "torch.float32"
+  ]
+ },
+ "loader_global": true,
+ "next_batch": {
+  "position": 3,
+  "sha256": "7ab14fb7bd8e766458108d8db965dd5d9f33cd766c9834a79c35b5e6cbb958a4"
+ },
+ "optim_state_absent": [
+  "e2.bias",
+  "e2.weight"
+ ],
+ "probe_loss": {
+  "cpu": "40163b5680000000"
+ },
+ "reason": "interval",
+ "run_id": "ne",
+ "scalars": {
+  "optim.param_groups.0.lr": 0.02,
+  "optim.param_groups.0.momentum": 0.95,
+  "optim.param_groups.0.nesterov": true,
+  "optim.param_groups.0.ns_steps": 5,
+  "optim.param_groups.0.params.0": "embed.weight",
+  "optim.param_groups.0.params.1": "e1.weight",
+  "optim.param_groups.0.params.2": "e2.weight",
+  "optim.param_groups.0.params.3": "head.weight",
+  "optim.param_groups.0.weight_decay": 0.0,
+  "optim.param_groups.1.amsgrad": false,
+  "optim.param_groups.1.betas.0": 0.9,
+  "optim.param_groups.1.betas.1": 0.999,
+  "optim.param_groups.1.capturable": false,
+  "optim.param_groups.1.decoupled_weight_decay": true,
+  "optim.param_groups.1.differentiable": false,
+  "optim.param_groups.1.eps": 1e-08,
+  "optim.param_groups.1.foreach": null,
+  "optim.param_groups.1.fused": null,
+  "optim.param_groups.1.lr": 0.01,
+  "optim.param_groups.1.maximize": false,
+  "optim.param_groups.1.params.0": "e1.bias",
+  "optim.param_groups.1.params.1": "e2.bias",
+  "optim.param_groups.1.params.2": "head.bias",
+  "optim.param_groups.1.weight_decay": 0.01
+ },
+ "schema": "v5-ckpt/2",
+ "stall_s": 0.047,
+ "state_digest": "0989d446caef468f2dc8dc1959debfe2355db5802cc69ebf58b015c27a57b700",
+ "step": 3,
+ "store": "local",
+ "tokens": 0,
+ "total_bytes": 142795,
+ "world_size": 1
+}

@@ -1,0 +1,10 @@
+{
+  "status": "SMOKE",
+  "steps": 1,
+  "wall_seconds": 4.373945999999705,
+  "timed_out": false,
+  "first_ce": 12.02054500579834,
+  "last_ce": 12.02054500579834,
+  "final_model_sha256": "59da3363f79eb8bf66981f07c950d641ef98ef8510ba203d71f21e2b6afc99b9",
+  "eligible_for_quality_comparison": false
+}

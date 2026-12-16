@@ -1,0 +1,30 @@
+{
+  "study_sha256": "ab3518ad07f6cb3833d1a18c0bff82096ff0cb813531b6a939723ee59816d5c5",
+  "stage_key": "dense-s1234",
+  "steps": 2,
+  "loss_targets": 16,
+  "content_targets": 16,
+  "eos_targets": 0,
+  "cumulative_loss_targets": 16,
+  "parent_receipt_sha256": null,
+  "quality_result": false,
+  "files": {
+    "checkpoint": {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\controller-final-control\\dense-s1234\\attempts\\0001\\checkpoint.pt",
+      "sha256": "c9e7957bab5e846600479175502a1c466b072e63d12ff6fb7aba7acff16fc5d3"
+    },
+    "manifest": {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\controller-final-control\\dense-s1234\\attempts\\0001\\manifest.json",
+      "sha256": "af4e2ad6d34deb9188692a849cdddb1fe9c455846f515a7c4d036ea3189ed469"
+    },
+    "summary": {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\controller-final-control\\dense-s1234\\attempts\\0001\\summary.json",
+      "sha256": "9156aae8caab4befaab12f77448241a40ba0a255e8a2701e3a29e798567ed15f"
+    },
+    "metrics": {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\controller-final-control\\dense-s1234\\attempts\\0001\\metrics.jsonl",
+      "sha256": "da1d87e95aa410ab55e9151e00d3add7f97fffb6b9b0f2de805888414b1018d9"
+    }
+  },
+  "seal": "b7eede4c4fa8b4a79869232ecdbb89ec9b80e00808cfd31db40180786010382b"
+}

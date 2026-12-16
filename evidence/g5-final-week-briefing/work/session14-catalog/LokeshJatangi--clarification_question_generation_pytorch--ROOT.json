@@ -1,0 +1,21 @@
+{
+  "repo": "LokeshJatangi/clarification_question_generation_pytorch",
+  "path": "",
+  "url": "https://github.com/LokeshJatangi/clarification_question_generation_pytorch",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "src",
+      "path": "src",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

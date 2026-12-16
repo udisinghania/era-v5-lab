@@ -1,0 +1,50 @@
+{
+  "login": "Sagar063",
+  "contributions": 8,
+  "repositories_checked": 22,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "Sagar063/Week14_ERAV4_DeepSeekStyle_SmolLM2",
+      "branch": "main",
+      "score": 9,
+      "description": "Week 14 assignment where we re-write the SmolLM2 architecture in deepseek style using \u2705 MLA / MLHA (DeepSeek-style latent KV attention)  \u2705 RoPE  \u2705 RMSNorm  \u2705 Sparse MoE  \u2705 Loss-less load balancing  \u2705 Decoder-only LLM trained from scratch",
+      "fork": false,
+      "url": "https://github.com/Sagar063/Week14_ERAV4_DeepSeekStyle_SmolLM2"
+    },
+    {
+      "repo": "Sagar063/week8_ERAV5_different_attention_mechanism",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/Sagar063/week8_ERAV5_different_attention_mechanism"
+    },
+    {
+      "repo": "Sagar063/week7_ERAV5_kronecker_byte_head",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/Sagar063/week7_ERAV5_kronecker_byte_head"
+    },
+    {
+      "repo": "Sagar063/week6_ERAV5_training_data_execution",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/Sagar063/week6_ERAV5_training_data_execution"
+    },
+    {
+      "repo": "Sagar063/week5_ERAV5_curriculum",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/Sagar063/week5_ERAV5_curriculum"
+    }
+  ],
+  "known": []
+}

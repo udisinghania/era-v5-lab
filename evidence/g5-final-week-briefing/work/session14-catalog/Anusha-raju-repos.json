@@ -1,0 +1,18 @@
+{
+  "login": "Anusha-raju",
+  "contributions": 11,
+  "repositories_checked": 46,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "Anusha-raju/ERA-V3",
+      "branch": "main",
+      "score": 4,
+      "description": "Code files for ERA-V3 assignments",
+      "fork": false,
+      "url": "https://github.com/Anusha-raju/ERA-V3"
+    }
+  ],
+  "known": []
+}

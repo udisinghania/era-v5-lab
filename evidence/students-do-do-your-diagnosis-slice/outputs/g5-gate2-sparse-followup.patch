@@ -1,0 +1,196 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 1bfaef6..f518849 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -154,6 +154,10 @@ def main():
+     )
+     p.add_argument("--seed", type=int)
+     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
++    p.add_argument(
++        "--sparse-experts", action="store_true",
++        help="Batch only live top-k expert routes instead of the Gate 2 dense path",
++    )
+     p.add_argument(
+         "--smoke",
+         action="store_true",
+@@ -299,7 +303,9 @@ def main():
+             p.error(
+                 "Heldout report must bind this file/document count to full-set zero matches"
+             )
+-    model = LanguageModel(cfg["model"], artifacts.bytes, artifacts.lengths).to(device)
++    model = LanguageModel(
++        cfg["model"], artifacts.bytes, artifacts.lengths, sparse_experts=args.sparse_experts
++    ).to(device)
+     # Use the optimizer selected by the resolved arm configuration.
+     optimizer = build_optimizer(model, cfg["optim"])
+     stream = BatchStream(train, cfg["run"]["batch_size"], seed)
+@@ -328,6 +334,7 @@ def main():
+         "device": str(device),
+         "torch": torch.__version__,
+         "smoke": args.smoke,
++        "expert_dispatch": "sparse" if args.sparse_experts else "gate2_dense",
+     }
+     # Resume checks bind the checkpoint to the resolved inputs and source hashes.
+     identity_hash = hashlib.sha256(
+diff --git a/teams/05-architecture/harness/week2/model.py b/teams/05-architecture/harness/week2/model.py
+index 34fed8d..38bebf9 100644
+--- a/teams/05-architecture/harness/week2/model.py
++++ b/teams/05-architecture/harness/week2/model.py
+@@ -197,12 +197,13 @@ class SwiGLU(nn.Module):
+ 
+ 
+ class MoE(nn.Module):
+-    def __init__(self, m):
++    def __init__(self, m, *, sparse_experts=False):
+         super().__init__()
+         w = m["n_embd"]
+         h = m["moe"]["ffn_hidden"]
+         cfg = m["moe"]
+         self.topk = cfg["top_k"]
++        self.sparse_experts = sparse_experts
+         self.router = nn.Linear(w, cfg["num_experts"], bias=False)
+         self.experts = nn.ModuleList(
+             SwiGLU(w, h, cfg["bias"]) for _ in range(cfg["num_experts"])
+@@ -219,7 +220,15 @@ class MoE(nn.Module):
+             scores = F.linear(flat.float(), self.router.weight.float()).softmax(-1)
+         gates, choice = scores.topk(self.topk, dim=-1)
+         gates = gates / gates.sum(-1, keepdim=True)
+-        output = torch.zeros_like(flat)
++        if self.sparse_experts:
++            output = self.routed_experts(flat, active, choice, gates)
++        else:
++            output = self.dense_experts(flat, active, choice, gates, scores)
++        for expert in self.shared:
++            output = output + expert(flat) * active[:, None]
++        return output.reshape(shape)
++
++    def dense_experts(self, flat, active, choice, gates, scores):
+         # Execution-only fast path (TSAI): every expert runs on every token in one batched product, then each
+         # token keeps only its selected experts with their normalised gates. Same value as the loop below,
+         # with no data-dependent shapes and no host synchronisation. Padding rows get gate 0.
+@@ -234,19 +243,48 @@ class MoE(nn.Module):
+         hg = torch.einsum("td,ehd->teh", xe, Wg.to(dt))
+         hu = torch.einsum("td,ehd->teh", xe, Wu.to(dt))
+         y = torch.einsum("teh,edh->ted", F.silu(hg) * hu, Wd.to(dt))
+-        output = torch.einsum("te,ted->td", gate_dense.float(), y.float()).to(flat.dtype)
+-        for expert in self.shared:
+-            output = output + expert(flat) * active[:, None]
+-        return output.reshape(shape)
++        return torch.einsum("te,ted->td", gate_dense.float(), y.float()).to(flat.dtype)
++
++    def routed_experts(self, flat, active, choice, gates):
++        """Group live top-k routes into padded, batched expert projections."""
++        n_experts = len(self.experts)
++        routes = choice.masked_fill(~active[:, None], n_experts).flatten()
++        sorted_experts, order = torch.sort(routes, stable=True)
++        offsets = torch.searchsorted(
++            sorted_experts, torch.arange(n_experts + 1, device=flat.device)
++        )
++        counts = offsets.diff()
++        # bmm needs a common width. This is the only capacity readback.
++        capacity = max(int(counts.max()), 1)
++        rows = torch.arange(capacity, device=flat.device)
++        live = rows < counts[:, None]
++        sorted_rows = (offsets[:-1, None] + rows).masked_fill(~live, 0)
++        packed = flat[order[sorted_rows] // self.topk].masked_fill(~live[..., None], 0)
++
++        def project(x, name):
++            layers = [getattr(expert, name) for expert in self.experts]
++            weight = torch.stack([layer.weight for layer in layers])
++            return torch.bmm(x, weight.transpose(1, 2))
++
++        # Include idle matrices in the graph, matching Gate 2's zero gradients
++        # and optimizer behavior without a host-side activity mask.
++        output = project(F.silu(project(packed, "gate")) * project(packed, "up"), "down")
++        group = sorted_experts.clamp_max(n_experts - 1)
++        row = torch.arange(order.numel(), device=flat.device) - offsets[group]
++        sorted_slots = (group * capacity + row).masked_fill(sorted_experts == n_experts, 0)
++        slots = torch.empty_like(order).index_copy(0, order, sorted_slots)
++        selected = output.flatten(0, 1)[slots].reshape(flat.size(0), self.topk, -1)
++        selected = selected.float().masked_fill(~active[:, None, None], 0)
++        return (selected * gates.unsqueeze(-1)).sum(1).to(flat.dtype)
+ 
+ 
+ class Block(nn.Module):
+-    def __init__(self, m, layer_index=0):
++    def __init__(self, m, layer_index=0, *, sparse_experts=False):
+         super().__init__()
+         self.n1 = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.n2 = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.attn = GQA(m, layer_index)
+-        self.moe = MoE(m)
++        self.moe = MoE(m, sparse_experts=sparse_experts)
+ 
+     def forward(self, x, valid):
+         # Normalize before attention, then add its output to the residual stream.
+@@ -256,11 +294,13 @@ class Block(nn.Module):
+ 
+ 
+ class LanguageModel(nn.Module):
+-    def __init__(self, m, rows, lengths):
++    def __init__(self, m, rows, lengths, *, sparse_experts=False):
+         super().__init__()
+         self.spec = m
+         self.embedding = KE2(rows, lengths, m["n_embd"])
+-        self.blocks = nn.ModuleList(Block(m, i) for i in range(m["n_layer"]))
++        self.blocks = nn.ModuleList(
++            Block(m, i, sparse_experts=sparse_experts) for i in range(m["n_layer"])
++        )
+         self.norm = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.mtp_head = (
+             nn.Linear(m["n_embd"], m["vocab_size"], bias=False) if m["mtp"] else None
+diff --git a/teams/05-architecture/tests/test_week2_sparse_experts.py b/teams/05-architecture/tests/test_week2_sparse_experts.py
+new file mode 100644
+index 0000000..683881c
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_sparse_experts.py
+@@ -0,0 +1,49 @@
++from copy import deepcopy
++import unittest
++
++import torch
++
++from test_week2_model import fixture
++from week2.model import MoE
++from week2.optim import Muon
++
++
++class SparseExpertsTests(unittest.TestCase):
++    def test_outputs_gradients_and_idle_updates_match_gate2(self):
++        torch.manual_seed(1234)
++        cfg, _, _ = fixture()
++        dense = MoE(cfg["model"])
++        sparse = MoE(cfg["model"], sparse_experts=True)
++        with torch.no_grad():
++            # Positive first coordinates route to experts 2 and 3, negative to 0 and 1.
++            dense.router.weight.zero_()
++            dense.router.weight[:, 0] = torch.arange(len(dense.experts))
++        sparse.load_state_dict(dense.state_dict())
++        optimizers = [Muon(layer.parameters(), lr=0.01) for layer in (dense, sparse)]
++        for direction, valid in (
++            (-1, [True, True, False]),
++            (1, [True, False, True]),
++            (1, [False, False, False]),
++        ):
++            for optimizer in optimizers:
++                optimizer.zero_grad(set_to_none=True)
++            x = torch.ones(1, 3, 16) * direction
++            dense_in = x.clone().requires_grad_()
++            sparse_in = x.clone().requires_grad_()
++            mask = torch.tensor([valid])
++            a, b = dense(dense_in, mask), sparse(sparse_in, mask)
++            torch.testing.assert_close(a, b, atol=2e-6, rtol=2e-5)
++            a.sum().backward()
++            b.sum().backward()
++            torch.testing.assert_close(dense_in.grad, sparse_in.grad, atol=2e-6, rtol=2e-5)
++            for left, right in zip(dense.parameters(), sparse.parameters()):
++                self.assertIsNotNone(left.grad)
++                self.assertIsNotNone(right.grad)
++                torch.testing.assert_close(left.grad, right.grad, atol=2e-6, rtol=2e-5)
++            for optimizer in optimizers:
++                optimizer.step()
++            for left, right in zip(dense.parameters(), sparse.parameters()):
++                torch.testing.assert_close(left, right, atol=4e-4, rtol=2e-3)
++            # Restore identical weights and state inputs for the next targeted case.
++            sparse.load_state_dict(dense.state_dict())
++            optimizers[1].load_state_dict(deepcopy(optimizers[0].state_dict()))

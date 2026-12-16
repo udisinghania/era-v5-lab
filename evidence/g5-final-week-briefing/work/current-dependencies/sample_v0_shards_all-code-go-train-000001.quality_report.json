@@ -1,0 +1,63 @@
+{
+  "shard_id": "code-go-train-000001",
+  "rows_read": 20225,
+  "docs_in_shard": 20213,
+  "left_out": {
+    "secret": 12,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "8290a2e565be9393",
+      "d2d1dd15ca617f44",
+      "d6ba16566587aac9",
+      "07a03e7c6bae2d6a",
+      "aac6bf5fae2b3efc",
+      "45a160cc5ca682a9",
+      "be8bfd3dca054f61",
+      "9e308b0391b882e7",
+      "dca415ed8380ea8f",
+      "65e2917286a5d850",
+      "01e226ef252a7e8a",
+      "2704d7d56b122c44"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.119,
+    "median": 0.289,
+    "p99": 0.449,
+    "max": 0.953
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "af1b9e140ea59f48",
+      "n_tokens": 4442,
+      "n_chars": 4659
+    },
+    {
+      "doc_id": "55fa7a3cc6eb83bc",
+      "n_tokens": 4315,
+      "n_chars": 5211
+    },
+    {
+      "doc_id": "c242801bed5cfa1c",
+      "n_tokens": 208,
+      "n_chars": 267
+    },
+    {
+      "doc_id": "e90afa540011c2be",
+      "n_tokens": 8373,
+      "n_chars": 11709
+    },
+    {
+      "doc_id": "276021b3fec5706c",
+      "n_tokens": 10172,
+      "n_chars": 14475
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "tested_main": "fc9b387114233f779465587ddfc686a3916a9e4e",
+  "current_main": "3d7c3f8fe3ab6d937b74bcff666a2ca5f81cc7e9",
+  "normal_checks": "139 passed, 3 skipped, 36 subtests passed",
+  "alias_regression_reproductions": "2 failed: 1000 or 700 accepted instead of 600",
+  "owner": "G8",
+  "user_checkout_modified": false,
+  "comments_posted": false,
+  "latest_main_targeted_checks": "12 passed, 55 deselected",
+  "latest_main_alias_reproductions": "2 failed: got 1000/700, expected 600",
+  "relevant_G5_G7_G8_G9_files_unchanged_between_tested_tips": true
+}

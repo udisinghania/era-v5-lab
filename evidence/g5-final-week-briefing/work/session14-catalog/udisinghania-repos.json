@@ -1,0 +1,31 @@
+{
+  "login": "udisinghania",
+  "contributions": 29,
+  "repositories_checked": 6,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "udisinghania/ERA_V5_Architecture",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA_V5_Architecture",
+      "fork": false,
+      "url": "https://github.com/udisinghania/ERA_V5_Architecture"
+    },
+    {
+      "repo": "udisinghania/ERAv5",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/udisinghania/ERAv5"
+    }
+  ],
+  "known": [
+    [
+      "udisinghania/ERAv5",
+      "Week 14"
+    ]
+  ]
+}

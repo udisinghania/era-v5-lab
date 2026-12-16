@@ -1,0 +1,21 @@
+{
+  "repo": "TEJASKUMAR-REDDY-J/ERA-V5",
+  "path": "",
+  "url": "https://github.com/TEJASKUMAR-REDDY-J/ERA-V5/tree/main",
+  "branch": "main",
+  "commit": "a02f8355115651143153fea40b946b3a23afd7e7",
+  "items": [
+    {
+      "name": "tokenizer-assignment",
+      "path": "tokenizer-assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

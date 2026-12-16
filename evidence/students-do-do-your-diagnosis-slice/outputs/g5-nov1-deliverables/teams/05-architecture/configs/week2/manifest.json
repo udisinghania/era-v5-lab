@@ -1,0 +1,150 @@
+{
+  "schema": "g5-week2-plan-1",
+  "common": "configs/week2/common.yaml",
+  "profiles": {
+    "T1": "configs/week2/profiles/t1.yaml",
+    "T2": "configs/week2/profiles/t2.yaml",
+    "T3": "configs/week2/profiles/t3.yaml"
+  },
+  "arms": [
+    {
+      "id": "EXP1-LR1",
+      "file": "configs/week2/arms/exp1_lr1.yaml",
+      "experiment": "EXP-1",
+      "profile": "T1",
+      "seeds": [
+        1234
+      ],
+      "max_wall_hours_per_seed": 0.5
+    },
+    {
+      "id": "EXP1-LR2",
+      "file": "configs/week2/arms/exp1_lr2.yaml",
+      "experiment": "EXP-1",
+      "profile": "T1",
+      "seeds": [
+        1234
+      ],
+      "max_wall_hours_per_seed": 0.5
+    },
+    {
+      "id": "EXP1-LR3",
+      "file": "configs/week2/arms/exp1_lr3.yaml",
+      "experiment": "EXP-1",
+      "profile": "T1",
+      "seeds": [
+        1234
+      ],
+      "max_wall_hours_per_seed": 0.5
+    },
+    {
+      "id": "EXP1-LR4",
+      "file": "configs/week2/arms/exp1_lr4.yaml",
+      "experiment": "EXP-1",
+      "profile": "T1",
+      "seeds": [
+        1234
+      ],
+      "max_wall_hours_per_seed": 0.5
+    },
+    {
+      "id": "EXP1-LR5",
+      "file": "configs/week2/arms/exp1_lr5.yaml",
+      "experiment": "EXP-1",
+      "profile": "T1",
+      "seeds": [
+        1234
+      ],
+      "max_wall_hours_per_seed": 0.5
+    },
+    {
+      "id": "T2-BASE",
+      "file": "configs/week2/arms/t2_base.yaml",
+      "experiment": "BASELINE",
+      "profile": "T2",
+      "seeds": [
+        1234,
+        5678
+      ],
+      "max_wall_hours_per_seed": 3.0
+    },
+    {
+      "id": "EXP2-MUON",
+      "file": "configs/week2/arms/exp2_muon.yaml",
+      "experiment": "EXP-2",
+      "profile": "T2",
+      "seeds": [
+        1234,
+        5678
+      ],
+      "max_wall_hours_per_seed": 3.0
+    },
+    {
+      "id": "EXP3-E8",
+      "file": "configs/week2/arms/exp3_e8.yaml",
+      "experiment": "EXP-3",
+      "profile": "T2",
+      "seeds": [
+        1234,
+        5678
+      ],
+      "max_wall_hours_per_seed": 3.0
+    },
+    {
+      "id": "EXP3-NOSHARED",
+      "file": "configs/week2/arms/exp3_noshared.yaml",
+      "experiment": "EXP-3",
+      "profile": "T2",
+      "seeds": [
+        1234,
+        5678
+      ],
+      "max_wall_hours_per_seed": 3.0
+    },
+    {
+      "id": "ATTN-W512",
+      "file": "configs/week2/arms/attn_w512.yaml",
+      "experiment": "ATTENTION",
+      "profile": "T2",
+      "seeds": [
+        1234,
+        5678
+      ],
+      "max_wall_hours_per_seed": 3.0
+    },
+    {
+      "id": "ATTN-W1024",
+      "file": "configs/week2/arms/attn_w1024.yaml",
+      "experiment": "ATTENTION",
+      "profile": "T2",
+      "seeds": [
+        1234,
+        5678
+      ],
+      "max_wall_hours_per_seed": 3.0
+    },
+    {
+      "id": "EXP5-KE2",
+      "file": "configs/week2/arms/exp5_ke2.yaml",
+      "experiment": "EXP-5",
+      "profile": "T2",
+      "seeds": [
+        1234,
+        5678
+      ],
+      "max_wall_hours_per_seed": 3.0
+    },
+    {
+      "id": "T3-CONFIRM",
+      "file": "configs/week2/arms/t3_confirm.yaml",
+      "experiment": "CONFIRMATION",
+      "profile": "T3",
+      "seeds": [
+        1234,
+        5678
+      ],
+      "max_wall_hours_per_seed": 3.0
+    }
+  ],
+  "status": "draft_not_executable_on_week1_trainer"
+}

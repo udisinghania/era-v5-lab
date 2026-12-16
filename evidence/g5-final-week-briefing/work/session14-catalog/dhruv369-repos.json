@@ -1,0 +1,14 @@
+{
+  "login": "dhruv369",
+  "contributions": 3,
+  "repositories_checked": 0,
+  "complete_repo_listing": false,
+  "errors": [
+    {
+      "_error": "HTTP Error 403: rate limit exceeded",
+      "url": "https://api.github.com/users/dhruv369/repos?per_page=100&type=owner&sort=updated&page=1"
+    }
+  ],
+  "candidates": [],
+  "known": []
+}

@@ -1,0 +1,763 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 776e4f83..97204b16 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -220,6 +220,8 @@ def main():
+         "--tokenizer-release", choices=sorted(TOKENIZER_RELEASES), default="v0",
+         help="Select the pinned tokenizer hash and byte-reconstruction policy",
+     )
++    p.add_argument("--growth-stage", type=Path, help="Frozen growth stage declaration; engineering smoke integration")
++    p.add_argument("--prepare-only", action="store_true", help="Publish an untrained native step-zero template; no evaluation or updates")
+     p.add_argument("--seed", type=int)
+     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+     p.add_argument(
+@@ -344,6 +346,18 @@ def main():
+     errors = validate(cfg)
+     if errors:
+         p.error("; ".join(errors))
++    growth_stage = None
++    if args.growth_stage:
++        from week2.growth_native import read_stage
++        growth_stage = read_stage(args.growth_stage)
++        if not args.smoke:
++            p.error("Growth integration is engineering-only until protocol/data quality inputs are frozen")
++        if args.checkpoint_store or args.resume_committed or args.no_checkpoint:
++            p.error("Growth integration currently requires the native file checkpoint path")
++        if growth_stage["kind"] != "dense" and not args.prepare_only and not args.resume:
++            p.error("Non-dense growth must resume a converted native stage-zero checkpoint")
++    if args.prepare_only and (growth_stage is None or args.resume):
++        p.error("--prepare-only requires --growth-stage and cannot be combined with resume")
+     if args.smoke_steps <= 0 or (args.stop_after is not None and args.stop_after <= 0):
+         p.error("Step counts must be positive")
+     device = torch.device(args.device)
+@@ -434,6 +448,15 @@ def main():
+     model = LanguageModel(cfg["model"], artifacts.bytes, artifacts.lengths).to(device)
+     # Use the optimizer selected by the resolved arm configuration.
+     optimizer = build_optimizer(model, cfg["optim"])
++    growth_optimizer_layout = None
++    if growth_stage is not None:
++        from week2.growth_optimizer import audit_optimizer
++        growth_optimizer_layout = audit_optimizer(model, optimizer)["layout"]
++        if growth_stage["kind"] == "dense" and (
++            cfg["model"]["moe"]["num_experts"], cfg["model"]["moe"]["top_k"],
++            cfg["model"]["moe"]["num_shared"]
++        ) != (1, 1, 0):
++            p.error("Fresh dense growth source requires one expert, top-1 and no shared experts")
+     stream = BatchStream(train, cfg["run"]["batch_size"], seed)
+ 
+     def amp():
+@@ -469,6 +492,8 @@ def main():
+     if hasattr(model, "prior_identity"):
+         from week2.kas_v2 import FIXTURE_SHA
+         identity["kas_v2"] = {"codec_fixture_sha256": FIXTURE_SHA, "prior": model.prior_identity}
++    if growth_stage is not None:
++        identity["growth_stage"] = growth_stage
+     # Resume checks bind the checkpoint to the resolved inputs and source hashes.
+     identity_hash = hashlib.sha256(
+         json.dumps(identity, sort_keys=True).encode()
+@@ -490,6 +515,14 @@ def main():
+     if not isinstance(run_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", run_id):
+         p.error("Run ID must begin with a letter or digit and use only letters, digits, dots, dashes and underscores")
+ 
++    growth_lineage = {}
++    if growth_stage is not None and checkpoint is not None:
++        native = checkpoint.get("growth_native", {})
++        if native.get("identity") != identity or native.get("optimizer_layout") != growth_optimizer_layout:
++            p.error("Growth checkpoint metadata/optimizer layout differs")
++        growth_lineage = native.get("lineage", {})
++        if growth_stage["kind"] != "dense" and not growth_lineage.get("conversion_sha256"):
++            p.error("Non-dense growth checkpoint lacks its conversion lineage")
+     args.out.mkdir(parents=True, exist_ok=True)
+     manifest = {
+         **identity,
+@@ -507,6 +540,9 @@ def main():
+         "train_documents": train.document_count,
+         "heldout_documents": val.document_count,
+     }
++    if growth_stage is not None:
++        manifest["growth_lineage"] = growth_lineage
++        manifest["prepare_only"] = args.prepare_only
+     if data_load_started is not None:
+         manifest["data_load_seconds"] = data_load_seconds
+     checkpointer = None
+@@ -681,7 +717,7 @@ def main():
+             log(row)
+         if watchdog is not None:
+             watchdog.arm(completed)
+-        if not rows:
++        if not rows and not args.prepare_only:
+             row = dict(
+                 step=0,
+                 **evaluate(
+@@ -695,7 +731,7 @@ def main():
+         if args.checkpoint_at_start and not args.resume and not args.resume_committed:
+             if not save_committed("start"):
+                 checkpoint_exit(EXIT_RETRY, "crash", "Step-0 Team 7 checkpoint was skipped")
+-        steps = cfg["run"]["steps"]
++        steps = completed if args.prepare_only else cfg["run"]["steps"]
+         if args.stop_after is not None:
+             steps = min(steps, args.stop_after)
+         timed_out = False
+@@ -718,7 +754,9 @@ def main():
+             if device.type == "cuda":
+                 torch.cuda.synchronize()
+             tick = time.perf_counter()
++            batch_tick = time.perf_counter()
+             x, y, lengths = stream.next(device)
++            batch_fetch_ms = (time.perf_counter() - batch_tick) * 1000
+             optimizer.zero_grad(set_to_none=True)
+             # TSAI recipe (21 Nov), unconfirmed on KE2: bag training (TST) for the first tst_frac of the steps.
+             tst_on = tst_mod.active(step, cfg["run"]["steps"], cfg["run"])
+@@ -788,7 +826,13 @@ def main():
+             # TSAI recipe (21 Nov): WSD scales both optimizers' peak rates; constant leaves them unchanged.
+             scale = lr_scale(step, cfg["run"]["steps"], cfg["optim"])
+             set_lr_scale(optimizer, scale)
++            if growth_stage is not None and device.type == "cuda":
++                torch.cuda.synchronize()
++            optimizer_tick = time.perf_counter()
+             optimizer.step()
++            if growth_stage is not None and device.type == "cuda":
++                torch.cuda.synchronize()
++            optimizer_ms = (time.perf_counter() - optimizer_tick) * 1000
+             if not bool(torch.isfinite(torch.stack(torch._foreach_norm([q.detach() for q in model.parameters()]))).all()):
+                 raise NonfiniteTrainingError(nonfinite_error_message("Nonfinite parameter after optimizer step", model))
+             if device.type == "cuda":
+@@ -822,6 +866,16 @@ def main():
+                     else 0.0
+                 ),
+             }
++            if growth_stage is not None:
++                row.update({
++                    "perf/optimizer_ms": optimizer_ms,
++                    "perf/optimizer_fraction": optimizer_ms / ms if ms else 0.0,
++                    "perf/batch_fetch_ms": batch_fetch_ms,
++                    "perf/useful_tokens_per_second": count / (ms / 1000),
++                    "train/stage_scored_tokens": tokens,
++                    "train/cumulative_scored_tokens": growth_lineage.get("source_cumulative_tokens", 0) + tokens,
++                    "perf/peak_gpu_alloc_gb": torch.cuda.max_memory_allocated() / 1024**3 if device.type == "cuda" else 0.0,
++                })
+             if sample_expert_load:
+                 row["expert_load"] = model.finish_expert_load()
+             if (
+@@ -891,6 +945,10 @@ def main():
+                     "ntp_trace": ntp_trace,
+                     "rows": rows,
+                     "wall_seconds": wall,
++                    **({"growth_native": {
++                        "schema_version": 1, "identity": identity,
++                        "optimizer_layout": growth_optimizer_layout, "lineage": growth_lineage,
++                    }} if growth_stage is not None else {}),
+                 },
+                 args.out / "checkpoint.pt",
+             )
+diff --git a/teams/05-architecture/harness/week2/optim.py b/teams/05-architecture/harness/week2/optim.py
+index f862425f..21a69cba 100644
+--- a/teams/05-architecture/harness/week2/optim.py
++++ b/teams/05-architecture/harness/week2/optim.py
+@@ -179,6 +179,15 @@ def uses_head_sgd(name, o):
+ 
+ 
+ def build_optimizer(model, o):
++    """The optimizer with base_lr (the peak) already in every group. A checkpoint restore loads only the keys the
++    fresh optimizer has, so without it the saved peak was dropped and set_lr_scale took the restored current rate
++    as the peak: a resume during warmup or decay kept that lower rate for the rest of the run (Team 07, Lab 5)."""
++    optimizer = _build_optimizer(model, o)
++    set_lr_scale(optimizer, 1.0)
++    return optimizer
++
++
++def _build_optimizer(model, o):
+     adamw = lambda params: torch.optim.AdamW(
+         params,
+         lr=o["lr"],
+diff --git a/teams/07-infrastructure/ckpt/README.md b/teams/07-infrastructure/ckpt/README.md
+index d9ee00e0..60205e7e 100644
+--- a/teams/07-infrastructure/ckpt/README.md
++++ b/teams/07-infrastructure/ckpt/README.md
+@@ -31,7 +31,7 @@ DeepSpeed runs the same steps through `ckpt/ds_ckpt.py` (`DSCheckpointer`), with
+    d. strict keys     every name, shape and dtype matches the model             ✗ → stop, exit 78 (StrictLoadError)
+    e. load            tensors (resharded if the number of GPUs changed), data position, random generators
+                       other data list → exit 78 (DataManifestError); other GPU count with per-rank data → 78 (ReshardError)
+-   f. 4 proofs        state digest · probe-loss bits · next-batch hash · frozen fingerprints
++   f. 5 proofs        state digest · scalars · probe-loss bits · next-batch hash · frozen fingerprints
+                                                                                  ✗ → try the previous commit
+ 4. nothing committed yet → fresh start at step 0;   every candidate failed → exit 78 (CheckpointError)
+ ```
+@@ -152,6 +152,26 @@ Not saved: gradients, activations, NCCL state. They are rebuilt on the next step
+ <remote_root>/<run_id>/<branch>/step_<N>-e<E>/ DCP shard files, extra_rank<r>.json, sums_rank<r>.json, MANIFEST.json
+ ```
+ 
++### MANIFEST.json keys (schema `v5-ckpt/2`)
++
++Rank 0 writes it last; a checkpoint without it is not committed. Readers must ignore keys they do not know: new
++keys are added without a schema change (TSAI, #899), a changed meaning gets a new `schema`.
++
++| Key | What it holds | Checked on restore |
++|---|---|---|
++| `schema`, `run_id`, `branch`, `step`, `tokens`, `world_size`, `reason` | identity and position of the checkpoint | `world_size` decides a resharded restore |
++| `env` | image, torch/CUDA/NCCL, config, tokenizer, code hashes | environment check (exit 78 on a change) |
++| `keys` | name → [shape, dtype] of every tensor | strict key check |
++| `state_digest` | one hash over every tensor's name, dtype, shape and fingerprint | proof 1 |
++| `scalars` | every non-tensor value by name: per optimizer group `lr`, `base_lr` (the peak), betas, momentum, weight decay and the group's parameter names (added 28 Nov, #899) | proof 2; skipped when the key is absent (older checkpoints, DeepSpeed path) |
++| `probe_loss` | device class → bits of the probe-batch loss | proof 3 |
++| `next_batch` | the loader's `next_batch_id()`: position and sha256 | proof 4 |
++| `frozen` | fingerprints of the frozen tensors | proof 5, and refused at save if they changed |
++| `loader_global` | true if every rank saved the same data position | a resharded restore needs it (else `ReshardError`) |
++| `async_save` | the save used `dcp.async_save` | |
++| `files` | file name → sha256 and bytes | checksums, before anything is loaded |
++| `total_bytes`, `stall_s`, `committed_at`, `store` | size, the time training stopped, commit time, store kind | |
++
+ `remote_root` is either a folder on a **shared file system** every node mounts (the default, `/shared/ckpt`:
+ NFS, Lustre, GPFS or CephFS, so it works on bare metal) or `s3://bucket/prefix` on any **S3-compatible object
+ store** (self-hosted or a cloud's; the Docker test also runs it through an S3 emulator). Nothing else in the
+diff --git a/teams/07-infrastructure/ckpt/ckpt.py b/teams/07-infrastructure/ckpt/ckpt.py
+index 0d1f7607..73b2bb98 100644
+--- a/teams/07-infrastructure/ckpt/ckpt.py
++++ b/teams/07-infrastructure/ckpt/ckpt.py
+@@ -10,7 +10,8 @@ In simple words:
+   and the MANIFEST (the list of files and checksums) is written last. The `latest.json` pointer is
+   moved only after that. So a half-written checkpoint can never be picked by mistake.
+ - On restore we check the checkpoint before trusting it: checksums, exact key names and shapes, a
+-  digest of every tensor, and the loss of one fixed probe batch, compared bit for bit.
++  digest of every tensor, every non-tensor value (learning rates, betas, optimizer groups), and the loss
++  of one fixed probe batch, compared bit for bit.
+ - Only one attempt of a run may commit (fencing). A job that Slurm thinks is dead can still be running
+   (a node cut off from the network, then back). Each attempt claims a new "epoch" in `latest.json` before
+   it restores, and every later write of `latest.json` is conditional on the version that attempt wrote
+@@ -313,6 +314,15 @@ def state_digest(sd) -> str:
+     return h.hexdigest()
+ 
+ 
++def scalar_state(sd) -> dict:
++    """Every value that is not a tensor, by name: per optimizer group lr, base_lr (the peak), betas, momentum,
++    weight decay, and which parameters are in the group (Muon vs AdamW). state_digest sees only tensors, so
++    without this a restore that loses the LR or moves a weight to the other optimizer passes every check.
++    JSON round trip so the restored value compares equal to the one read back from MANIFEST.json."""
++    return json.loads(json.dumps({k: v for k, v in flatten(sd).items() if not isinstance(v, torch.Tensor)},
++                                 default=repr))
++
++
+ def key_spec(sd) -> dict:
+     return {k: [list(t.shape), str(t.dtype)] for k, t in tensor_items(sd)}
+ 
+@@ -630,6 +640,7 @@ class Checkpointer:
+                 "env": env_manifest(self.config_path, self.code_paths),
+                 "keys": key_spec(state),
+                 "state_digest": digest,
++                "scalars": scalar_state(state),
+                 "frozen": {k[len("model."):]: v for k, v in frozen.items()},
+                 "probe_loss": {device_class(model): probe},
+                 "next_batch": loader.next_batch_id(),
+@@ -867,6 +878,12 @@ class Checkpointer:
+         digest = state_digest(restored)
+         if digest != man["state_digest"]:
+             problems.append(f"state digest saved={man['state_digest']} restored={digest}")
++        if "scalars" in man:      # checkpoints written before this check have no scalars to compare
++            now = scalar_state(restored)
++            for k in sorted(set(man["scalars"]) | set(now)):
++                if man["scalars"].get(k, "<missing>") != now.get(k, "<missing>"):
++                    problems.append(f"scalar {k} saved={man['scalars'].get(k, '<missing>')} "
++                                    f"restored={now.get(k, '<missing>')}")
+         dc = device_class(model)
+         probe_now = float_bits(probe_fn(model))
+         probe_saved = man["probe_loss"].get(dc)
+diff --git a/teams/07-infrastructure/jobs/restart_test/README.md b/teams/07-infrastructure/jobs/restart_test/README.md
+index 175a4adf..f2d3732b 100644
+--- a/teams/07-infrastructure/jobs/restart_test/README.md
++++ b/teams/07-infrastructure/jobs/restart_test/README.md
+@@ -14,8 +14,14 @@ Week-2 task (Gate 2): **a killed job restarts from the last COMPLETE checkpoint
+ - The supervisor log must show exactly one restart (exit -9) and then exit 0, and the restarted trainer must
+   start at the step after the checkpoint the supervisor named.
+ 
+-**What it does not cover:** the kill always lands after step 140, when the step-125 checkpoint is already
+-committed, so it never kills a trainer in the middle of a save. That case is covered by the checkpoint drills
++**Random kill step and Muon (Lab 5):** `--kill-seed N` draws the kill step at random between `--save-every` and
++`--steps - 1` (printed, so the same seed gives the same step), and `--optim muon` trains with Muon on every 2D
++weight and AdamW on the 1D rest (TSAI's rule by shape, 28 Nov). With `--report` the file also holds a table of
++batch data ID and loss bits for each step around the kill, for both attempts. CPU result:
++[`results/restart_cpu_muon.txt`](../../results/restart_cpu_muon.txt).
++
++**What it does not cover:** the kill lands only after a COMPLETE checkpoint exists, so it never kills a trainer
++in the middle of a save. That case is covered by the checkpoint drills
+ (`kill_during_save` and `kill_during_restore`, `support/docs/sim_results.md`) and by tests T3/T4/T19 in
+ `support/tests/test_ckpt.py`.
+ 
+diff --git a/teams/07-infrastructure/jobs/restart_test/restart_test.py b/teams/07-infrastructure/jobs/restart_test/restart_test.py
+index 67974ef0..6310417d 100644
+--- a/teams/07-infrastructure/jobs/restart_test/restart_test.py
++++ b/teams/07-infrastructure/jobs/restart_test/restart_test.py
+@@ -76,7 +76,8 @@ def trainer(a) -> int:
+     seed = int(cfg["run.seed"])
+     torch.manual_seed(seed)
+     model = rt.TinyMoE(cfg).to(dev)
+-    optim = torch.optim.AdamW(model.parameters(), lr=float(cfg["optim.lr"]))
++    optims = rt.make_optim(model, cfg, a.optim, a.muon_lr)     # adamw, or Muon (2D) + AdamW (1D) by shape
++    optim = optims[0] if len(optims) == 1 else optims
+     loader = rt.StreamLoader(cfg, seed, 0, 1)
+     clip = float(cfg["run.grad_clip"])
+     probe_batch = rt.stream_for(cfg, seed + 1)[:int(cfg["tiny.batch"])].to(dev)
+@@ -99,11 +100,13 @@ def trainer(a) -> int:
+         while step < a.steps:
+             batch_id = loader.next_batch_id()
+             tokens = loader.next().to(dev)
+-            optim.zero_grad(set_to_none=True)
++            for o in optims:
++                o.zero_grad(set_to_none=True)
+             ntp, mtp = rt.losses(model, tokens)
+             (ntp + mtp).backward()
+             torch.nn.utils.clip_grad_norm_(model.parameters(), clip)
+-            optim.step()
++            for o in optims:
++                o.step()
+             step += 1
+             n, m = float(ntp.detach()), float(mtp.detach())
+             f.write(json.dumps({"attempt": attempt, "step": step, "loss_ntp": n, "loss_mtp": m,
+@@ -120,7 +123,7 @@ def trainer(a) -> int:
+ def trainer_cmd(a, arm: str) -> list:
+     return [sys.executable, str(Path(__file__).resolve()), "--trainer", "--arm", arm, "--root", str(a.root),
+             "--device", a.device, "--steps", str(a.steps), "--save-every", str(a.save_every),
+-            "--config", str(a.config), "--tiny", str(a.tiny)]
++            "--config", str(a.config), "--tiny", str(a.tiny), "--optim", a.optim, "--muon-lr", str(a.muon_lr)]
+ 
+ 
+ def read_rows(path: Path) -> list:
+@@ -280,7 +283,7 @@ def run_test(a) -> int:
+     sup_rows, run_a, run_b, kill = [], [], [], {}
+     try:
+         print(f"restart_test: run {os.environ['RUN_ID']}, device {a.device}, steps {a.steps}, "
+-              f"save every {a.save_every}, kill after step {a.kill_at}, torch {torch.__version__}", flush=True)
++              f"save every {a.save_every}, kill after step {a.kill_at}, optim {a.optim}, torch {torch.__version__}", flush=True)
+         t0 = time.time()
+         running["a"] = subprocess.Popen(trainer_cmd(a, "a"))
+         rc_a = running["a"].wait()
+@@ -331,7 +334,7 @@ def run_test(a) -> int:
+                    "restarts": len([r for r in sup_rows if r["action"] == "restart"]),
+                    "run_a_s": round(t_a, 1), "run_b_s": round(t_b, 1), "torch": torch.__version__}
+         status, code = ("pass", 0) if diff is None else ("fail", 1)
+-        where = (f"{a.device}: SIGKILL after step {kill['step']}, restarted from COMPLETE checkpoint step "
++        where = (f"{a.device} {a.optim}: SIGKILL after step {kill['step']}, restarted from COMPLETE checkpoint step "
+                  f"{restored}, steps 1-{a.steps}")
+         line = (f"PASS restart_test {where}: loss_ntp and loss_mtp bit-equal, data ids equal" if diff is None
+                 else f"FAIL restart_test {where}: {json.dumps(diff)[:600]}")
+@@ -348,7 +351,7 @@ def run_test(a) -> int:
+     print(line, flush=True)
+     numbers.setdefault("first_diff", diff)
+     detail = {"pass": status == "pass", "first_diff": diff, "device": a.device, "nproc": 1, "steps": a.steps,
+-              "save_every": a.save_every, "kill_at": a.kill_at, **numbers, "fields": FIELDS,
++              "save_every": a.save_every, "kill_at": a.kill_at, "kill_seed": a.kill_seed, "optim": a.optim, **numbers, "fields": FIELDS,
+               "supervisor": sup_rows, "run_a": run_a, "run_b": run_b}
+     (root / "detail.json").write_text(json.dumps(detail, indent=1) + "\n")
+     if a.report and status == "pass":
+@@ -367,6 +370,22 @@ def run_test(a) -> int:
+     return code
+ 
+ 
++def proof_table(r: dict, before: int = 2, after: int = 3) -> str:
++    """The resume proof, step by step around the kill: the batch data ID and the loss bits of run A and of run B
++    (for steps run B did twice, both attempts)."""
++    by_a = {x["step"]: x for x in r["run_a"]}
++    lo, hi = max(1, r["restarted_from_step"] - before + 1), min(r["steps"], r["killed_after_step"] + after)
++    out = ["  step  batch pos  batch sha256 (first 16)  run A loss_ntp bits  run B attempt: loss_ntp bits  equal"]
++    for s in range(lo, hi + 1):
++        bs = [x for x in r["run_b"] if x["step"] == s]
++        final = bs[-1]
++        ok = all(final[k] == by_a[s][k] for k in FIELDS)
++        b = ", ".join(f"{x['attempt']}: {x['loss_ntp_bits']}" for x in bs)
++        out.append(f"  {s:>4}  {by_a[s]['batch_id']['position']:>9}  {by_a[s]['batch_id']['sha256'][:16]}"
++                   f"         {by_a[s]['loss_ntp_bits']}           {b:<30} {'yes' if ok else 'NO'}")
++    return "\n".join(out)
++
++
+ def write_report(a, r: dict, line: str) -> None:
+     import numpy
+     import torch
+@@ -377,12 +396,13 @@ def write_report(a, r: dict, line: str) -> None:
+     sup = "\n".join(f"  attempt {s['attempt']}: exit {s['rc']} ({s['meaning']}) -> {s['action']}"
+                     + (f" (latest.json at step {s['pointer_step']})" if s["action"] == "restart" else f", supervisor exit {s['exit']}")
+                     for s in r["supervisor"])
+-    text = f"""Restart test on CPU, Team 05 tiny MoE, ckpt/supervisor.py
++    drawn = f" --kill-seed {a.kill_seed}" if a.kill_seed is not None else ""
++    text = f"""Restart test on CPU, Team 05 tiny MoE, ckpt/supervisor.py, optimizer {a.optim}
+ Date: {time.strftime('%d %b %Y')}
+ 
+ Commands (from teams/07-infrastructure/; CUDA_VISIBLE_DEVICES="" hides any GPU so it runs on CPU only):
+ 
+-  CUDA_VISIBLE_DEVICES="" python {rel} --also-kill-at 31,99,164 --report results/restart_cpu.txt
++  CUDA_VISIBLE_DEVICES="" python {rel} --optim {a.optim}{drawn} --report {a.report}
+       (output in jobs/restart_test/out/, git-ignored)
+   CUDA_VISIBLE_DEVICES="" python {rel} --run-id g7-restart-test-20261104-01 --device cpu
+       (the job form, queue rules v1: output in ./out/g7-restart-test-20261104-01/, checked with
+@@ -398,7 +418,7 @@ Environment:
+ 
+ What it does:
+   Run A: steps 1-{a.steps}, no stop, checkpoint every {a.save_every} steps.
+-  Run B: the same command under ckpt/supervisor.py. Killed with SIGKILL once past step {a.kill_at} and a COMPLETE
++  Run B: the same command under ckpt/supervisor.py. Killed with SIGKILL once past step {a.kill_at}{" (drawn with --kill-seed " + str(a.kill_seed) + ")" if a.kill_seed is not None else ""} and a COMPLETE
+          checkpoint exists. The supervisor restarts the same command; the trainer restores latest.json.
+   Compared: loss_ntp and loss_mtp bits and the batch data ID for every step 1-{a.steps} (for steps run B did
+             twice, the value after the restart).
+@@ -418,6 +438,9 @@ Result: {'PASS' if r['pass'] else 'FAIL'}
+ Supervisor log (logs/supervisor.jsonl):
+ {sup}
+ 
++Resume proof around the kill (rows/a.jsonl, rows/b.jsonl; all steps are in detail.json):
++{proof_table(r)}
++
+ Last line:
+   {line}
+ {other}"""
+@@ -435,6 +458,11 @@ def main(argv=None) -> int:
+     ap.add_argument("--steps", type=int, default=200)
+     ap.add_argument("--save-every", type=int, default=25, help="checkpoint every N steps")
+     ap.add_argument("--kill-at", type=int, default=140, help="SIGKILL run B once it is past this step")
++    ap.add_argument("--kill-seed", type=int, default=None,
++                    help="draw the kill step at random (seeded, printed) between --save-every and --steps - 1")
++    ap.add_argument("--optim", default="adamw", choices=["adamw", "muon"],
++                    help="muon: Muon on every 2D weight, AdamW on the 1D rest (TSAI, 28 Nov)")
++    ap.add_argument("--muon-lr", type=float, default=0.006, help="Muon rate (config_v1.yaml optim.muon_lr)")
+     ap.add_argument("--out", type=Path, default=HERE / "out", help="output folder without --run-id")
+     ap.add_argument("--report", default=None, help="also write a plain-text result file here")
+     ap.add_argument("--also-kill-at", default="", help="comma list: also run with these kill points and add "
+@@ -447,6 +475,10 @@ def main(argv=None) -> int:
+     a = ap.parse_args(argv)
+     if a.trainer:
+         return trainer(a)
++    if a.kill_seed is not None:
++        import random
++        a.kill_at = random.Random(a.kill_seed).randint(a.save_every, a.steps - 1)
++        print(f"kill step drawn with --kill-seed {a.kill_seed}: {a.kill_at}", flush=True)
+     if not (0 < a.save_every <= a.kill_at < a.steps):
+         ap.error("need 0 < --save-every <= --kill-at < --steps")
+     if a.run_id is not None and not RUN_ID_RE.match(a.run_id):
+diff --git a/teams/07-infrastructure/jobs/restore_test/restore_test.py b/teams/07-infrastructure/jobs/restore_test/restore_test.py
+index c05e4ebd..a26d9f80 100644
+--- a/teams/07-infrastructure/jobs/restore_test/restore_test.py
++++ b/teams/07-infrastructure/jobs/restore_test/restore_test.py
+@@ -14,6 +14,14 @@ exit 78 if a run crashed. Writes only to --out (default out/ next to this script
+     python restore_test.py                       # 1 CPU process
+     python restore_test.py --nproc 2             # 2 CPU processes (gloo, DDP)
+     python restore_test.py --nproc 2 --device cuda
++    python restore_test.py --nproc 2 --optim muon                       # Muon (2D) + AdamW (1D), TSAI 28 Nov
++    python restore_test.py --nproc 2 --resume-nproc 1 --optim muon      # restore at another world size
++
++At another world size the sums over ranks run in another order, so the loss bits cannot be equal. Then the
++data ids must still be equal, and at the first step after the restore (weights equal to the saved ones) the loss
++gap to Run A may be no larger than that of Run C, a straight run at the new world size, at its step 1 (equal
++weights too). The tolerance is measured, not guessed. Later steps drift like any two world sizes; both drifts
++are printed and kept in result.json.
+ """
+ import argparse
+ import hashlib
+@@ -33,7 +41,7 @@ HERE = Path(__file__).resolve().parent
+ TEAM = HERE.parents[1]                                   # teams/07-infrastructure
+ HARNESS = TEAM.parent / "05-architecture" / "harness"    # Team 05's tiny MoE (imported, never edited)
+ # code_sha256 (issue #298): this trainer and loss, Team 05's model, the synthetic data loader
+-CODE_PATHS = (str(HERE / "restore_test.py"), str(HARNESS / "train.py"),
++CODE_PATHS = (str(HERE / "restore_test.py"), str(HARNESS / "train.py"), str(HARNESS / "week2" / "optim.py"),
+               str(TEAM / "support" / "simulation" / "trainer" / "tiny.py"))
+ sys.path[:0] = [str(TEAM), str(TEAM / "support" / "simulation"), str(HARNESS)]
+ from check_config import errors_for, load_settings, merge  # noqa: E402
+@@ -79,6 +87,19 @@ def losses(model, tokens):
+     return ntp, mtp
+ 
+ 
++def make_optim(model, cfg: dict, kind: str, muon_lr: float) -> tuple:
++    """adamw: AdamW on every weight. muon: TSAI's rule (28 Nov), chosen by tensor shape, not by name: Team 05's
++    Muon on every 2D weight (embedding, attention, experts, router, heads), AdamW on the 1D rest, no weight
++    decay on Muon."""
++    lr = float(cfg["optim.lr"])
++    if kind == "adamw":
++        return (torch.optim.AdamW(model.parameters(), lr=lr),)
++    from week2.optim import MUON, Muon
++    two = [p for p in model.parameters() if p.ndim == 2]
++    rest = [p for p in model.parameters() if p.ndim != 2]
++    return Muon(two, lr=muon_lr, weight_decay=0.0, **MUON), torch.optim.AdamW(rest, lr=lr)
++
++
+ def global_mean(x: torch.Tensor, world: int) -> float:
+     if world == 1:
+         return float(x.detach())
+@@ -114,7 +135,9 @@ def segment(rank: int, world: int, a: argparse.Namespace, run_id: str, label: st
+         net = torch.nn.parallel.DistributedDataParallel(
+             model, device_ids=[dev.index] if dev.type == "cuda" else None,
+             init_sync=False, forward_sync_buffers=False)
+-    optim = torch.optim.AdamW(model.parameters(), lr=float(cfg["optim.lr"]))
++    optims = make_optim(model, cfg, a.optim, a.muon_lr)
++    # a tuple, as train_week2.py hands Muon + AdamW to the Checkpointer: one optimizer state, both groups
++    optim = optims[0] if len(optims) == 1 else optims
+     loader = StreamLoader(cfg, seed, rank, world)
+     clip = float(cfg["run.grad_clip"])
+     probe_batch = stream_for(cfg, seed + 1)[:int(cfg["tiny.batch"])]
+@@ -140,11 +163,13 @@ def segment(rank: int, world: int, a: argparse.Namespace, run_id: str, label: st
+     while step < stop_at:
+         batch_id = loader.next_batch_id()
+         tokens = loader.next().to(dev)
+-        optim.zero_grad(set_to_none=True)
++        for o in optims:
++            o.zero_grad(set_to_none=True)
+         ntp, mtp = losses(net, tokens)
+         (ntp + mtp).backward()
+         torch.nn.utils.clip_grad_norm_(model.parameters(), clip)
+-        optim.step()
++        for o in optims:
++            o.step()
+         step += 1
+         n, m = global_mean(ntp, world), global_mean(mtp, world)
+         rows.append({"step": step, "loss_ntp": n, "loss_mtp": m, "loss_ntp_bits": float_bits(n),
+@@ -161,26 +186,42 @@ def segment(rank: int, world: int, a: argparse.Namespace, run_id: str, label: st
+         dist.destroy_process_group()
+ 
+ 
+-def launch(a, run_id: str, label: str, restore: bool, stop_at: int) -> list:
++def launch(a, run_id: str, label: str, restore: bool, stop_at: int, nproc: int = None) -> list:
++    nproc = nproc or a.nproc
+     with socket.socket() as s:
+         s.bind(("127.0.0.1", 0))
+         os.environ.update(MASTER_ADDR="127.0.0.1", MASTER_PORT=str(s.getsockname()[1]))
+-    mp.spawn(segment, args=(a.nproc, a, run_id, label, restore, stop_at), nprocs=a.nproc)
++    mp.spawn(segment, args=(nproc, a, run_id, label, restore, stop_at), nprocs=nproc)
+     with open(a.out / f"{label}.jsonl") as f:
+         return [json.loads(line) for line in f]
+ 
+ 
+-def first_diff(run_a: list, run_b: list, first: int, last: int):
++def first_diff(run_a: list, run_b: list, first: int, last: int, fields=FIELDS):
+     by_a, by_b = {r["step"]: r for r in run_a}, {r["step"]: r for r in run_b}
+     for step in range(first, last + 1):
+         if step not in by_a or step not in by_b:
+             return {"step": step, "field": "missing", "a": step in by_a, "b": step in by_b}
+-        for field in FIELDS:
++        for field in fields:
+             if by_a[step][field] != by_b[step][field]:
+                 return {"step": step, "field": field, "a": by_a[step][field], "b": by_b[step][field]}
+     return None
+ 
+ 
++def max_loss_gap(run_a: list, run_b: list, first: int, last: int) -> float:
++    by_a, by_b = {r["step"]: r for r in run_a}, {r["step"]: r for r in run_b}
++    return max(abs(by_a[s][k] - by_b[s][k]) for s in range(first, last + 1) for k in ("loss_ntp", "loss_mtp"))
++
++
++def reshard_gaps(run_a: list, run_b: list, run_c: list, save_at: int, last: int) -> dict:
++    """At the first step after the restore the weights are the saved ones, so the loss can differ from Run A only
++    by the order of the sum over ranks. That gap may be no larger than Run C's at its step 1 (same weights as
++    Run A, new world size). Later steps drift apart like any two world sizes do: reported, not judged."""
++    return {"first_step": max_loss_gap(run_a, run_b, save_at + 1, save_at + 1),
++            "first_step_tolerance": max_loss_gap(run_a, run_c, 1, 1),
++            "window_max": max_loss_gap(run_a, run_b, save_at + 1, last),
++            "window_max_run_c": max_loss_gap(run_a, run_c, save_at + 1, last)}
++
++
+ def main(argv=None) -> int:
+     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+     ap.add_argument("--nproc", type=int, default=1, help="devices: CPU processes, or GPUs with --device cuda")
+@@ -191,13 +232,20 @@ def main(argv=None) -> int:
+     ap.add_argument("--out", type=Path, default=HERE / "out")
+     ap.add_argument("--config", type=Path, default=CONFIGS / "config_v0.yaml")
+     ap.add_argument("--tiny", type=Path, default=CONFIGS / "small" / "tiny_moe.yaml")
++    ap.add_argument("--optim", default="adamw", choices=["adamw", "muon"],
++                    help="muon: Muon on every 2D weight, AdamW on the 1D rest (TSAI, 28 Nov)")
++    ap.add_argument("--muon-lr", type=float, default=0.006, help="Muon rate (config_v1.yaml optim.muon_lr)")
++    ap.add_argument("--resume-nproc", type=int, default=None,
++                    help="Run B resumes on this many processes (default --nproc): a restore at another world size")
+     a = ap.parse_args(argv)
++    a.resume_nproc = a.resume_nproc or a.nproc
+     if torch.__version__ < MIN_TORCH:
+         ap.error(f"needs torch {MIN_TORCH} or newer (DDP init_sync / forward_sync_buffers), found {torch.__version__}")
+     if not 0 < a.save_at < a.stop_at <= a.steps:
+         ap.error("need 0 < --save-at < --stop-at <= --steps")
+-    if a.device == "cuda" and torch.cuda.device_count() < a.nproc:
+-        ap.error(f"--nproc {a.nproc} needs {a.nproc} GPUs, found {torch.cuda.device_count()}")
++    for n in {a.nproc, a.resume_nproc}:
++        if a.device == "cuda" and torch.cuda.device_count() < n:
++            ap.error(f"{n} processes need {n} GPUs, found {torch.cuda.device_count()}")
+     a.out = a.out.resolve()
+     a.config, a.tiny = a.config.resolve(), a.tiny.resolve()
+ 
+@@ -212,19 +260,37 @@ def main(argv=None) -> int:
+     try:
+         run_a = launch(a, "restore-a", "run_a", False, a.steps)
+         run_b1 = launch(a, "restore-b", "run_b_before_stop", False, a.stop_at)
+-        run_b2 = launch(a, "restore-b", "run_b_after_restore", True, a.steps)
++        run_b2 = launch(a, "restore-b", "run_b_after_restore", True, a.steps, a.resume_nproc)
++        resharded = a.resume_nproc != a.nproc
++        # Another world size sums the gradients in another order, so the loss bits differ. The tolerance is
++        # measured, not guessed: Run C trains the whole run at the new world size, and the resumed run may be
++        # no further from Run A than Run C is.
++        run_c = launch(a, "restore-c", "run_c", False, a.steps, a.resume_nproc) if resharded else None
+     except Exception as e:  # noqa: BLE001 - a crash in any run is a failed test, not a mismatch
+         print(f"FAIL restore_test: a run crashed: {type(e).__name__}: {e}", file=sys.stderr)
+         return EXIT_FATAL
+ 
+     first, last = a.save_at + 1, a.steps
+-    diff = first_diff(run_a, run_b2, first, last)
+-    result = {"pass": diff is None, "first_diff": diff, "nproc": a.nproc, "device": a.device, "steps": a.steps,
++    diff = first_diff(run_a, run_b2, first, last, ("batch_id",) if resharded else FIELDS)
++    gaps = None
++    if resharded and diff is None:
++        gaps = reshard_gaps(run_a, run_b2, run_c, a.save_at, last)
++        if gaps["first_step"] > gaps["first_step_tolerance"]:
++            diff = {"step": first, "field": "loss", "a": f"tolerance {gaps['first_step_tolerance']:.3g}",
++                    "b": f"gap {gaps['first_step']:.3g}"}
++    result = {"pass": diff is None, "first_diff": diff, "nproc": a.nproc, "resume_nproc": a.resume_nproc,
++              "optim": a.optim, "device": a.device, "steps": a.steps,
+               "save_at": a.save_at, "stop_at": a.stop_at, "compared_steps": [first, last], "fields": FIELDS,
+-              "torch": torch.__version__, "run_a": run_a,
+-              "run_b": [r for r in run_b1 if r["step"] <= a.save_at] + run_b2}
++              "reshard_loss_gaps": gaps, "torch": torch.__version__, "run_a": run_a,
++              "run_b": [r for r in run_b1 if r["step"] <= a.save_at] + run_b2, "run_c": run_c}
+     (a.out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
+-    where = f"nproc={a.nproc} {a.device}: steps {first}-{last}"
++    where = f"nproc={a.nproc}->{a.resume_nproc} {a.optim} {a.device}: steps {first}-{last}"
++    if diff is None and resharded:
++        print(f"PASS restore_test {where}: data ids equal; first step after restore loss gap "
++              f"{gaps['first_step']:.3g} <= {gaps['first_step_tolerance']:.3g} (one step at {a.resume_nproc} "
++              f"processes from equal weights); later drift {gaps['window_max']:.3g}, a straight run at "
++              f"{a.resume_nproc} processes drifts {gaps['window_max_run_c']:.3g}")
++        return 0
+     if diff is None:
+         print(f"PASS restore_test {where}: loss_ntp and loss_mtp bit-equal, data ids equal")
+         return 0
+diff --git a/teams/07-infrastructure/results/restart_cpu_muon.txt b/teams/07-infrastructure/results/restart_cpu_muon.txt
+new file mode 100644
+index 00000000..27c9233f
+--- /dev/null
++++ b/teams/07-infrastructure/results/restart_cpu_muon.txt
+@@ -0,0 +1,69 @@
++Restart test on CPU, Team 05 tiny MoE, ckpt/supervisor.py, optimizer muon
++Date: 28 Nov 2026
++
++Commands (from teams/07-infrastructure/; CUDA_VISIBLE_DEVICES="" hides any GPU so it runs on CPU only):
++
++  CUDA_VISIBLE_DEVICES="" python jobs/restart_test/restart_test.py --optim muon --kill-seed 20261128 --report results/restart_cpu_muon.txt
++      (output in jobs/restart_test/out/, git-ignored)
++  CUDA_VISIBLE_DEVICES="" python jobs/restart_test/restart_test.py --run-id g7-restart-test-20261104-01 --device cpu
++      (the job form, queue rules v1: output in ./out/g7-restart-test-20261104-01/, checked with
++       python queue/queue_rules.py check-out ./out --run-id g7-restart-test-20261104-01)
++
++Environment:
++  Python   3.13.14
++  torch    2.14.1 (CPU only)
++  numpy    2.2.6
++  OS       macOS-27.2.1-arm64-arm-64bit-Mach-O
++  Team 05 config: teams/05-architecture/configs/config_v0.yaml + teams/05-architecture/configs/small/tiny_moe.yaml
++  seed 1234 (run.seed in config_v0.yaml)
++
++What it does:
++  Run A: steps 1-200, no stop, checkpoint every 25 steps.
++  Run B: the same command under ckpt/supervisor.py. Killed with SIGKILL once past step 142 (drawn with --kill-seed 20261128) and a COMPLETE
++         checkpoint exists. The supervisor restarts the same command; the trainer restores latest.json.
++  Compared: loss_ntp and loss_mtp bits and the batch data ID for every step 1-200 (for steps run B did
++            twice, the value after the restart).
++
++Bit equality is between run A and run B on the same machine; the numbers are not expected to match other
++OSes (the restore test results are from Ubuntu and Windows).
++
++Result: PASS
++
++  killed after step          142
++  restarted from step        125 (first step of the restarted trainer, minus 1)
++  latest.json at the restart 125 (the last COMPLETE checkpoint: MANIFEST.json written, latest.json moved)
++  steps done twice           17 (step 126 to 142)
++  bit-equal steps            200 of 200, fields loss_ntp_bits, loss_mtp_bits, batch_id
++  wall time                  run A 3.7 s, run B 5.0 s
++
++Supervisor log (logs/supervisor.jsonl):
++  attempt 0: exit -9 (crash: killed by SIGKILL) -> restart (latest.json at step 125)
++  attempt 1: exit 0 (done) -> stop, supervisor exit 0
++
++Resume proof around the kill (rows/a.jsonl, rows/b.jsonl; all steps are in detail.json):
++  step  batch pos  batch sha256 (first 16)  run A loss_ntp bits  run B attempt: loss_ntp bits  equal
++   124        123  1c6b91c3b826ff6e         3fb76ea840000000           0: 3fb76ea840000000            yes
++   125        124  ff9d13c80b9f38b1         3fb62b9d60000000           0: 3fb62b9d60000000            yes
++   126        125  3a3a1e93aaf464cf         3fb5586a60000000           0: 3fb5586a60000000, 1: 3fb5586a60000000 yes
++   127        126  eddd93f8b183281c         3fb47993c0000000           0: 3fb47993c0000000, 1: 3fb47993c0000000 yes
++   128        127  9a968fe762e14d96         3fb2bb8800000000           0: 3fb2bb8800000000, 1: 3fb2bb8800000000 yes
++   129        128  47ae869640e957ea         3fb283c5e0000000           0: 3fb283c5e0000000, 1: 3fb283c5e0000000 yes
++   130        129  5a2b67e5bd38221c         3fb316c8e0000000           0: 3fb316c8e0000000, 1: 3fb316c8e0000000 yes
++   131        130  98bd6ad60f2d58fe         3fb1ca8ea0000000           0: 3fb1ca8ea0000000, 1: 3fb1ca8ea0000000 yes
++   132        131  63d6e9e3eb967bc2         3fb11f4aa0000000           0: 3fb11f4aa0000000, 1: 3fb11f4aa0000000 yes
++   133        132  c47976b563295ceb         3faefb3d80000000           0: 3faefb3d80000000, 1: 3faefb3d80000000 yes
++   134        133  d41bcc1d85332f03         3faebaaaa0000000           0: 3faebaaaa0000000, 1: 3faebaaaa0000000 yes
++   135        134  12f0d21bb4f4475e         3fad40dbc0000000           0: 3fad40dbc0000000, 1: 3fad40dbc0000000 yes
++   136        135  893c98452c3aaef2         3fadb43b80000000           0: 3fadb43b80000000, 1: 3fadb43b80000000 yes
++   137        136  03cc640a9ca94f2d         3fac70d000000000           0: 3fac70d000000000, 1: 3fac70d000000000 yes
++   138        137  fb42735204f25de8         3faaa910e0000000           0: 3faaa910e0000000, 1: 3faaa910e0000000 yes
++   139        138  27961181e8ee99b8         3fa92d6c00000000           0: 3fa92d6c00000000, 1: 3fa92d6c00000000 yes
++   140        139  f465538a43d2da17         3fa7c77a20000000           0: 3fa7c77a20000000, 1: 3fa7c77a20000000 yes
++   141        140  2cc3120e4795dc04         3fa68460c0000000           0: 3fa68460c0000000, 1: 3fa68460c0000000 yes
++   142        141  e5de72e24dc9eb5a         3fa6910920000000           0: 3fa6910920000000, 1: 3fa6910920000000 yes
++   143        142  87a0e423f09aad20         3fa5a57d40000000           1: 3fa5a57d40000000            yes
++   144        143  3dba1768635f95b7         3fa4772f20000000           1: 3fa4772f20000000            yes
++   145        144  72383c09dc8448d7         3fa380d240000000           1: 3fa380d240000000            yes
++
++Last line:
++  PASS restart_test cpu muon: SIGKILL after step 142, restarted from COMPLETE checkpoint step 125, steps 1-200: loss_ntp and loss_mtp bit-equal, data ids equal
+diff --git a/teams/07-infrastructure/support/tests/test_ckpt.py b/teams/07-infrastructure/support/tests/test_ckpt.py
+index 30a6fab9..324fe97f 100644
+--- a/teams/07-infrastructure/support/tests/test_ckpt.py
++++ b/teams/07-infrastructure/support/tests/test_ckpt.py
+@@ -639,6 +639,63 @@ def test_t30_other_data_manifest_refused(env, monkeypatch):
+     assert any("manifest" in p for p in check(lambda r, w: NoManifest(SEED, 8, r, w)))
+ 
+ 
++def test_t31_scalars_restored_and_checked(env, monkeypatch):
++    """Learning rates, betas and the peak LR travel with the checkpoint and are checked on restore, not only
++    tensors (Lab 5 resume task). A restore built with other values gets the saved ones back; a restore path that
++    loses one afterwards is refused by name, although every tensor, the probe loss and the next batch still match."""
++    import ckpt.ckpt as ckmod
++    monkeypatch.setenv("V5_EVENTS_DIR", env.events)
++    monkeypatch.setenv("V5_ASYNC_SAVE", "0")
++    model, optim, loader, probe = tiny_state()
++    optim.param_groups[0]["base_lr"] = 3e-3          # the peak, as week2/optim.py keeps it
++    train_steps(model, optim, loader, 2)
++    ck = Checkpointer("sc", env.local, env.remote, seed=SEED)
++    assert ck.save(2, model, optim, loader, probe) and ck.wait()
++
++    m2, o2, _, p2 = tiny_state()
++    o2.param_groups[0].update(lr=0.5, betas=(0.5, 0.5), base_lr=0.5)
++    Checkpointer("sc", env.local + "_2", env.remote, seed=SEED).restore(m2, o2, SyntheticLoader(SEED, 8, 0, 1), p2)
++    g = o2.param_groups[0]
++    assert (g["lr"], tuple(g["betas"]), g["base_lr"]) == (1e-3, (0.9, 0.999), 3e-3)
++
++    real = ckmod.set_state_dict
++
++    def loses_lr(model, optim, **kw):
++        real(model, optim, **kw)
++        optim.param_groups[0]["lr"] = 0.5            # e.g. a scheduler rebuilt from the config after the load
++    monkeypatch.setattr(ckmod, "set_state_dict", loses_lr)
++    m3, o3, _, p3 = tiny_state()
++    with pytest.raises(ckmod.RestoreCheckError, match=r"scalar optim\.param_groups\.0\.lr saved=0\.001 restored=0\.5"):
++        Checkpointer("sc", env.local + "_3", env.remote, seed=SEED).restore(m3, o3, SyntheticLoader(SEED, 8, 0, 1), p3,
++                                                                            from_step=2)
++
++
++def test_t32_peak_lr_survives_a_restore_in_warmup(env, monkeypatch):
++    """Team 05's trainer keeps the peak rate in each group as base_lr. A restore loads only keys the fresh optimizer
++    has, so before build_optimizer set base_lr, a resume during warmup took the restored (warmup) rate as the peak
++    and kept it for the rest of the run: dry run 2's schedule, killed at step 30, trained on at 49% of the peak."""
++    sys.path.insert(0, os.path.join(SUB, "..", "05-architecture", "harness"))
++    from week2.optim import build_optimizer, lr_scale, set_lr_scale
++    monkeypatch.setenv("V5_EVENTS_DIR", env.events)
++    monkeypatch.setenv("V5_ASYNC_SAVE", "0")
++    o = {"name": "adamw", "lr": 1e-3, "betas": [0.9, 0.95], "eps": 1e-8, "weight_decay": 0.1,
++         "schedule": "wsd", "warmup_frac": 0.05, "decay_frac": 0.1, "final_lr_frac": 0.0}
++
++    def state():
++        model = TinyLM(SEED)
++        return model, build_optimizer(model, o), SyntheticLoader(SEED, 8, 0, 1), make_probe_fn(SEED)
++    model, optim, loader, probe = state()
++    for step in range(1, 31):                         # 30 of 1,221 steps: inside the 61-step warmup
++        set_lr_scale(optim, lr_scale(step, 1221, o))
++        train_steps(model, optim, loader, 1)
++    ck = Checkpointer("lr", env.local, env.remote, seed=SEED)
++    assert ck.save(30, model, optim, loader, probe) and ck.wait()
++    m2, o2, l2, p2 = state()
++    Checkpointer("lr", env.local + "_2", env.remote, seed=SEED).restore(m2, o2, l2, p2)
++    set_lr_scale(o2, lr_scale(100, 1221, o))          # stable phase: the rate must be the peak again
++    assert (o2.param_groups[0]["base_lr"], o2.param_groups[0]["lr"]) == (1e-3, 1e-3)
++
++
+ @parametrize("nproc", [1, pytest.param(2, marks=needs(2))])
+ def test_restore_job(tmp_path, nproc):
+     """jobs/restore_test: Team 05's tiny MoE, restored from our step-10 checkpoint in new processes, gives

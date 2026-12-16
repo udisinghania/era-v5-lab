@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "stage_id": "moe-s1234",
+  "kind": "upcycle",
+  "parent": {
+    "checkpoint_sha256": "77206122b8d39d55479cd4911b6b751e76a5b919f474cfa3086661a0816ddfb2",
+    "manifest_sha256": "2f5b468b552441f39730bc72d830d84660b0fcce04f60c54313f7550e4a628be"
+  },
+  "conversion": {
+    "perturbation_rms": 0.001,
+    "router_std": 0.01,
+    "seed": 101234
+  }
+}

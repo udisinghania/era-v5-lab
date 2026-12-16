@@ -1,0 +1,1 @@
+{"attempt": 1, "error": "ind-hi-fw2--bad-part/raw.bin: got 1000 bytes, sha256 44f8354494a5; expected 1000 bytes, sha256 000000000000", "part": "ind-hi-fw2--bad-part", "started": "2026-12-12T06:24:24Z", "status": "failed", "updated": "2026-12-12T06:24:24Z"}

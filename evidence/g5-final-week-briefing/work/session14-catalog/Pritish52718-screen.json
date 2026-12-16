@@ -1,0 +1,31 @@
+{
+  "login": "Pritish52718",
+  "contributions": 10,
+  "candidate_repositories": 4,
+  "repositories_screened": [
+    {
+      "repo": "Pritish52718/era-v5-loss-harness",
+      "error": null,
+      "url": "https://github.com/Pritish52718/era-v5-loss-harness/tree/main"
+    },
+    {
+      "repo": "Pritish52718/era-v5-training-data-system",
+      "error": null,
+      "url": "https://github.com/Pritish52718/era-v5-training-data-system/tree/main"
+    },
+    {
+      "repo": "Pritish52718/era-v5-mixture-curriculum",
+      "error": null,
+      "url": "https://github.com/Pritish52718/era-v5-mixture-curriculum/tree/main"
+    },
+    {
+      "repo": "Pritish52718/attention-timeline",
+      "error": null,
+      "url": "https://github.com/Pritish52718/attention-timeline/tree/main"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

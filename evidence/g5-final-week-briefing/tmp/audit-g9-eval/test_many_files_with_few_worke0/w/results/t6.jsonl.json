@@ -1,0 +1,16 @@
+{
+ "file": "t6.jsonl",
+ "sha256": "4d9d09d56ff962d47947ecb5aca11f7aae0379680cc025514db63da1d7269b64",
+ "bytes": 303,
+ "docs": 3,
+ "fingerprints_version": "v32",
+ "set_sha256": "3c181379d971bfeb9e48d902d544e74a547ece4147fdabcf3fa81405f517ba20",
+ "scope": "full set",
+ "flagged": 0,
+ "flagged_doc_ids": [],
+ "canaries_checked": 1,
+ "canary_hits": 0,
+ "canary_hit_list": [],
+ "parts": 1,
+ "seconds": 1.5
+}

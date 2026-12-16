@@ -1,0 +1,61 @@
+{
+  "repo": "pyru/glassbox-gpt",
+  "path": "",
+  "url": "https://github.com/pyru/glassbox-gpt/tree/main",
+  "branch": "main",
+  "commit": "4efa3ccf167ac941ba109c372e7e88f27915cbb9",
+  "items": [
+    {
+      "name": "artifacts",
+      "path": "artifacts",
+      "contentType": "directory"
+    },
+    {
+      "name": "experiments",
+      "path": "experiments",
+      "contentType": "directory"
+    },
+    {
+      "name": "glassbox",
+      "path": "glassbox",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "build_notebook.py",
+      "path": "build_notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "glassbox.ipynb",
+      "path": "glassbox.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "run_all.py",
+      "path": "run_all.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

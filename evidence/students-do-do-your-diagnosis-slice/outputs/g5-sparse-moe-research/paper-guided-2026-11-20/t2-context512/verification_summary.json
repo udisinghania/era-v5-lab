@@ -1,0 +1,103 @@
+{
+  "scope": "LOCAL_T2_WIDTH_CONTEXT512_NOT_OFFICIAL_T2",
+  "aggregate": {
+    "dense": {
+      "median_step_ms": 857.4801000013395,
+      "median_scored_tokens_per_second": 3764.9200875675497,
+      "max_peak_allocated_gib": 6.2471394538879395,
+      "loss_trace_repeats_bitwise": true,
+      "final_model_repeats_bitwise": true,
+      "dense_div_candidate_step_time": 1.0
+    },
+    "padded_autograd": {
+      "median_step_ms": 1006.6363000005367,
+      "median_scored_tokens_per_second": 3214.483218446753,
+      "max_peak_allocated_gib": 6.251440048217773,
+      "loss_trace_repeats_bitwise": true,
+      "final_model_repeats_bitwise": true,
+      "dense_div_candidate_step_time": 0.8518271196865067
+    },
+    "explicit_backward": {
+      "median_step_ms": 890.0069999999687,
+      "median_scored_tokens_per_second": 3627.0370850208565,
+      "max_peak_allocated_gib": 5.878705978393555,
+      "loss_trace_repeats_bitwise": true,
+      "final_model_repeats_bitwise": true,
+      "dense_div_candidate_step_time": 0.9634532087965259
+    }
+  },
+  "cross_path_numerics": {
+    "dense": {
+      "max_ce_absolute_difference": 0.0,
+      "final_val_bpb_absolute_difference": 0.0,
+      "loss_trace_bitwise_matches_dense": true,
+      "final_model_bitwise_matches_dense": true
+    },
+    "padded_autograd": {
+      "max_ce_absolute_difference": 0.002055048942565918,
+      "final_val_bpb_absolute_difference": 0.0002700778082642685,
+      "loss_trace_bitwise_matches_dense": false,
+      "final_model_bitwise_matches_dense": false
+    },
+    "explicit_backward": {
+      "max_ce_absolute_difference": 0.002055048942565918,
+      "final_val_bpb_absolute_difference": 0.0002700778082642685,
+      "loss_trace_bitwise_matches_dense": false,
+      "final_model_bitwise_matches_dense": false
+    }
+  },
+  "double_precision_fixed_route_gradcheck": true,
+  "optimizer_controls": [
+    {
+      "device": "cpu",
+      "optimizer": "adamw",
+      "same_gradient_parameters_and_state_bitwise": true,
+      "candidate_repeat_model_bitwise": true,
+      "serialized_model_optimizer_resume_trace_and_model_bitwise": true
+    },
+    {
+      "device": "cpu",
+      "optimizer": "muon",
+      "same_gradient_parameters_and_state_bitwise": true,
+      "candidate_repeat_model_bitwise": true,
+      "serialized_model_optimizer_resume_trace_and_model_bitwise": true
+    },
+    {
+      "device": "cuda",
+      "optimizer": "adamw",
+      "same_gradient_parameters_and_state_bitwise": true,
+      "candidate_repeat_model_bitwise": true,
+      "serialized_model_optimizer_resume_trace_and_model_bitwise": true
+    },
+    {
+      "device": "cuda",
+      "optimizer": "muon",
+      "same_gradient_parameters_and_state_bitwise": true,
+      "candidate_repeat_model_bitwise": true,
+      "serialized_model_optimizer_resume_trace_and_model_bitwise": true
+    }
+  ],
+  "real_trainer_resume": {
+    "loss_trace_byte_identical": true,
+    "total_loss_trace_byte_identical": true,
+    "final_model_sha256_identical": true,
+    "split_step": 10,
+    "total_steps": 20,
+    "checkpoint_bytes": 2187272207
+  },
+  "original_baseline_training_unchanged": true,
+  "explicit_vs_padded_control": {
+    "loss_trace_byte_identical": true,
+    "final_model_sha256_identical": true
+  },
+  "explicit_bf16_max_relative_l2_errors": {
+    "output": 0.001596568586784914,
+    "input_gradient": 0.003090455068051906,
+    "parameter_gradient": 0.0027278053263317956
+  },
+  "sparse_backward_step_time_reduction_percent": 11.586041552495763,
+  "explicit_vs_dense_step_time_increase_percent": 3.7933125210227514,
+  "explicit_peak_memory_reduction_vs_dense_percent": 5.897634880954805,
+  "performance_verdict": "SPARSE_CONTROL_IMPROVED_BUT_DENSE_REMAINS_FASTER",
+  "numerical_verdict": "PRIMITIVE_TOLERANCES_AND_INTERNAL_DETERMINISM_PASS_CROSS_PATH_TRAJECTORIES_DIFFER"
+}

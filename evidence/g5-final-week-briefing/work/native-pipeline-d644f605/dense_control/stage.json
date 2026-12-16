@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "stage_id": "dense_control",
+  "kind": "continue",
+  "parent": {
+    "checkpoint_sha256": "e8c18f9c8de5701923480301f5b94ac24e44e9da9364d4acaa8a93b65c1596aa",
+    "manifest_sha256": "86d7293c4720d769839b858447a8926f9565dce37d35060f92de527840f1eaca"
+  },
+  "conversion": {}
+}

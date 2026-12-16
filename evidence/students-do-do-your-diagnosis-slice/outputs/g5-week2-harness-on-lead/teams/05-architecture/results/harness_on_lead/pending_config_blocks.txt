@@ -1,0 +1,4 @@
+Only explicit bias-free expert implementation is supported; pending/bias=true must not be ignored
+Explicit positive RoPE theta required
+Explicit norm epsilon required
+3 errors

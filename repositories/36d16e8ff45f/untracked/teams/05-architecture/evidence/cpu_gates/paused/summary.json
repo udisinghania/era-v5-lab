@@ -1,0 +1,40 @@
+{
+  "status": "STOPPED",
+  "initial_probe": {
+    "ce": 11.696768018934462,
+    "bpb": 3.2661037190991045,
+    "perplexity": 120182.6585367782,
+    "tokens": 18,
+    "bytes": 93
+  },
+  "final_probe": {
+    "ce": 10.32829115125868,
+    "bpb": 2.883982146731276,
+    "perplexity": 30585.800712997054,
+    "tokens": 18,
+    "bytes": 93
+  },
+  "initial_validation": {
+    "ce": 11.823228018624443,
+    "bpb": 3.142136500220592,
+    "perplexity": 136383.76857920905,
+    "tokens": 14,
+    "bytes": 76
+  },
+  "final_validation": {
+    "ce": 11.613355364118304,
+    "bpb": 3.0863608248227115,
+    "perplexity": 110564.6132251572,
+    "tokens": 14,
+    "bytes": 76
+  },
+  "train_first_ce": 11.696767171223959,
+  "train_last_ce": 10.40302954779731,
+  "every_train_step_decreased": true,
+  "wall_seconds": 26.478920599998673,
+  "nan_count": 0,
+  "final_model_sha256": "ac4c3653cb6aaa8fb210d232eed83bd5016469a5e8d71f98467a63853eb25718",
+  "completed_steps": 15,
+  "tokens_seen": 270,
+  "note": "Fixture is wiring evidence, not quality/transfer proof"
+}

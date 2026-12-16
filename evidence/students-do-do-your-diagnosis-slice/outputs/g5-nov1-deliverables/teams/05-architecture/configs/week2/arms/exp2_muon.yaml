@@ -1,0 +1,13 @@
+arm_id: EXP2-MUON  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+experiment: EXP-2  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+profile: T2  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+seeds: [1234, 5678]  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_wall_hours_per_seed: 3.0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_devices: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+hypothesis: Hybrid Muon/AdamW improves held-out BPB or resource cost.  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+primary_metric: val/bpb  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+readiness: blocked_pending_shared_contracts  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+additional_blocker: Agree supported Muon implementation, its LR convention and router parameter ownership; shared AdamW LR is not assumed to be a tuned Muon LR.  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+overrides:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  optimizer:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+    type: muon_adamw_hybrid  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum

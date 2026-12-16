@@ -1,0 +1,209 @@
+{
+  "cpu_primitive_padding_and_all_padding": "PASS",
+  "comparisons": [
+    {
+      "device": "cpu",
+      "optimizer": "adamw",
+      "errors": [
+        {
+          "step": 1,
+          "loss_abs": 0.0,
+          "gradient_relative_l2": 7.669174676362115e-08,
+          "parameters_relative_l2": 6.17549647783564e-09,
+          "update_relative_l2": 6.530455939065545e-07,
+          "optimizer_state_relative_l2": 1.170708746818285e-09
+        },
+        {
+          "step": 2,
+          "loss_abs": 0.0,
+          "gradient_relative_l2": 1.3687923611846883e-07,
+          "parameters_relative_l2": 1.0246471522849105e-08,
+          "update_relative_l2": 7.087916335314547e-07,
+          "optimizer_state_relative_l2": 1.4859576126056456e-09
+        },
+        {
+          "step": 3,
+          "loss_abs": 0.0,
+          "gradient_relative_l2": 1.7133864639257617e-07,
+          "parameters_relative_l2": 1.3361668044910927e-08,
+          "update_relative_l2": 7.223276159070697e-07,
+          "optimizer_state_relative_l2": 1.2482145733036498e-09
+        },
+        {
+          "step": 4,
+          "loss_abs": 0.0,
+          "gradient_relative_l2": 1.657774858809752e-07,
+          "parameters_relative_l2": 1.5687237547869e-08,
+          "update_relative_l2": 7.129663508177337e-07,
+          "optimizer_state_relative_l2": 1.0625767432881466e-09
+        }
+      ]
+    },
+    {
+      "device": "cpu",
+      "optimizer": "muon",
+      "errors": [
+        {
+          "step": 1,
+          "loss_abs": 0.0,
+          "gradient_relative_l2": 7.669174676362115e-08,
+          "parameters_relative_l2": 6.0649339409145674e-05,
+          "update_relative_l2": 0.0059199043889222895,
+          "optimizer_state_relative_l2": 2.9135099280753895e-09
+        },
+        {
+          "step": 2,
+          "loss_abs": 1.430511474609375e-06,
+          "gradient_relative_l2": 3.579239489998284e-05,
+          "parameters_relative_l2": 0.0004923032172186307,
+          "update_relative_l2": 0.0259237699274449,
+          "optimizer_state_relative_l2": 6.036543724925754e-07
+        },
+        {
+          "step": 3,
+          "loss_abs": 5.340576171875e-05,
+          "gradient_relative_l2": 0.00032427338985651635,
+          "parameters_relative_l2": 0.000751818031878259,
+          "update_relative_l2": 0.026676870648993184,
+          "optimizer_state_relative_l2": 3.668805075666694e-06
+        },
+        {
+          "step": 4,
+          "loss_abs": 5.817413330078125e-05,
+          "gradient_relative_l2": 0.0005283163423887527,
+          "parameters_relative_l2": 0.0009164424331542851,
+          "update_relative_l2": 0.02474627224937195,
+          "optimizer_state_relative_l2": 5.078639656323891e-06
+        }
+      ]
+    },
+    {
+      "device": "cuda",
+      "optimizer": "adamw",
+      "errors": [
+        {
+          "step": 1,
+          "loss_abs": 0.00018787384033203125,
+          "gradient_relative_l2": 0.002159368561277365,
+          "parameters_relative_l2": 0.0005434804589211363,
+          "update_relative_l2": 0.057472394664912885,
+          "optimizer_state_relative_l2": 3.1466610666300194e-05
+        },
+        {
+          "step": 2,
+          "loss_abs": 0.00022125244140625,
+          "gradient_relative_l2": 0.0023101273098848686,
+          "parameters_relative_l2": 0.0005509848771214377,
+          "update_relative_l2": 0.03810178372847528,
+          "optimizer_state_relative_l2": 2.2054047338424175e-05
+        },
+        {
+          "step": 3,
+          "loss_abs": 0.0003604888916015625,
+          "gradient_relative_l2": 0.002510919926669669,
+          "parameters_relative_l2": 0.0005546950675355495,
+          "update_relative_l2": 0.029976548681743636,
+          "optimizer_state_relative_l2": 1.7958777373716546e-05
+        },
+        {
+          "step": 4,
+          "loss_abs": 0.00035953521728515625,
+          "gradient_relative_l2": 0.0029889412907527775,
+          "parameters_relative_l2": 0.0005580320134779313,
+          "update_relative_l2": 0.025353970899886093,
+          "optimizer_state_relative_l2": 1.6552603749559458e-05
+        }
+      ]
+    },
+    {
+      "device": "cuda",
+      "optimizer": "muon",
+      "errors": [
+        {
+          "step": 1,
+          "loss_abs": 0.00018787384033203125,
+          "gradient_relative_l2": 0.002159368561277365,
+          "parameters_relative_l2": 0.00282683345524523,
+          "update_relative_l2": 0.27477195120445,
+          "optimizer_state_relative_l2": 7.321157981108802e-05
+        },
+        {
+          "step": 2,
+          "loss_abs": 7.104873657226562e-05,
+          "gradient_relative_l2": 0.003548119959080549,
+          "parameters_relative_l2": 0.003413387251018481,
+          "update_relative_l2": 0.17927285697547835,
+          "optimizer_state_relative_l2": 6.837839328741747e-05
+        },
+        {
+          "step": 3,
+          "loss_abs": 0.00030517578125,
+          "gradient_relative_l2": 0.003640418434340694,
+          "parameters_relative_l2": 0.003570702599061902,
+          "update_relative_l2": 0.12652033956097672,
+          "optimizer_state_relative_l2": 5.847126768866954e-05
+        },
+        {
+          "step": 4,
+          "loss_abs": 0.0006532669067382812,
+          "gradient_relative_l2": 0.004004659168929557,
+          "parameters_relative_l2": 0.0036460899264732253,
+          "update_relative_l2": 0.09834498095628344,
+          "optimizer_state_relative_l2": 5.2127040356172306e-05
+        }
+      ]
+    }
+  ],
+  "repeat_and_resume": [
+    {
+      "device": "cpu",
+      "optimizer": "adamw",
+      "repeat_loss_and_model_bitwise": true,
+      "serialized_resume_loss_and_model_bitwise": true
+    },
+    {
+      "device": "cpu",
+      "optimizer": "muon",
+      "repeat_loss_and_model_bitwise": true,
+      "serialized_resume_loss_and_model_bitwise": true
+    },
+    {
+      "device": "cuda",
+      "optimizer": "adamw",
+      "repeat_loss_and_model_bitwise": true,
+      "serialized_resume_loss_and_model_bitwise": true
+    },
+    {
+      "device": "cuda",
+      "optimizer": "muon",
+      "repeat_loss_and_model_bitwise": true,
+      "serialized_resume_loss_and_model_bitwise": true
+    }
+  ],
+  "identical_gradient_optimizer_controls": [
+    {
+      "device": "cpu",
+      "optimizer": "adamw",
+      "parameters_and_state_bitwise": true,
+      "includes_zero_gradient_expert_with_existing_momentum": true
+    },
+    {
+      "device": "cpu",
+      "optimizer": "muon",
+      "parameters_and_state_bitwise": true,
+      "includes_zero_gradient_expert_with_existing_momentum": true
+    },
+    {
+      "device": "cuda",
+      "optimizer": "adamw",
+      "parameters_and_state_bitwise": true,
+      "includes_zero_gradient_expert_with_existing_momentum": true
+    },
+    {
+      "device": "cuda",
+      "optimizer": "muon",
+      "parameters_and_state_bitwise": true,
+      "includes_zero_gradient_expert_with_existing_momentum": true
+    }
+  ]
+}

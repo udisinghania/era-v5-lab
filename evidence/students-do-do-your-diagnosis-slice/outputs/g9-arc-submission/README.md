@@ -1,0 +1,1 @@
+Only commit teams/09-evaluation/results/rotation_checks.md. PR_BODY.md is the PR description. results.json is for G9 chat only. Corrected anchor 54.7 approved by G9 lead; row discloses publisher metric/s.e. omissions and post-run correction. Refresh against upstream main before publishing so the final PR adds only your row.

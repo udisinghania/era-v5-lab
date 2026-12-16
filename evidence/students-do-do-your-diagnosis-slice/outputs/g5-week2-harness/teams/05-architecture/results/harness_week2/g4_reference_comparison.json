@@ -1,0 +1,20 @@
+{
+  "reference": "G4 ke2.codec.encode_f64 from lead checkout 5730f97",
+  "sampled_token_ids": [
+    0,
+    36,
+    5258,
+    130725,
+    130726,
+    130822,
+    130823,
+    131071,
+    2462
+  ],
+  "real_tokenizer_sha256": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5",
+  "max_sampled_byte_length": 32,
+  "output_relative_l2_error": 1.306724911502197e-07,
+  "projection_gradient_relative_l2_error": 5.752472609340415e-08,
+  "tolerance_relative_l2": 1e-05,
+  "pass": true
+}

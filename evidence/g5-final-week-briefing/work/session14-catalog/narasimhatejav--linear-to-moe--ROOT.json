@@ -1,0 +1,16 @@
+{
+  "repo": "narasimhatejav/linear-to-moe",
+  "path": "",
+  "url": "https://github.com/narasimhatejav/linear-to-moe",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "s14_dense_to_moe.ipynb",
+      "path": "s14_dense_to_moe.ipynb",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

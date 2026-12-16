@@ -1,0 +1,438 @@
+[
+  {
+    "name": "Udit_checker_default",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\Udit\\harness\\check_config.py",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\Udit\\configs\\config_v0.yaml"
+    ],
+    "exit_code": 1,
+    "stdout": "attention.kv_heads: MISSING_VALUE\nattention.kv_lora_rank: MISSING_VALUE\nattention.q_lora_rank: MISSING_VALUE\nattention.qk_head_dim: MISSING_VALUE\nattention.qk_nope_head_dim: MISSING_VALUE\nattention.qk_rope_head_dim: MISSING_VALUE\nattention.query_heads: MISSING_VALUE\nattention.rope_scaling.original_max_position_embeddings: MISSING_VALUE\nattention.sliding_window_size: MISSING_VALUE\nattention.v_head_dim: MISSING_VALUE\ndata_curriculum.global_tokens_per_step: MISSING_VALUE\ndata_curriculum.stage_1_warmup.seq_len: MISSING_VALUE\ndata_curriculum.stage_2_main.seq_len: MISSING_VALUE\ndata_curriculum.stage_3_anneal.seq_len: MISSING_VALUE\ndistributed.cp_size: MISSING_VALUE\ndistributed.dp_size: MISSING_VALUE\ndistributed.ep_size: MISSING_VALUE\ndistributed.reduce_bucket_size_elements: MISSING_VALUE\ndistributed.stage3_param_persistence_threshold: MISSING_VALUE\ndistributed.stage3_prefetch_bucket_size_elements: MISSING_VALUE\ndistributed.tp_size: MISSING_VALUE\ndistributed.zero_stage: MISSING_VALUE\nembedding.ke2.output_dim: MISSING_VALUE\nembedding.output_dim: MISSING_VALUE\nmodel.d_ff: MISSING_VALUE\nmodel.hidden_size: MISSING_VALUE\nmodel.num_layers: MISSING_VALUE\nmoe.latent_size: MISSING_VALUE\nmoe.moe_intermediate_size: MISSING_VALUE\nmoe.num_experts: MISSING_VALUE\nmoe.num_experts_per_tok: MISSING_VALUE\nmoe.num_shared_experts: MISSING_VALUE\nmoe.shared_experts: MISSING_VALUE\nmoe.shared_intermediate_size: MISSING_VALUE\ntraining.sequence_length: MISSING_VALUE\n35 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "deepjyotisaha_checker_default",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\harness\\check_config.py",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\configs\\config_v0.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "Checking config_v0.yaml (+ lr_schedule.yaml, data_mix.yaml)\n  WAITING tokenizer.path                           config_v0.yaml:25        G3, frozen tokenizer with sha256, 14 Nov\n  WAITING model.num_hidden_layers                  config_v0.yaml:37        TSAI, 31 Oct (S13 settles 96 layers so pipeline stages divide evenly)\n  WAITING model.hidden_size                        config_v0.yaml:38        TSAI, 31 Oct (S8: decide the width first, then the attention geometry)\n  WAITING model.num_attention_heads                config_v0.yaml:39        TSAI, 31 Oct (follows from the width, S8)\n  WAITING model.num_key_value_heads                config_v0.yaml:40        TSAI, 31 Oct (S13 mentions 8 key-value heads; S14 reference model has 4)\n  WAITING model.head_dim                           config_v0.yaml:41        TSAI, 31 Oct (follows from the width, S8)\n  WAITING model.intermediate_size                  config_v0.yaml:42        TSAI, 31 Oct (feed-forward width of the dense layers)\n  WAITING model.max_position_embeddings            config_v0.yaml:43        TSAI sets the context length per phase (plan sheet, G5 week 3)\n  WAITING moe.num_experts                          config_v0.yaml:62        TSAI, 31 Oct (S14: number of experts is open; EXP-3)\n  WAITING moe.num_experts_per_tok                  config_v0.yaml:63        TSAI, 31 Oct (S14 reference model uses 8; refs use 4 to 16)\n  WAITING moe.moe_intermediate_size                config_v0.yaml:64        TSAI, 31 Oct (expert width; S14 reference model uses 768)\n  WAITING output_head.ke2_output_shape             config_v0.yaml:79        G4, KE2 output shape, 27 Oct\n  WAITING training.global_batch_tokens             config_v0.yaml:101       TSAI, 31 Oct (V4 prod used 131,072 tokens per step)\n  WAITING training.sequence_length                 config_v0.yaml:102       TSAI sets the context length per phase (plan sheet)\n  WAITING schedule.total_steps                     lr_schedule.yaml:10      TSAI, 31 Oct (follows from tokens and batch size)\n  WAITING production.mix                           data_mix.yaml:5          TSAI sets the data mix of the first training weeks (plan sheet, Data A week 3)\nResult: 88 ok, 16 waiting (open, with a source), 0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "revantg_checker_default",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\check_config.py",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\configs\\config_v0.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "open: embedding.ke2_output_shape (G4 Tue 27 Oct)\nopen: model.n_layers (TSAI 31 Oct)\nopen: model.d_model (TSAI 31 Oct)\nopen: model.n_heads (TSAI 31 Oct)\nopen: model.n_kv_heads (TSAI 31 Oct)\nopen: model.d_ff (TSAI 31 Oct)\nopen: moe.num_experts (TSAI 31 Oct)\nopen: moe.top_k (TSAI 31 Oct)\nopen: tokens.seq_len (TSAI 31 Oct)\nopen: tokens.global_batch_seqs (TSAI 31 Oct)\nopen: tokens.micro_batch_seqs (TSAI 31 Oct)\nopen: tokens.train_steps (TSAI 31 Oct)\nopen: data.docs_per_source (TSAI 31 Oct)\nopen: data.heldout_docs_per_source (TSAI 31 Oct)\nopen: logging.eval_every (TSAI 31 Oct)\n0 errors, 15 open\n",
+    "stderr": ""
+  },
+  {
+    "name": "shivman_checker_default",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\harness\\check_config.py",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\config_v0.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "Udit_checker_tiny",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\Udit\\harness\\check_config.py",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\Udit\\configs\\config_v0.yaml",
+      "--override",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\Udit\\configs\\tiny_moe.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "shivman_checker_tiny",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\harness\\check_config.py",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\config_v0.yaml",
+      "--tiny",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\small\\tiny_moe.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "deepjyotisaha_checker_tiny",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\harness\\check_config.py",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\configs\\tiny\\tiny_moe.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "Checking tiny_moe.yaml (+ lr_tiny.yaml, data_mix.yaml)\n  WAITING output_head.ke2_output_shape             config_v0.yaml:79        G4, KE2 output shape, 27 Oct\n  WAITING production.mix                           data_mix.yaml:5          TSAI sets the data mix of the first training weeks (plan sheet, Data A week 3)\nResult: 107 ok, 2 waiting (open, with a source), 0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "revantg_checker_small",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\check_config.py",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\configs\\config_small.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "open: embedding.ke2_output_shape (G4 Tue 27 Oct)\n0 errors, 1 open\n",
+    "stderr": ""
+  },
+  {
+    "name": "deepjyotisaha_native_missing_data",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\harness\\train.py",
+      "--steps",
+      "1",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\native_deep_missing"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "No sample in C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\work\\sample. Build it first: python harness/build_sample.py <config>\n"
+  },
+  {
+    "name": "revantg_native_missing_data",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\configs\\small\\cpu_smoke_moe.yaml",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\native_revant_missing",
+      "--device",
+      "cpu"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "[W1027 06:45:23.000000000 socket.cpp:752] [c10d] The client socket has failed to connect to [Phoenix]:29500 (system error: 10049 - The requested address is not valid in its context.).\n[rank0]: Traceback (most recent call last):\n[rank0]:   File \"C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\train.py\", line 463, in <module>\n[rank0]:     main()\n[rank0]:   File \"C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\train.py\", line 239, in main\n[rank0]:     tok.byte_buffers(tok_path, cfg[\"embedding\"][\"pos_dim\"])  # build the cache once; others load it\n[rank0]:   File \"C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\tok.py\", line 41, in byte_buffers\n[rank0]:     hf = HFLikeTokenizer(load_tokenizer(path))\n[rank0]:   File \"C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\tok.py\", line 15, in load_tokenizer\n[rank0]:     return Tokenizer.from_file(path)\n[rank0]: Exception: The system cannot find the path specified. (os error 3)\n"
+  },
+  {
+    "name": "shivman_cpu_a",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\config_v0.yaml",
+      "--tiny",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\small\\tiny_moe.yaml",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\shivman\\cpu\\a",
+      "--device",
+      "cpu"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "shivman_cpu_b",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\config_v0.yaml",
+      "--tiny",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\small\\tiny_moe.yaml",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\shivman\\cpu\\b",
+      "--device",
+      "cpu"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "deepjyotisaha_cpu_a",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\deep_probe.yaml",
+      "--steps",
+      "6",
+      "--seed",
+      "1234",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\deepjyotisaha\\cpu\\a",
+      "--device",
+      "cpu"
+    ],
+    "exit_code": 0,
+    "stdout": "deep_probe.yaml: 5,407,744 parameters (3,343,360 active per token), 6 steps of 2,048 tokens, device cpu, seed 1234\n  step    0  loss 11.6788  ntp 8.9764  mtp 8.9800  bpb 10.031 val_bpb 7.098  lr 3.00e-03 load 0.45-1.53  3,585 tok/s\n  step    1  loss 10.7593  ntp 8.1974  mtp 8.5119  bpb 9.185  lr 3.00e-03 load 0.29-3.18  4,534 tok/s\n  step    2  loss 9.8467  ntp 7.4454  mtp 7.9780  bpb 8.374  lr 3.00e-03 load 0.19-1.82  4,542 tok/s\n  step    3  loss 9.0537  ntp 6.7903  mtp 7.5187  bpb 7.675  lr 3.00e-03 load 0.14-2.11  4,721 tok/s\n  step    4  loss 8.2977  ntp 6.1631  mtp 7.0902  bpb 6.958  lr 3.00e-03 load 0.31-1.92  4,899 tok/s\n  step    5  loss 7.5747  ntp 5.5889  mtp 6.5957  bpb 6.272 val_bpb 5.386  lr 1.65e-03 load 0.18-3.02  5,175 tok/s\nWrote C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\deepjyotisaha\\cpu\\a\n",
+    "stderr": ""
+  },
+  {
+    "name": "deepjyotisaha_cpu_b",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\deep_probe.yaml",
+      "--steps",
+      "6",
+      "--seed",
+      "1234",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\deepjyotisaha\\cpu\\b",
+      "--device",
+      "cpu"
+    ],
+    "exit_code": 0,
+    "stdout": "deep_probe.yaml: 5,407,744 parameters (3,343,360 active per token), 6 steps of 2,048 tokens, device cpu, seed 1234\n  step    0  loss 11.6788  ntp 8.9764  mtp 8.9800  bpb 10.031 val_bpb 7.098  lr 3.00e-03 load 0.45-1.53  4,129 tok/s\n  step    1  loss 10.7593  ntp 8.1974  mtp 8.5119  bpb 9.185  lr 3.00e-03 load 0.29-3.18  4,949 tok/s\n  step    2  loss 9.8467  ntp 7.4454  mtp 7.9780  bpb 8.374  lr 3.00e-03 load 0.19-1.82  5,207 tok/s\n  step    3  loss 9.0537  ntp 6.7903  mtp 7.5187  bpb 7.675  lr 3.00e-03 load 0.14-2.11  5,194 tok/s\n  step    4  loss 8.2977  ntp 6.1631  mtp 7.0902  bpb 6.958  lr 3.00e-03 load 0.31-1.92  4,542 tok/s\n  step    5  loss 7.5747  ntp 5.5889  mtp 6.5957  bpb 6.272 val_bpb 5.386  lr 1.65e-03 load 0.18-3.02  4,638 tok/s\nWrote C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\deepjyotisaha\\cpu\\b\n",
+    "stderr": ""
+  },
+  {
+    "name": "revantg_cpu_a",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\configs\\small\\cpu_smoke_moe.yaml",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\revantg\\cpu\\a",
+      "--device",
+      "cpu",
+      "--set",
+      "paths.data=C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\revant_data",
+      "--set",
+      "paths.tokenizer=C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\brahmic_tokenizer.json",
+      "--set",
+      "tokens.train_steps=6",
+      "--set",
+      "tokens.global_batch_seqs=2",
+      "--set",
+      "tokens.micro_batch_seqs=1",
+      "--set",
+      "logging.eval_every=3",
+      "--set",
+      "checkpoint.every_steps=6"
+    ],
+    "exit_code": 0,
+    "stdout": "byte_buffers: vocab 131072, 1326 tokens decode to U+FFFD (partial UTF-8, kept per paper), max decoded byte length 32, 11 tokens fill all 32 positions\nlayout pp=1 dp=1 tp=1 zero=0 grad_accum=2 device=cpu params=9134976 (rank-local) frozen_sha256=None\nstep 0 loss 11.795197 ce 11.781282 gnorm 1.4488 lr 3.000e-04 1687.8 ms\nstep 1 loss 11.780689 ce 11.766783 gnorm 2.0407 lr 3.000e-04 940.3 ms\nstep 2 loss 11.732443 ce 11.718546 gnorm 1.4515 lr 3.000e-04 895.9 ms held_out 11.6966 bpb 4.5953\nstep 3 loss 11.719124 ce 11.705244 gnorm 1.4456 lr 3.000e-04 927.0 ms\nstep 4 loss 11.659915 ce 11.646041 gnorm 1.4168 lr 3.000e-04 982.8 ms\nstep 5 loss 11.685211 ce 11.671345 gnorm 1.7070 lr 3.000e-04 797.3 ms held_out 11.6036 bpb 4.5587\ncheckpoint C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\revantg\\cpu\\a\\checkpoints\\step_000006\ndone: median step_time_ms 927.0 (excl. step 0)\n",
+    "stderr": "[W1027 06:46:35.000000000 socket.cpp:752] [c10d] The client socket has failed to connect to [Phoenix]:29500 (system error: 10049 - The requested address is not valid in its context.).\nC:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\tok.py:39: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.\n  d = torch.load(cache)\n"
+  },
+  {
+    "name": "revantg_cpu_b",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\configs\\small\\cpu_smoke_moe.yaml",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\revantg\\cpu\\b",
+      "--device",
+      "cpu",
+      "--set",
+      "paths.data=C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\revant_data",
+      "--set",
+      "paths.tokenizer=C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\brahmic_tokenizer.json",
+      "--set",
+      "tokens.train_steps=6",
+      "--set",
+      "tokens.global_batch_seqs=2",
+      "--set",
+      "tokens.micro_batch_seqs=1",
+      "--set",
+      "logging.eval_every=3",
+      "--set",
+      "checkpoint.every_steps=6"
+    ],
+    "exit_code": 0,
+    "stdout": "layout pp=1 dp=1 tp=1 zero=0 grad_accum=2 device=cpu params=9134976 (rank-local) frozen_sha256=None\nstep 0 loss 11.795197 ce 11.781282 gnorm 1.4488 lr 3.000e-04 2060.2 ms\nstep 1 loss 11.780689 ce 11.766783 gnorm 2.0407 lr 3.000e-04 978.7 ms\nstep 2 loss 11.732443 ce 11.718546 gnorm 1.4515 lr 3.000e-04 1051.2 ms held_out 11.6966 bpb 4.5953\nstep 3 loss 11.719124 ce 11.705244 gnorm 1.4456 lr 3.000e-04 1079.3 ms\nstep 4 loss 11.659915 ce 11.646041 gnorm 1.4168 lr 3.000e-04 1008.9 ms\nstep 5 loss 11.685211 ce 11.671345 gnorm 1.7070 lr 3.000e-04 1095.5 ms held_out 11.6036 bpb 4.5587\ncheckpoint C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\revantg\\cpu\\b\\checkpoints\\step_000006\ndone: median step_time_ms 1051.2 (excl. step 0)\n",
+    "stderr": "[W1027 06:47:18.000000000 socket.cpp:752] [c10d] The client socket has failed to connect to [Phoenix]:29500 (system error: 10049 - The requested address is not valid in its context.).\nC:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\tok.py:39: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.\n  d = torch.load(cache)\n"
+  },
+  {
+    "name": "Udit_cpu_a",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\Udit\\harness\\train.py",
+      "--tokenizer",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\brahmic_tokenizer.json",
+      "--seed",
+      "1234",
+      "--device",
+      "cpu",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\Udit\\cpu\\a"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"initial_probe\": {\n    \"ce\": 11.696768018934462,\n    \"bpb\": 3.2661037190991045,\n    \"perplexity\": 120182.6585367782\n  },\n  \"final_probe\": {\n    \"ce\": 9.532128228081596,\n    \"bpb\": 2.661668540084714,\n    \"perplexity\": 13795.920728754782\n  },\n  \"initial_validation\": {\n    \"ce\": 11.823226928710938,\n    \"bpb\": 3.1421362105656008,\n    \"perplexity\": 136383.6199327788\n  },\n  \"final_validation\": {\n    \"ce\": 11.490733555385045,\n    \"bpb\": 3.0537729004134966,\n    \"perplexity\": 97805.25193862856\n  },\n  \"train_first_ce\": 11.696768018934462,\n  \"train_last_ce\": 9.538369072808159,\n  \"every_train_step_decreased\": true,\n  \"wall_seconds\": 97.47177390000434,\n  \"nan_count\": 0,\n  \"final_model_sha256\": \"02bb3a9b0bc1c5ad9ddcba25063d9d10bd123e1b015bf943bbac781f035da22a\",\n  \"completed_steps\": 30,\n  \"tokens_seen\": 540,\n  \"note\": \"Fixture is wiring evidence, not quality/transfer proof\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "Udit_cpu_b",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\Udit\\harness\\train.py",
+      "--tokenizer",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\brahmic_tokenizer.json",
+      "--seed",
+      "1234",
+      "--device",
+      "cpu",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\Udit\\cpu\\b"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"initial_probe\": {\n    \"ce\": 11.696768018934462,\n    \"bpb\": 3.2661037190991045,\n    \"perplexity\": 120182.6585367782\n  },\n  \"final_probe\": {\n    \"ce\": 9.532128228081596,\n    \"bpb\": 2.661668540084714,\n    \"perplexity\": 13795.920728754782\n  },\n  \"initial_validation\": {\n    \"ce\": 11.823226928710938,\n    \"bpb\": 3.1421362105656008,\n    \"perplexity\": 136383.6199327788\n  },\n  \"final_validation\": {\n    \"ce\": 11.490733555385045,\n    \"bpb\": 3.0537729004134966,\n    \"perplexity\": 97805.25193862856\n  },\n  \"train_first_ce\": 11.696768018934462,\n  \"train_last_ce\": 9.538369072808159,\n  \"every_train_step_decreased\": true,\n  \"wall_seconds\": 113.54086230001121,\n  \"nan_count\": 0,\n  \"final_model_sha256\": \"02bb3a9b0bc1c5ad9ddcba25063d9d10bd123e1b015bf943bbac781f035da22a\",\n  \"completed_steps\": 30,\n  \"tokens_seen\": 540,\n  \"note\": \"Fixture is wiring evidence, not quality/transfer proof\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "shivman_cuda_a",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\config_v0.yaml",
+      "--tiny",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\small\\tiny_moe.yaml",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\shivman\\cuda\\a",
+      "--device",
+      "cuda"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "shivman_cuda_b",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\config_v0.yaml",
+      "--tiny",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\shivman\\configs\\small\\tiny_moe.yaml",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\shivman\\cuda\\b",
+      "--device",
+      "cuda"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "deepjyotisaha_cuda_a",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\deep_probe.yaml",
+      "--steps",
+      "6",
+      "--seed",
+      "1234",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\deepjyotisaha\\cuda\\a",
+      "--device",
+      "cuda"
+    ],
+    "exit_code": 0,
+    "stdout": "deep_probe.yaml: 5,407,744 parameters (3,343,360 active per token), 6 steps of 2,048 tokens, device cuda, seed 1234\n  step    0  loss 11.6788  ntp 8.9764  mtp 8.9800  bpb 10.031 val_bpb 7.098  lr 3.00e-03 load 0.45-1.53  689 tok/s\n  step    1  loss 10.7593  ntp 8.1974  mtp 8.5119  bpb 9.185  lr 3.00e-03 load 0.29-3.18  2,382 tok/s\n  step    2  loss 9.8467  ntp 7.4454  mtp 7.9780  bpb 8.374  lr 3.00e-03 load 0.19-1.82  2,263 tok/s\n  step    3  loss 9.0537  ntp 6.7903  mtp 7.5187  bpb 7.675  lr 3.00e-03 load 0.14-2.11  2,101 tok/s\n  step    4  loss 8.2977  ntp 6.1631  mtp 7.0902  bpb 6.958  lr 3.00e-03 load 0.31-1.92  2,067 tok/s\n  step    5  loss 7.5747  ntp 5.5889  mtp 6.5957  bpb 6.272 val_bpb 5.386  lr 1.65e-03 load 0.18-3.02  1,713 tok/s\nWrote C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\deepjyotisaha\\cuda\\a\n",
+    "stderr": ""
+  },
+  {
+    "name": "deepjyotisaha_cuda_b",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\deepjyotisaha\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\deep_probe.yaml",
+      "--steps",
+      "6",
+      "--seed",
+      "1234",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\deepjyotisaha\\cuda\\b",
+      "--device",
+      "cuda"
+    ],
+    "exit_code": 0,
+    "stdout": "deep_probe.yaml: 5,407,744 parameters (3,343,360 active per token), 6 steps of 2,048 tokens, device cuda, seed 1234\n  step    0  loss 11.6788  ntp 8.9764  mtp 8.9800  bpb 10.031 val_bpb 7.098  lr 3.00e-03 load 0.45-1.53  941 tok/s\n  step    1  loss 10.7593  ntp 8.1974  mtp 8.5119  bpb 9.185  lr 3.00e-03 load 0.29-3.18  1,800 tok/s\n  step    2  loss 9.8467  ntp 7.4454  mtp 7.9780  bpb 8.374  lr 3.00e-03 load 0.19-1.82  2,214 tok/s\n  step    3  loss 9.0537  ntp 6.7903  mtp 7.5187  bpb 7.675  lr 3.00e-03 load 0.14-2.11  2,100 tok/s\n  step    4  loss 8.2977  ntp 6.1631  mtp 7.0902  bpb 6.958  lr 3.00e-03 load 0.31-1.92  1,981 tok/s\n  step    5  loss 7.5747  ntp 5.5889  mtp 6.5957  bpb 6.272 val_bpb 5.386  lr 1.65e-03 load 0.18-3.02  2,183 tok/s\nWrote C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\deepjyotisaha\\cuda\\b\n",
+    "stderr": ""
+  },
+  {
+    "name": "revantg_cuda_a",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\train.py",
+      "--config",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\configs\\small\\cpu_smoke_moe.yaml",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\revantg\\cuda\\a",
+      "--device",
+      "cuda",
+      "--set",
+      "paths.data=C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\revant_data",
+      "--set",
+      "paths.tokenizer=C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\brahmic_tokenizer.json",
+      "--set",
+      "tokens.train_steps=6",
+      "--set",
+      "tokens.global_batch_seqs=2",
+      "--set",
+      "tokens.micro_batch_seqs=1",
+      "--set",
+      "logging.eval_every=3",
+      "--set",
+      "checkpoint.every_steps=6"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "C:\\Users\\udisi\\miniforge3\\lib\\site-packages\\torch\\distributed\\distributed_c10d.py:730: UserWarning: Attempted to get default timeout for nccl backend, but NCCL support is not compiled\n  warnings.warn(\n[W1027 06:53:51.000000000 socket.cpp:752] [c10d] The client socket has failed to connect to [Phoenix]:29500 (system error: 10049 - The requested address is not valid in its context.).\nTraceback (most recent call last):\n  File \"C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\train.py\", line 463, in <module>\n    main()\n  File \"C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\train.py\", line 219, in main\n    d = parallel.setup_dist(cfg, args.device)\n  File \"C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\revantg\\harness\\parallel.py\", line 49, in setup_dist\n    dist.init_process_group(\"nccl\" if cuda else \"gloo\")\n  File \"C:\\Users\\udisi\\miniforge3\\lib\\site-packages\\torch\\distributed\\c10d_logger.py\", line 83, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\udisi\\miniforge3\\lib\\site-packages\\torch\\distributed\\c10d_logger.py\", line 97, in wrapper\n    func_return = func(*args, **kwargs)\n  File \"C:\\Users\\udisi\\miniforge3\\lib\\site-packages\\torch\\distributed\\distributed_c10d.py\", line 1527, in init_process_group\n    default_pg, _ = _new_process_group_helper(\n  File \"C:\\Users\\udisi\\miniforge3\\lib\\site-packages\\torch\\distributed\\distributed_c10d.py\", line 1750, in _new_process_group_helper\n    raise RuntimeError(\"Distributed package doesn't have NCCL built in\")\nRuntimeError: Distributed package doesn't have NCCL built in\n"
+  },
+  {
+    "name": "Udit_cuda_a",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\Udit\\harness\\train.py",
+      "--tokenizer",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\brahmic_tokenizer.json",
+      "--seed",
+      "1234",
+      "--device",
+      "cuda",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\Udit\\cuda\\a"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"initial_probe\": {\n    \"ce\": 11.696768018934462,\n    \"bpb\": 3.2661037190991045,\n    \"perplexity\": 120182.6585367782\n  },\n  \"final_probe\": {\n    \"ce\": 9.53212144639757,\n    \"bpb\": 2.6616666464262786,\n    \"perplexity\": 13795.827169496786\n  },\n  \"initial_validation\": {\n    \"ce\": 11.823226928710938,\n    \"bpb\": 3.1421362105656008,\n    \"perplexity\": 136383.6199327788\n  },\n  \"final_validation\": {\n    \"ce\": 11.490733555385045,\n    \"bpb\": 3.0537729004134966,\n    \"perplexity\": 97805.25193862856\n  },\n  \"train_first_ce\": 11.696768018934462,\n  \"train_last_ce\": 9.538362291124132,\n  \"every_train_step_decreased\": true,\n  \"wall_seconds\": 32.28014279999479,\n  \"nan_count\": 0,\n  \"final_model_sha256\": \"8924ee2272b1a045ebcccbcf533ca7288bb19ad149c02405a231f08470c4cdc9\",\n  \"completed_steps\": 30,\n  \"tokens_seen\": 540,\n  \"note\": \"Fixture is wiring evidence, not quality/transfer proof\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "Udit_cuda_b",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\Udit\\harness\\train.py",
+      "--tokenizer",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\fixtures\\brahmic_tokenizer.json",
+      "--seed",
+      "1234",
+      "--device",
+      "cuda",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\audit\\g5-master-2026-10-27\\reruns\\Udit\\cuda\\b"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"initial_probe\": {\n    \"ce\": 11.696768018934462,\n    \"bpb\": 3.2661037190991045,\n    \"perplexity\": 120182.6585367782\n  },\n  \"final_probe\": {\n    \"ce\": 9.53212144639757,\n    \"bpb\": 2.6616666464262786,\n    \"perplexity\": 13795.827169496786\n  },\n  \"initial_validation\": {\n    \"ce\": 11.823226928710938,\n    \"bpb\": 3.1421362105656008,\n    \"perplexity\": 136383.6199327788\n  },\n  \"final_validation\": {\n    \"ce\": 11.490733555385045,\n    \"bpb\": 3.0537729004134966,\n    \"perplexity\": 97805.25193862856\n  },\n  \"train_first_ce\": 11.696768018934462,\n  \"train_last_ce\": 9.538362291124132,\n  \"every_train_step_decreased\": true,\n  \"wall_seconds\": 16.65960189999896,\n  \"nan_count\": 0,\n  \"final_model_sha256\": \"8924ee2272b1a045ebcccbcf533ca7288bb19ad149c02405a231f08470c4cdc9\",\n  \"completed_steps\": 30,\n  \"tokens_seen\": 540,\n  \"note\": \"Fixture is wiring evidence, not quality/transfer proof\"\n}\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "login": "TEJASKUMAR-REDDY-J",
+  "contributions": 28,
+  "repositories_checked": 26,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "TEJASKUMAR-REDDY-J/ERA-V5",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/TEJASKUMAR-REDDY-J/ERA-V5"
+    }
+  ],
+  "known": []
+}

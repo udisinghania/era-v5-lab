@@ -1,0 +1,9 @@
+{
+  "initial_ce_nats": 11.741876602172852,
+  "uniform_ce_nats": 11.78350206951907,
+  "logit_std": 0.5775482058525085,
+  "max_abs_logit": 2.7643442153930664,
+  "output_head": "dense_untied",
+  "parameters": 58080512,
+  "scope": "single synthetic document, CPU T1 backbone, context 8"
+}

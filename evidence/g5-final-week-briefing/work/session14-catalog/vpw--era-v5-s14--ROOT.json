@@ -1,0 +1,96 @@
+{
+  "repo": "vpw/era-v5-s14",
+  "path": "",
+  "url": "https://github.com/vpw/era-v5-s14/tree/main",
+  "branch": "main",
+  "commit": "80dfcd811c48e1be29d83cbdf6892724db979df0",
+  "items": [
+    {
+      "name": "assets",
+      "path": "assets",
+      "contentType": "directory"
+    },
+    {
+      "name": "logs",
+      "path": "logs",
+      "contentType": "directory"
+    },
+    {
+      "name": "resources",
+      "path": "resources",
+      "contentType": "directory"
+    },
+    {
+      "name": "tools",
+      "path": "tools",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "AGENTS.md",
+      "path": "AGENTS.md",
+      "contentType": "file"
+    },
+    {
+      "name": "CLAUDE.md",
+      "path": "CLAUDE.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.tmpl.md",
+      "path": "README.tmpl.md",
+      "contentType": "file"
+    },
+    {
+      "name": "S14-assignment.md",
+      "path": "S14-assignment.md",
+      "contentType": "file"
+    },
+    {
+      "name": "S14.ipynb",
+      "path": "S14.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "S14_r0.ipynb",
+      "path": "S14_r0.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "TODO.md",
+      "path": "TODO.md",
+      "contentType": "file"
+    },
+    {
+      "name": "notebook_r0_src.py",
+      "path": "notebook_r0_src.py",
+      "contentType": "file"
+    },
+    {
+      "name": "notebook_src.py",
+      "path": "notebook_src.py",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "results.json",
+      "path": "results.json",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

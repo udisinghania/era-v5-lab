@@ -1,0 +1,30 @@
+[
+  {
+    "owner": "Udit",
+    "ast_setting_units": 201,
+    "literal_inline_source_present": 201,
+    "missing_value_units": 35,
+    "representation": "nested mapping with flow lists treated as a setting"
+  },
+  {
+    "owner": "deepjyotisaha",
+    "ast_setting_units": 85,
+    "literal_inline_source_present": 85,
+    "missing_value_units": 0,
+    "representation": "nested mapping with flow lists treated as a setting"
+  },
+  {
+    "owner": "revantg",
+    "ast_setting_units": 103,
+    "literal_inline_source_present": 0,
+    "missing_value_units": 17,
+    "representation": "nested mapping with flow lists treated as a setting"
+  },
+  {
+    "owner": "shivman",
+    "ast_setting_units": 1,
+    "literal_inline_source_present": 0,
+    "missing_value_units": 0,
+    "representation": "structured settings/value/source list; AST count is the list as a unit, not its 19 logical settings"
+  }
+]

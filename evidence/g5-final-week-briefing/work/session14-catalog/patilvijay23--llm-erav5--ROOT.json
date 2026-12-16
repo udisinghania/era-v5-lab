@@ -1,0 +1,77 @@
+{
+  "repo": "patilvijay23/llm-erav5",
+  "path": "",
+  "url": "https://github.com/patilvijay23/llm-erav5/tree/main",
+  "branch": "main",
+  "commit": "5b6a97dc81151c931216a662ec068a89a2565932",
+  "items": [
+    {
+      "name": "ablation-dryrun",
+      "path": "ablation-dryrun",
+      "contentType": "directory"
+    },
+    {
+      "name": "cleaning/samanantar",
+      "path": "cleaning/samanantar",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "india-bpe-tokenizer-submission",
+      "path": "india-bpe-tokenizer-submission",
+      "contentType": "directory"
+    },
+    {
+      "name": "s09",
+      "path": "s09",
+      "contentType": "directory"
+    },
+    {
+      "name": "s10",
+      "path": "s10",
+      "contentType": "directory"
+    },
+    {
+      "name": "s11",
+      "path": "s11",
+      "contentType": "directory"
+    },
+    {
+      "name": "s12",
+      "path": "s12",
+      "contentType": "directory"
+    },
+    {
+      "name": "s13",
+      "path": "s13",
+      "contentType": "directory"
+    },
+    {
+      "name": "s14",
+      "path": "s14",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "Repo README.md",
+      "path": "Repo README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

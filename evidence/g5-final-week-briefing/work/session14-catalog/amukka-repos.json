@@ -1,0 +1,26 @@
+{
+  "login": "amukka",
+  "contributions": 7,
+  "repositories_checked": 16,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "amukka/S14Code",
+      "branch": "main",
+      "score": 13,
+      "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+      "fork": true,
+      "url": "https://github.com/amukka/S14Code"
+    },
+    {
+      "repo": "amukka/ERA_V5",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/amukka/ERA_V5"
+    }
+  ],
+  "known": []
+}

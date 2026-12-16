@@ -1,0 +1,41 @@
+{
+  "repo": "abinesh1/ERA",
+  "path": "",
+  "url": "https://github.com/abinesh1/ERA/tree/master",
+  "branch": "master",
+  "commit": "4365e03549edf703524d1917e3b76e398b0e5df6",
+  "items": [
+    {
+      "name": "S5",
+      "path": "S5",
+      "contentType": "directory"
+    },
+    {
+      "name": "S6",
+      "path": "S6",
+      "contentType": "directory"
+    },
+    {
+      "name": "S7",
+      "path": "S7",
+      "contentType": "directory"
+    },
+    {
+      "name": ".DS_Store",
+      "path": ".DS_Store",
+      "contentType": "file"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

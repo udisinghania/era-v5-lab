@@ -1,0 +1,8 @@
+exp2_adamw exit=0
+exp2_muon exit=0
+t2 exit=0
+attn1_mqa exit=0
+attn2_swa128_sink exit=0
+attn3_prope_half exit=0
+attn4_gate exit=0
+exp3_experts_8 exit=0

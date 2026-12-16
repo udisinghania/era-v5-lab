@@ -1,0 +1,58 @@
+{
+  "login": "tanmays369",
+  "contributions": 5,
+  "repositories_checked": 83,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "tanmays369/S14Code",
+      "branch": "main",
+      "score": 13,
+      "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+      "fork": true,
+      "url": "https://github.com/tanmays369/S14Code"
+    },
+    {
+      "repo": "tanmays369/ERA_V5_Architecture",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA_V5_Architecture",
+      "fork": true,
+      "url": "https://github.com/tanmays369/ERA_V5_Architecture"
+    },
+    {
+      "repo": "tanmays369/dense-to-moe-upcycling",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/tanmays369/dense-to-moe-upcycling"
+    },
+    {
+      "repo": "tanmays369/era-v5-data-mixture-curriculum",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 5 \u2014 data mixture & curriculum for a 120B Codex-style agent with native Indic, interactive lab, and proxy evidence",
+      "fork": false,
+      "url": "https://github.com/tanmays369/era-v5-data-mixture-curriculum"
+    },
+    {
+      "repo": "tanmays369/erav5-dynamic-kronecker-embeddings",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 7: a crop-free signed-hash extension of Kronecker byte embeddings that removes the 32-byte token window",
+      "fork": false,
+      "url": "https://github.com/tanmays369/erav5-dynamic-kronecker-embeddings"
+    },
+    {
+      "repo": "tanmays369/erav5-training-data-execution-system",
+      "branch": "master",
+      "score": 5,
+      "description": "Training Data Execution System (TDES) \u2014 Session 6: auditable data stream for training",
+      "fork": false,
+      "url": "https://github.com/tanmays369/erav5-training-data-execution-system"
+    }
+  ],
+  "known": []
+}

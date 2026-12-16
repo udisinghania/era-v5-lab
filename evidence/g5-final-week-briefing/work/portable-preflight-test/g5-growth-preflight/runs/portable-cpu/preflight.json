@@ -1,0 +1,30 @@
+{
+  "status": "PASS_ENGINEERING_ONLY",
+  "eligible_for_quality_comparison": false,
+  "shape": "tiny",
+  "stage": "dense",
+  "parameters": 8590993,
+  "device": "cpu",
+  "sequence_length": 8,
+  "batch_size": 1,
+  "micro_batch_size": 1,
+  "steps": 2,
+  "elapsed_seconds": 14.622,
+  "computation_dtype": "fp32",
+  "stored_expert_weight_dtype": "torch.float32",
+  "boundary_policy": "bos_then_text_and_eos",
+  "eos_targets_seen": 0,
+  "content_tokens_seen": 16,
+  "scored_tokens_including_eos": 16,
+  "median_warm_step_ms": 1773.2293000008212,
+  "median_warm_useful_tokens_per_second": 4.511542867014602,
+  "median_optimizer_fraction": 0.8847354935980827,
+  "peak_gpu_allocated_GiB": 0.0,
+  "final_validation_subset_bpb": 4.856128249055435,
+  "limitations": [
+    "Four/short-step engineering measurement; not steady-state throughput or a trained dense source.",
+    "Validation is a short whole-document subset, not the complete official evaluation.",
+    "No full selected-pool MATH-enabled decontamination receipt; no scientific training launched.",
+    "Native file checkpoints used; Team7 lazy-state DCP compatibility remains separate."
+  ]
+}

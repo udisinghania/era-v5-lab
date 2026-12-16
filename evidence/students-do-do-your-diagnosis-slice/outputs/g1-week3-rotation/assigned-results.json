@@ -1,0 +1,916 @@
+{
+  "code-java-train-000000": {
+    "checks": [
+      [
+        "Manifest keys",
+        [
+          "capability_lane",
+          "cleaning_pipeline_sha256",
+          "created_by",
+          "dataset_version",
+          "decontam_set_sha256",
+          "doc_count",
+          "domain",
+          "eos_token_id",
+          "format",
+          "index_sha256",
+          "index_uri",
+          "inputs_sha256",
+          "language",
+          "pack_id",
+          "payload_bytes",
+          "payload_sha256",
+          "payload_uri",
+          "quality_report_sha256",
+          "quality_report_uri",
+          "sample_metadata_sha256",
+          "sample_metadata_uri",
+          "schema_version",
+          "script",
+          "shard_id",
+          "split",
+          "token_count",
+          "token_dtype",
+          "tokenizer_sha256"
+        ],
+        [
+          "capability_lane",
+          "cleaning_pipeline_sha256",
+          "created_by",
+          "dataset_version",
+          "decontam_set_sha256",
+          "doc_count",
+          "domain",
+          "eos_token_id",
+          "format",
+          "index_sha256",
+          "index_uri",
+          "inputs_sha256",
+          "language",
+          "pack_id",
+          "payload_bytes",
+          "payload_sha256",
+          "payload_uri",
+          "quality_report_sha256",
+          "quality_report_uri",
+          "sample_metadata_sha256",
+          "sample_metadata_uri",
+          "schema_version",
+          "script",
+          "shard_id",
+          "split",
+          "token_count",
+          "token_dtype",
+          "tokenizer_sha256"
+        ],
+        true
+      ],
+      [
+        "Malformed SHA-256 fields",
+        [],
+        [],
+        true
+      ],
+      [
+        "schema_version",
+        "shard-v1",
+        "shard-v1",
+        true
+      ],
+      [
+        "dataset_version",
+        "sample",
+        "sample",
+        true
+      ],
+      [
+        "shard_id",
+        "code-java-train-000000",
+        "code-java-train-000000",
+        true
+      ],
+      [
+        "pack_id",
+        "code-java",
+        "code-java",
+        true
+      ],
+      [
+        "format",
+        "brahmic_u32_v2+doc_index",
+        "brahmic_u32_v2+doc_index",
+        true
+      ],
+      [
+        "token_dtype",
+        "uint32",
+        "uint32",
+        true
+      ],
+      [
+        "split",
+        "train",
+        "train",
+        true
+      ],
+      [
+        "eos_token_id",
+        130822,
+        130822,
+        true
+      ],
+      [
+        "tokenizer_sha256",
+        "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+        "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+        true
+      ],
+      [
+        "language",
+        "java",
+        "java",
+        true
+      ],
+      [
+        "script",
+        "Latn",
+        "Latn",
+        true
+      ],
+      [
+        "domain",
+        "code",
+        "code",
+        true
+      ],
+      [
+        "capability_lane",
+        "code",
+        "code",
+        true
+      ],
+      [
+        "Writer commit format",
+        true,
+        true,
+        true
+      ],
+      [
+        "payload filename",
+        "code-java-train-000000.bin",
+        "code-java-train-000000.bin",
+        true
+      ],
+      [
+        "payload SHA-256",
+        "d885478b8a77ebfec35d9525d35a2f479e38f2b475f1167215c64b2ec5bec2dd",
+        "d885478b8a77ebfec35d9525d35a2f479e38f2b475f1167215c64b2ec5bec2dd",
+        true
+      ],
+      [
+        "index filename",
+        "code-java-train-000000.idx.npy",
+        "code-java-train-000000.idx.npy",
+        true
+      ],
+      [
+        "index SHA-256",
+        "8b8f6ecc12a338017efe4cbdabc39776cf29ba7cfd4e80ecbb65258bcdf6e501",
+        "8b8f6ecc12a338017efe4cbdabc39776cf29ba7cfd4e80ecbb65258bcdf6e501",
+        true
+      ],
+      [
+        "sample_metadata filename",
+        "code-java-train-000000.docs.parquet",
+        "code-java-train-000000.docs.parquet",
+        true
+      ],
+      [
+        "sample_metadata SHA-256",
+        "d0a00c9cf8debef20ebcdb5e94f90fb39851433b0a004dbc6ba99fda0f35af7f",
+        "d0a00c9cf8debef20ebcdb5e94f90fb39851433b0a004dbc6ba99fda0f35af7f",
+        true
+      ],
+      [
+        "quality_report filename",
+        "code-java-train-000000.quality_report.json",
+        "code-java-train-000000.quality_report.json",
+        true
+      ],
+      [
+        "quality_report SHA-256",
+        "bd9f2b12270005f21fda9b17c029c9e8758354854f6136c6ec55763dbd7a6d35",
+        "bd9f2b12270005f21fda9b17c029c9e8758354854f6136c6ec55763dbd7a6d35",
+        true
+      ],
+      [
+        "Cleaning pipeline SHA-256",
+        "35611a83cfa6d6b510a43b07c5d356c4f6d5d908bbb7d4f3c8b9f05856046589",
+        "35611a83cfa6d6b510a43b07c5d356c4f6d5d908bbb7d4f3c8b9f05856046589",
+        true
+      ],
+      [
+        "Pipeline fields",
+        [
+          "clean_py_sha256",
+          "dedup",
+          "f2_set_sha256"
+        ],
+        [
+          "clean_py_sha256",
+          "dedup",
+          "f2_set_sha256"
+        ],
+        true
+      ],
+      [
+        "Pipeline clean.py SHA-256 format",
+        true,
+        true,
+        true
+      ],
+      [
+        "Pipeline F2 SHA-256",
+        "2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a",
+        "2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a",
+        true
+      ],
+      [
+        "Pipeline dedup version recorded",
+        true,
+        false,
+        false
+      ],
+      [
+        "Payload bytes",
+        224015020,
+        224015020,
+        true
+      ],
+      [
+        "Header + token byte arithmetic",
+        224015020,
+        224015020,
+        true
+      ],
+      [
+        "Header magic/version/count",
+        [
+          20261025,
+          2,
+          56003499
+        ],
+        [
+          20261025,
+          2,
+          56003499
+        ],
+        true
+      ],
+      [
+        "Header length and reserved fields",
+        true,
+        true,
+        true
+      ],
+      [
+        "Actual payload token count",
+        56003499,
+        56003499,
+        true
+      ],
+      [
+        "Vocabulary bounds",
+        true,
+        true,
+        true
+      ],
+      [
+        "Index dtype",
+        "int64",
+        "int64",
+        true
+      ],
+      [
+        "Index shape",
+        [
+          62422
+        ],
+        [
+          62422
+        ],
+        true
+      ],
+      [
+        "Index endpoints",
+        [
+          0,
+          56003499
+        ],
+        [
+          0,
+          56003499
+        ],
+        true
+      ],
+      [
+        "Index strictly increasing",
+        true,
+        true,
+        true
+      ],
+      [
+        "EOS at every indexed document end",
+        62421,
+        62421,
+        true
+      ],
+      [
+        "Total EOS occurrences",
+        62421,
+        62421,
+        true
+      ],
+      [
+        "Parquet row count",
+        62421,
+        62421,
+        true
+      ],
+      [
+        "Parquet metadata-only schema",
+        [
+          "doc_id",
+          "input_part",
+          "input_row",
+          "lang_label",
+          "n_chars",
+          "n_tokens"
+        ],
+        [
+          "doc_id",
+          "input_part",
+          "input_row",
+          "lang_label",
+          "n_chars",
+          "n_tokens"
+        ],
+        true
+      ],
+      [
+        "Parquet n_tokens vs indexed spans (including EOS)",
+        true,
+        true,
+        true
+      ],
+      [
+        "Quality shard identity",
+        "code-java-train-000000",
+        "code-java-train-000000",
+        true
+      ],
+      [
+        "Quality docs in shard",
+        62421,
+        62421,
+        true
+      ],
+      [
+        "Quality omission buckets",
+        [
+          "empty",
+          "roundtrip",
+          "secret",
+          "special"
+        ],
+        [
+          "empty",
+          "roundtrip",
+          "secret",
+          "special"
+        ],
+        true
+      ],
+      [
+        "Quality omission list buckets",
+        [
+          "empty",
+          "roundtrip",
+          "secret",
+          "special"
+        ],
+        [
+          "empty",
+          "roundtrip",
+          "secret",
+          "special"
+        ],
+        true
+      ],
+      [
+        "Reported empty omission count vs ID list",
+        1,
+        1,
+        true
+      ],
+      [
+        "Reported roundtrip omission count vs ID list",
+        0,
+        0,
+        true
+      ],
+      [
+        "Reported secret omission count vs ID list",
+        8,
+        8,
+        true
+      ],
+      [
+        "Reported special omission count vs ID list",
+        0,
+        0,
+        true
+      ],
+      [
+        "Quality rows read accounting",
+        62430,
+        62430,
+        true
+      ]
+    ],
+    "manifest_sha256": "be5e714f712d236fe16eced0cc1125fcc5b7a572c6692404303d0cf0c3751f72",
+    "bin_bytes": 224015020,
+    "vocabulary_min": 0,
+    "vocabulary_max": 130822,
+    "omissions": {
+      "secret": 8,
+      "empty": 1,
+      "special": 0,
+      "roundtrip": 0
+    },
+    "artifact_bytes": {
+      ".bin": 224015020,
+      "docs.parquet": 1813885,
+      "idx.npy": 499504,
+      ".json": 1438,
+      "quality_report.json": 1122
+    }
+  },
+  "ind-te-sangraha-v-train-000000": {
+    "checks": [
+      [
+        "Manifest keys",
+        [
+          "capability_lane",
+          "cleaning_pipeline_sha256",
+          "created_by",
+          "dataset_version",
+          "decontam_set_sha256",
+          "doc_count",
+          "domain",
+          "eos_token_id",
+          "format",
+          "index_sha256",
+          "index_uri",
+          "inputs_sha256",
+          "language",
+          "pack_id",
+          "payload_bytes",
+          "payload_sha256",
+          "payload_uri",
+          "quality_report_sha256",
+          "quality_report_uri",
+          "sample_metadata_sha256",
+          "sample_metadata_uri",
+          "schema_version",
+          "script",
+          "shard_id",
+          "split",
+          "token_count",
+          "token_dtype",
+          "tokenizer_sha256"
+        ],
+        [
+          "capability_lane",
+          "cleaning_pipeline_sha256",
+          "created_by",
+          "dataset_version",
+          "decontam_set_sha256",
+          "doc_count",
+          "domain",
+          "eos_token_id",
+          "format",
+          "index_sha256",
+          "index_uri",
+          "inputs_sha256",
+          "language",
+          "pack_id",
+          "payload_bytes",
+          "payload_sha256",
+          "payload_uri",
+          "quality_report_sha256",
+          "quality_report_uri",
+          "sample_metadata_sha256",
+          "sample_metadata_uri",
+          "schema_version",
+          "script",
+          "shard_id",
+          "split",
+          "token_count",
+          "token_dtype",
+          "tokenizer_sha256"
+        ],
+        true
+      ],
+      [
+        "Malformed SHA-256 fields",
+        [],
+        [],
+        true
+      ],
+      [
+        "schema_version",
+        "shard-v1",
+        "shard-v1",
+        true
+      ],
+      [
+        "dataset_version",
+        "sample",
+        "sample",
+        true
+      ],
+      [
+        "shard_id",
+        "ind-te-sangraha-v-train-000000",
+        "ind-te-sangraha-v-train-000000",
+        true
+      ],
+      [
+        "pack_id",
+        "ind-te-sangraha-v",
+        "ind-te-sangraha-v",
+        true
+      ],
+      [
+        "format",
+        "brahmic_u32_v2+doc_index",
+        "brahmic_u32_v2+doc_index",
+        true
+      ],
+      [
+        "token_dtype",
+        "uint32",
+        "uint32",
+        true
+      ],
+      [
+        "split",
+        "train",
+        "train",
+        true
+      ],
+      [
+        "eos_token_id",
+        130822,
+        130822,
+        true
+      ],
+      [
+        "tokenizer_sha256",
+        "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+        "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+        true
+      ],
+      [
+        "language",
+        "te",
+        "te",
+        true
+      ],
+      [
+        "script",
+        "Telu",
+        "Telu",
+        true
+      ],
+      [
+        "domain",
+        "indic",
+        "indic",
+        true
+      ],
+      [
+        "capability_lane",
+        "general_language",
+        "general_language",
+        true
+      ],
+      [
+        "Writer commit format",
+        true,
+        true,
+        true
+      ],
+      [
+        "payload filename",
+        "ind-te-sangraha-v-train-000000.bin",
+        "ind-te-sangraha-v-train-000000.bin",
+        true
+      ],
+      [
+        "payload SHA-256",
+        "1036ff48ca9f714311ae676f8b9170cfa30ae8f94e826fb2cee03193bf811045",
+        "1036ff48ca9f714311ae676f8b9170cfa30ae8f94e826fb2cee03193bf811045",
+        true
+      ],
+      [
+        "index filename",
+        "ind-te-sangraha-v-train-000000.idx.npy",
+        "ind-te-sangraha-v-train-000000.idx.npy",
+        true
+      ],
+      [
+        "index SHA-256",
+        "77fbd21dae6f0a55face1e020e4975797fc9e735130e0a205dbc5d72be638352",
+        "77fbd21dae6f0a55face1e020e4975797fc9e735130e0a205dbc5d72be638352",
+        true
+      ],
+      [
+        "sample_metadata filename",
+        "ind-te-sangraha-v-train-000000.docs.parquet",
+        "ind-te-sangraha-v-train-000000.docs.parquet",
+        true
+      ],
+      [
+        "sample_metadata SHA-256",
+        "047ec298980994c1f94eb4287bc2114f31474fa80bff9fc67bb0e4fe2b692b4b",
+        "047ec298980994c1f94eb4287bc2114f31474fa80bff9fc67bb0e4fe2b692b4b",
+        true
+      ],
+      [
+        "quality_report filename",
+        "ind-te-sangraha-v-train-000000.quality_report.json",
+        "ind-te-sangraha-v-train-000000.quality_report.json",
+        true
+      ],
+      [
+        "quality_report SHA-256",
+        "74ca486f7edb13b3359559e118c381ed6c9321b1fd89f775afbb66ae693e1e7c",
+        "74ca486f7edb13b3359559e118c381ed6c9321b1fd89f775afbb66ae693e1e7c",
+        true
+      ],
+      [
+        "Cleaning pipeline SHA-256",
+        "35611a83cfa6d6b510a43b07c5d356c4f6d5d908bbb7d4f3c8b9f05856046589",
+        "35611a83cfa6d6b510a43b07c5d356c4f6d5d908bbb7d4f3c8b9f05856046589",
+        true
+      ],
+      [
+        "Pipeline fields",
+        [
+          "clean_py_sha256",
+          "dedup",
+          "f2_set_sha256"
+        ],
+        [
+          "clean_py_sha256",
+          "dedup",
+          "f2_set_sha256"
+        ],
+        true
+      ],
+      [
+        "Pipeline clean.py SHA-256 format",
+        true,
+        true,
+        true
+      ],
+      [
+        "Pipeline F2 SHA-256",
+        "2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a",
+        "2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a",
+        true
+      ],
+      [
+        "Pipeline dedup version recorded",
+        true,
+        false,
+        false
+      ],
+      [
+        "Payload bytes",
+        21306640,
+        21306640,
+        true
+      ],
+      [
+        "Header + token byte arithmetic",
+        21306640,
+        21306640,
+        true
+      ],
+      [
+        "Header magic/version/count",
+        [
+          20261025,
+          2,
+          5326404
+        ],
+        [
+          20261025,
+          2,
+          5326404
+        ],
+        true
+      ],
+      [
+        "Header length and reserved fields",
+        true,
+        true,
+        true
+      ],
+      [
+        "Actual payload token count",
+        5326404,
+        5326404,
+        true
+      ],
+      [
+        "Vocabulary bounds",
+        true,
+        true,
+        true
+      ],
+      [
+        "Index dtype",
+        "int64",
+        "int64",
+        true
+      ],
+      [
+        "Index shape",
+        [
+          8594
+        ],
+        [
+          8594
+        ],
+        true
+      ],
+      [
+        "Index endpoints",
+        [
+          0,
+          5326404
+        ],
+        [
+          0,
+          5326404
+        ],
+        true
+      ],
+      [
+        "Index strictly increasing",
+        true,
+        true,
+        true
+      ],
+      [
+        "EOS at every indexed document end",
+        8593,
+        8593,
+        true
+      ],
+      [
+        "Total EOS occurrences",
+        8593,
+        8593,
+        true
+      ],
+      [
+        "Parquet row count",
+        8593,
+        8593,
+        true
+      ],
+      [
+        "Parquet metadata-only schema",
+        [
+          "doc_id",
+          "input_part",
+          "input_row",
+          "lang_label",
+          "n_chars",
+          "n_tokens"
+        ],
+        [
+          "doc_id",
+          "input_part",
+          "input_row",
+          "lang_label",
+          "n_chars",
+          "n_tokens"
+        ],
+        true
+      ],
+      [
+        "Parquet n_tokens vs indexed spans (including EOS)",
+        true,
+        true,
+        true
+      ],
+      [
+        "Quality shard identity",
+        "ind-te-sangraha-v-train-000000",
+        "ind-te-sangraha-v-train-000000",
+        true
+      ],
+      [
+        "Quality docs in shard",
+        8593,
+        8593,
+        true
+      ],
+      [
+        "Quality omission buckets",
+        [
+          "empty",
+          "roundtrip",
+          "secret",
+          "special"
+        ],
+        [
+          "empty",
+          "roundtrip",
+          "secret",
+          "special"
+        ],
+        true
+      ],
+      [
+        "Quality omission list buckets",
+        [
+          "empty",
+          "roundtrip",
+          "secret",
+          "special"
+        ],
+        [
+          "empty",
+          "roundtrip",
+          "secret",
+          "special"
+        ],
+        true
+      ],
+      [
+        "Reported empty omission count vs ID list",
+        0,
+        0,
+        true
+      ],
+      [
+        "Reported roundtrip omission count vs ID list",
+        0,
+        0,
+        true
+      ],
+      [
+        "Reported secret omission count vs ID list",
+        1,
+        1,
+        true
+      ],
+      [
+        "Reported special omission count vs ID list",
+        0,
+        0,
+        true
+      ],
+      [
+        "Quality rows read accounting",
+        8594,
+        8594,
+        true
+      ]
+    ],
+    "manifest_sha256": "cb5341b9e879c028b0638db98c0174df527a52749d3983a1f5340d4cf28a0549",
+    "bin_bytes": 21306640,
+    "vocabulary_min": 0,
+    "vocabulary_max": 130822,
+    "omissions": {
+      "secret": 1,
+      "empty": 0,
+      "special": 0,
+      "roundtrip": 0
+    },
+    "artifact_bytes": {
+      ".bin": 21306640,
+      "docs.parquet": 257649,
+      "idx.npy": 68880,
+      ".json": 1494,
+      "quality_report.json": 920
+    }
+  }
+}

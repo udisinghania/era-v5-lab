@@ -1,0 +1,28 @@
+inherit: ../dryrun2.yaml
+intended:
+  arm: experts
+  comparison_final: false
+  instructor_expert_ffn: 4
+model:
+  n_embd: 16
+  n_layer: 3
+  n_head: 4
+  n_kv_head: 2
+  block_size: 8
+  attn_pattern:
+  - G
+  - G
+  - G
+  moe:
+    num_experts: 16
+    num_shared: 0
+    top_k: 2
+    ffn_hidden: 4
+optim: {}
+run:
+  seed: 1235
+  steps: 2
+  batch_size: 1
+  max_time_min: 100000
+  tst: false
+  dtype: bf16

@@ -1,0 +1,26 @@
+{
+  "login": "SomaKorada07",
+  "contributions": 13,
+  "repositories_checked": 40,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "SomaKorada07/ERA_V5",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/SomaKorada07/ERA_V5"
+    },
+    {
+      "repo": "SomaKorada07/LMX",
+      "branch": "main",
+      "score": 5,
+      "description": "Learning Management System \"Extended\" - Final Capstone Project for EPAI Course under The School of AI",
+      "fork": true,
+      "url": "https://github.com/SomaKorada07/LMX"
+    }
+  ],
+  "known": []
+}

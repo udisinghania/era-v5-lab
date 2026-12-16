@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "purpose": "Synthetic integration only; NOT official holdout, no G9 clearance",
+  "imported_harness": "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\harness",
+  "documents": 4,
+  "windows": 5,
+  "tokens": 41,
+  "utf8_bytes": 202,
+  "fixture_sha256": "fd9cafeee4b19297263a4d8bc3bbedbede43ce5b71542e39f866dee38ae66732",
+  "uniform_expected_bpb": 3.4504950495049505,
+  "uniform_observed_bpb": 3.4504949193568635,
+  "native_model": {
+    "val/nll_nats": 784.8919835090637,
+    "val/utf8_bytes": 202,
+    "val/scored_tokens": 41,
+    "val/bpb": 5.605741446742715,
+    "val/perplexity": 206065969.3096099
+  },
+  "checks": [
+    "exact UTF8 roundtrip",
+    "long document window coverage",
+    "padding exclusion",
+    "seeded batch identity",
+    "independent analytic uniform BPB",
+    "full-vocabulary tied native model evaluation",
+    "identical repeated evaluation",
+    "RNG restored",
+    "training mode restored",
+    "weights unchanged",
+    "no gradients",
+    "finite metrics"
+  ],
+  "limitations": [
+    "Reduced diagnostic backbone, not T1/T2/T3",
+    "No training or checkpoint test",
+    "No official holdout or G9 evidence",
+    "Target checkout plan mismatch not bypassed for training"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "repo": "pyru/S14_ERAv5",
+  "path": "",
+  "url": "https://github.com/pyru/S14_ERAv5/tree/main",
+  "branch": "main",
+  "commit": "941fb70bebcd5b402ee8e3dacada60cf184ef41b",
+  "items": [
+    {
+      "name": "outputs",
+      "path": "outputs",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_upcycle.py",
+      "path": "moe_upcycle.py",
+      "contentType": "file"
+    },
+    {
+      "name": "plot_results.py",
+      "path": "plot_results.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

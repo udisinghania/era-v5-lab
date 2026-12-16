@@ -1,0 +1,22 @@
+{
+ "schema_version": "shard-v1",
+ "dataset_version": "test",
+ "shard_id": "ind-ta-sangraha-v-train-000000",
+ "format": "brahmic_u32_v2+doc_index",
+ "token_dtype": "uint32",
+ "payload_uri": "ind-ta-sangraha-v-train-000000.bin",
+ "payload_sha256": "162a44707791343b56ff37aea428eec1ff1b8cd497769dc1d8cd717ea0051f3e",
+ "payload_bytes": 5452,
+ "index_uri": "ind-ta-sangraha-v-train-000000.idx.npy",
+ "index_sha256": "1550b2bca74519d441dc400a2728c98cc657da841465dd6e28db4f4789c2d9c2",
+ "doc_count": 30,
+ "token_count": 1107,
+ "eos_token_id": 130822,
+ "tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+ "pack_id": "ind-ta-sangraha-v",
+ "language": "ta",
+ "script": "Latn",
+ "domain": "indic",
+ "capability_lane": "indic",
+ "split": "train"
+}

@@ -1,0 +1,47 @@
+{
+  "format_version": 2,
+  "tokenizer": {
+    "file": "tokenizer_new.json",
+    "sha256": "15468e66457b43af79f695cbe585c0d03e3cfe7a4a5d04d189dd3c6b9f02ddc3",
+    "vocab_size": 131072,
+    "added_tokens": 356,
+    "special_ids": 356,
+    "hf_id": "theschoolofai/BrahmicTokenizer-131K"
+  },
+  "char_dim": 256,
+  "tables": {
+    "decode_table_P32.npz": {
+      "kind": "decode",
+      "pos_dim": 32,
+      "shape": [
+        131072,
+        32
+      ],
+      "ke2_output_dim": 8192,
+      "n_truncated": 0,
+      "n_empty_rows": 0,
+      "n_rows_containing_U+FFFD": 1465,
+      "n_unique_rows": 129977,
+      "n_colliding_tokens": 1095,
+      "tokenizer_sha256": "15468e66457b43af79f695cbe585c0d03e3cfe7a4a5d04d189dd3c6b9f02ddc3",
+      "sha256": "09658e368a74e9dc1ac6c9fa6673c49aa4e3b5dba018afb9d72fcbe2623c4976"
+    },
+    "raw_table_P32.npz": {
+      "kind": "raw",
+      "pos_dim": 32,
+      "shape": [
+        131072,
+        32
+      ],
+      "ke2_output_dim": 8192,
+      "n_truncated": 0,
+      "n_empty_rows": 0,
+      "n_rows_containing_U+FFFD": 13,
+      "n_unique_rows": 131072,
+      "n_colliding_tokens": 0,
+      "tokenizer_sha256": "15468e66457b43af79f695cbe585c0d03e3cfe7a4a5d04d189dd3c6b9f02ddc3",
+      "sha256": "fc5e5f8ffacbe93ecdedc276661edfd43ed9a13621eb4a68166ef80e24e88f9b"
+    }
+  },
+  "max_raw_byte_length": 32
+}

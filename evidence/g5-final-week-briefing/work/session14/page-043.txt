@@ -1,0 +1,17 @@
+ 
+chosen expert, nd its digit is the token's home GPU. Step through route,
+disptch, compute nd combine, nd chnge the link to red the trffic
+nd the time for  full sequence.
+Crry this forwrd: expert prllelism spreds the experts cross GPUs,
+nd its ll-to-ll trffic stys fst only inside one node.
+A mixture-of-experts model has two kinds of weights, and they are divided
+differently.
+                  ATTENTION, ROUTER, EMBEDDINGS          EXPERTS
+held by           every GPU keeps a full copy            each GPU keeps 16 of 1
+gradients summed  across all 8 GPUs                      within each expert's o
+optimizer state   divided across all 8 (ZeRO-1)          already divided by exp
+Expert prllelism divides the expert weights nd their optimizer stte,
+17. Expert Prllelism with the Other
+Forms
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 43/53

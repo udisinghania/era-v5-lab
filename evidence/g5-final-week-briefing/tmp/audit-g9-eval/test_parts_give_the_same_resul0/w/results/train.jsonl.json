@@ -1,0 +1,26 @@
+{
+ "file": "train.jsonl",
+ "sha256": "297541a15bb3302555b10b5aadefa3c7ec1c035464d321b767c0518241e41884",
+ "bytes": 4313,
+ "docs": 40,
+ "fingerprints_version": "v32",
+ "set_sha256": "3c181379d971bfeb9e48d902d544e74a547ece4147fdabcf3fa81405f517ba20",
+ "scope": "full set",
+ "flagged": 3,
+ "flagged_doc_ids": [
+  "d5",
+  "d20",
+  "train.jsonl:32"
+ ],
+ "canaries_checked": 1,
+ "canary_hits": 1,
+ "canary_hit_list": [
+  {
+   "canary": "era-v5-lab:eval:43c1a566-5d44-4c5b-96ae-b53b4188b0ec",
+   "doc_id": "d20",
+   "offset": 81
+  }
+ ],
+ "parts": 14,
+ "seconds": 3.2
+}

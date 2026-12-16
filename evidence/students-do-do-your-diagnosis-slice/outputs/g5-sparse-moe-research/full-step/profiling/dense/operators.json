@@ -1,0 +1,1212 @@
+{
+  "variant": "dense",
+  "profiled_step": 6,
+  "activities": [
+    "ProfilerActivity.CPU"
+  ],
+  "gpu_kernel_timings_available": false,
+  "note": "Instrumented CPU operator activity only; do not compare profiler wall times with unprofiled A/B step times.",
+  "operators": [
+    {
+      "operator": "aten::copy_",
+      "calls": 3917,
+      "self_cpu_ms": 150.82110000000068,
+      "inclusive_cpu_ms": 150.82110000000068
+    },
+    {
+      "operator": "aten::nonzero",
+      "calls": 12,
+      "self_cpu_ms": 121.00330000000021,
+      "inclusive_cpu_ms": 121.92479999999992
+    },
+    {
+      "operator": "aten::fill_",
+      "calls": 6883,
+      "self_cpu_ms": 103.38299999999882,
+      "inclusive_cpu_ms": 103.38299999999882
+    },
+    {
+      "operator": "aten::_local_scalar_dense",
+      "calls": 44,
+      "self_cpu_ms": 60.59809999999988,
+      "inclusive_cpu_ms": 60.59809999999988
+    },
+    {
+      "operator": "aten::mm",
+      "calls": 780,
+      "self_cpu_ms": 34.43730000000043,
+      "inclusive_cpu_ms": 34.43730000000043
+    },
+    {
+      "operator": "aten::mul",
+      "calls": 1929,
+      "self_cpu_ms": 32.043900000000455,
+      "inclusive_cpu_ms": 32.043900000000455
+    },
+    {
+      "operator": "aten::bmm",
+      "calls": 651,
+      "self_cpu_ms": 27.033200000000164,
+      "inclusive_cpu_ms": 27.033200000000164
+    },
+    {
+      "operator": "aten::add_",
+      "calls": 1940,
+      "self_cpu_ms": 21.233699999995967,
+      "inclusive_cpu_ms": 21.233699999995967
+    },
+    {
+      "operator": "aten::empty_strided",
+      "calls": 3717,
+      "self_cpu_ms": 17.22489999999858,
+      "inclusive_cpu_ms": 92.4084999999988
+    },
+    {
+      "operator": "aten::_foreach_mul_",
+      "calls": 2,
+      "self_cpu_ms": 12.852600000000093,
+      "inclusive_cpu_ms": 12.85479999999993
+    },
+    {
+      "operator": "aten::_to_copy",
+      "calls": 2795,
+      "self_cpu_ms": 12.8419000000019,
+      "inclusive_cpu_ms": 227.08680000000183
+    },
+    {
+      "operator": "aten::_foreach_add_",
+      "calls": 7,
+      "self_cpu_ms": 12.56609999999893,
+      "inclusive_cpu_ms": 12.635300000000047
+    },
+    {
+      "operator": "Optimizer.step#Muon.step",
+      "calls": 1,
+      "self_cpu_ms": 8.721000000001746,
+      "inclusive_cpu_ms": 109.9795
+    },
+    {
+      "operator": "aten::sum",
+      "calls": 347,
+      "self_cpu_ms": 8.693100000000388,
+      "inclusive_cpu_ms": 9.046700000000405
+    },
+    {
+      "operator": "aten::empty",
+      "calls": 1603,
+      "self_cpu_ms": 6.414000000001581,
+      "inclusive_cpu_ms": 22.17310000000149
+    },
+    {
+      "operator": "aten::div",
+      "calls": 353,
+      "self_cpu_ms": 6.174700000000625,
+      "inclusive_cpu_ms": 6.174700000000625
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: ToCopyBackward0",
+      "calls": 1036,
+      "self_cpu_ms": 6.04050000000051,
+      "inclusive_cpu_ms": 45.45600000000009
+    },
+    {
+      "operator": "aten::view",
+      "calls": 2476,
+      "self_cpu_ms": 5.879200000000774,
+      "inclusive_cpu_ms": 5.879200000000774
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: MulBackward0",
+      "calls": 532,
+      "self_cpu_ms": 5.676099999998812,
+      "inclusive_cpu_ms": 25.347600000000835
+    },
+    {
+      "operator": "aten::add",
+      "calls": 336,
+      "self_cpu_ms": 5.478300000000454,
+      "inclusive_cpu_ms": 5.478300000000454
+    },
+    {
+      "operator": "aten::as_strided",
+      "calls": 9448,
+      "self_cpu_ms": 5.4275000000007,
+      "inclusive_cpu_ms": 5.4275000000007
+    },
+    {
+      "operator": "aten::cat",
+      "calls": 173,
+      "self_cpu_ms": 5.224899999999274,
+      "inclusive_cpu_ms": 5.640699999999841
+    },
+    {
+      "operator": "aten::pow",
+      "calls": 340,
+      "self_cpu_ms": 5.061699999999475,
+      "inclusive_cpu_ms": 8.79149999999958
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad",
+      "calls": 1868,
+      "self_cpu_ms": 4.776499999999156,
+      "inclusive_cpu_ms": 32.5808999999995
+    },
+    {
+      "operator": "torch::autograd::AccumulateGrad",
+      "calls": 1868,
+      "self_cpu_ms": 4.672100000004721,
+      "inclusive_cpu_ms": 27.804400000000342
+    },
+    {
+      "operator": "aten::_index_put_impl_",
+      "calls": 72,
+      "self_cpu_ms": 4.542700000000659,
+      "inclusive_cpu_ms": 117.6757999999998
+    },
+    {
+      "operator": "aten::reshape",
+      "calls": 2203,
+      "self_cpu_ms": 4.352199999996248,
+      "inclusive_cpu_ms": 17.81009999999721
+    },
+    {
+      "operator": "aten::arange",
+      "calls": 536,
+      "self_cpu_ms": 4.331299999999941,
+      "inclusive_cpu_ms": 25.050899999999807
+    },
+    {
+      "operator": "aten::transpose",
+      "calls": 2051,
+      "self_cpu_ms": 4.296500000000437,
+      "inclusive_cpu_ms": 6.0267999999992385
+    },
+    {
+      "operator": "aten::to",
+      "calls": 3885,
+      "self_cpu_ms": 3.87059999999881,
+      "inclusive_cpu_ms": 230.95740000000063
+    },
+    {
+      "operator": "aten::select",
+      "calls": 2160,
+      "self_cpu_ms": 3.6959000000004014,
+      "inclusive_cpu_ms": 4.481999999999476
+    },
+    {
+      "operator": "aten::permute",
+      "calls": 1280,
+      "self_cpu_ms": 3.678500000001677,
+      "inclusive_cpu_ms": 4.356100000000457
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: ViewBackward0",
+      "calls": 876,
+      "self_cpu_ms": 3.479099999999351,
+      "inclusive_cpu_ms": 13.29180000000041
+    },
+    {
+      "operator": "aten::_foreach_norm",
+      "calls": 2,
+      "self_cpu_ms": 3.231000000001746,
+      "inclusive_cpu_ms": 10.383400000000023
+    },
+    {
+      "operator": "aten::t",
+      "calls": 1320,
+      "self_cpu_ms": 3.1999999999983464,
+      "inclusive_cpu_ms": 6.093099999998333
+    },
+    {
+      "operator": "aten::einsum",
+      "calls": 160,
+      "self_cpu_ms": 3.0359999999991705,
+      "inclusive_cpu_ms": 18.731899999999793
+    },
+    {
+      "operator": "aten::unsqueeze",
+      "calls": 1848,
+      "self_cpu_ms": 2.948499999998963,
+      "inclusive_cpu_ms": 3.7574000000020478
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: MmBackward0",
+      "calls": 260,
+      "self_cpu_ms": 2.8559000000009984,
+      "inclusive_cpu_ms": 31.77990000000011
+    },
+    {
+      "operator": "aten::neg",
+      "calls": 164,
+      "self_cpu_ms": 2.657299999999843,
+      "inclusive_cpu_ms": 2.657299999999843
+    },
+    {
+      "operator": "aten::matmul",
+      "calls": 431,
+      "self_cpu_ms": 2.646999999998501,
+      "inclusive_cpu_ms": 31.48769999999924
+    },
+    {
+      "operator": "MmBackward0",
+      "calls": 260,
+      "self_cpu_ms": 2.417599999999133,
+      "inclusive_cpu_ms": 28.42309999999929
+    },
+    {
+      "operator": "aten::stack",
+      "calls": 172,
+      "self_cpu_ms": 2.4012999999987024,
+      "inclusive_cpu_ms": 9.476899999999535
+    },
+    {
+      "operator": "aten::resize_",
+      "calls": 281,
+      "self_cpu_ms": 2.1561999999989276,
+      "inclusive_cpu_ms": 9.132599999999522
+    },
+    {
+      "operator": "ToCopyBackward0",
+      "calls": 1036,
+      "self_cpu_ms": 1.9172999999987514,
+      "inclusive_cpu_ms": 36.6203999999996
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: BmmBackward0",
+      "calls": 192,
+      "self_cpu_ms": 1.8955999999997875,
+      "inclusive_cpu_ms": 19.020299999999988
+    },
+    {
+      "operator": "aten::slice",
+      "calls": 621,
+      "self_cpu_ms": 1.8671999999999125,
+      "inclusive_cpu_ms": 2.347199999999947
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: PermuteBackward0",
+      "calls": 640,
+      "self_cpu_ms": 1.8624000000002707,
+      "inclusive_cpu_ms": 4.719400000000562
+    },
+    {
+      "operator": "aten::clone",
+      "calls": 357,
+      "self_cpu_ms": 1.7197999999999483,
+      "inclusive_cpu_ms": 15.154099999999785
+    },
+    {
+      "operator": "aten::cos",
+      "calls": 128,
+      "self_cpu_ms": 1.655699999999737,
+      "inclusive_cpu_ms": 1.655699999999737
+    },
+    {
+      "operator": "Optimizer.step#AdamW.step",
+      "calls": 1,
+      "self_cpu_ms": 1.6525999999997438,
+      "inclusive_cpu_ms": 15.127199999999954
+    },
+    {
+      "operator": "BmmBackward0",
+      "calls": 192,
+      "self_cpu_ms": 1.6417000000016269,
+      "inclusive_cpu_ms": 17.1247000000002
+    },
+    {
+      "operator": "StackBackward0",
+      "calls": 160,
+      "self_cpu_ms": 1.6395000000000581,
+      "inclusive_cpu_ms": 5.153499999999898
+    },
+    {
+      "operator": "aten::expand",
+      "calls": 646,
+      "self_cpu_ms": 1.622600000000437,
+      "inclusive_cpu_ms": 2.072900000000611
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: StackBackward0",
+      "calls": 160,
+      "self_cpu_ms": 1.5245999999999476,
+      "inclusive_cpu_ms": 6.678099999999846
+    },
+    {
+      "operator": "aten::sin",
+      "calls": 128,
+      "self_cpu_ms": 1.509299999999981,
+      "inclusive_cpu_ms": 1.509299999999981
+    },
+    {
+      "operator": "aten::lt",
+      "calls": 68,
+      "self_cpu_ms": 1.4703000000002413,
+      "inclusive_cpu_ms": 1.4703000000002413
+    },
+    {
+      "operator": "aten::scatter",
+      "calls": 32,
+      "self_cpu_ms": 1.4661000000000821,
+      "inclusive_cpu_ms": 19.39720000000014
+    },
+    {
+      "operator": "aten::linear",
+      "calls": 488,
+      "self_cpu_ms": 1.4517000000011686,
+      "inclusive_cpu_ms": 42.19160000000035
+    },
+    {
+      "operator": "aten::topk",
+      "calls": 32,
+      "self_cpu_ms": 1.4515999999998093,
+      "inclusive_cpu_ms": 1.4515999999998093
+    },
+    {
+      "operator": "MulBackward0",
+      "calls": 532,
+      "self_cpu_ms": 1.412300000000847,
+      "inclusive_cpu_ms": 13.422900000001057
+    },
+    {
+      "operator": "aten::remainder",
+      "calls": 76,
+      "self_cpu_ms": 1.3605999999995184,
+      "inclusive_cpu_ms": 1.3605999999995184
+    },
+    {
+      "operator": "aten::scatter_",
+      "calls": 32,
+      "self_cpu_ms": 1.359999999998836,
+      "inclusive_cpu_ms": 95.83620000000002
+    },
+    {
+      "operator": "aten::mean",
+      "calls": 68,
+      "self_cpu_ms": 1.3537000000002426,
+      "inclusive_cpu_ms": 1.3537000000002426
+    },
+    {
+      "operator": "aten::rsqrt",
+      "calls": 72,
+      "self_cpu_ms": 1.3494000000001034,
+      "inclusive_cpu_ms": 1.3494000000001034
+    },
+    {
+      "operator": "aten::_softmax",
+      "calls": 64,
+      "self_cpu_ms": 1.2918000000001848,
+      "inclusive_cpu_ms": 1.2918000000001848
+    },
+    {
+      "operator": "aten::masked_fill_",
+      "calls": 64,
+      "self_cpu_ms": 1.2850999999999986,
+      "inclusive_cpu_ms": 1.5213000000000867
+    },
+    {
+      "operator": "aten::silu_backward",
+      "calls": 64,
+      "self_cpu_ms": 1.247699999999939,
+      "inclusive_cpu_ms": 1.247699999999939
+    },
+    {
+      "operator": "aten::div_",
+      "calls": 72,
+      "self_cpu_ms": 1.2344000000004745,
+      "inclusive_cpu_ms": 1.2344000000004745
+    },
+    {
+      "operator": "aten::sub",
+      "calls": 80,
+      "self_cpu_ms": 1.1795000000002511,
+      "inclusive_cpu_ms": 1.1795000000002511
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: UnsqueezeBackward0",
+      "calls": 352,
+      "self_cpu_ms": 1.1782999999992025,
+      "inclusive_cpu_ms": 3.1283000000002357
+    },
+    {
+      "operator": "aten::_foreach_lerp",
+      "calls": 5,
+      "self_cpu_ms": 1.1733999999994411,
+      "inclusive_cpu_ms": 8.896100000000093
+    },
+    {
+      "operator": "aten::index",
+      "calls": 20,
+      "self_cpu_ms": 1.1364000000000014,
+      "inclusive_cpu_ms": 27.83759999999994
+    },
+    {
+      "operator": "aten::_assert_async",
+      "calls": 128,
+      "self_cpu_ms": 1.1346999999998115,
+      "inclusive_cpu_ms": 1.1346999999998115
+    },
+    {
+      "operator": "aten::max",
+      "calls": 64,
+      "self_cpu_ms": 1.1285999999997147,
+      "inclusive_cpu_ms": 2.35080000000001
+    },
+    {
+      "operator": "aten::_softmax_backward_data",
+      "calls": 64,
+      "self_cpu_ms": 1.126500000000946,
+      "inclusive_cpu_ms": 2.1316000000003403
+    },
+    {
+      "operator": "aten::silu",
+      "calls": 64,
+      "self_cpu_ms": 1.1238000000002721,
+      "inclusive_cpu_ms": 1.1238000000002721
+    },
+    {
+      "operator": "Optimizer.zero_grad#Muon.zero_grad",
+      "calls": 1,
+      "self_cpu_ms": 1.1169,
+      "inclusive_cpu_ms": 1.1169
+    },
+    {
+      "operator": "aten::min",
+      "calls": 64,
+      "self_cpu_ms": 1.1158999999998631,
+      "inclusive_cpu_ms": 2.031199999999877
+    },
+    {
+      "operator": "aten::slice_backward",
+      "calls": 128,
+      "self_cpu_ms": 1.064300000000294,
+      "inclusive_cpu_ms": 7.128499999999083
+    },
+    {
+      "operator": "aten::ge",
+      "calls": 64,
+      "self_cpu_ms": 1.0589000000000268,
+      "inclusive_cpu_ms": 1.0589000000000268
+    },
+    {
+      "operator": "PermuteBackward0",
+      "calls": 640,
+      "self_cpu_ms": 1.0586999999992694,
+      "inclusive_cpu_ms": 2.857000000000291
+    },
+    {
+      "operator": "aten::_unsafe_view",
+      "calls": 492,
+      "self_cpu_ms": 0.9972000000010411,
+      "inclusive_cpu_ms": 0.9972000000010411
+    },
+    {
+      "operator": "aten::_reshape_alias",
+      "calls": 354,
+      "self_cpu_ms": 0.9545000000000837,
+      "inclusive_cpu_ms": 0.9545000000000837
+    },
+    {
+      "operator": "aten::empty_like",
+      "calls": 571,
+      "self_cpu_ms": 0.9349999999996161,
+      "inclusive_cpu_ms": 11.04159999999933
+    },
+    {
+      "operator": "ViewBackward0",
+      "calls": 876,
+      "self_cpu_ms": 0.9306000000025233,
+      "inclusive_cpu_ms": 9.81270000000106
+    },
+    {
+      "operator": "aten::masked_fill",
+      "calls": 64,
+      "self_cpu_ms": 0.9009999999998108,
+      "inclusive_cpu_ms": 5.572899999999938
+    },
+    {
+      "operator": "aten::tril",
+      "calls": 32,
+      "self_cpu_ms": 0.8728999999998232,
+      "inclusive_cpu_ms": 0.8728999999998232
+    },
+    {
+      "operator": "aten::bitwise_not",
+      "calls": 32,
+      "self_cpu_ms": 0.8717999999998302,
+      "inclusive_cpu_ms": 0.8717999999998302
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: TBackward0",
+      "calls": 264,
+      "self_cpu_ms": 0.8714999999999127,
+      "inclusive_cpu_ms": 2.1498999999998194
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: AddBackward0",
+      "calls": 232,
+      "self_cpu_ms": 0.8712999999990134,
+      "inclusive_cpu_ms": 3.2635999999993217
+    },
+    {
+      "operator": "aten::gather",
+      "calls": 32,
+      "self_cpu_ms": 0.8552999999998719,
+      "inclusive_cpu_ms": 0.8908999999999214
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: UnsafeViewBackward0",
+      "calls": 224,
+      "self_cpu_ms": 0.8419000000005326,
+      "inclusive_cpu_ms": 3.467300000000192
+    },
+    {
+      "operator": "aten::squeeze",
+      "calls": 352,
+      "self_cpu_ms": 0.7751999999987457,
+      "inclusive_cpu_ms": 0.9448999999991938
+    },
+    {
+      "operator": "aten::flatten",
+      "calls": 326,
+      "self_cpu_ms": 0.7369999999994125,
+      "inclusive_cpu_ms": 1.4920999999993565
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: PowBackward0",
+      "calls": 68,
+      "self_cpu_ms": 0.7323999999996594,
+      "inclusive_cpu_ms": 6.1449999999997384
+    },
+    {
+      "operator": "aten::detach",
+      "calls": 557,
+      "self_cpu_ms": 0.710399999999645,
+      "inclusive_cpu_ms": 1.3193999999997323
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: ExpandBackward0",
+      "calls": 192,
+      "self_cpu_ms": 0.7012999999996246,
+      "inclusive_cpu_ms": 2.4496999999994733
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: SliceBackward0",
+      "calls": 128,
+      "self_cpu_ms": 0.6860000000004948,
+      "inclusive_cpu_ms": 8.070800000000453
+    },
+    {
+      "operator": "aten::zeros",
+      "calls": 162,
+      "self_cpu_ms": 0.6587999999994063,
+      "inclusive_cpu_ms": 5.261399999999412
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: ReshapeAliasBackward0",
+      "calls": 192,
+      "self_cpu_ms": 0.6336000000012282,
+      "inclusive_cpu_ms": 1.3892000000008848
+    },
+    {
+      "operator": "aten::set_",
+      "calls": 293,
+      "self_cpu_ms": 0.6327000000002154,
+      "inclusive_cpu_ms": 0.6327000000002154
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: TransposeBackward0",
+      "calls": 160,
+      "self_cpu_ms": 0.6287000000005064,
+      "inclusive_cpu_ms": 1.436899999999674
+    },
+    {
+      "operator": "DivBackward0",
+      "calls": 68,
+      "self_cpu_ms": 0.6210000000004511,
+      "inclusive_cpu_ms": 3.362500000000131
+    },
+    {
+      "operator": "detach",
+      "calls": 557,
+      "self_cpu_ms": 0.6090000000000874,
+      "inclusive_cpu_ms": 0.6090000000000874
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: DivBackward0",
+      "calls": 68,
+      "self_cpu_ms": 0.5814000000001252,
+      "inclusive_cpu_ms": 4.447599999999889
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: TopkBackward0",
+      "calls": 32,
+      "self_cpu_ms": 0.5044000000003144,
+      "inclusive_cpu_ms": 97.52740000000013
+    },
+    {
+      "operator": "aten::new_empty_strided",
+      "calls": 385,
+      "self_cpu_ms": 0.5027000000000699,
+      "inclusive_cpu_ms": 5.407800000000105
+    },
+    {
+      "operator": "RsqrtBackward0",
+      "calls": 68,
+      "self_cpu_ms": 0.4877999999999302,
+      "inclusive_cpu_ms": 4.350999999999941
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: SiluBackward0",
+      "calls": 64,
+      "self_cpu_ms": 0.4520000000003056,
+      "inclusive_cpu_ms": 1.830200000000259
+    },
+    {
+      "operator": "aten::ne",
+      "calls": 7,
+      "self_cpu_ms": 0.42300000000002913,
+      "inclusive_cpu_ms": 0.42300000000002913
+    },
+    {
+      "operator": "aten::unbind",
+      "calls": 5,
+      "self_cpu_ms": 0.4136000000007916,
+      "inclusive_cpu_ms": 1.2594000000000234
+    },
+    {
+      "operator": "UnsqueezeBackward0",
+      "calls": 352,
+      "self_cpu_ms": 0.41160000000178115,
+      "inclusive_cpu_ms": 1.356500000000975
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: SubBackward0",
+      "calls": 64,
+      "self_cpu_ms": 0.409800000000454,
+      "inclusive_cpu_ms": 1.809900000000227
+    },
+    {
+      "operator": "aten::zero_",
+      "calls": 247,
+      "self_cpu_ms": 0.40980000000019934,
+      "inclusive_cpu_ms": 2.6301999999999244
+    },
+    {
+      "operator": "UnsafeViewBackward0",
+      "calls": 224,
+      "self_cpu_ms": 0.39470000000009897,
+      "inclusive_cpu_ms": 2.6253999999996593
+    },
+    {
+      "operator": "aten::nll_loss",
+      "calls": 4,
+      "self_cpu_ms": 0.3908999999999214,
+      "inclusive_cpu_ms": 0.5591999999999971
+    },
+    {
+      "operator": "PowBackward0",
+      "calls": 68,
+      "self_cpu_ms": 0.389400000000227,
+      "inclusive_cpu_ms": 4.59769999999991
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: SumBackward1",
+      "calls": 40,
+      "self_cpu_ms": 0.386700000000259,
+      "inclusive_cpu_ms": 1.115199999999997
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: RsqrtBackward0",
+      "calls": 68,
+      "self_cpu_ms": 0.38010000000006405,
+      "inclusive_cpu_ms": 4.731100000000006
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: SoftmaxBackward0",
+      "calls": 64,
+      "self_cpu_ms": 0.3738999999999942,
+      "inclusive_cpu_ms": 2.802800000000032
+    },
+    {
+      "operator": "aten::softmax",
+      "calls": 64,
+      "self_cpu_ms": 0.37299999999938155,
+      "inclusive_cpu_ms": 3.023099999999511
+    },
+    {
+      "operator": "aten::_foreach_lerp_",
+      "calls": 6,
+      "self_cpu_ms": 0.3679999999998836,
+      "inclusive_cpu_ms": 0.3679999999998836
+    },
+    {
+      "operator": "aten::repeat_interleave",
+      "calls": 64,
+      "self_cpu_ms": 0.3264000000001743,
+      "inclusive_cpu_ms": 5.042999999999705
+    },
+    {
+      "operator": "MeanBackward1",
+      "calls": 68,
+      "self_cpu_ms": 0.30839999999951395,
+      "inclusive_cpu_ms": 2.1853000000001046
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: MaskedFillBackward0",
+      "calls": 32,
+      "self_cpu_ms": 0.30560000000009313,
+      "inclusive_cpu_ms": 2.52880000000009
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: MeanBackward1",
+      "calls": 68,
+      "self_cpu_ms": 0.3008000000000029,
+      "inclusive_cpu_ms": 2.486100000000108
+    },
+    {
+      "operator": "SoftmaxBackward0",
+      "calls": 64,
+      "self_cpu_ms": 0.2972999999996973,
+      "inclusive_cpu_ms": 2.428900000000038
+    },
+    {
+      "operator": "TBackward0",
+      "calls": 264,
+      "self_cpu_ms": 0.2778000000002794,
+      "inclusive_cpu_ms": 1.278399999999907
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: CloneBackward0",
+      "calls": 96,
+      "self_cpu_ms": 0.26049999999901047,
+      "inclusive_cpu_ms": 0.2941999999995751
+    },
+    {
+      "operator": "SliceBackward0",
+      "calls": 128,
+      "self_cpu_ms": 0.25630000000087605,
+      "inclusive_cpu_ms": 7.384799999999959
+    },
+    {
+      "operator": "ReshapeAliasBackward0",
+      "calls": 192,
+      "self_cpu_ms": 0.21000000000017463,
+      "inclusive_cpu_ms": 0.7555999999996565
+    },
+    {
+      "operator": "aten::linalg_vector_norm",
+      "calls": 6,
+      "self_cpu_ms": 0.20130000000004655,
+      "inclusive_cpu_ms": 0.2069000000000233
+    },
+    {
+      "operator": "TransposeBackward0",
+      "calls": 160,
+      "self_cpu_ms": 0.1902999999988533,
+      "inclusive_cpu_ms": 0.8081999999991676
+    },
+    {
+      "operator": "aten::narrow",
+      "calls": 128,
+      "self_cpu_ms": 0.1898000000002412,
+      "inclusive_cpu_ms": 0.41580000000056677
+    },
+    {
+      "operator": "ExpandBackward0",
+      "calls": 192,
+      "self_cpu_ms": 0.18059999999997672,
+      "inclusive_cpu_ms": 1.7483999999998487
+    },
+    {
+      "operator": "aten::result_type",
+      "calls": 819,
+      "self_cpu_ms": 0.1785000000011496,
+      "inclusive_cpu_ms": 0.1785000000011496
+    },
+    {
+      "operator": "aten::zeros_like",
+      "calls": 65,
+      "self_cpu_ms": 0.17490000000013242,
+      "inclusive_cpu_ms": 1.8302000000001317
+    },
+    {
+      "operator": "Optimizer.zero_grad#AdamW.zero_grad",
+      "calls": 1,
+      "self_cpu_ms": 0.172,
+      "inclusive_cpu_ms": 0.172
+    },
+    {
+      "operator": "aten::scalar_tensor",
+      "calls": 64,
+      "self_cpu_ms": 0.1486000000003569,
+      "inclusive_cpu_ms": 1.3450000000001419
+    },
+    {
+      "operator": "AddBackward0",
+      "calls": 232,
+      "self_cpu_ms": 0.1435000000005093,
+      "inclusive_cpu_ms": 0.1435000000005093
+    },
+    {
+      "operator": "SubBackward0",
+      "calls": 64,
+      "self_cpu_ms": 0.1363999999997759,
+      "inclusive_cpu_ms": 1.400099999999773
+    },
+    {
+      "operator": "aten::value_selecting_reduction_backward",
+      "calls": 32,
+      "self_cpu_ms": 0.13319999999988066,
+      "inclusive_cpu_ms": 96.92829999999985
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: ScatterBackward0",
+      "calls": 32,
+      "self_cpu_ms": 0.13229999999963912,
+      "inclusive_cpu_ms": 1.0929999999998399
+    },
+    {
+      "operator": "SiluBackward0",
+      "calls": 64,
+      "self_cpu_ms": 0.13050000000001455,
+      "inclusive_cpu_ms": 1.3781999999999535
+    },
+    {
+      "operator": "aten::_log_softmax",
+      "calls": 4,
+      "self_cpu_ms": 0.12330000000001747,
+      "inclusive_cpu_ms": 0.12330000000001747
+    },
+    {
+      "operator": "aten::index_put_",
+      "calls": 64,
+      "self_cpu_ms": 0.11160000000031141,
+      "inclusive_cpu_ms": 20.522500000000047
+    },
+    {
+      "operator": "aten::ones",
+      "calls": 32,
+      "self_cpu_ms": 0.11119999999933315,
+      "inclusive_cpu_ms": 1.229199999999757
+    },
+    {
+      "operator": "aten::nll_loss_forward",
+      "calls": 4,
+      "self_cpu_ms": 0.10790000000005238,
+      "inclusive_cpu_ms": 0.16830000000007567
+    },
+    {
+      "operator": "aten::nll_loss_backward",
+      "calls": 4,
+      "self_cpu_ms": 0.10459999999984575,
+      "inclusive_cpu_ms": 0.3776000000000058
+    },
+    {
+      "operator": "aten::_foreach_addcmul_",
+      "calls": 1,
+      "self_cpu_ms": 0.10120000000006985,
+      "inclusive_cpu_ms": 0.11190000000002329
+    },
+    {
+      "operator": "TopkBackward0",
+      "calls": 32,
+      "self_cpu_ms": 0.09469999999995343,
+      "inclusive_cpu_ms": 97.02299999999981
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: IndexBackward0",
+      "calls": 8,
+      "self_cpu_ms": 0.0945000000000582,
+      "inclusive_cpu_ms": 97.69550000000002
+    },
+    {
+      "operator": "aten::divide_",
+      "calls": 72,
+      "self_cpu_ms": 0.09209999999968932,
+      "inclusive_cpu_ms": 1.3265000000001637
+    },
+    {
+      "operator": "MaskedFillBackward0",
+      "calls": 32,
+      "self_cpu_ms": 0.09090000000024157,
+      "inclusive_cpu_ms": 2.223199999999997
+    },
+    {
+      "operator": "aten::contiguous",
+      "calls": 4,
+      "self_cpu_ms": 0.09030000000014843,
+      "inclusive_cpu_ms": 0.20790000000009604
+    },
+    {
+      "operator": "aten::square",
+      "calls": 76,
+      "self_cpu_ms": 0.08939999999984138,
+      "inclusive_cpu_ms": 1.7583999999998106
+    },
+    {
+      "operator": "aten::_foreach_addcdiv_",
+      "calls": 1,
+      "self_cpu_ms": 0.0865999999998603,
+      "inclusive_cpu_ms": 0.08769999999995344
+    },
+    {
+      "operator": "ScatterBackward0",
+      "calls": 32,
+      "self_cpu_ms": 0.0698000000002794,
+      "inclusive_cpu_ms": 0.9607000000002008
+    },
+    {
+      "operator": "aten::item",
+      "calls": 44,
+      "self_cpu_ms": 0.06660000000051242,
+      "inclusive_cpu_ms": 60.664700000000394
+    },
+    {
+      "operator": "SumBackward1",
+      "calls": 40,
+      "self_cpu_ms": 0.06609999999962747,
+      "inclusive_cpu_ms": 0.24579999999997382
+    },
+    {
+      "operator": "aten::clamp_min",
+      "calls": 4,
+      "self_cpu_ms": 0.0637000000000462,
+      "inclusive_cpu_ms": 0.0637000000000462
+    },
+    {
+      "operator": "aten::_log_softmax_backward_data",
+      "calls": 4,
+      "self_cpu_ms": 0.05530000000000291,
+      "inclusive_cpu_ms": 0.05530000000000291
+    },
+    {
+      "operator": "aten::_foreach_div_",
+      "calls": 1,
+      "self_cpu_ms": 0.05460000000020955,
+      "inclusive_cpu_ms": 0.056
+    },
+    {
+      "operator": "aten::sqrt",
+      "calls": 4,
+      "self_cpu_ms": 0.05250000000000546,
+      "inclusive_cpu_ms": 0.05250000000000546
+    },
+    {
+      "operator": "IndexBackward0",
+      "calls": 8,
+      "self_cpu_ms": 0.05159999999991851,
+      "inclusive_cpu_ms": 97.54709999999992
+    },
+    {
+      "operator": "aten::_foreach_sqrt",
+      "calls": 1,
+      "self_cpu_ms": 0.04950000000023283,
+      "inclusive_cpu_ms": 0.24669999999995343
+    },
+    {
+      "operator": "aten::new_zeros",
+      "calls": 12,
+      "self_cpu_ms": 0.045400000000052385,
+      "inclusive_cpu_ms": 0.3810999999999476
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: NllLossBackward0",
+      "calls": 4,
+      "self_cpu_ms": 0.042500000000029105,
+      "inclusive_cpu_ms": 0.43550000000005823
+    },
+    {
+      "operator": "aten::log_softmax",
+      "calls": 4,
+      "self_cpu_ms": 0.0362999999999447,
+      "inclusive_cpu_ms": 0.1625
+    },
+    {
+      "operator": "CloneBackward0",
+      "calls": 96,
+      "self_cpu_ms": 0.03370000000056461,
+      "inclusive_cpu_ms": 0.03370000000056461
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: SumBackward0",
+      "calls": 4,
+      "self_cpu_ms": 0.030599999999976715,
+      "inclusive_cpu_ms": 0.06599999999995634
+    },
+    {
+      "operator": "aten::all",
+      "calls": 1,
+      "self_cpu_ms": 0.025800000000046567,
+      "inclusive_cpu_ms": 0.026900000000023284
+    },
+    {
+      "operator": "aten::cross_entropy_loss",
+      "calls": 4,
+      "self_cpu_ms": 0.025100000000122236,
+      "inclusive_cpu_ms": 0.756400000000096
+    },
+    {
+      "operator": "aten::abs",
+      "calls": 2,
+      "self_cpu_ms": 0.022199999999953434,
+      "inclusive_cpu_ms": 0.15870000000006984
+    },
+    {
+      "operator": "LogSoftmaxBackward0",
+      "calls": 4,
+      "self_cpu_ms": 0.018500000000043655,
+      "inclusive_cpu_ms": 0.07380000000004656
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: LogSoftmaxBackward0",
+      "calls": 4,
+      "self_cpu_ms": 0.01709999999991851,
+      "inclusive_cpu_ms": 0.09089999999996508
+    },
+    {
+      "operator": "aten::new_empty",
+      "calls": 12,
+      "self_cpu_ms": 0.016799999999944703,
+      "inclusive_cpu_ms": 0.24839999999993598
+    },
+    {
+      "operator": "aten::detach_",
+      "calls": 25,
+      "self_cpu_ms": 0.016200000000186263,
+      "inclusive_cpu_ms": 0.027500000000465662
+    },
+    {
+      "operator": "aten::eq",
+      "calls": 1,
+      "self_cpu_ms": 0.015900000000023284,
+      "inclusive_cpu_ms": 0.015900000000023284
+    },
+    {
+      "operator": "aten::clamp",
+      "calls": 1,
+      "self_cpu_ms": 0.015499999999883584,
+      "inclusive_cpu_ms": 0.015699999999953435
+    },
+    {
+      "operator": "NllLossBackward0",
+      "calls": 4,
+      "self_cpu_ms": 0.015400000000023282,
+      "inclusive_cpu_ms": 0.3930000000000291
+    },
+    {
+      "operator": "aten::reciprocal",
+      "calls": 1,
+      "self_cpu_ms": 0.015400000000023282,
+      "inclusive_cpu_ms": 0.015400000000023282
+    },
+    {
+      "operator": "aten::rsub",
+      "calls": 4,
+      "self_cpu_ms": 0.01460000000000764,
+      "inclusive_cpu_ms": 0.07109999999998945
+    },
+    {
+      "operator": "detach_",
+      "calls": 25,
+      "self_cpu_ms": 0.011300000000279397,
+      "inclusive_cpu_ms": 0.011300000000279397
+    },
+    {
+      "operator": "aten::isfinite",
+      "calls": 1,
+      "self_cpu_ms": 0.009999999999767169,
+      "inclusive_cpu_ms": 0.16219999999995344
+    },
+    {
+      "operator": "aten::nll_loss_nd",
+      "calls": 4,
+      "self_cpu_ms": 0.009599999999976717,
+      "inclusive_cpu_ms": 0.5687999999999738
+    },
+    {
+      "operator": "aten::ones_like",
+      "calls": 4,
+      "self_cpu_ms": 0.007999999999941792,
+      "inclusive_cpu_ms": 0.0919999999999418
+    },
+    {
+      "operator": "SumBackward0",
+      "calls": 4,
+      "self_cpu_ms": 0.007700000000011641,
+      "inclusive_cpu_ms": 0.03539999999997963
+    },
+    {
+      "operator": "aten::full",
+      "calls": 1,
+      "self_cpu_ms": 0.005699999999953434,
+      "inclusive_cpu_ms": 0.02329999999993015
+    },
+    {
+      "operator": "aten::is_nonzero",
+      "calls": 1,
+      "self_cpu_ms": 0.0048000000000465665,
+      "inclusive_cpu_ms": 60.18560000000009
+    },
+    {
+      "operator": "aten::full_like",
+      "calls": 1,
+      "self_cpu_ms": 0.0039999999998835845,
+      "inclusive_cpu_ms": 0.020899999999906868
+    },
+    {
+      "operator": "aten::lift_fresh",
+      "calls": 25,
+      "self_cpu_ms": 0.0015999999999767168,
+      "inclusive_cpu_ms": 0.0015999999999767168
+    },
+    {
+      "operator": "aten::resolve_conj",
+      "calls": 1,
+      "self_cpu_ms": 0.0006999999999534338,
+      "inclusive_cpu_ms": 0.0006999999999534338
+    },
+    {
+      "operator": "aten::resolve_neg",
+      "calls": 1,
+      "self_cpu_ms": 9.999999997671694e-05,
+      "inclusive_cpu_ms": 9.999999997671694e-05
+    }
+  ],
+  "command": [
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-sparse-moe-research\\full-step\\run_integrated.py",
+    "--harness",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-536-checks-only\\teams\\05-architecture\\harness",
+    "--expert-path",
+    "dense",
+    "--config",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-536-checks-only\\teams\\05-architecture\\configs\\arms\\exp2_muon.yaml",
+    "--runtime",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-536-checks-only\\teams\\05-architecture\\configs\\runtime.yaml",
+    "--resolution",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-sparse-moe-research\\full-step\\t2-context512\\inputs\\micro2.yaml",
+    "--tokenizer",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\tokenizer_v0.json",
+    "--byte-table",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\raw_table_v0_P32.npz",
+    "--train-data",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-sparse-moe-research\\full-step\\t2-context512\\inputs\\train.jsonl",
+    "--heldout-data",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-sparse-moe-research\\full-step\\t2-context512\\inputs\\heldout.jsonl",
+    "--device",
+    "cuda",
+    "--seed",
+    "1234",
+    "--smoke",
+    "--smoke-steps",
+    "20",
+    "--smoke-seq-len",
+    "512",
+    "--no-checkpoint",
+    "--out",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-sparse-moe-research\\full-step\\profiling\\dense\\run",
+    "--stop-after",
+    "7"
+  ],
+  "driver_sha256": "a917af32db6ad34b2e08f268bd26f5065d0aa152e2dab8a41d844bee74149442"
+}

@@ -1,0 +1,2373 @@
+{
+  "_meta": {
+    "kind": "DESIGN_PROPOSAL_NOT_TRAINING_INPUT",
+    "schema_version": 4,
+    "execution_allowed": false,
+    "as_of": "2026-10-25",
+    "purpose": "Session8-15 architecture/stability design; no executable features implied."
+  },
+  "_sources": {
+    "USER": {
+      "authority": "User request",
+      "reference": "This chat, 25 Oct 2026: separate experiment; Brahmic and Kronecker; seed twice."
+    },
+    "INSTRUCTOR": {
+      "authority": "Instructor requirement supplied by user",
+      "reference": "This chat: seed 1234, sources; final sizes 31 Oct. Does NOT approve sandbox architecture."
+    },
+    "TEAM5": {
+      "authority": "Team 5 engineering hypothesis",
+      "reference": "New sandbox, 25 Oct 2026; not a V4 recipe or TSAI approval."
+    },
+    "LATENT": {
+      "authority": "NVIDIA paper, 26 Jan 2026",
+      "reference": "https://arxiv.org/html/2601.18089v1#S3"
+    },
+    "REV": {
+      "authority": "Reformer paper, 13 Jan 2020",
+      "reference": "https://arxiv.org/abs/2001.04451"
+    },
+    "GQA": {
+      "authority": "GQA paper, 22 May 2023",
+      "reference": "https://arxiv.org/abs/2305.13245"
+    },
+    "GATE": {
+      "authority": "Gated Attention paper, 10 May 2025",
+      "reference": "https://arxiv.org/abs/2505.06708"
+    },
+    "ROPE": {
+      "authority": "RoFormer paper, 20 Apr 2021",
+      "reference": "https://arxiv.org/abs/2104.09864"
+    },
+    "SWITCH": {
+      "authority": "Switch paper; top-k extension is our hypothesis",
+      "reference": "https://arxiv.org/abs/2101.03961"
+    },
+    "TORCH": {
+      "authority": "Installed PyTorch 2.5.1 source",
+      "reference": "https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py"
+    },
+    "KE": {
+      "authority": "Supplied reference, not incoming G4 KE2",
+      "reference": "https://github.com/theschoolofai/kronecker-embeddings"
+    },
+    "TOKENIZER": {
+      "authority": "Audited local artifact",
+      "reference": "D:/github_repos/BrahmicTokenizer-131K/tokenizer.json"
+    },
+    "DATA": {
+      "authority": "Audited research dataset; Indic includes CC-BY-NC-4.0",
+      "reference": "outputs/team5-pilot-data-v0/manifest.json"
+    },
+    "S8": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session-8.pdf",
+      "pdf_pages": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "sha256": "e2090f0049954abc38389f77c887b2b7d790299c63086aa0baa06ed7b5ee6eec"
+    },
+    "S9": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session-9.pdf",
+      "pdf_pages": [
+        58
+      ],
+      "sha256": "bfa20b0a800d7d89d24dd040fb042df12f9266277efd789a7490496aef12986c"
+    },
+    "S10": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 10.pdf",
+      "pdf_pages": [
+        37,
+        38
+      ],
+      "sha256": "3d4d6a3ced7cf1b685c92e7f3eb2d9ad686b73006feeb41f06219a821e80a736"
+    },
+    "S11": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 11.pdf",
+      "pdf_pages": [
+        36
+      ],
+      "sha256": "8e3a88156ed0345d24eefbbe37fd440a8e6c5fc5a7e6faa6370a50fd5620d65f"
+    },
+    "S12": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 12.pdf",
+      "pdf_pages": [
+        28,
+        29
+      ],
+      "sha256": "7dbeb0044c1dae9689638851814271227725eb905946ee99a43a0415f3a75726"
+    },
+    "S13": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 13.pdf",
+      "pdf_pages": [
+        58,
+        59,
+        60,
+        61,
+        63,
+        64,
+        65
+      ],
+      "sha256": "3d6cd64da0201b61ab390fc014a2b96ad7e34cac0ce9f79e068fdf7ce39db9f2"
+    },
+    "S14": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 14.pdf",
+      "pdf_pages": [
+        51,
+        52
+      ],
+      "sha256": "4d6a32dad993ad5623ae21438707d27ef408287efdc3a360f1937e4f7bbdcc8a"
+    },
+    "G6_INSTRUCTOR": {
+      "authority": "Instructor clarification supplied by user, 25 Oct 2026",
+      "reference": "This chat: Brahmic; KE v1; GQA; 1 shared + top-2/8; Muon internal 2D matrices, AdamW embedding/head/norm/bias; retain gains; midpoint contract open. FP64 reference, dtype-specific errors; block/step 5 percent, internals report only, communication/checkpoint timing."
+    },
+    "MUON": {
+      "authority": "Primary implementation/API, mechanism source only",
+      "reference": "https://docs.pytorch.org/docs/2.9/generated/torch.optim.Muon.html",
+      "implementation": "Own FP32 reference for installed torch 2.5.1; explicit original shape scaling; not native torch Muon."
+    },
+    "REF_OLMOE": {
+      "authority": "Published checkpoint config; field inspiration, NOT V5 requirements or training recipe",
+      "reference": "https://huggingface.co/allenai/OLMoE-1B-7B-0125/blob/9b0c1aa87e34a20052389dce1f0cf01da783f654/config.json",
+      "sha256": "21dc57233d4664eccd9734f5d46563a3716ff88dea5be0d33483fc2df9ce1482",
+      "snapshot_file": "reference_configs/olmoe.json",
+      "revision": "9b0c1aa87e34a20052389dce1f0cf01da783f654"
+    },
+    "REF_LFM": {
+      "authority": "Published checkpoint config; field inspiration, NOT V5 requirements or training recipe",
+      "reference": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B/blob/3fcfdbfa1a1b6d8166846a6323e69f1e1254440d/config.json",
+      "sha256": "b0c46662afe3881e49cf542e683bf5ea8a5e0b780a429b6141a48defc33531bf",
+      "snapshot_file": "reference_configs/lfm.json",
+      "revision": "3fcfdbfa1a1b6d8166846a6323e69f1e1254440d"
+    },
+    "REF_MIMO": {
+      "authority": "Published checkpoint config; field inspiration, NOT V5 requirements or training recipe",
+      "reference": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/dcd3fd83fb181622fbc606fbb1709901982a62c2/config.json",
+      "sha256": "61bea4a0f7a0dd8969f8cae528761e26b697dd12ff63e98804c3f0945492e621",
+      "snapshot_file": "reference_configs/mimo.json",
+      "revision": "dcd3fd83fb181622fbc606fbb1709901982a62c2"
+    },
+    "REF_DEEPSEEK": {
+      "authority": "Published checkpoint config; field inspiration, NOT V5 requirements or training recipe",
+      "reference": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json",
+      "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "snapshot_file": "reference_configs/deepseek.json",
+      "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+    },
+    "REF_GLM": {
+      "authority": "Published checkpoint config; field inspiration, NOT V5 requirements or training recipe",
+      "reference": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json",
+      "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+      "snapshot_file": "reference_configs/glm.json",
+      "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c"
+    },
+    "REF_KIMI": {
+      "authority": "Published checkpoint config; field inspiration, NOT V5 requirements or training recipe",
+      "reference": "https://huggingface.co/moonshotai/Kimi-K3/blob/f831ab66814297da540d832a5235f8e904f29d06/config.json",
+      "sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+      "snapshot_file": "reference_configs/kimi.json",
+      "revision": "f831ab66814297da540d832a5235f8e904f29d06"
+    },
+    "REF_NEMOTRON": {
+      "authority": "Published checkpoint config; field inspiration, NOT V5 requirements or training recipe",
+      "reference": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/blob/77df655d5e9f8362164ed14dd8b48f8bce657498/config.json",
+      "sha256": "8f92735a43afae0d94b73fb9e658910ed548818a188eb2fc51513e88c9e689cd",
+      "snapshot_file": "reference_configs/nemotron.json",
+      "revision": "77df655d5e9f8362164ed14dd8b48f8bce657498"
+    },
+    "MIDPOINT_PAPER": {
+      "authority": "Primary paper identified from Session13",
+      "reference": "https://arxiv.org/abs/2512.02056",
+      "note": "Source located; implementation variant not yet selected."
+    },
+    "CURRENT_INSTRUCTOR": {
+      "authority": "Newest task supplied by user",
+      "reference": "This chat, 25 Oct 2026: keep size values open until TSAI supplies them 31 Oct; no inherited V4 recipes; YAML remains required submission."
+    },
+    "S15": {
+      "authority": "Session15 course direction or case study as specified by each field",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 15.pdf",
+      "sha256": "b2b8a85dcaf6aab3fb95f7b2b61cd4c21e90be7a9de9f98b162e743986ddb513",
+      "pdf_pages": [
+        15,
+        16,
+        17,
+        24,
+        27,
+        28,
+        35,
+        36,
+        37,
+        42,
+        43
+      ]
+    }
+  },
+  "tokenizer": {
+    "identifier": {
+      "default": "theschoolofai/BrahmicTokenizer-131K",
+      "source": {
+        "ids": [
+          "USER",
+          "TOKENIZER"
+        ],
+        "reason": "Current pinned reference artifact; keep production G3 confirmation distinct."
+      },
+      "decision_status": "confirmed_constraint",
+      "implementation": "supported_v2"
+    },
+    "vocab_size": {
+      "default": 131072,
+      "source": {
+        "ids": [
+          "USER",
+          "TOKENIZER"
+        ],
+        "reason": "Current pinned reference artifact; keep production G3 confirmation distinct."
+      },
+      "decision_status": "confirmed_constraint",
+      "implementation": "supported_v2"
+    },
+    "sha256": {
+      "default": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+      "source": {
+        "ids": [
+          "USER",
+          "TOKENIZER"
+        ],
+        "reason": "Current pinned reference artifact; keep production G3 confirmation distinct."
+      },
+      "decision_status": "confirmed_constraint",
+      "implementation": "supported_v2"
+    },
+    "eos_token_id": {
+      "default": 36,
+      "source": {
+        "ids": [
+          "USER",
+          "TOKENIZER"
+        ],
+        "reason": "Current pinned reference artifact; keep production G3 confirmation distinct."
+      },
+      "decision_status": "confirmed_constraint",
+      "implementation": "supported_v2"
+    },
+    "pad_token_id": {
+      "default": 130726,
+      "source": {
+        "ids": [
+          "USER",
+          "TOKENIZER"
+        ],
+        "reason": "Current pinned reference artifact; keep production G3 confirmation distinct."
+      },
+      "decision_status": "confirmed_constraint",
+      "implementation": "supported_v2"
+    }
+  },
+  "embedding": {
+    "kind": {
+      "default": "kronecker_only",
+      "source": {
+        "ids": [
+          "USER",
+          "KE",
+          "TEAM5"
+        ],
+        "reason": "Reference control; actual G4 KE2 interface remains a separate contract."
+      },
+      "decision_status": "confirmed_constraint",
+      "implementation": "supported_v2"
+    },
+    "reference_version": {
+      "default": "KE_v1",
+      "source": {
+        "ids": [
+          "USER",
+          "KE",
+          "TEAM5"
+        ],
+        "reason": "Reference control; actual G4 KE2 interface remains a separate contract."
+      },
+      "decision_status": "prototype_default",
+      "implementation": "supported_v2"
+    },
+    "mode": {
+      "default": "dynamic",
+      "source": {
+        "ids": [
+          "USER",
+          "KE",
+          "TEAM5"
+        ],
+        "reason": "Reference control; actual G4 KE2 interface remains a separate contract."
+      },
+      "decision_status": "prototype_default",
+      "implementation": "supported_v2"
+    },
+    "byte_mapping": {
+      "default": "exact_bytelevel",
+      "source": {
+        "ids": [
+          "USER",
+          "KE",
+          "TEAM5"
+        ],
+        "reason": "Reference control; actual G4 KE2 interface remains a separate contract."
+      },
+      "decision_status": "prototype_default",
+      "implementation": "supported_v2"
+    },
+    "reference_pos_dim": {
+      "default": 32,
+      "source": {
+        "ids": [
+          "USER",
+          "KE",
+          "TEAM5"
+        ],
+        "reason": "Reference control; actual G4 KE2 interface remains a separate contract."
+      },
+      "decision_status": "prototype_default",
+      "implementation": "supported_v2"
+    },
+    "ke2_output_shape": {
+      "default": null,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR"
+        ],
+        "reason": "Await G4 shape contract; do not derive it from KE v1."
+      },
+      "decision_status": "open",
+      "implementation": "contract_only"
+    }
+  },
+  "model": {
+    "hidden_size": {
+      "default": null,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR",
+          "S8",
+          "S13",
+          "S14"
+        ],
+        "reason": "Newest task leaves production sizes open. Session13 96-layer statement is recorded as conflicting older context, not adopted."
+      },
+      "decision_status": "open",
+      "implementation": "contract_only"
+    },
+    "num_hidden_layers": {
+      "default": null,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR",
+          "S8",
+          "S13",
+          "S14"
+        ],
+        "reason": "Newest task leaves production sizes open. Session13 96-layer statement is recorded as conflicting older context, not adopted."
+      },
+      "decision_status": "open",
+      "implementation": "contract_only"
+    },
+    "total_parameter_target": {
+      "default": null,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR",
+          "S8",
+          "S13",
+          "S14"
+        ],
+        "reason": "Newest task leaves production sizes open. Session13 96-layer statement is recorded as conflicting older context, not adopted."
+      },
+      "decision_status": "open",
+      "implementation": "contract_only"
+    },
+    "active_parameter_target": {
+      "default": null,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR",
+          "S8",
+          "S13",
+          "S14"
+        ],
+        "reason": "Newest task leaves production sizes open. Session13 96-layer statement is recorded as conflicting older context, not adopted."
+      },
+      "decision_status": "open",
+      "implementation": "contract_only"
+    },
+    "layer_types": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_LFM",
+          "REF_GLM",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Make mixer/FFN schedule explicit; source-specific indexing/count conventions must be normalized."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "mlp_layer_types": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_LFM",
+          "REF_GLM",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Make mixer/FFN schedule explicit; source-specific indexing/count conventions must be normalized."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    }
+  },
+  "attention": {
+    "num_attention_heads": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Final geometry depends on chosen width AND attention implementation, not a universal width/heads identity."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "num_key_value_heads": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Final geometry depends on chosen width AND attention implementation, not a universal width/heads identity."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "head_dim": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Final geometry depends on chosen width AND attention implementation, not a universal width/heads identity."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "value_head_dim": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Final geometry depends on chosen width AND attention implementation, not a universal width/heads identity."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "kind": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_LFM",
+          "REF_GLM",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "GQA reference alone is not a long-context solution."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported",
+      "options": [
+        "causal_gqa",
+        "sliding_window_hybrid",
+        "linear_attention_hybrid",
+        "compressed_sparse_attention"
+      ]
+    },
+    "gate": {
+      "default": "headwise_sigmoid",
+      "source": {
+        "ids": [
+          "GATE",
+          "TEAM5"
+        ],
+        "reason": "Supported proxy option, not mandated by G6 acceptance."
+      },
+      "decision_status": "prototype_default",
+      "implementation": "supported_v2",
+      "options": [
+        "none",
+        "headwise_sigmoid"
+      ]
+    },
+    "bias": {
+      "default": false,
+      "source": {
+        "ids": [
+          "TEAM5",
+          "REF_OLMOE"
+        ],
+        "reason": "Reference choice; not a universal instruction."
+      },
+      "decision_status": "prototype_default",
+      "implementation": "supported_v2"
+    },
+    "dropout": {
+      "default": 0.0,
+      "source": {
+        "ids": [
+          "S10",
+          "S13",
+          "TEAM5"
+        ],
+        "reason": "Current reconstruction has no RNG replay, so zero dropout is required by this implementation."
+      },
+      "decision_status": "prototype_default",
+      "implementation": "supported_v2"
+    },
+    "sliding_window": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Long-context candidates need explicit parameters and measured target-length comparison."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "sparse_top_k": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Long-context candidates need explicit parameters and measured target-length comparison."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "compression_ratio_by_layer": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Long-context candidates need explicit parameters and measured target-length comparison."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "kv_source_layers": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Long-context candidates need explicit parameters and measured target-length comparison."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "cross_chunk_state": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Long-context candidates need explicit parameters and measured target-length comparison."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "qk_norm": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Normalize Q and K in every attention layer, per p42."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "qk_norm_kind": {
+      "default": "rmsnorm",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "reason": "Proposed small-model implementation; course does not prescribe this exact variant."
+      },
+      "decision_status": "reference_hypothesis",
+      "implementation": "not_implemented"
+    },
+    "qk_norm_placement": {
+      "default": "before_rope",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "reason": "Team5 implementation hypothesis to validate; normalization axes/gains and RoPE order must be explicit."
+      },
+      "decision_status": "reference_hypothesis",
+      "implementation": "not_implemented"
+    }
+  },
+  "position": {
+    "kind": {
+      "default": "rope",
+      "source": {
+        "ids": [
+          "S8",
+          "TEAM5"
+        ],
+        "reason": "Current reference; stored learned absolute tables are ruled out by the course direction."
+      },
+      "decision_status": "prototype_default",
+      "implementation": "supported_v2"
+    },
+    "rope_theta": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Separate affordable training context from intended serving context; no inherited extension ratio."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "partial_rotary_factor": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Separate affordable training context from intended serving context; no inherited extension ratio."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "extension_method": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Separate affordable training context from intended serving context; no inherited extension ratio."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "extension_factor": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Separate affordable training context from intended serving context; no inherited extension ratio."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "native_training_context": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Separate affordable training context from intended serving context; no inherited extension ratio."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "target_context": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S8",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Separate affordable training context from intended serving context; no inherited extension ratio."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    }
+  },
+  "normalization": {
+    "placement": {
+      "default": "pre_norm",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Pre-LN specifies placement, not norm family."
+      },
+      "decision_status": "benchmark_direction",
+      "implementation": "supported_v2"
+    },
+    "kind": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR",
+          "REF_OLMOE"
+        ],
+        "reason": "Choose RMSNorm/LayerNorm explicitly; current control implements RMSNorm only."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported",
+      "options": [
+        "rmsnorm",
+        "layernorm"
+      ]
+    },
+    "gain": {
+      "default": true,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Retain trainable gains."
+      },
+      "decision_status": "confirmed_constraint",
+      "implementation": "supported_v2"
+    },
+    "epsilon": {
+      "default": null,
+      "source": {
+        "ids": [
+          "REF_OLMOE",
+          "REF_DEEPSEEK",
+          "TEAM5"
+        ],
+        "reason": "Checkpoint epsilons vary; do not copy extreme values across kernels/precision."
+      },
+      "decision_status": "open",
+      "implementation": "supported_v2"
+    }
+  },
+  "moe": {
+    "layout": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S14",
+          "LATENT",
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Production dense versus MoE remains open; G6 tiny benchmark is MoE."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported",
+      "options": [
+        "dense",
+        "standard_moe",
+        "latent_moe"
+      ]
+    },
+    "num_routed_experts": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S14",
+          "REF_NEMOTRON",
+          "REF_KIMI"
+        ],
+        "reason": "Separate expert count, activated count, FFN width, shared width and latent width."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "num_experts_per_token": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S14",
+          "REF_NEMOTRON",
+          "REF_KIMI"
+        ],
+        "reason": "Separate expert count, activated count, FFN width, shared width and latent width."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "num_shared_experts": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S14",
+          "REF_NEMOTRON",
+          "REF_KIMI"
+        ],
+        "reason": "Separate expert count, activated count, FFN width, shared width and latent width."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "routed_expert_intermediate_size": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S14",
+          "REF_NEMOTRON",
+          "REF_KIMI"
+        ],
+        "reason": "Separate expert count, activated count, FFN width, shared width and latent width."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "shared_expert_intermediate_size": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S14",
+          "REF_NEMOTRON",
+          "REF_KIMI"
+        ],
+        "reason": "Separate expert count, activated count, FFN width, shared width and latent width."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "latent_hidden_size": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S14",
+          "REF_NEMOTRON",
+          "REF_KIMI"
+        ],
+        "reason": "Separate expert count, activated count, FFN width, shared width and latent width."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "latent_output_normalization": {
+      "default": null,
+      "source": {
+        "ids": [
+          "REF_KIMI"
+        ],
+        "reason": "Kimi exposes latent_moe_use_norm; exact placement needs model code/paper, not field-name guessing."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "expert_activation": {
+      "default": null,
+      "source": {
+        "ids": [
+          "REF_OLMOE",
+          "REF_KIMI",
+          "REF_NEMOTRON"
+        ],
+        "reason": "References differ (SiLU/SiTU/ReLU2); a new activation needs implementation checks."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported",
+      "options": [
+        "swiglu",
+        "situ_glu",
+        "relu2"
+      ]
+    },
+    "expert_activation_limit": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "SwiGLU clipping in a reference case is not a general V5 default; exact function/threshold needs ablation."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    }
+  },
+  "router": {
+    "score_function": {
+      "default": null,
+      "source": {
+        "ids": [
+          "REF_OLMOE",
+          "REF_MIMO",
+          "REF_DEEPSEEK"
+        ],
+        "reason": "Separate score transform from expert selection and selected-weight normalization."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported",
+      "options": [
+        "softmax",
+        "sigmoid",
+        "sqrtsoftplus"
+      ]
+    },
+    "selection_bias_enabled": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S14"
+        ],
+        "reason": "Course suggests bias used ONLY for selection, not changing mixture weights."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "selection_bias_update_rate": {
+      "default": 0.001,
+      "source": {
+        "ids": [
+          "S14"
+        ],
+        "reason": "Approximate course starting value; remains a hypothesis, not frozen."
+      },
+      "decision_status": "reference_hypothesis",
+      "implementation": "not_implemented"
+    },
+    "sequence_aux_loss_coefficient": {
+      "default": 0.0001,
+      "source": {
+        "ids": [
+          "S14"
+        ],
+        "reason": "Approximate course sequence-level starting value; differs from our current whole-window auxiliary."
+      },
+      "decision_status": "reference_hypothesis",
+      "implementation": "not_implemented"
+    },
+    "load_count_scope": {
+      "default": "global_batch",
+      "source": {
+        "ids": [
+          "S14"
+        ],
+        "reason": "Whole-batch load accounting requires correct distributed reduction semantics."
+      },
+      "decision_status": "course_direction",
+      "implementation": "partially_supported"
+    },
+    "normalize_selected_weights": {
+      "default": null,
+      "source": {
+        "ids": [
+          "REF_OLMOE",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Expose independent routing semantics; checkpoint settings differ."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "routed_scaling_factor": {
+      "default": null,
+      "source": {
+        "ids": [
+          "REF_OLMOE",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Expose independent routing semantics; checkpoint settings differ."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "expert_groups": {
+      "default": null,
+      "source": {
+        "ids": [
+          "REF_OLMOE",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Expose independent routing semantics; checkpoint settings differ."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "selected_groups": {
+      "default": null,
+      "source": {
+        "ids": [
+          "REF_OLMOE",
+          "REF_LFM",
+          "REF_MIMO",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Expose independent routing semantics; checkpoint settings differ."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "compute_dtype": {
+      "default": "fp32",
+      "source": {
+        "ids": [
+          "S14"
+        ],
+        "reason": "Course direction; a released checkpoint with BF16 router does not override it."
+      },
+      "decision_status": "course_direction",
+      "implementation": "supported_v2"
+    },
+    "drop_tokens": {
+      "default": false,
+      "source": {
+        "ids": [
+          "S14"
+        ],
+        "reason": "Dropless processing."
+      },
+      "decision_status": "course_direction",
+      "implementation": "supported_v2"
+    },
+    "dispatch_backend": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S14"
+        ],
+        "reason": "Grouped GEMMs are proposed; current dispatch is a slow Python reference."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "freeze_during_rl": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S14"
+        ],
+        "reason": "Applies only to a future RL phase, never freeze during base pretraining by accident."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    }
+  },
+  "output_head": {
+    "kind": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S9"
+        ],
+        "reason": "Dense, low-rank or Kronecker-style head needs matched-quality proxy comparison."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported",
+      "options": [
+        "dense",
+        "low_rank",
+        "kronecker_factorized"
+      ]
+    },
+    "tie_to_input": {
+      "default": false,
+      "source": {
+        "ids": [
+          "S9",
+          "KE"
+        ],
+        "reason": "No directly compatible learned token table in our Kronecker input."
+      },
+      "decision_status": "confirmed_constraint",
+      "implementation": "supported_v2"
+    },
+    "factor_rank": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S9"
+        ],
+        "reason": "Conditional: only for selected factored head."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    }
+  },
+  "loss": {
+    "softmax": {
+      "default": "exact_full_vocabulary",
+      "source": {
+        "ids": [
+          "S9"
+        ],
+        "reason": "Keep exact objective; vocabulary approximation is not the intended escape."
+      },
+      "decision_status": "course_direction",
+      "implementation": "supported_v2"
+    },
+    "implementation": {
+      "default": "chunked_recompute",
+      "source": {
+        "ids": [
+          "S9",
+          "TEAM5"
+        ],
+        "reason": "Current reference limits materialized/saved logits with token chunks."
+      },
+      "decision_status": "prototype_default",
+      "implementation": "supported_v2",
+      "options": [
+        "chunked_recompute",
+        "fused_exact"
+      ]
+    },
+    "chunk_tokens": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S9"
+        ],
+        "reason": "Sweep memory versus throughput on target hardware."
+      },
+      "decision_status": "open",
+      "implementation": "supported_v2"
+    },
+    "normalization": {
+      "default": "valid_target_tokens",
+      "source": {
+        "ids": [
+          "S10"
+        ],
+        "reason": "Global contributing-token denominator, not mean of microbatch means."
+      },
+      "decision_status": "course_direction",
+      "implementation": "supported_v2"
+    },
+    "logit_stability_method": {
+      "default": "z_loss",
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Output z-loss is a Session15 direction; keep next-token CE separately reported."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "z_loss_coefficient": {
+      "default": 0.0001,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "p10 gives a reference coefficient; use only as a provisional ablation starting value, not a final V5 constant."
+      },
+      "decision_status": "reference_hypothesis",
+      "implementation": "not_implemented"
+    },
+    "softcap_value": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S9"
+        ],
+        "reason": "Stability alternatives require their own proxy test and exact objective definition."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "z_loss_reduction": {
+      "default": "valid_token_mean_logsumexp_squared",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "reason": "Proposed exact definition: mean(logsumexp(logits)^2) over valid targets; separate term, not subtracting mean logits."
+      },
+      "decision_status": "reference_hypothesis",
+      "implementation": "not_implemented"
+    },
+    "router_z_loss_coefficient": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Router z-loss is distinct from OUTPUT z-loss and balance loss; choose separately."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    }
+  },
+  "mtp": {
+    "intended": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S9"
+        ],
+        "reason": "Course treats MTP as an intended architectural direction; implementation absent."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "head_count": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S9",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Head count/cost/acceptance unresolved; num_nextn fields in configs are not automatically full decoder-depth counts."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "head_type": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S9",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Head count/cost/acceptance unresolved; num_nextn fields in configs are not automatically full decoder-depth counts."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "loss_coefficient": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S9",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Head count/cost/acceptance unresolved; num_nextn fields in configs are not automatically full decoder-depth counts."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "share_output_head": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S9",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Head count/cost/acceptance unresolved; num_nextn fields in configs are not automatically full decoder-depth counts."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "acceptance_pass_bar": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S9",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_NEMOTRON"
+        ],
+        "reason": "Head count/cost/acceptance unresolved; num_nextn fields in configs are not automatically full decoder-depth counts."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    }
+  },
+  "optimizer": {
+    "policy": {
+      "default": "muon_adamw",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Latest G6 benchmark clarification; retain AdamW-only experimental control."
+      },
+      "decision_status": "benchmark_direction",
+      "implementation": "supported_v2",
+      "options": [
+        "adamw",
+        "muon_adamw"
+      ]
+    },
+    "assignment": {
+      "body_2d": {
+        "default": "muon",
+        "source": {
+          "ids": [
+            "G6_INSTRUCTOR"
+          ],
+          "reason": "Role-based allocation overrides mere tensor rank for embedding/head."
+        },
+        "decision_status": "benchmark_direction",
+        "implementation": "supported_v2"
+      },
+      "embedding": {
+        "default": "adamw",
+        "source": {
+          "ids": [
+            "G6_INSTRUCTOR"
+          ],
+          "reason": "Role-based allocation overrides mere tensor rank for embedding/head."
+        },
+        "decision_status": "benchmark_direction",
+        "implementation": "supported_v2"
+      },
+      "output_head": {
+        "default": "adamw",
+        "source": {
+          "ids": [
+            "G6_INSTRUCTOR"
+          ],
+          "reason": "Role-based allocation overrides mere tensor rank for embedding/head."
+        },
+        "decision_status": "benchmark_direction",
+        "implementation": "supported_v2"
+      },
+      "norm_and_bias": {
+        "default": "adamw",
+        "source": {
+          "ids": [
+            "G6_INSTRUCTOR"
+          ],
+          "reason": "Role-based allocation overrides mere tensor rank for embedding/head."
+        },
+        "decision_status": "benchmark_direction",
+        "implementation": "supported_v2"
+      }
+    },
+    "learning_rates": {
+      "body": {
+        "default": null,
+        "source": {
+          "ids": [
+            "S11",
+            "TEAM5"
+          ],
+          "reason": "Tune and report role-specific rates; V2 separates optimizers but not every module role."
+        },
+        "decision_status": "open",
+        "implementation": "partially_supported"
+      },
+      "embedding": {
+        "default": null,
+        "source": {
+          "ids": [
+            "S11",
+            "TEAM5"
+          ],
+          "reason": "Tune and report role-specific rates; V2 separates optimizers but not every module role."
+        },
+        "decision_status": "open",
+        "implementation": "partially_supported"
+      },
+      "output_head": {
+        "default": null,
+        "source": {
+          "ids": [
+            "S11",
+            "TEAM5"
+          ],
+          "reason": "Tune and report role-specific rates; V2 separates optimizers but not every module role."
+        },
+        "decision_status": "open",
+        "implementation": "partially_supported"
+      },
+      "router": {
+        "default": null,
+        "source": {
+          "ids": [
+            "S11",
+            "TEAM5"
+          ],
+          "reason": "Tune and report role-specific rates; V2 separates optimizers but not every module role."
+        },
+        "decision_status": "open",
+        "implementation": "partially_supported"
+      }
+    },
+    "norm_bias_decay": {
+      "default": 0.0,
+      "source": {
+        "ids": [
+          "S11"
+        ],
+        "reason": "Exclude normalization scales and biases from decay."
+      },
+      "decision_status": "course_direction",
+      "implementation": "supported_v2"
+    },
+    "embedding_decay": {
+      "default": 0.0,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Session15 p42 proposes no embedding decay; map Kronecker projection to input group explicitly. V2 needs an independent embedding group."
+      },
+      "decision_status": "course_direction",
+      "implementation": "partially_supported"
+    },
+    "body_decay": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S11"
+        ],
+        "reason": "Tune with learning rate: their product controls decay timescale."
+      },
+      "decision_status": "open",
+      "implementation": "supported_v2"
+    }
+  },
+  "schedule": {
+    "kind": {
+      "default": "warmup_stable_decay",
+      "source": {
+        "ids": [
+          "S11"
+        ],
+        "reason": "Production direction supporting stop/branch/continue; tiny controls may differ."
+      },
+      "decision_status": "course_direction",
+      "implementation": "supported_v2"
+    },
+    "warmup_steps": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S11"
+        ],
+        "reason": "Production schedule follows budget; toy 5/35/10 demonstration is not a prescribed recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "stable_steps": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S11"
+        ],
+        "reason": "Production schedule follows budget; toy 5/35/10 demonstration is not a prescribed recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "decay_steps": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S11"
+        ],
+        "reason": "Production schedule follows budget; toy 5/35/10 demonstration is not a prescribed recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "minimum_lr_ratio": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S11"
+        ],
+        "reason": "Production schedule follows budget; toy 5/35/10 demonstration is not a prescribed recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    }
+  },
+  "training": {
+    "seed": {
+      "default": 1234,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR"
+        ],
+        "reason": "Exact week1 reproducibility seed."
+      },
+      "decision_status": "confirmed_constraint",
+      "implementation": "supported_v2"
+    },
+    "global_batch": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10"
+        ],
+        "reason": "Choose from hardware measurement, gradient norm distribution and predeclared acceptance."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "micro_batch": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10"
+        ],
+        "reason": "Choose from hardware measurement, gradient norm distribution and predeclared acceptance."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "gradient_clip_threshold": {
+      "default": 1.0,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Session15 p42 proposes1.0; supersedes earlier open course clue, not a retuned result from our50-step runs."
+      },
+      "decision_status": "course_direction",
+      "implementation": "supported_v2"
+    },
+    "mfu_stop_threshold": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10"
+        ],
+        "reason": "Choose from hardware measurement, gradient norm distribution and predeclared acceptance."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    }
+  },
+  "precision": {
+    "parameter_dtype": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10",
+          "S12",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_KIMI"
+        ],
+        "reason": "Separate arithmetic/storage/cache roles; exported quantization metadata is not a from-scratch recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "compute_dtype": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10",
+          "S12",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_KIMI"
+        ],
+        "reason": "Separate arithmetic/storage/cache roles; exported quantization metadata is not a from-scratch recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "gradient_dtype": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10",
+          "S12",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_KIMI"
+        ],
+        "reason": "Separate arithmetic/storage/cache roles; exported quantization metadata is not a from-scratch recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "optimizer_state_dtype": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10",
+          "S12",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_KIMI"
+        ],
+        "reason": "Separate arithmetic/storage/cache roles; exported quantization metadata is not a from-scratch recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "expert_storage_dtype": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10",
+          "S12",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_KIMI"
+        ],
+        "reason": "Separate arithmetic/storage/cache roles; exported quantization metadata is not a from-scratch recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "kv_cache_dtype": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10",
+          "S12",
+          "REF_MIMO",
+          "REF_GLM",
+          "REF_KIMI"
+        ],
+        "reason": "Separate arithmetic/storage/cache roles; exported quantization metadata is not a from-scratch recipe."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    }
+  },
+  "reversibility": {
+    "desired_benchmark_method": {
+      "default": "midpoint",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR",
+          "S13"
+        ],
+        "reason": "Source equations found in Session13 pp59-60; current runtime has only additive coupling."
+      },
+      "decision_status": "benchmark_direction",
+      "implementation": "not_implemented"
+    },
+    "forward_equation": {
+      "default": "p[l+1] = p[l-1] + 2*h*f_l(p[l])",
+      "source": {
+        "ids": [
+          "S13",
+          "MIDPOINT_PAPER"
+        ],
+        "reason": "Course explicit midpoint equation, not additive split F/G."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "inverse_equation": {
+      "default": "p[l-1] = p[l+1] - 2*h*f_l(p[l])",
+      "source": {
+        "ids": [
+          "S13",
+          "MIDPOINT_PAPER"
+        ],
+        "reason": "Course inverse; resolve starting/boundary states and exact block definition."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "step_size": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S13"
+        ],
+        "reason": "Do not copy historical h=0.25/blend=0.5; stability and exact method need new tests."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "blend_coefficient": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S13"
+        ],
+        "reason": "Do not copy historical h=0.25/blend=0.5; stability and exact method need new tests."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "startup_rule": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S13"
+        ],
+        "reason": "Do not copy historical h=0.25/blend=0.5; stability and exact method need new tests."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "boundary_state_policy": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S13"
+        ],
+        "reason": "Do not copy historical h=0.25/blend=0.5; stability and exact method need new tests."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "inverse_error_pass_bar": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S13"
+        ],
+        "reason": "Do not copy historical h=0.25/blend=0.5; stability and exact method need new tests."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "deterministic_recompute": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S13"
+        ],
+        "reason": "Recomputed functions must match forward, including router decisions and RNG behavior."
+      },
+      "decision_status": "course_direction",
+      "implementation": "partially_supported"
+    }
+  },
+  "activation_memory": {
+    "checkpoint_policy": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10",
+          "S13"
+        ],
+        "reason": "Separate generic activation checkpointing from reversible reconstruction and checkpoint-file saving."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    },
+    "checkpoint_layer_ids": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S10",
+          "S13"
+        ],
+        "reason": "Separate generic activation checkpointing from reversible reconstruction and checkpoint-file saving."
+      },
+      "decision_status": "open",
+      "implementation": "partially_supported"
+    }
+  },
+  "distributed": {
+    "data_parallel_degree": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "reason": "Candidate depends on final shape, hardware, activations and architecture; course dense and MoE examples differ."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "tensor_parallel_degree": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "reason": "Candidate depends on final shape, hardware, activations and architecture; course dense and MoE examples differ."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "pipeline_parallel_degree": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "reason": "Candidate depends on final shape, hardware, activations and architecture; course dense and MoE examples differ."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "context_parallel_degree": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "reason": "Candidate depends on final shape, hardware, activations and architecture; course dense and MoE examples differ."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "expert_parallel_degree": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "reason": "Candidate depends on final shape, hardware, activations and architecture; course dense and MoE examples differ."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "zero_stage": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "reason": "Candidate depends on final shape, hardware, activations and architecture; course dense and MoE examples differ."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "offload_policy": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "reason": "Candidate depends on final shape, hardware, activations and architecture; course dense and MoE examples differ."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "pipeline_schedule": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "reason": "Candidate depends on final shape, hardware, activations and architecture; course dense and MoE examples differ."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "gradient_bucket_bytes": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S12",
+          "S13",
+          "S14"
+        ],
+        "reason": "Candidate depends on final shape, hardware, activations and architecture; course dense and MoE examples differ."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "tensor_parallel_inside_node": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S13"
+        ],
+        "reason": "If tensor parallelism is used, keep its frequent communication within node."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "sequence_parallel_with_tp": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S13"
+        ],
+        "reason": "Conditional requirement when TP enabled."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    }
+  },
+  "logging": {
+    "gradient_norm": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S10",
+          "S11",
+          "S12",
+          "S14"
+        ],
+        "reason": "Observability from step one; communication/MFU and layer aggregation need G6/G8 integration."
+      },
+      "decision_status": "course_direction",
+      "implementation": "partially_supported"
+    },
+    "update_weight_ratio_by_layer": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S10",
+          "S11",
+          "S12",
+          "S14"
+        ],
+        "reason": "Observability from step one; communication/MFU and layer aggregation need G6/G8 integration."
+      },
+      "decision_status": "course_direction",
+      "implementation": "partially_supported"
+    },
+    "communication_fraction": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S10",
+          "S11",
+          "S12",
+          "S14"
+        ],
+        "reason": "Observability from step one; communication/MFU and layer aggregation need G6/G8 integration."
+      },
+      "decision_status": "course_direction",
+      "implementation": "partially_supported"
+    },
+    "expert_assignment_counts": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S10",
+          "S11",
+          "S12",
+          "S14"
+        ],
+        "reason": "Observability from step one; communication/MFU and layer aggregation need G6/G8 integration."
+      },
+      "decision_status": "course_direction",
+      "implementation": "partially_supported"
+    }
+  },
+  "hardware": {
+    "hardware_gpu": {
+      "default": null,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR",
+          "S12",
+          "S14"
+        ],
+        "reason": "Measure local pilot separately from final H100/B200 deployment planning."
+      },
+      "decision_status": "open",
+      "implementation": "contract_only"
+    },
+    "gpus_per_node": {
+      "default": null,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR",
+          "S12",
+          "S14"
+        ],
+        "reason": "Measure local pilot separately from final H100/B200 deployment planning."
+      },
+      "decision_status": "open",
+      "implementation": "contract_only"
+    },
+    "nodes": {
+      "default": null,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR",
+          "S12",
+          "S14"
+        ],
+        "reason": "Measure local pilot separately from final H100/B200 deployment planning."
+      },
+      "decision_status": "open",
+      "implementation": "contract_only"
+    },
+    "serving_memory_limit": {
+      "default": null,
+      "source": {
+        "ids": [
+          "CURRENT_INSTRUCTOR",
+          "S12",
+          "S14"
+        ],
+        "reason": "Measure local pilot separately from final H100/B200 deployment planning."
+      },
+      "decision_status": "open",
+      "implementation": "contract_only"
+    }
+  },
+  "benchmark_profile": {
+    "routed_experts": {
+      "default": 8,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "G6 small benchmark topology, not automatically production dimensions."
+      },
+      "decision_status": "benchmark_direction",
+      "implementation": "supported_v2"
+    },
+    "top_k": {
+      "default": 2,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Expert selection count, distinct from generation top_k."
+      },
+      "decision_status": "benchmark_direction",
+      "implementation": "supported_v2"
+    },
+    "shared_experts": {
+      "default": 1,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "G6 small benchmark topology."
+      },
+      "decision_status": "benchmark_direction",
+      "implementation": "supported_v2"
+    }
+  },
+  "freezing": {
+    "phase_policy": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Which modules freeze and when remains open, p43."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "optimizer_trainable_only": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Build groups only from requires_grad weights; stale gradients/state must be handled on phase changes."
+      },
+      "decision_status": "course_direction",
+      "implementation": "supported_v2"
+    },
+    "zero_gradient_metrics_by_role": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Log by body/router/expert/input/head/MTP; distinguish None from exact-zero gradients."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "frozen_hash_at_checkpoints": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Compare frozen tensor hashes with baseline; inactive when nothing is frozen."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "rewarm_after_unfreeze_or_merge": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Rewarm policy after transition; exact steps remain open."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "transition_warmup_steps": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Do not blindly copy historical50-100-step examples."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    }
+  },
+  "recovery": {
+    "checkpoint_interval_steps": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Choose from measured save time and observed job failure/eviction rate; p43 leaves open."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "keep_good_checkpoints": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Retain more than one; choose actual count with G7."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    },
+    "strict_state_load": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Reject missing/unexpected/shape-mismatched weights; finite loss and parameter count are insufficient."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "save_complete_training_state": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "reason": "Proposal: weights, BOTH optimizers, schedule, RNGs, data position, config/source hashes; G7 integration."
+      },
+      "decision_status": "reference_hypothesis",
+      "implementation": "not_implemented"
+    },
+    "same_batch_replay": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Debug with identical batch and model state; preserve data/step fingerprints."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "alert_owner": {
+      "default": null,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Lab assigns who responds and on what schedule."
+      },
+      "decision_status": "open",
+      "implementation": "not_implemented"
+    }
+  },
+  "monitoring": {
+    "scalars_every_steps": {
+      "default": 1,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Course table logs run-level scalars every step."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "layers_every_steps": {
+      "default": 10,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Course table logs per-layer diagnostics/routing every10steps."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "expert_heatmap_every_steps": {
+      "default": 100,
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Production candidate; tiny50-step tests need a separately labeled denser override."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "flush_every_steps": {
+      "default": 10,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR",
+          "TEAM5"
+        ],
+        "reason": "G8 flush interval; recording and flushing are different cadences."
+      },
+      "decision_status": "benchmark_direction",
+      "implementation": "supported_v2"
+    },
+    "rollup_steps": {
+      "default": [
+        10,
+        100,
+        1000,
+        10000
+      ],
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Store min,max,first,last,mean with boundaries/extremum step indices."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "rollup_statistics": {
+      "default": [
+        "min",
+        "max",
+        "first",
+        "last",
+        "mean"
+      ],
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Preserve spikes; means alone hide them."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "store": {
+      "default": "clickhouse",
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "G8 course direction; local harness still writes JSONL."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "team_dashboard": {
+      "default": "private_grafana",
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "G8 integration, not an implemented service here."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "public_dashboard": {
+      "default": "read_only_rollups",
+      "source": {
+        "ids": [
+          "S15"
+        ],
+        "reason": "Separate public view; no raw private run/data records."
+      },
+      "decision_status": "course_direction",
+      "implementation": "not_implemented"
+    },
+    "alert_baseline_recalibration": {
+      "default": "phase_aware",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "reason": "Team5 proposal: treat warmup/curriculum/freeze transitions explicitly; retain event markers."
+      },
+      "decision_status": "reference_hypothesis",
+      "implementation": "not_implemented"
+    }
+  }
+}

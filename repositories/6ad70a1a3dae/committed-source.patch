@@ -1,0 +1,1852 @@
+diff --git a/teams/05-architecture/docs/ATTEMPT_LINEAGE_PROPOSAL.md b/teams/05-architecture/docs/ATTEMPT_LINEAGE_PROPOSAL.md
+new file mode 100644
+index 000000000..cd7b2d780
+--- /dev/null
++++ b/teams/05-architecture/docs/ATTEMPT_LINEAGE_PROPOSAL.md
+@@ -0,0 +1,90 @@
++# G5 attempt lineage proposal for G8 monitoring
++
++Local proposal based on main `74ed0638`; not a deployment approval. This is a
++follow-up to #847 and C13 in #819. The rollback external-logger hold stays in place.
++
++## Interface
++
++After restoring state, before replaying metrics or training, the trainer writes
++`attempt` in the output `manifest.json`:
++
++```json
++{"attempt": {"id": "<UUID4 hex>", "parent_id": "<producer ID or null>", "reason": "resume", "start_step": 500}}
++```
++
++- `id`: a new full UUID4 hex string per invocation. Independent of run ID, output
++  path and Slurm. It uses OS randomness, not training RNG. If a process group is
++  initialized, rank 0 generates and broadcasts the ID.
++- `parent_id`: the `attempt_id` in the last restored metrics row. This identifies
++  the producer of that history, even if the latest checkpoint writer resumed
++  without further updates. If there are no rows, use the restored checkpoint's
++  `attempt.id`. If the last row has no ID, leave the parent null instead of guessing.
++- `reason`: `fresh` without a restored checkpoint, `rollback` for explicit
++  `--from-step`, otherwise `resume`. An ordinary resume of rollback lineage says
++  `resume`; its existing rollback records and permanent quality exclusion remain.
++  Native growth/puzzle initializers also follow the restored-state `resume` path.
++- `start_step`: restored step, or 0 for fresh startup.
++
++Every newly created row, including initial evaluation at step 0, receives
++`attempt_id` before `rows.append(row)`. Replayed rows are not tagged or relabelled.
++The resulting file contains historical rows with their original producers followed
++by new rows with the current ID. Rows from legacy checkpoints may have no ID.
++
++The attempt block is also saved in G5's native checkpoint and in the G7 loader
++history (`extra_rank*.json` -> `loader.history.attempt`). This supplies lineage
++for a step-zero checkpoint with no metrics. It does not change G7's MANIFEST or
++pointer schema. A no-update restore can have a new manifest/checkpoint attempt
++ID while retaining the previous producer IDs in all rows.
++
++The initial setup manifest is still written before committed restore. The attempt
++block is finalized only after successful restore, before any metrics writer opens.
++An earlier setup/restore failure may leave a manifest without an attempt block;
++it must not be ingested as a successful training attempt.
++
++## Restore checks and compatibility
++
++`CheckpointProgress.load_state_dict` checks G5 identity and run ID and restores the
++sampler/history. The trainer checks trace lengths and that row steps do not exceed
++the restored committed step. It does not require an exact metrics-row field set.
++G7 serializes and checksums the loader/history payload without a dedicated schema
++for metrics-row fields. The new optional fields therefore need no G7 file change.
++
++Old-format history without attempt metadata is accepted without adding IDs to old
++rows. This is metadata-format compatibility, not a relaxation of source identity:
++current code/config/artifact/data/device/software checks still apply. Adding this
++code changes source hashes. An existing production checkpoint from older code does
++not automatically become resumable with the new code; any rollout across that
++boundary requires the normal reviewed identity policy. No new bypass is added.
++
++## Unchanged safety boundaries
++
++The proposal changes monitoring metadata only. It leaves model updates, RNG and
++sampler restoration, explicit-step selection, checkpoint ownership/fencing,
++rollback provenance, permanent quality exclusion and the external-logger hold
++unchanged. G8 must implement attempt ingestion and rollback-aware lag handling,
++and both sides need joint validation before a separate change lifts that hold.
++
++## Local validation
++
++PyTorch 2.14.1+cpu: six new tests passed. Real native/G7 filesystem fixtures cover
++fresh -> committed resume -> rollback, inherited lineage, a no-update restore,
++legacy history without IDs and step-zero history without rows. Checks include
++unchanged restored row ownership, metadata persistence in the real loader payload,
++matching training results after rollback, UUID uniqueness and training RNG state.
++The nonzero-rank UUID path is mocked; no GPU/NCCL, S3 or cluster acceptance is claimed.
++
++Broad regression run (full G5 suite, G8 adapter and both G7 T33 cases):
++**777 passed, 21 skipped, 202 subtests passed**, with four optimizer-pin hash
++failures. The same four fail on untouched main because Windows CRLF conversion
++changes the pinned bytes. All four passed when rerun against a separate exact
++Git-blob/LF copy using the existing `KE2_V5_REVIEW_T05` override. Pinned files and
++hash checks were not modified. This is split-run evidence, not a single green
++full-suite run. `git diff --check` passed.
++
++G8 must use each row's producer `attempt_id`, not overwrite replayed rows with
++the current manifest attempt ID. This proposal supplies metadata only; it does
++not change the existing G8 adapter or validate the pending G8 implementation.
++
++Before publishing: confirm these field names and parent fallback with G8/G7 and
++Shivanshu. In particular, confirm treating restored native initializers as `resume`
++and the deployment implications of strict source identity. No landing date is promised.
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 9641495e2..26c124a7d 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -30,6 +30,7 @@ from week2.optim import Optimizers, build_optimizer, describe, lr_scale, router_
+ from week2 import tst as tst_mod
+ from week2.team7_checkpoints import CheckpointProgress, write_native_checkpoint
+ from week2.precommit import claim_for_start
++from week2.attempt import attempt_record
+ from week2 import mixture_source
+ 
+ 
+@@ -933,6 +934,7 @@ def main():
+     last_requested_step = None
+     tokens = 0
+     rollback_events = []
++    source_attempt = None
+ 
+     def checkpoint_exit(code, cause, detail):
+         print(detail, file=sys.stderr)
+@@ -952,6 +954,7 @@ def main():
+         trace = checkpoint["trace"]
+         ntp_trace = checkpoint["ntp_trace"]
+         rows = checkpoint["rows"]
++        source_attempt = checkpoint.get("attempt")
+         resumed_seconds = checkpoint["wall_seconds"]
+         if growth_stage is not None and tuple(checkpoint.get("route_window", (0, 0))) != route_window:
+             p.error("Checkpoint protection window differs")
+@@ -1008,6 +1011,7 @@ def main():
+         trace = history["trace"]
+         ntp_trace = history["ntp_trace"]
+         rows = history["rows"]
++        source_attempt = history.get("attempt")
+         resumed_seconds = history["wall_seconds"]
+         if growth_stage is not None:
+             saved_growth = history.get('growth_native')
+@@ -1038,6 +1042,16 @@ def main():
+         manifest["rollback_events"] = rollback_events
+         (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
+ 
++    # Resolve lineage only after restore, before opening writers or training.
++    # Existing rows keep their producer IDs; new rows receive this invocation's ID.
++    attempt = attempt_record(
++        rows, completed,
++        "rollback" if rollback_requested else "resume" if checkpoint is not None or args.resume_committed else "fresh",
++        source_attempt,
++    )
++    manifest["attempt"] = attempt
++    (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
++
+     if checkpoint is not None:
+         tokens = sum(row.get("train/scored_tokens", 0) for row in rows)
+     if args.route_window and getattr(model, "_route_window", None) is None:
+@@ -1071,6 +1085,7 @@ def main():
+         progress.history = {
+             "trace": trace, "ntp_trace": ntp_trace, "rows": rows,
+             "rollback_events": rollback_events,
++            "attempt": dict(attempt),
+             "wall_seconds": resumed_seconds + time.perf_counter() - started,
+         }
+         window = getattr(model, "_route_window", None)
+@@ -1161,6 +1176,7 @@ def main():
+                     model, val, 1, device, amp, max_batch_tokens=EVAL_BATCH_TOKENS
+                 ),
+             )
++            row["attempt_id"] = attempt["id"]
+             rows.append(row)
+             log(row)
+             if device.type == "cuda":
+@@ -1417,6 +1433,7 @@ def main():
+                     torch.cuda.empty_cache()  # execution-only (TSAI): free the eval cache so training does not thrash
+             if cfg["optim"]["name"] == "muon":
+                 row["muon_lr"] = cfg["optim"]["muon_lr"] * scale
++            row["attempt_id"] = attempt["id"]
+             rows.append(row)
+             log(row)
+             if stop_signal is not None:
+@@ -1482,6 +1499,7 @@ def main():
+                     "identity_sha256": identity_hash,
+                     "run_id": run_id,
+                     "rollback_events": rollback_events,
++                    "attempt": dict(attempt),
+                     "trace": trace,
+                     "ntp_trace": ntp_trace,
+                     "rows": rows,
+diff --git a/teams/05-architecture/harness/week2/attempt.py b/teams/05-architecture/harness/week2/attempt.py
+new file mode 100644
+index 000000000..2230d3688
+--- /dev/null
++++ b/teams/05-architecture/harness/week2/attempt.py
+@@ -0,0 +1,22 @@
++"""Attempt identity for monitoring; restored history keeps its original owners."""
++from uuid import uuid4
++
++import torch.distributed as dist
++
++
++def attempt_record(rows, start_step, reason, saved_attempt=None):
++    """Describe this invocation without relabeling any restored metrics.
++
++    Prefer the last row's producer, not the checkpoint writer (a restore can
++    save without training). With no rows, checkpoint metadata preserves step-zero
++    lineage. Legacy rows without IDs deliberately leave the parent unknown.
++    """
++    distributed = dist.is_available() and dist.is_initialized()
++    ids = [uuid4().hex if not distributed or dist.get_rank() == 0 else None]
++    if distributed:
++        dist.broadcast_object_list(ids, src=0)
++    source = rows[-1] if rows else (saved_attempt or {})
++    parent = source.get("attempt_id") if rows else source.get("id")
++    if not isinstance(parent, str) or not parent:
++        parent = None
++    return {"id": ids[0], "parent_id": parent, "reason": reason, "start_step": start_step}
+diff --git a/teams/05-architecture/tests/test_week2_attempt.py b/teams/05-architecture/tests/test_week2_attempt.py
+new file mode 100644
+index 000000000..dbf353c48
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_attempt.py
+@@ -0,0 +1,167 @@
++"""Attempt lineage survives real G5 native and G7 checkpoint restores."""
++import copy
++from contextlib import contextmanager
++import json
++import os
++from pathlib import Path
++import random
++import sys
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++import unittest
++from unittest.mock import patch
++from uuid import UUID
++
++import numpy as np
++import torch
++
++from test_week2_model import TEAM, fixture
++import train_week2
++from week2.attempt import attempt_record
++from week2.team7_checkpoints import CheckpointProgress
++
++
++class AttemptRecordTests(unittest.TestCase):
++    def test_uuid_is_unique_and_does_not_advance_training_rng(self):
++        torch.manual_seed(71)
++        random.seed(71)
++        np.random.seed(71)
++        before = (torch.get_rng_state().clone(), random.getstate(), np.random.get_state())
++        a = attempt_record([], 0, "fresh")
++        b = attempt_record([], 0, "fresh")
++        self.assertEqual(UUID(a["id"]).version, 4)
++        self.assertNotEqual(a["id"], b["id"])
++        self.assertIsNone(a["parent_id"])
++        self.assertTrue(torch.equal(before[0], torch.get_rng_state()))
++        self.assertEqual(before[1], random.getstate())
++        self.assertTrue(np.array_equal(before[2][1], np.random.get_state()[1]))
++
++    def test_parent_is_row_producer_not_no_update_checkpoint_writer(self):
++        rows = [{"step": 1, "attempt_id": "producer"}]
++        a = attempt_record(rows, 1, "resume", {"id": "checkpoint-writer"})
++        self.assertEqual(a["parent_id"], "producer")
++        self.assertEqual(rows, [{"step": 1, "attempt_id": "producer"}])
++        self.assertEqual(attempt_record([], 0, "resume", {"id": "step-zero"})["parent_id"], "step-zero")
++        self.assertIsNone(attempt_record([{"step": 1}], 1, "resume", {"id": "not-the-producer"})["parent_id"])
++
++    def test_nonzero_rank_uses_broadcast_id_without_generating_uuid(self):
++        with patch("torch.distributed.is_available", return_value=True), \
++             patch("torch.distributed.is_initialized", return_value=True), \
++             patch("torch.distributed.get_rank", return_value=1), \
++             patch("week2.attempt.uuid4") as uuid, \
++             patch("torch.distributed.broadcast_object_list", side_effect=lambda box, src: box.__setitem__(0, "rank-zero-id")):
++            record = attempt_record([], 0, "fresh")
++        uuid.assert_not_called()
++        self.assertEqual(record["id"], "rank-zero-id")
++
++
++class AttemptIntegrationTests(unittest.TestCase):
++    @contextmanager
++    def trainer(self, root):
++        cfg, byte_rows, _ = fixture()
++        cfg["model"].update(ke_max_pos=byte_rows.shape[1], mtp_weight=0.0)
++        artifacts = SimpleNamespace(
++            bytes=byte_rows, lengths=np.ones(len(byte_rows), dtype=np.int16),
++            pos_dim=byte_rows.shape[1], bos_id=0, pad_id=1,
++            encode=lambda text: [ord(c) - ord("a") + 2 for c in text],
++            identity=lambda: {}, normalize_input=False,
++        )
++        train, val = root / "train.jsonl", root / "val.jsonl"
++        train.write_text('{"text":"aaaa"}\n{"text":"aaa"}\n')
++        val.write_text('{"text":"bbbb"}\n')
++        common = ["trainer", "--config", "fixture.yaml", "--tokenizer", "fixture.json",
++                  "--byte-table", "fixture.npz", "--train-data", str(train), "--heldout-data", str(val),
++                  "--smoke", "--smoke-steps", "3", "--smoke-batch-size", "1"]
++        committed = ["--checkpoint-store", str(root / "store"), "--run-id", "lineage", "--checkpoint-interval-s", "600"]
++        def run(name, *flags):
++            out = root / name
++            with patch.object(sys, "argv", [*common, "--out", str(out), *flags]):
++                train_week2.main()
++            return (json.loads((out / "manifest.json").read_text()),
++                    [json.loads(line) for line in (out / "metrics.jsonl").read_text().splitlines()],
++                    torch.load(out / "checkpoint.pt", map_location="cpu", weights_only=False))
++        with patch.object(train_week2, "load_runtime", return_value=cfg), \
++             patch.object(train_week2, "Artifacts", return_value=artifacts), \
++             patch.object(sys, "path", [str(TEAM.parent / "07-infrastructure"), *sys.path]), \
++             patch.dict(os.environ, {"V5_RUNS_DIR": str(root / "notes")}):
++            yield run, committed
++
++    def test_fresh_resume_rollback_and_no_update_preserve_row_owners(self):
++        with TemporaryDirectory() as temp, self.trainer(Path(temp)) as (run, committed):
++            root = Path(temp)
++            first, old_rows, first_ckpt = run("first", *committed, "--checkpoint-at-start", "--stop-after", "1")
++            a = first["attempt"]
++            self.assertEqual((a["parent_id"], a["reason"], a["start_step"]), (None, "fresh", 0))
++            self.assertEqual({r["attempt_id"] for r in old_rows}, {a["id"]})
++            self.assertEqual(first_ckpt["attempt"], a)
++            resumed, resumed_rows, resumed_ckpt = run("resumed", *committed, "--resume-committed")
++            b = resumed["attempt"]
++            self.assertEqual((b["parent_id"], b["reason"], b["start_step"]), (a["id"], "resume", 1))
++            self.assertEqual(resumed_rows[:len(old_rows)], old_rows)
++            self.assertEqual({r["attempt_id"] for r in resumed_rows[len(old_rows):]}, {b["id"]})
++            rolled, rolled_rows, rolled_ckpt = run("rolled", *committed, "--resume-committed", "--from-step", "1")
++            c = rolled["attempt"]
++            self.assertEqual((c["parent_id"], c["reason"], c["start_step"]), (a["id"], "rollback", 1))
++            self.assertEqual(rolled_rows[:len(old_rows)], old_rows)
++            self.assertEqual({r["attempt_id"] for r in rolled_rows[len(old_rows):]}, {c["id"]})
++            self.assertEqual(resumed_ckpt["trace"], rolled_ckpt["trace"])
++            for key in resumed_ckpt["model"]:
++                self.assertTrue(torch.equal(resumed_ckpt["model"][key], rolled_ckpt["model"][key]))
++            self.assertEqual(rolled["status"], "DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT")
++            stopped, stopped_rows, stopped_ckpt = run("no-update", *committed, "--resume-committed")
++            self.assertEqual(stopped["attempt"]["parent_id"], c["id"])
++            self.assertEqual(stopped_rows, rolled_rows)
++            native, native_rows, _ = run("native", "--resume", str(root / "no-update/checkpoint.pt"))
++            self.assertEqual(native["attempt"]["parent_id"], c["id"])
++            self.assertNotEqual(native["attempt"]["parent_id"], stopped_ckpt["attempt"]["id"])
++            self.assertEqual(native_rows, rolled_rows)
++            # IDs survive in the actual G7 loader payload, not just the native file.
++            store = root / "store/lineage"
++            latest = json.loads((store / "latest.json").read_text())
++            extra = json.loads((store / latest["path"] / "extra_rank0.json").read_text())
++            self.assertEqual(extra["loader"]["history"]["attempt"], c)
++            self.assertEqual(extra["loader"]["history"]["rows"], rolled_rows)
++
++    def test_legacy_native_and_committed_history_is_not_relabelled(self):
++        with TemporaryDirectory() as temp, self.trainer(Path(temp)) as (run, committed):
++            root = Path(temp)
++            state_dict = CheckpointProgress.state_dict
++            def legacy(progress):
++                state = copy.deepcopy(state_dict(progress))
++                state["history"].pop("attempt", None)
++                for row in state["history"]["rows"]:
++                    row.pop("attempt_id", None)
++                return state
++            with patch.object(CheckpointProgress, "state_dict", legacy):
++                _, old_rows, checkpoint = run("old", *committed, "--stop-after", "1")
++            checkpoint.pop("attempt")
++            for row in checkpoint["rows"]:
++                row.pop("attempt_id")
++            torch.save(checkpoint, root / "legacy.pt")
++            for name, flags in (("native", ["--resume", str(root / "legacy.pt")]),
++                                ("committed", [*committed, "--resume-committed"])):
++                manifest, rows, _ = run(name, *flags)
++                self.assertIsNone(manifest["attempt"]["parent_id"])
++                self.assertEqual(manifest["attempt"]["start_step"], 1)
++                self.assertTrue(all("attempt_id" not in row for row in rows[:len(old_rows)]))
++                self.assertEqual({r["attempt_id"] for r in rows[len(old_rows):]}, {manifest["attempt"]["id"]})
++
++    def test_step_zero_without_rows_uses_checkpoint_attempt(self):
++        with TemporaryDirectory() as temp, self.trainer(Path(temp)) as (run, committed):
++            state_dict = CheckpointProgress.state_dict
++            def no_initial_rows(progress):
++                state = copy.deepcopy(state_dict(progress))
++                if not state["history"]["trace"]:
++                    state["history"]["rows"] = []
++                return state
++            with patch.object(CheckpointProgress, "state_dict", no_initial_rows):
++                first, _, _ = run("first", *committed, "--checkpoint-at-start", "--stop-after", "1")
++            restored, rows, _ = run("zero", *committed, "--resume-committed", "--from-step", "0")
++            self.assertEqual(restored["attempt"]["parent_id"], first["attempt"]["id"])
++            self.assertEqual(restored["attempt"]["start_step"], 0)
++            self.assertEqual(restored["attempt"]["reason"], "rollback")
++            self.assertEqual({r["attempt_id"] for r in rows}, {restored["attempt"]["id"]})
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/teams/08-monitoring/alarms/alarms.py b/teams/08-monitoring/alarms/alarms.py
+index eec975b0f..d9df30e58 100644
+--- a/teams/08-monitoring/alarms/alarms.py
++++ b/teams/08-monitoring/alarms/alarms.py
+@@ -76,6 +76,12 @@ def _to_float(v):
+     return None
+ 
+ 
++# Row fields that are not metric values: the step, the time, and the run and attempt tags `g5_adapter.py` writes
++# (#847, #1479). An attempt folder or ID named "nan" must not read as a non-finite metric.
++NOT_METRICS = frozenset({"step", "time", "run_id", "attempt", "rollback_count", "rollback_step",
++                         "attempt_id", "written_by", "parent_id", "reason", "start_step"})
++
++
+ def _iter_floats(v):
+     """Yield every numeric scalar inside a scalar, list, or dict (for NaN/Inf inspection)."""
+     f = _to_float(v)
+@@ -346,7 +352,7 @@ class AlarmMonitor:
+         # 1. Non-finite check (NaN / Inf) on any metric -> stop at once.
+         nonfinite_names = set()
+         for name, raw in metrics.items():
+-            if name == "step" or name == "time":
++            if name in NOT_METRICS:
+                 continue
+             for val in _iter_floats(raw):
+                 self._saw("non_finite", step)
+diff --git a/teams/08-monitoring/alarms/eval_lag.py b/teams/08-monitoring/alarms/eval_lag.py
+index 10014f8de..aa0a69239 100644
+--- a/teams/08-monitoring/alarms/eval_lag.py
++++ b/teams/08-monitoring/alarms/eval_lag.py
+@@ -37,6 +37,12 @@ How the lag is measured
+   the backlog it loads when it restarts, so it does not hide the lag.
+ - No Tier A row yet: the lag runs from the run's first batch, so with --run, a run whose watcher never started pages
+   2 intervals in.
++- Rollback (#847): after a rollback to step N, Tier A scores above N may belong to the abandoned branch, and would
++  make the run look scored when it is not. So a score above N counts only if it landed after the run's surviving
++  branch trained to its step again: a new-branch score can't land before its commit was trained. The rollback (N,
++  and the attempt files of the surviving branch) comes from `run_attempts`, written by `watch_jsonl.py` from the
++  tags `g5_adapter.py` puts on each line; when to the step was reached comes from those files' `ingest_batches`.
++  Without a `run_attempts` table (no #847 watcher yet) there are no rollbacks, as before.
+ - Batches of blank lines (stored as steps 0..0) are ignored.
+ 
+ When it pages
+@@ -307,6 +313,12 @@ class EvalLagMonitor:
+         trains = self._newest_batches()
+         evals = self._newest_scores()
+         groups = self._groups(trains, evals)
++        rollbacks = self._rollbacks()
++        for run, members in groups.items():
++            cuts = [rollbacks[m] for m in members if m in rollbacks]
++            if cuts:  # the newest rollback of the group's training runs: the highest count
++                step, count = max(cuts, key=lambda c: c[1])
++                evals[run] = self._scores_since_rollback(run, members, step, count)
+         self.waiting = tuple(sorted(set(self.runs.values()) - set(groups))) if self.runs else ()
+ 
+         base: dict[str, dict] = {}
+@@ -416,6 +428,48 @@ class EvalLagMonitor:
+             f"AND checkpoint_step IS NOT NULL{where} GROUP BY checkpoint_run")
+         return {run: (int(step), int(ms)) for run, step, ms in rows}
+ 
++    def _rollbacks(self) -> dict[str, tuple[int, int]]:
++        """Training run id -> (step, rollback_count) of its newest rollback; {} without a `run_attempts` table."""
++        try:
++            rows = self._select("SELECT run_id, argMax(rollback_step, rollback_count), max(rollback_count) "
++                                "FROM run_attempts WHERE new_rollback = 1 GROUP BY run_id")
++        except EvalLagError as exc:
++            if "run_attempts" in str(exc) and ("UNKNOWN_TABLE" in str(exc) or "Code: 60." in str(exc)):
++                return {}
++            raise
++        return {run: (int(step), int(count)) for run, step, count in rows}
++
++    def _scores_since_rollback(self, run: str, members: tuple[str, ...], cut_step: int,
++                               count: int) -> tuple[int, int] | tuple[None, None]:
++        """(newest Tier A step, its newest loaded_at in ms) counting only the surviving branch's scores: those at or
++        below the rollback step, and those above it that landed after the surviving branch trained to their step."""
++        scores = self._select(
++            "SELECT checkpoint_step, toUnixTimestamp64Milli(loaded_at) FROM eval_mini "
++            f"WHERE position(run_id, {sql_str(f':{self.label}:')}) > 0 AND checkpoint_run = {sql_str(run)} "
++            "AND checkpoint_step IS NOT NULL")
++        batches = self._select(
++            "SELECT toUnixTimestamp64Milli(b.seen_at), b.last_step FROM ingest_batches AS b "
++            f"WHERE b.lines > 0 AND b.run_id IN {_sql_list(members)} AND b.source_file IN (SELECT source_file "
++            f"FROM run_attempts WHERE run_id IN {_sql_list(members)} AND rollback_count >= {int(count)})")
++        reached = sorted((int(step), int(seen)) for seen, step in batches)  # (last_step, seen_ms)
++
++        def reached_ms(step: int) -> int | None:
++            """When the surviving branch first trained to `step`, or None if it hasn't yet."""
++            times = [seen for last, seen in reached if last >= step]
++            return min(times) if times else None
++
++        kept = []
++        for step, loaded in ((int(s), int(ms)) for s, ms in scores):
++            if step <= cut_step:
++                kept.append((step, loaded))
++            else:
++                at = reached_ms(step)
++                if at is not None and loaded >= at:
++                    kept.append((step, loaded))
++        if not kept:
++            return None, None
++        return max(step for step, _ in kept), max(loaded for _, loaded in kept)
++
+     def _batches(self, to_read: dict[str, tuple[tuple[str, ...], int]]) -> dict[str, list[Batch]]:
+         """Each run's batches at or after its newest Tier A step, in one read, in seen_at order."""
+         if not to_read:
+diff --git a/teams/08-monitoring/alarms/tests/test_alarms.py b/teams/08-monitoring/alarms/tests/test_alarms.py
+index 331e83ba9..f7ff79b4a 100644
+--- a/teams/08-monitoring/alarms/tests/test_alarms.py
++++ b/teams/08-monitoring/alarms/tests/test_alarms.py
+@@ -399,3 +399,18 @@ def test_jsonl_rejects_bad_patience_and_duplicate_bound(tmp_path, monkeypatch):
+         with pytest.raises(SystemExit) as exc:
+             _cli(monkeypatch, argv)
+         assert exc.value.code != 0
++
++
++@pytest.mark.parametrize("attempt", ["nan", "inf", "4188.0"])
++def test_attempt_tags_are_not_metrics(attempt):
++    """g5_adapter.py tags each line with its attempt (#847); an attempt folder named like a number is not a value."""
++    m = AlarmMonitor()
++    assert m.step(5, loss_ntp=2.5, run_id="r1", attempt=attempt, rollback_count=1, rollback_step=3) == []
++
++
++@pytest.mark.parametrize("value", ["nan", "inf", "-infinity"])
++def test_lineage_tags_are_not_metrics(value):
++    """#1479's attempt block and row attempt_id (#847) are labels, even when one reads like a non-finite number."""
++    m = AlarmMonitor()
++    assert m.step(5, loss_ntp=2.5, run_id="r1", attempt_id=value, written_by=value, parent_id=value,
++                  reason="rollback", start_step=3) == []
+diff --git a/teams/08-monitoring/alarms/tests/test_eval_lag.py b/teams/08-monitoring/alarms/tests/test_eval_lag.py
+index c656992c9..c3f9acf32 100644
+--- a/teams/08-monitoring/alarms/tests/test_eval_lag.py
++++ b/teams/08-monitoring/alarms/tests/test_eval_lag.py
+@@ -60,6 +60,9 @@ class FakeClickHouse:
+         self.pairs: dict[str, set] = {}  # metrics_raw (step, rank) pairs per run
+         self.evals: list[dict] = []  # eval_mini rows: run_id, checkpoint_run, checkpoint_step, loaded_ms
+         self.checks: list[dict] = []  # eval_lag_checks rows
++        self.attempts: list[dict] = []  # run_attempts rows: run_id, source_file, rollback_step, rollback_count,
++        #                                 new_rollback, seen_ms
++        self.no_run_attempts = False  # True: the table doesn't exist (no watch_jsonl.py from #847 ran yet)
+         self.ddl: list[str] = []
+         self.now_ms: int | None = None  # rows after this time are not visible yet
+         self.error: Exception | None = None  # raised by the next call
+@@ -86,6 +89,12 @@ class FakeClickHouse:
+             self.batches.append({**row, "seen_ms": to_ms(row["seen_at"])})
+             return ""
+         assert sql.endswith(" FORMAT TabSeparated"), sql
++        if "source_file IN (SELECT source_file FROM run_attempts" in sql:
++            return self._branch_batches(sql)
++        if sql.startswith("SELECT run_id, argMax(rollback_step"):
++            return self._rollbacks(sql)
++        if "SELECT checkpoint_step, toUnixTimestamp64Milli(loaded_at) FROM eval_mini" in sql:
++            return self._scores_of(sql)
+         if "argMax(last_step, seen_at)" in sql:
+             return self._newest_batches(sql)
+         if "FROM eval_mini" in sql:
+@@ -121,6 +130,32 @@ class FakeClickHouse:
+                 best[e["checkpoint_run"]] = (max(step, e["checkpoint_step"]), max(loaded, e["loaded_ms"]))
+         return "".join(f"{run}\t{step}\t{loaded}\n" for run, (step, loaded) in sorted(best.items()))
+ 
++    def _rollbacks(self, sql):
++        if self.no_run_attempts:
++            raise RuntimeError("Code: 60. DB::Exception: Table default.run_attempts does not exist. (UNKNOWN_TABLE)")
++        assert "FROM run_attempts WHERE new_rollback = 1 GROUP BY run_id" in sql, sql
++        newest: dict[str, dict] = {}
++        for a in self.visible(self.attempts, "seen_ms"):
++            best = newest.get(a["run_id"], {"rollback_count": -1})["rollback_count"]
++            if a["new_rollback"] and a["rollback_count"] >= best:
++                newest[a["run_id"]] = a
++        return "".join(f"{run}\t{a['rollback_step']}\t{a['rollback_count']}\n" for run, a in sorted(newest.items()))
++
++    def _branch_batches(self, sql):
++        runs = quoted(re.search(r"b.run_id IN \(([^)]*)\)", sql).group(1))
++        count = int(re.search(r"rollback_count >= (\d+)", sql).group(1))
++        sources = {a["source_file"] for a in self.attempts if a["run_id"] in runs and a["rollback_count"] >= count}
++        rows = [b for b in self.visible(self.batches, "seen_ms")
++                if b["lines"] > 0 and b["run_id"] in runs and b["source_file"] in sources]
++        return "".join(f"{b['seen_ms']}\t{b['last_step']}\n" for b in rows)
++
++    def _scores_of(self, sql):
++        needle = re.search(r"position\(run_id, '([^']*)'\) > 0", sql).group(1)
++        run = re.search(r"checkpoint_run = '([^']*)'", sql).group(1)
++        rows = [e for e in self.visible(self.evals, "loaded_ms")
++                if needle in e["run_id"] and e["checkpoint_run"] == run]
++        return "".join(f"{e['checkpoint_step']}\t{e['loaded_ms']}\n" for e in rows)
++
+     def _batches(self, sql):
+         assert " WHERE lines > 0 AND (" in sql, sql
+         assert sql.endswith(" ORDER BY seen_at, source_file, start_offset FORMAT TabSeparated"), sql
+@@ -167,8 +202,10 @@ class Run:
+         self.t += seconds
+         return self
+ 
+-    def score(self, label="tier-a", *, eval_run=RUN, delay_s=230.0, tier_b_s=159.0, skip=lambda loaded_s: False):
+-        for i, (step, t) in enumerate(self.commits):
++    def score(self, label="tier-a", *, eval_run=RUN, delay_s=230.0, tier_b_s=159.0, skip=lambda loaded_s: False,
++              commits=None):
++        """`commits`: the (step, time) pairs to score instead of `self.commits`."""
++        for i, (step, t) in enumerate(self.commits if commits is None else commits):
+             loaded = t + delay_s + (tier_b_s if i % 10 == 9 else 0.0)
+             if not skip(loaded):
+                 self.ch.evals.append({"run_id": f"{eval_run}:step-{step:08d}:{label}:0123456789ab",
+@@ -937,3 +974,74 @@ def test_live_clickhouse_end_to_end(tmp_path):
+             with contextlib.suppress(Exception):  # a table the failed test never created
+                 exec_live(f"ALTER TABLE {table} DELETE WHERE startsWith(run_id, '{prefix}') "
+                           "SETTINGS mutations_sync = 2")
++
++
++# --- a rollback (#847): the abandoned branch's Tier A scores must not hide a dead eval watcher ---------------------
++
++def rolled_back_run(*, watcher_alive, record_rollback=True):
++    """Step 3 of the #847 notes: attempt 1 trains to step 1,000 and has a loss spike; the run rolls back to its commit
++    at step 411. Attempt 2 writes a new g8 file: it replays steps 0..411, then trains 412 on. The eval watcher scores
++    attempt 1's commits, the last one landing after the rollback; with `watcher_alive` False it then dies. Returns the
++    FakeClickHouse, the Run, and the time attempt 2's watch_jsonl.py starts (ms)."""
++    ch = FakeClickHouse()
++    run = Run(ch).train(1, 1000, commit_first=True, killed=True)
++    first = list(run.commits)
++    assert 411 in [step for step, _ in first] and first[-1][0] > 900
++    run.pause(10)
++    restart = ms(run.t + 1)
++    source = "attempt-2/g8/metrics.jsonl"
++    ch.batches.append({"run_id": RUN, "source_file": source, "start_offset": 0, "end_offset": 412, "first_step": 0,
++                       "last_step": 411, "lines": 412, "seen_ms": restart})
++    if record_rollback:
++        ch.attempts.append({"run_id": RUN, "source_file": source, "rollback_step": 411, "rollback_count": 1,
++                            "new_rollback": 1, "seen_ms": restart})
++    run.commits = []
++    run.train(412, 1500, RUN)
++    for b in ch.batches:
++        if b["seen_ms"] > restart:
++            b["source_file"] = source
++    second = list(run.commits)
++    run.score(commits=first)  # attempt 1's last commit is scored after the rollback: the abandoned branch, late
++    if watcher_alive:
++        run.score(commits=second)
++    return ch, run, restart
++
++
++def test_a_rollback_does_not_hide_a_dead_watcher():
++    ch, run, restart = rolled_back_run(watcher_alive=False)
++    got = pages(sweep(monitor(ch, runs={RUN: RUN}), ch, restart, ms(run.t)))
++    assert len(got) == 1
++    now, page = got[0]
++    assert page.eval_step == 411  # the newest score on the surviving branch, not attempt 1's last one
++    assert restart + LIMIT_MS < now <= restart + LIMIT_MS + 2 * BATCH_MS + 30_000
++
++
++def test_without_the_rollback_record_the_old_scores_hide_it():
++    """The trap the fix closes: with no run_attempts row, attempt 1's last score counts, and the page comes about
++    2,400 s later (after retraining 412 up to it)."""
++    ch, run, restart = rolled_back_run(watcher_alive=False, record_rollback=False)
++    got = pages(sweep(monitor(ch, runs={RUN: RUN}), ch, restart, ms(run.t)))
++    assert got and got[0][1].eval_step > 900
++    assert got[0][0] > restart + LIMIT_MS + 2_000_000
++
++
++def test_a_rollback_with_a_live_watcher_does_not_page():
++    ch, run, restart = rolled_back_run(watcher_alive=True)
++    results = sweep(monitor(ch, runs={RUN: RUN}), ch, restart, ms(run.t) + 60_000)
++    assert pages(results) == []
++    assert results[-1][1].eval_step > 1000  # attempt 2's own scores above attempt 1's range count
++
++
++def test_a_late_score_of_the_abandoned_branch_does_not_count():
++    ch, run, restart = rolled_back_run(watcher_alive=False)
++    late = [e for e in ch.evals if e["loaded_ms"] > restart]
++    assert len(late) == 1 and late[0]["checkpoint_step"] > 900
++    ch.now_ms = late[0]["loaded_ms"] + 1
++    assert monitor(ch, runs={RUN: RUN}).check(ch.now_ms)[0].eval_step == 411
++
++
++def test_no_run_attempts_table_means_no_rollbacks():
++    ch, run, restart = rolled_back_run(watcher_alive=False)
++    ch.no_run_attempts = True
++    ch.now_ms = restart + 600_000
++    assert monitor(ch, runs={RUN: RUN}).check(ch.now_ms)[0].eval_step > 900  # as before #847, and no error
+diff --git a/teams/08-monitoring/clickhouse/README.md b/teams/08-monitoring/clickhouse/README.md
+index 620543741..a27cb9e0c 100644
+--- a/teams/08-monitoring/clickhouse/README.md
++++ b/teams/08-monitoring/clickhouse/README.md
+@@ -149,6 +149,33 @@ After a checkpoint restore, the trainer writes a new `g8/metrics.jsonl` in a new
+ 
+ Start the watcher for the new file after the old file's watcher has caught up and exited.
+ 
++### Rollbacks (#847)
++
++A rollback (`train_week2.py --resume-committed --from-step N`) also writes a new file, but its steps after N are new training, not repeats. `metrics_logger/g5_adapter.py` tags every line with the attempt that wrote it and the run's rollbacks so far, from the trainer's `manifest.json`:
++
++```json
++{"step": 501, "run_id": "v5main", "attempt": "4188.0", "rollback_count": 1, "rollback_step": 500, "loss_ntp": 2.57}
++```
++
++`attempt` is the attempt folder (`<job>.<restart>` in `<run>/<job>.<restart>/train`), `rollback_count` the length of the manifest's `rollback_events`, `rollback_step` the newest event's step. For a tagged file the watcher:
++
++- adds a row to `run_attempts` (`run_attempts.sql`) before loading. The attempt is a new rollback when its `rollback_count` is higher than any earlier attempt of the run.
++- writes `attempt` and `branch` (= `rollback_count`) on every `metrics_raw` row.
++- skips only the lines the surviving branch already has: this branch's rows, and older branches' rows up to `rollback_step`. So after a rollback to N, steps above N are stored next to the abandoned ones.
++
++The view `metrics_branches` is `metrics_raw` with an `abandoned` flag: 1 for a row that a later rollback cut off (a rollback with a higher count than the row's branch, to a step below the row's step). The private loss panels hide those rows unless the `abandoned` switch says show. Untagged files load as before, with `attempt` '' and `branch` 0. `schema_v1.sql` adds the two columns to an older `metrics_raw`; `load_jsonl.ensure_schema` creates `run_attempts` and the view.
++
++### Attempt lineage (#1479)
++
++When the trainer writes an `attempt` block in `manifest.json` (`id`, `parent_id`, `reason`, `start_step`) and an `attempt_id` on each row, the adapter keeps both. The block goes on every line, with `id` renamed `written_by` and a null `parent_id` left out. Each line keeps the row's own `attempt_id`: the attempt that trained the step. A replayed row keeps its producer's ID, so a line whose `attempt_id` differs from `written_by` is a replay:
++
++```json
++{"step": 500, "attempt": "4188.0", "rollback_count": 1, "rollback_step": 500, "written_by": "a7f3...", "parent_id": "5b91...", "reason": "rollback", "start_step": 500, "attempt_id": "5b91...", "loss_ntp": 2.58}
++{"step": 501, "attempt": "4188.0", "rollback_count": 1, "rollback_step": 500, "written_by": "a7f3...", "parent_id": "5b91...", "reason": "rollback", "start_step": 500, "attempt_id": "a7f3...", "loss_ntp": 2.57}
++```
++
++The watcher copies the block into the attempt's `run_attempts` row (`attempt_id`, `parent_id`, `reason`, `start_step`; '' for an unknown parent) and each line's `attempt_id` onto its `metrics_raw` rows ('' for a line without one). A line with another block than the first line stops the watcher. Rollback detection still uses `rollback_count`; the five fields are labels, not metrics, for `load_jsonl.py` and the alarms.
++
+ ### When it stops
+ 
+ It exits with code 1 and prints the reason and the offset it reached:
+diff --git a/teams/08-monitoring/clickhouse/load_jsonl.py b/teams/08-monitoring/clickhouse/load_jsonl.py
+index 127619a64..ee3d4a410 100644
+--- a/teams/08-monitoring/clickhouse/load_jsonl.py
++++ b/teams/08-monitoring/clickhouse/load_jsonl.py
+@@ -71,6 +71,9 @@ def ensure_schema(url: str = DEFAULT_CH_URL) -> None:
+         execute_sql_file(schema_path, url=url)
+     if rollups_path.exists():
+         execute_sql_file(rollups_path, url=url)
++    attempts_path = HERE / "run_attempts.sql"  # after schema_v1.sql: its view reads metrics_raw.branch (#847)
++    if attempts_path.exists():
++        execute_sql_file(attempts_path, url=url)
+ 
+ 
+ def _format_utc(dt: datetime) -> str:
+@@ -317,6 +320,8 @@ def _parse_jsonl_content(
+             "step", "time", "timestamp", "run_id", "node_id", "rank", "local_rank",
+             "schema_version", "event", "mfu_unavailable_reason", "hfu_unavailable_reason",
+             "mfu_method", "mfu_scope",
++            "attempt", "rollback_count", "rollback_step",  # g5_adapter.py's attempt tags (#847), not metrics
++            "attempt_id", "written_by", "parent_id", "reason", "start_step",  # and Team 5's attempt lineage (#1479)
+         }
+         line_metrics = 0
+         for tag_key in ("mfu_method", "mfu_scope"):
+diff --git a/teams/08-monitoring/clickhouse/tests/test_watch_jsonl.py b/teams/08-monitoring/clickhouse/tests/test_watch_jsonl.py
+index 5a317a7e9..aea15b146 100644
+--- a/teams/08-monitoring/clickhouse/tests/test_watch_jsonl.py
++++ b/teams/08-monitoring/clickhouse/tests/test_watch_jsonl.py
+@@ -25,18 +25,42 @@ class FakeClickHouse:
+     def __init__(self):
+         self.metrics: list[dict] = []
+         self.batches: list[dict] = []
++        self.attempts: list[dict] = []
+         self.fail_batch_inserts = 0
+ 
+     def __call__(self, sql, data=None):
+         if sql.startswith("INSERT INTO metrics_raw"):
+             self.metrics.extend(json.loads(ln) for ln in data.decode().splitlines())
+             return ""
++        if sql.startswith("INSERT INTO run_attempts"):
++            self.attempts.append(json.loads(data))
++            return ""
+         if sql.startswith("INSERT INTO ingest_batches"):
+             if self.fail_batch_inserts:
+                 self.fail_batch_inserts -= 1
+                 raise ConnectionError("connection refused")
+             self.batches.append(json.loads(data))
+             return ""
++        if "FROM run_attempts" in sql:
++            run_id = re.search(r"run_id = '([^']*)'", sql).group(1)
++            mine = [a for a in self.attempts if a["run_id"] == run_id]
++            if "attempt = " in sql:
++                attempt = re.search(r"attempt = '([^']*)'", sql).group(1)
++                hit = [a for a in mine if a["attempt"] == attempt][:1]
++                null = "\\N"  # TabSeparated NULL
++                return "".join(f"{a['new_rollback']}\t{null if a['rollback_step'] is None else a['rollback_step']}\n"
++                               for a in hit)
++            return f"{max((a['rollback_count'] for a in mine), default=0)}\n"
++        if "FROM metrics_raw" in sql and "branch" in sql:
++            run_id = re.search(r"run_id = '([^']*)'", sql).group(1)
++            m = re.search(r"branch = (\d+) OR \(branch < \d+ AND step <= (\d+)\)", sql)
++            if m:
++                count, step = int(m.group(1)), int(m.group(2))
++                keep = lambda r: r.get("branch", 0) == count or (r.get("branch", 0) < count and r["step"] <= step)
++            else:
++                keep = lambda r: r.get("branch", 0) == 0
++            pairs = {(r["step"], r["rank"]) for r in self.metrics if r["run_id"] == run_id and keep(r)}
++            return "".join(f"{s}\t{r}\n" for s, r in sorted(pairs))
+         run_id = re.search(r"run_id = '([^']*)'", sql).group(1)
+         if "FROM ingest_batches" in sql:
+             source = re.search(r"source_file = '([^']*)'", sql).group(1)
+@@ -293,3 +317,241 @@ def test_live_dryrun1_catch_up_load():
+     finally:
+         for table in ("metrics_raw", "ingest_batches"):
+             ch_Exec(f"ALTER TABLE {table} DELETE WHERE run_id = '{run_id}' SETTINGS mutations_sync = 2")
++
++
++# --- #847: one file per attempt, tagged by g5_adapter.py with attempt, rollback_count and rollback_step ---
++
++def tagged(step, attempt, count, rollback_step=None, loss=None):
++    tags = {"run_id": "v5main", "attempt": attempt, "rollback_count": count}
++    if rollback_step is not None:
++        tags["rollback_step"] = rollback_step
++    return json.dumps({"step": step, **tags, "loss": 3.0 - step / 100 if loss is None else loss, "lr": 0.001}) + "\n"
++
++
++def attempt_file(tmp_path, attempt, steps, count, rollback_step=None, loss=None):
++    path = tmp_path / attempt / "g8" / "metrics.jsonl"
++    path.parent.mkdir(parents=True)
++    path.write_text("".join(tagged(s, attempt, count, rollback_step, loss) for s in steps))
++    return path
++
++
++def load(path, ch):
++    w = Watcher(path, exec_fn=ch)
++    while w.poll_once() is not None:
++        pass
++    return w
++
++
++def stored(ch, attempt, name="loss"):
++    return sorted(r["step"] for r in ch.metrics if r.get("attempt") == attempt and r["name"] == name)
++
++
++def test_tags_are_not_metrics_and_go_on_every_row(tmp_path):
++    ch = FakeClickHouse()
++    load(attempt_file(tmp_path, "4101.0", range(3), 0), ch)
++    assert {r["name"] for r in ch.metrics} == {"loss", "lr"}
++    assert {(r["attempt"], r["branch"]) for r in ch.metrics} == {("4101.0", 0)}
++    assert ch.attempts == [{"run_id": "v5main", "attempt": "4101.0", "rollback_count": 0, "rollback_step": None,
++                            "new_rollback": 0, "source_file": ch.attempts[0]["source_file"],
++                            "first_seen": ch.attempts[0]["first_seen"]}]
++
++
++def test_rollback_then_crash_resume(tmp_path):
++    """Step 6's example at 1/50 scale: attempt 1 trains 0..20, attempt 2 rolls back to 10 (replays 0..10, trains
++    11..15, crashes), attempt 3 resumes from its commit at 13 (replays 0..13, trains 14..18)."""
++    ch = FakeClickHouse()
++    load(attempt_file(tmp_path, "4101.0", range(21), 0, loss=9.0), ch)
++    w2 = load(attempt_file(tmp_path, "4188.0", range(16), 1, 10, loss=2.0), ch)
++    w3 = load(attempt_file(tmp_path, "4188.1", range(19), 1, 10, loss=2.0), ch)
++
++    assert stored(ch, "4101.0") == list(range(21))       # kept: steps 11..20 are the abandoned branch, still there
++    assert stored(ch, "4188.0") == list(range(11, 16))   # replayed 0..10 skipped, 11..15 are new training
++    assert stored(ch, "4188.1") == list(range(16, 19))   # replayed 0..13 and 14..15 (attempt 2 has them) skipped
++    assert (w2.totals["skipped_lines"], w3.totals["skipped_lines"]) == (11, 16)
++    assert [(a["attempt"], a["rollback_count"], a["rollback_step"], a["new_rollback"]) for a in ch.attempts] == [
++        ("4101.0", 0, None, 0), ("4188.0", 1, 10, 1), ("4188.1", 1, 10, 0)]
++    assert {r["branch"] for r in ch.metrics if r["attempt"] == "4101.0"} == {0}
++    assert {r["branch"] for r in ch.metrics if r["attempt"] in ("4188.0", "4188.1")} == {1}
++
++
++def test_restarted_loader_keeps_its_rollback_and_stores_nothing_twice(tmp_path):
++    ch = FakeClickHouse()
++    load(attempt_file(tmp_path, "4101.0", range(21), 0), ch)
++    path = attempt_file(tmp_path, "4188.0", range(16), 1, 10)
++    ch.fail_batch_inserts = 1  # stops between the metrics_raw insert and its ingest_batches row
++    with pytest.raises(ConnectionError):
++        Watcher(path, exec_fn=ch).poll_once()
++    load(path, ch)  # the restart: run_attempts already says "new rollback"; the rows it inserted are not repeated
++    assert [a["attempt"] for a in ch.attempts] == ["4101.0", "4188.0"]
++    assert stored(ch, "4188.0") == list(range(11, 16))
++    assert ch.duplicate_pairs("v5main") == 5 * 2  # steps 11..15 once per branch, loss and lr; no other repeats
++
++
++def test_second_rollback(tmp_path):
++    ch = FakeClickHouse()
++    load(attempt_file(tmp_path, "a1", range(21), 0), ch)
++    load(attempt_file(tmp_path, "a2", range(19), 1, 10), ch)
++    load(attempt_file(tmp_path, "a3", range(17), 2, 14), ch)
++    assert stored(ch, "a2") == list(range(11, 19))
++    assert stored(ch, "a3") == list(range(15, 17))
++    assert [a["new_rollback"] for a in ch.attempts] == [0, 1, 1]
++
++
++def test_attempt_changes_mid_file_is_refused(tmp_path):
++    path = attempt_file(tmp_path, "4101.0", range(2), 0)
++    append(path, tagged(2, "4188.0", 0))
++    with pytest.raises(WatchError, match="attempt"):
++        load(path, FakeClickHouse())
++
++
++def test_rollback_without_step_is_refused(tmp_path):
++    ch = FakeClickHouse()
++    load(attempt_file(tmp_path, "4101.0", range(3), 0), ch)
++    with pytest.raises(WatchError, match="rollback_step"):
++        load(attempt_file(tmp_path, "4188.0", range(3), 1), ch)
++
++
++def test_untagged_file_sends_no_attempt_sql(tmp_path):
++    path = tmp_path / "metrics.jsonl"
++    path.write_text(line(0) + line(1))
++    sent = []
++    ch = FakeClickHouse()
++    load(path, lambda sql, data=None: sent.append(sql) or ch(sql, data))
++    assert not any("run_attempts" in sql or "branch" in sql for sql in sent)
++    assert all("attempt" not in r and "branch" not in r for r in ch.metrics)
++
++
++
++@pytest.mark.skipif(not os.environ.get("CLICKHOUSE_URL"),
++                    reason="set CLICKHOUSE_URL to run the live rollback load (needs a running server)")
++def test_live_rollback_and_abandoned_view(tmp_path):
++    """The rollback-then-crash example through a real ClickHouse: the SQL, `run_attempts` and `metrics_branches`."""
++    run_id = f"pytest_rollback_{os.getpid()}"
++
++    def file(attempt, steps, count, rollback_step=None):
++        path = tmp_path / attempt / "g8" / "metrics.jsonl"
++        path.parent.mkdir(parents=True)
++        path.write_text("".join(tagged(s, attempt, count, rollback_step).replace('"v5main"', f'"{run_id}"')
++                                for s in steps))
++        return path
++
++    def one(sql):
++        return ch_Exec(f"{sql} FORMAT TabSeparated").strip()
++
++    prepare_schema()
++    try:
++        for args in (("a1", range(21), 0), ("a2", range(16), 1, 10), ("a3", range(19), 1, 10)):
++            Watcher(file(*args)).run(poll=0.1, idle_exit=0.2)
++        where = f"run_id = '{run_id}' AND name = 'loss'"
++        assert one(f"SELECT attempt, min(step), max(step), count(), any(branch) FROM metrics_raw WHERE {where} "
++                   "GROUP BY attempt ORDER BY attempt") == "a1\t0\t20\t21\t0\na2\t11\t15\t5\t1\na3\t16\t18\t3\t1"
++        assert one(f"SELECT attempt, rollback_count, rollback_step, new_rollback FROM run_attempts "
++                   f"WHERE run_id = '{run_id}' ORDER BY attempt") == "a1\t0\t\\N\t0\na2\t1\t10\t1\na3\t1\t10\t0"
++        # Abandoned: attempt 1's steps 11..20 only. The run as it is: one row per step 0..18.
++        assert one(f"SELECT attempt, min(step), max(step), count() FROM metrics_branches WHERE {where} "
++                   "AND abandoned = 1 GROUP BY attempt") == "a1\t11\t20\t10"
++        assert one(f"SELECT count(), uniqExact(step), min(step), max(step) FROM metrics_branches WHERE {where} "
++                   "AND abandoned = 0") == "19\t19\t0\t18"
++    finally:
++        for table in ("metrics_raw", "ingest_batches", "run_attempts"):
++            ch_Exec(f"ALTER TABLE {table} DELETE WHERE run_id = '{run_id}' SETTINGS mutations_sync = 2")
++
++
++# --- #1479: Team 5's attempt block (written_by, parent_id, reason, start_step) and each row's attempt_id ---
++
++A, B = "5b91d04a" * 4, "a7f3c2e1" * 4
++
++
++def lineage_file(tmp_path, attempt, count, rollback_step, block, producers):
++    """A g8 file as g5_adapter.py writes it with #1479's manifest block: `producers` maps step -> attempt_id
++    (None for a legacy row without one)."""
++    lines = []
++    for step, producer in producers.items():
++        rec = json.loads(tagged(step, attempt, count, rollback_step))
++        rec.update({k: v for k, v in block.items() if v is not None})
++        if producer is not None:
++            rec["attempt_id"] = producer
++        lines.append(json.dumps(rec) + "\n")
++    path = tmp_path / attempt / "g8" / "metrics.jsonl"
++    path.parent.mkdir(parents=True)
++    path.write_text("".join(lines))
++    return path
++
++
++def fresh(tmp_path, steps):
++    block = {"written_by": A, "parent_id": None, "reason": "fresh", "start_step": 0}
++    return lineage_file(tmp_path, "4101.0", 0, None, block, {s: A for s in steps})
++
++
++def rolled_back(tmp_path, replayed, new):
++    block = {"written_by": B, "parent_id": A, "reason": "rollback", "start_step": 10}
++    return lineage_file(tmp_path, "4188.0", 1, 10, block, {**{s: A for s in replayed}, **{s: B for s in new}})
++
++
++def test_lineage_goes_to_run_attempts_and_each_row(tmp_path):
++    ch = FakeClickHouse()
++    load(fresh(tmp_path, range(21)), ch)
++    load(rolled_back(tmp_path, range(11), range(11, 16)), ch)
++    assert [(a["attempt_id"], a["parent_id"], a["reason"], a["start_step"]) for a in ch.attempts] == [
++        (A, "", "fresh", 0), (B, A, "rollback", 10)]
++    assert {r["attempt_id"] for r in ch.metrics if r["attempt"] == "4101.0"} == {A}
++    assert {r["attempt_id"] for r in ch.metrics if r["attempt"] == "4188.0"} == {B}
++    assert stored(ch, "4188.0") == list(range(11, 16))
++
++
++def test_stored_replay_keeps_its_producer(tmp_path):
++    # Attempt 1's watcher loaded only steps 0..5. Attempt 2 replays 0..10: steps 6..10 are stored now, from
++    # attempt 2's file, but were trained by attempt 1, and say so.
++    ch = FakeClickHouse()
++    load(fresh(tmp_path, range(6)), ch)
++    load(rolled_back(tmp_path, range(11), range(11, 13)), ch)
++    got = {r["step"]: r["attempt_id"] for r in ch.metrics if r["attempt"] == "4188.0" and r["name"] == "loss"}
++    assert got == {**{s: A for s in range(6, 11)}, 11: B, 12: B}
++
++
++def test_legacy_rows_and_files_without_lineage(tmp_path):
++    ch = FakeClickHouse()
++    load(attempt_file(tmp_path, "4101.0", range(3), 0), ch)  # no #1479 block: as before
++    block = {"written_by": B, "parent_id": None, "reason": "resume", "start_step": 2}
++    load(lineage_file(tmp_path, "4188.0", 0, None, block, {0: None, 1: None, 2: None, 3: B}), ch)
++    assert "attempt_id" not in ch.attempts[0]
++    assert (ch.attempts[1]["attempt_id"], ch.attempts[1]["parent_id"]) == (B, "")
++    assert {r["attempt_id"] for r in ch.metrics if r["attempt"] == "4101.0"} == {""}
++    assert {r["attempt_id"] for r in ch.metrics if r["attempt"] == "4188.0"} == {B}
++
++
++def test_attempt_block_changes_mid_file_is_refused(tmp_path):
++    path = rolled_back(tmp_path, range(2), range(2, 3))
++    rec = json.loads(path.read_text().splitlines()[-1])
++    append(path, json.dumps({**rec, "step": 3, "written_by": "c" * 32}) + "\n")
++    with pytest.raises(WatchError, match="attempt"):
++        load(path, FakeClickHouse())
++
++
++def test_lineage_fields_are_not_metrics(tmp_path):
++    path = rolled_back(tmp_path, range(1), range(1, 2))
++    assert {r["name"] for r in full_parse_rows(path, "v5main")} == {"loss", "lr"}
++
++
++@pytest.mark.skipif(not os.environ.get("CLICKHOUSE_URL"),
++                    reason="set CLICKHOUSE_URL to run the live lineage load (needs a running server)")
++def test_live_lineage_columns(tmp_path):
++    run_id = f"pytest_lineage_{os.getpid()}"
++
++    def one(sql):
++        return ch_Exec(f"{sql} FORMAT TabSeparated").strip()
++
++    prepare_schema()
++    try:
++        for path in (fresh(tmp_path, range(6)), rolled_back(tmp_path, range(11), range(11, 13))):
++            path.write_text(path.read_text().replace('"v5main"', f'"{run_id}"'))
++            Watcher(path).run(poll=0.1, idle_exit=0.2)
++        assert one(f"SELECT attempt, attempt_id, parent_id, reason, start_step FROM run_attempts "
++                   f"WHERE run_id = '{run_id}' ORDER BY attempt") == (
++            f"4101.0\t{A}\t\tfresh\t0\n4188.0\t{B}\t{A}\trollback\t10")
++        assert one(f"SELECT attempt, attempt_id, min(step), max(step) FROM metrics_branches "
++                   f"WHERE run_id = '{run_id}' AND name = 'loss' GROUP BY attempt, attempt_id ORDER BY 1, 3") == (
++            f"4101.0\t{A}\t0\t5\n4188.0\t{A}\t6\t10\n4188.0\t{B}\t11\t12")
++    finally:
++        for table in ("metrics_raw", "ingest_batches", "run_attempts"):
++            ch_Exec(f"ALTER TABLE {table} DELETE WHERE run_id = '{run_id}' SETTINGS mutations_sync = 2")
+diff --git a/teams/08-monitoring/clickhouse/watch_jsonl.py b/teams/08-monitoring/clickhouse/watch_jsonl.py
+index 8ab1c5109..69c60d93e 100644
+--- a/teams/08-monitoring/clickhouse/watch_jsonl.py
++++ b/teams/08-monitoring/clickhouse/watch_jsonl.py
+@@ -18,6 +18,26 @@ A resumed trainer (#606) starts a new G8 file that repeats the old steps. At sta
+ `(step, rank)` pairs already stored for the run and skips lines that repeat one; `ingest_batches.skipped_lines`
+ counts them. Start the watcher for a new segment after the old segment's watcher has caught up.
+ 
++Rollbacks (#847). `g5_adapter.py` tags every line with the attempt that wrote the file (`attempt`), the number of
++rollbacks in the run so far (`rollback_count`) and the step of the newest one (`rollback_step`). For a tagged file
++the watcher:
++- records the attempt in `run_attempts` (`run_attempts.sql`) before loading any line. The attempt is a new
++  rollback if its `rollback_count` is higher than any earlier attempt of the run has; a restarted watcher reuses
++  the row it wrote, so it never takes its own rollback for a crash resume.
++- writes `attempt`, and `branch` (= `rollback_count`), on every `metrics_raw` row.
++- skips only the lines the run's surviving branch already has: rows of this branch, and rows of older branches up
++  to `rollback_step`. So after a rollback to N the new steps above N are stored next to the abandoned ones, and a
++  crash resume after a rollback is not blocked by the abandoned branch. The view `metrics_branches` marks
++  the rows a later rollback cut off as `abandoned`; Grafana hides them unless asked.
++A file has one attempt: a line with other tags than the first line stops the watcher. Untagged files load as before.
++
++Attempt lineage (#1479). When the trainer writes an `attempt` block in manifest.json, `g5_adapter.py` puts it on
++every line as `written_by` (the attempt's ID), `parent_id`, `reason` and `start_step`, and keeps the trainer's own
++`attempt_id` on each line: the attempt that trained the step. The watcher copies the block into the attempt's
++`run_attempts` row (as `attempt_id`, `parent_id`, `reason`, `start_step`) and each line's `attempt_id` onto its
++`metrics_raw` rows. A replayed line that is stored, because the run had no row for its step, keeps its producer's
++ID, not this attempt's. The block is part of the file's attempt tags: a line with another block stops the watcher.
++
+ Run one watcher per file. A lock in the temp folder stops a second one on the same machine; two watchers
+ reading one file would insert its rows twice.
+ 
+@@ -133,6 +153,50 @@ def prepare_schema(url: str = DEFAULT_CH_URL) -> None:
+     execute_sql_file(HERE / "ingest_batches.sql", url=url)
+ 
+ 
++def attempt_tags(rec: dict) -> tuple[str, int, int | None] | None:
++    """`(attempt, rollback_count, rollback_step)` from a line `g5_adapter.py` tagged, None for an untagged line."""
++    attempt = rec.get("attempt")
++    if attempt is None:
++        return None
++    count, step = rec.get("rollback_count", 0), rec.get("rollback_step")
++    if not isinstance(attempt, str) or not attempt.strip():
++        raise WatchError(f"attempt {attempt!r} is not a name")
++    for name, value in (("rollback_count", count), ("rollback_step", step)):
++        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
++            raise WatchError(f"{name} {value!r} is not a count")
++    if count and step is None:
++        raise WatchError(f"rollback_count {count} with no rollback_step")
++    return attempt, int(count or 0), step
++
++
++def lineage_tags(rec: dict) -> dict:
++    """`run_attempts` columns from #1479's attempt block on a tagged line, {} for a line without it. `parent_id` is
++    '' when the trainer could not tell the parent."""
++    written_by = rec.get("written_by")
++    if written_by is None:
++        return {}
++    parent, reason, step = rec.get("parent_id"), rec.get("reason"), rec.get("start_step")
++    if not isinstance(written_by, str) or not written_by.strip():
++        raise WatchError(f"written_by {written_by!r} is not an attempt ID")
++    if parent is not None and (not isinstance(parent, str) or not parent.strip()):
++        raise WatchError(f"parent_id {parent!r} is not an attempt ID")
++    if reason not in ("fresh", "resume", "rollback"):
++        raise WatchError(f"reason {reason!r} is not fresh, resume or rollback")
++    if isinstance(step, bool) or not isinstance(step, int) or step < 0:
++        raise WatchError(f"start_step {step!r} is not a step number")
++    return {"attempt_id": written_by, "parent_id": parent or "", "reason": reason, "start_step": step}
++
++
++def producer(rec: dict) -> str:
++    """The `attempt_id` that trained a tagged line's step, '' for a line without one."""
++    aid = rec.get("attempt_id")
++    if aid is None:
++        return ""
++    if not isinstance(aid, str) or not aid.strip():
++        raise WatchError(f"attempt_id {aid!r} is not an attempt ID")
++    return aid
++
++
+ class Watcher:
+     """Loads the complete lines a file has gained since the last batch. `exec_fn(sql, data=None)` runs SQL."""
+ 
+@@ -153,6 +217,9 @@ class Watcher:
+         self.offset = 0
+         self.line_index = 0
+         self.stored: set[tuple[int, int]] = set()
++        self.tags: tuple[str, int, int | None] | None = None  # (attempt, rollback_count, rollback_step) if tagged
++        self.lineage: dict = {}  # #1479's attempt block from the first line, {} without one
++        self.new_rollback = False
+         self.started = False
+         self.totals = {"batches": 0, "lines": 0, "rows": 0, "skipped_lines": 0}
+ 
+@@ -178,17 +245,20 @@ class Watcher:
+             return None
+ 
+     def start(self) -> bool:
+-        """Pick the run id and read the resume point. False while the run id still needs a first line."""
++        """Pick the run id and the attempt, and read the resume point. False while the file has no first line."""
++        first = self._first_line()
++        if first is None:
++            return False
++        try:
++            rec = json.loads(first)
++        except ValueError:
++            rec = None
++        rec = rec if isinstance(rec, dict) else {}
+         if self.run_id is None:
+-            first = self._first_line()
+-            if first is None:
+-                return False
+-            try:
+-                rec = json.loads(first)
+-            except ValueError:
+-                rec = None
+-            rid = rec.get("run_id") if isinstance(rec, dict) else None
++            rid = rec.get("run_id")
+             self.run_id = rid.strip() if isinstance(rid, str) and rid.strip() else default_run_id(self.path)
++        self.tags = attempt_tags(rec)
++        self.lineage = lineage_tags(rec) if self.tags is not None else {}
+ 
+         run = sql_str(self.run_id)
+         resume = self._select(
+@@ -196,11 +266,36 @@ class Watcher:
+             f"WHERE run_id = {run} AND source_file = {sql_str(self.source_file)}"
+         )
+         self.offset, self.line_index = (int(resume[0][0]), int(resume[0][1])) if resume else (0, 0)
+-        stored = self._select(f"SELECT DISTINCT step, rank FROM metrics_raw WHERE run_id = {run}")
++        where = f"run_id = {run}"
++        if self.tags is not None:
++            self._start_attempt()
++            _, count, step = self.tags
++            # The surviving branch: this branch, and older branches up to the newest rollback's step.
++            if count == 0:
++                where += " AND branch = 0"
++            else:
++                where += f" AND (branch = {count} OR (branch < {count} AND step <= {step}))"
++        stored = self._select(f"SELECT DISTINCT step, rank FROM metrics_raw WHERE {where}")
+         self.stored = {(int(step), int(rank)) for step, rank in stored}
+         self.started = True
+         return True
+ 
++    def _start_attempt(self) -> None:
++        """Find out whether this file's attempt is a new rollback, and record it in `run_attempts` if it is new."""
++        attempt, count, step = self.tags
++        run, att = sql_str(self.run_id), sql_str(attempt)
++        known = self._select(f"SELECT new_rollback, rollback_step FROM run_attempts "
++                             f"WHERE run_id = {run} AND attempt = {att} LIMIT 1")
++        if known:  # a restarted watcher: keep the answer its first start wrote
++            self.new_rollback = known[0][0] == "1"
++        else:
++            previous = self._select(f"SELECT max(rollback_count) FROM run_attempts WHERE run_id = {run}")
++            self.new_rollback = count > (int(previous[0][0]) if previous else 0)
++            row = {"run_id": self.run_id, "attempt": attempt, "rollback_count": count, "rollback_step": step,
++                   "new_rollback": int(self.new_rollback), "source_file": self.source_file,
++                   "first_seen": self._clock(), **self.lineage}
++            self._exec("INSERT INTO run_attempts FORMAT JSONEachRow", data=(json.dumps(row) + "\n").encode("utf-8"))
++
+     def _parse_lines(self, complete: bytes) -> list[tuple[int, int, list[dict]]]:
+         """Parse whole lines into `(step, rank, rows)`; any bad line fails the whole batch."""
+         parsed_lines = []
+@@ -218,6 +313,19 @@ class Watcher:
+                 raise WatchError(f"{where} holds a line break the writer did not write")
+             if parsed["run_id"] != self.run_id:
+                 raise WatchError(f"{where} has run_id {parsed['run_id']!r}, expected {self.run_id!r}")
++            if self.tags is not None:
++                rec = json.loads(raw)
++                rec = rec if isinstance(rec, dict) else {}
++                try:
++                    same = attempt_tags(rec) == self.tags and lineage_tags(rec) == self.lineage
++                    trained_by = producer(rec)
++                except WatchError as exc:
++                    raise WatchError(f"{where}: {exc}") from exc
++                if not same:
++                    raise WatchError(f"{where} has other attempt tags than the file's first line: one file is "
++                                     "one attempt")
++                for r in parsed["rows"]:
++                    r["attempt_id"] = trained_by
+             # A wide line always gives a row; a Team 6 event line with no metrics gives none.
+             first_row = parsed["rows"][0] if parsed["rows"] else {"step": index, "rank": 0}
+             parsed_lines.append((first_row["step"], first_row["rank"], parsed["rows"]))
+@@ -270,6 +378,9 @@ class Watcher:
+                 skipped += 1
+             else:
+                 rows.extend(line_rows)
++        if self.tags is not None:
++            for r in rows:
++                r["attempt"], r["branch"] = self.tags[0], self.tags[1]
+         if rows:
+             body = "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows).encode("utf-8")
+             self._exec("INSERT INTO metrics_raw FORMAT JSONEachRow", data=body)
+diff --git a/teams/08-monitoring/grafana/README.md b/teams/08-monitoring/grafana/README.md
+index d100edae6..3a2744512 100644
+--- a/teams/08-monitoring/grafana/README.md
++++ b/teams/08-monitoring/grafana/README.md
+@@ -3,6 +3,7 @@
+ A private dashboard that reads training metrics from ClickHouse. Panels:
+ 
+ - Training, per step from `metrics_raw`: next-token loss, MTP loss, learning rate, tokens/s, GPU memory, MFU.
++- After a rollback (#847), panels 2 and 3 (next-token and MTP loss) read `metrics_branches` and hide the branch the rollback threw away. Set the `abandoned` switch to show to draw it next to the new branch, dashed and grey, as `<run> attempt <attempt> abandoned`. The other panels still read `metrics_raw`, which holds both branches after a rollback. See `../clickhouse/README.md`, "Rollbacks".
+ - Validation loss (panel 20, `metrics_raw`): `validation_loss` as points at each validation run, with the training `loss_ntp` as a thin line on the same axis (both nats per token). Worked out by `metrics_logger/metrics_writer.py` from G5's `val/nll_nats` / `val/scored_tokens`; for G5's own `metrics.jsonl` (no `validation_loss` field) the query works it out from those two rows.
+ - Validation bits per byte (panel 25, `metrics_raw`): `validation_bpb`, held-out bits per UTF-8 byte (G5's `val/bpb`), as points at each validation run, one series per run. It counts bytes, not tokens, so runs with different G3 tokenizers can be compared here; `validation_loss` (panel 20) only between runs with the same tokenizer. Worked out by `metrics_logger/metrics_writer.py` as `val/nll_nats / (ln(2) * val/utf8_bytes)`. For G5's own `metrics.jsonl` the query takes `val/bpb`, or works it out from `val/nll_nats` and `val/utf8_bytes`; one value per run and step.
+ - Rollups from `metrics_rollup_<N>`: mean loss per 10 / 100 / 1000 / 10000 step bucket (pick with the `bucket` variable).
+diff --git a/teams/08-monitoring/grafana/private_v1.json b/teams/08-monitoring/grafana/private_v1.json
+index 6a5ae38cc..fc5680dc5 100644
+--- a/teams/08-monitoring/grafana/private_v1.json
++++ b/teams/08-monitoring/grafana/private_v1.json
+@@ -120,7 +120,7 @@
+         "type": "grafana-clickhouse-datasource",
+         "uid": "${ds}"
+       },
+-      "description": "loss_ntp per optimizer step.",
++      "description": "loss_ntp per optimizer step. After a rollback (#847) the abandoned branch is hidden; the \"abandoned attempts\" switch shows it, dashed.",
+       "fieldConfig": {
+         "defaults": {
+           "custom": {
+@@ -129,7 +129,33 @@
+           },
+           "unit": "short"
+         },
+-        "overrides": []
++        "overrides": [
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": ".*abandoned.*"
++            },
++            "properties": [
++              {
++                "id": "custom.lineStyle",
++                "value": {
++                  "fill": "dash",
++                  "dash": [
++                    10,
++                    10
++                  ]
++                }
++              },
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "gray"
++                }
++              }
++            ]
++          }
++        ]
+       },
+       "gridPos": {
+         "h": 8,
+@@ -163,7 +189,7 @@
+           "editorType": "sql",
+           "format": 1,
+           "queryType": "table",
+-          "rawSql": "SELECT step, run_id, value FROM metrics_raw WHERE name = 'loss_ntp' AND run_id IN ($run) AND value IS NOT NULL ORDER BY step",
++          "rawSql": "SELECT step, if(abandoned = 1, concat(run_id, ' attempt ', attempt, ' abandoned'), run_id) AS series, value FROM metrics_branches WHERE name = 'loss_ntp' AND run_id IN ($run) AND value IS NOT NULL AND (abandoned = 0 OR '${abandoned}' = 'show') ORDER BY step",
+           "refId": "A"
+         }
+       ],
+@@ -173,7 +199,7 @@
+           "id": "partitionByValues",
+           "options": {
+             "fields": [
+-              "run_id"
++              "series"
+             ],
+             "naming": {
+               "asLabels": true
+@@ -195,7 +221,7 @@
+         "type": "grafana-clickhouse-datasource",
+         "uid": "${ds}"
+       },
+-      "description": "",
++      "description": "loss_mtp per optimizer step. After a rollback (#847) the abandoned branch is hidden; the \"abandoned attempts\" switch shows it, dashed.",
+       "fieldConfig": {
+         "defaults": {
+           "custom": {
+@@ -204,7 +230,33 @@
+           },
+           "unit": "short"
+         },
+-        "overrides": []
++        "overrides": [
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": ".*abandoned.*"
++            },
++            "properties": [
++              {
++                "id": "custom.lineStyle",
++                "value": {
++                  "fill": "dash",
++                  "dash": [
++                    10,
++                    10
++                  ]
++                }
++              },
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "gray"
++                }
++              }
++            ]
++          }
++        ]
+       },
+       "gridPos": {
+         "h": 8,
+@@ -238,7 +290,7 @@
+           "editorType": "sql",
+           "format": 1,
+           "queryType": "table",
+-          "rawSql": "SELECT step, run_id, value FROM metrics_raw WHERE name = 'loss_mtp' AND run_id IN ($run) AND value IS NOT NULL ORDER BY step",
++          "rawSql": "SELECT step, if(abandoned = 1, concat(run_id, ' attempt ', attempt, ' abandoned'), run_id) AS series, value FROM metrics_branches WHERE name = 'loss_mtp' AND run_id IN ($run) AND value IS NOT NULL AND (abandoned = 0 OR '${abandoned}' = 'show') ORDER BY step",
+           "refId": "A"
+         }
+       ],
+@@ -248,7 +300,7 @@
+           "id": "partitionByValues",
+           "options": {
+             "fields": [
+-              "run_id"
++              "series"
+             ],
+             "naming": {
+               "asLabels": true
+@@ -5174,6 +5226,29 @@
+         "query": "10,100,1000,10000",
+         "type": "custom"
+       },
++      {
++        "current": {
++          "text": "hide",
++          "value": "hide"
++        },
++        "label": "abandoned attempts (#847)",
++        "name": "abandoned",
++        "description": "After a rollback: hide the branch the rollback threw away (default), or show it dashed next to the new one.",
++        "options": [
++          {
++            "selected": true,
++            "text": "hide",
++            "value": "hide"
++          },
++          {
++            "selected": false,
++            "text": "show",
++            "value": "show"
++          }
++        ],
++        "query": "hide,show",
++        "type": "custom"
++      },
+       {
+         "allValue": null,
+         "current": {},
+diff --git a/teams/08-monitoring/grafana/test_private_rollback_panels.py b/teams/08-monitoring/grafana/test_private_rollback_panels.py
+new file mode 100644
+index 000000000..b4d230258
+--- /dev/null
++++ b/teams/08-monitoring/grafana/test_private_rollback_panels.py
+@@ -0,0 +1,84 @@
++"""Private panels 2 and 3 (the loss curves) after a rollback (#847).
++
++The panels read `metrics_branches` (`clickhouse/run_attempts.sql`): `metrics_raw` with an `abandoned` flag on the rows
++a rollback cut off. The dashboard switch `abandoned` hides them (default) or shows them as their own dashed series.
++The static tests check the JSON. The live test runs the panel SQL on a rollback loaded by `watch_jsonl.py`; it needs
++CLICKHOUSE_URL, as the other live tests.
++"""
++from __future__ import annotations
++
++import json
++import os
++from pathlib import Path
++import re
++import sys
++
++import pytest
++
++HERE = Path(__file__).resolve().parent
++PRIVATE_JSON = HERE / "private_v1.json"
++LOSS_PANELS = {2: "loss_ntp", 3: "loss_mtp"}
++
++
++def _dash():
++    return json.loads(PRIVATE_JSON.read_text(encoding="utf-8"))
++
++
++def _sql(panel_id):
++    return next(p for p in _dash()["panels"] if p["id"] == panel_id)["targets"][0]["rawSql"]
++
++
++def test_switch_hides_abandoned_rows_by_default():
++    var = next(v for v in _dash()["templating"]["list"] if v["name"] == "abandoned")
++    assert var["type"] == "custom" and var["query"] == "hide,show"
++    assert var["current"]["value"] == "hide"
++
++
++@pytest.mark.parametrize("panel_id", sorted(LOSS_PANELS))
++def test_loss_panels_read_the_view_and_obey_the_switch(panel_id):
++    sql = _sql(panel_id)
++    assert "FROM metrics_branches" in sql and f"name = '{LOSS_PANELS[panel_id]}'" in sql
++    assert "(abandoned = 0 OR '${abandoned}' = 'show')" in sql
++    # ClickHouse lets WHERE see SELECT aliases: a column called run_id here would turn `run_id IN ($run)` into a
++    # test of the relabelled series and drop every abandoned row, so the switch would show nothing.
++    assert not re.search(r"\bAS run_id\b", sql)
++    panel = next(p for p in _dash()["panels"] if p["id"] == panel_id)
++    split = next(t for t in panel["transformations"] if t["id"] == "partitionByValues")
++    assert split["options"]["fields"] == ["series"]
++    abandoned = {"id": "byRegexp", "options": ".*abandoned.*"}
++    dashed = [o for o in panel["fieldConfig"]["overrides"] if o["matcher"] == abandoned]
++    assert dashed and any(p["id"] == "custom.lineStyle" for p in dashed[0]["properties"])
++
++
++@pytest.mark.skipif(not os.environ.get("CLICKHOUSE_URL"),
++                    reason="set CLICKHOUSE_URL to run the loss panels on a live rollback (needs a running server)")
++def test_live_switch_shows_and_hides_the_abandoned_branch(tmp_path):
++    sys.path.insert(0, str(HERE.parent / "clickhouse"))
++    from load_jsonl import ch_Exec
++    from watch_jsonl import Watcher, prepare_schema
++
++    run_id = f"pytest_panel_{os.getpid()}"
++
++    def attempt(name, steps, count, rollback_step, loss):
++        path = tmp_path / name / "g8" / "metrics.jsonl"
++        path.parent.mkdir(parents=True)
++        tags = {"run_id": run_id, "attempt": name, "rollback_count": count}
++        if rollback_step is not None:
++            tags["rollback_step"] = rollback_step
++        path.write_text("".join(json.dumps({"step": s, **tags, "loss_ntp": loss}) + "\n" for s in steps))
++        Watcher(path).run(poll=0.1, idle_exit=0.2)
++
++    prepare_schema()
++    try:
++        attempt("4101.0", range(21), 0, None, 5.0)  # trains to 20, then the spike
++        attempt("4188.0", range(16), 1, 10, 2.0)    # rolled back to 10: replays 0..10, trains 11..15
++        for mode, want in (("hide", {run_id: (16, 0, 15)}),
++                           ("show", {run_id: (16, 0, 15), f"{run_id} attempt 4101.0 abandoned": (10, 11, 20)})):
++            sql = _sql(2).replace("$run", f"'{run_id}'").replace("${abandoned}", mode)
++            out = ch_Exec(f"SELECT series, count(), min(step), max(step) FROM ({sql}) GROUP BY series "
++                          "FORMAT TabSeparated")
++            got = {s: (int(n), int(lo), int(hi)) for s, n, lo, hi in (ln.split("\t") for ln in out.splitlines())}
++            assert got == want, mode
++    finally:
++        for table in ("metrics_raw", "ingest_batches", "run_attempts"):
++            ch_Exec(f"ALTER TABLE {table} DELETE WHERE run_id = '{run_id}' SETTINGS mutations_sync = 2")
+diff --git a/teams/08-monitoring/metrics_logger/g5_adapter.py b/teams/08-monitoring/metrics_logger/g5_adapter.py
+index 050cba94e..b75bfd994 100644
+--- a/teams/08-monitoring/metrics_logger/g5_adapter.py
++++ b/teams/08-monitoring/metrics_logger/g5_adapter.py
+@@ -11,7 +11,12 @@ in directly. `make_writer` returns an object with the trainer's interface that p
+ 
+ G8 rows go to `<out>/g8/metrics.jsonl`. G5's own `<out>/metrics.jsonl` is left alone (its JsonWriter opens it
+ with "w", so the two must not share a file). The adapter reads `run_id` from the trainer's manifest
+-and writes it in every G8 row. ClickHouse can use the embedded ID directly:
++and writes it in every G8 row, with three tags for rollbacks (#847, see `attempt_tags`): `attempt`,
++`rollback_count` and `rollback_step`. When the manifest has Team 5's `attempt` block (#1479), every row also gets
++`written_by` (the block's `id`), `parent_id` (left out when null: parent unknown), `reason` and `start_step`, and
++each row keeps the trainer's own `attempt_id`: the attempt that trained the step. A replayed row keeps its
++producer's ID, so a line whose `attempt_id` differs from `written_by` is a replay. ClickHouse can use the embedded
++ID directly:
+ 
+     python teams/08-monitoring/clickhouse/load_jsonl.py runs/r1/g8/metrics.jsonl
+ 
+@@ -52,22 +57,68 @@ def _tokens_per_byte(row):
+     return tokens / nbytes
+ 
+ 
++def attempt_tags(out_dir, manifest):
++    """The tags that say which attempt wrote the file and where the run was last rolled back to (#847).
++
++    attempt: the folder above `train` in Team 7's `<run>/<job>.<restart>/train` --out (checklist row C6), else the
++    whole --out path, so two attempts never share a name. rollback_count: the entries in the manifest's
++    `rollback_events`; the trainer copies them to every later attempt of the run, so a count that went up since
++    the previous attempt means this attempt is the rollback. rollback_step: the newest event's step, or None.
++    """
++    out = Path(out_dir).resolve()
++    attempt = out.parent.name if out.name == "train" and out.parent.name else str(out)
++    events = manifest.get("rollback_events") or []
++    step = None
++    if events:
++        step = events[-1].get("step") if isinstance(events[-1], dict) else None
++        if isinstance(step, bool) or not isinstance(step, int) or step < 0:
++            raise ValueError(f"manifest rollback_events: the newest event's step is {step!r}, not a step number")
++    tags = {"attempt": attempt, "rollback_count": len(events), "rollback_step": step}
++    if "attempt" in manifest:
++        tags.update(lineage_tags(manifest["attempt"]))
++    return tags
++
++
++REASONS = ("fresh", "resume", "rollback")
++
++
++def lineage_tags(block):
++    """Tags from the `attempt` block Team 5's trainer writes in manifest.json (#1479): `id` (this attempt),
++    `parent_id` (the attempt that trained the last restored row, None if unknown), `reason` and `start_step`."""
++    if not isinstance(block, dict):
++        raise ValueError(f"manifest attempt: {block!r} is not a block")
++    aid, parent, reason, step = (block.get(k) for k in ("id", "parent_id", "reason", "start_step"))
++    if not isinstance(aid, str) or not aid.strip():
++        raise ValueError(f"manifest attempt: id {aid!r} is not an ID")
++    if parent is not None and (not isinstance(parent, str) or not parent.strip()):
++        raise ValueError(f"manifest attempt: parent_id {parent!r} is not an ID")
++    if reason not in REASONS:
++        raise ValueError(f"manifest attempt: reason {reason!r} is not one of {', '.join(REASONS)}")
++    if isinstance(step, bool) or not isinstance(step, int) or step < 0:
++        raise ValueError(f"manifest attempt: start_step {step!r} is not a step number")
++    return {"written_by": aid, "parent_id": parent, "reason": reason, "start_step": step}
++
++
+ class G5Writer:
+     """The trainer's writer interface (write(row) / flush() / close()) over a MetricsWriter."""
+ 
+-    def __init__(self, path, flush_every=FLUSH_EVERY, *, run_id=None):
+-        self.writer = MetricsWriter(path, flush_every=flush_every, run_id=run_id)
++    def __init__(self, path, flush_every=FLUSH_EVERY, *, run_id=None, tags=None):
++        self.writer = MetricsWriter(path, flush_every=flush_every, run_id=run_id, tags=tags)
+         self.path = path
+ 
+     def write(self, row):
+         if "step" not in row:
+             raise ValueError("G5 row has no 'step'")
+-        metrics = {name: value for name, value in row.items() if name != "step" and name not in G5_ONLY}
++        producer = row.get("attempt_id")  # the attempt that trained this step (#1479); a replay keeps the old one
++        if producer is not None and (not isinstance(producer, str) or not producer.strip()):
++            raise ValueError(f"G5 row attempt_id {producer!r} is not an ID")
++        metrics = {name: value for name, value in row.items()
++                   if name not in ("step", "attempt_id") and name not in G5_ONLY}
+         if "tokens_per_byte" not in metrics:
+             tpb = _tokens_per_byte(row)
+             if tpb is not None:
+                 metrics["tokens_per_byte"] = tpb
+-        self.writer.write(int(row["step"]), **metrics)
++        self.writer.write(int(row["step"]), line_tags={"attempt_id": producer}, **metrics)
+ 
+     def flush(self):
+         self.writer.flush()
+@@ -79,6 +130,8 @@ class G5Writer:
+ def make_writer(out_dir):
+     """Factory for train_week2.py's --logger-factory: rows go to <out_dir>/g8/metrics.jsonl."""
+     out = Path(out_dir)
+-    manifest = out / "manifest.json"
+-    run_id = json.loads(manifest.read_text(encoding="utf-8")).get("run_id") if manifest.is_file() else None
+-    return G5Writer(out / "g8" / "metrics.jsonl", run_id=run_id)
++    path = out / "manifest.json"
++    if not path.is_file():
++        return G5Writer(out / "g8" / "metrics.jsonl")
++    manifest = json.loads(path.read_text(encoding="utf-8"))
++    return G5Writer(out / "g8" / "metrics.jsonl", run_id=manifest.get("run_id"), tags=attempt_tags(out, manifest))
+diff --git a/teams/08-monitoring/metrics_logger/metrics_writer.py b/teams/08-monitoring/metrics_logger/metrics_writer.py
+index e1eabe4e2..3197de296 100644
+--- a/teams/08-monitoring/metrics_logger/metrics_writer.py
++++ b/teams/08-monitoring/metrics_logger/metrics_writer.py
+@@ -473,11 +473,30 @@ def step_with_update_weight_ratio(optimizer, step, every_n_steps=FLUSH_EVERY):
+     return compute_update_weight_ratio(before, weights_after=params, every_n_steps=every_n_steps)
+ 
+ 
++def _check_tags(tags, taken=()):
++    """The tags with None values left out. A name may not be empty, reuse step, time, run_id, a metric name or a
++    name in `taken`; a value must be a str or an int."""
++    checked = {}
++    for name, value in (tags or {}).items():
++        if (not isinstance(name, str) or not name or name in ("step", "time", "run_id") or name in METRICS
++                or name in taken):
++            raise ValueError(f"tag name {name!r} is empty or already a row field")
++        if value is None:
++            continue
++        if isinstance(value, bool) or not isinstance(value, (str, int)):
++            raise ValueError(f"tag {name!r} must be a str or int, got {value!r}")
++        checked[name] = value
++    return checked
++
++
+ class MetricsWriter:
+-    def __init__(self, path, flush_every=FLUSH_EVERY, *, run_id=None, flush_bounds=None):
++    def __init__(self, path, flush_every=FLUSH_EVERY, *, run_id=None, flush_bounds=None, tags=None):
+         """flush_bounds: {metric: (lo, hi)}, either end None. A row with a stored value below lo or above hi is
+         flushed at once, as a non-finite row is, so a crash on the next step cannot take it with the buffer.
+-        Use the same lines as the alarm's `bounds`. Default None: flush every `flush_every` steps only."""
++        Use the same lines as the alarm's `bounds`. Default None: flush every `flush_every` steps only.
++
++        tags: {name: str or int} written on every row after run_id, such as the attempt that wrote the file (#847).
++        A None value is left out. A tag may not reuse step, time, run_id or a metric name."""
+         if flush_every < 1:
+             raise ValueError("flush_every must be >= 1")
+         self.path = path
+@@ -485,6 +504,8 @@ class MetricsWriter:
+             raise ValueError("run_id must be a nonempty string")
+         self.flush_every = flush_every
+         self.run_id = run_id
++        self.tags = _check_tags(tags)
++        self._tag_names = frozenset(tags or ())  # a None tag is left out of rows but still names a file tag
+         self.flush_bounds = dict(flush_bounds or {})
+         for name, (lo, hi) in self.flush_bounds.items():
+             if lo is None and hi is None:
+@@ -495,10 +516,14 @@ class MetricsWriter:
+         os.makedirs(directory, exist_ok=True)
+         self._file = open(path, "a", encoding="utf-8")
+ 
+-    def write(self, step, **metrics):
+-        """Buffer one row; flush when step is a multiple of `flush_every`."""
++    def write(self, step, *, line_tags=None, **metrics):
++        """Buffer one row; flush when step is a multiple of `flush_every`.
++
++        line_tags: {name: str or int} written on this row only, after the file's `tags`, such as the attempt that
++        trained the step (#847). Same rules as `tags`, and a name may not reuse a file tag."""
+         if self._file is None:
+             raise ValueError("write() on a closed MetricsWriter")
++        line_tags = _check_tags(line_tags, taken=self._tag_names)
+         # Trainer measures host-side next_batch() wait in milliseconds. Persist seconds.
+         # An explicit loader_wait_time value is already in seconds and takes precedence.
+         data_ms = metrics.pop("data_ms", None)
+@@ -558,6 +583,8 @@ class MetricsWriter:
+         row = {"step": step, "time": time.time()}
+         if self.run_id is not None:
+             row["run_id"] = self.run_id
++        row.update(self.tags)
++        row.update(line_tags)
+         nonfinite = False
+         for name, value in metrics.items():
+             # Plain JSON has no NaN/Infinity; store null and flush now.
+diff --git a/teams/08-monitoring/metrics_logger/test_g5_adapter.py b/teams/08-monitoring/metrics_logger/test_g5_adapter.py
+index b0770be46..877174aa9 100644
+--- a/teams/08-monitoring/metrics_logger/test_g5_adapter.py
++++ b/teams/08-monitoring/metrics_logger/test_g5_adapter.py
+@@ -102,3 +102,156 @@ def test_row_without_step_rejected(tmp_path):
+     with pytest.raises(ValueError):
+         writer.write({"loss_ntp": 1.0})
+     writer.close()
++
++
++# --- #847: which attempt wrote the file, and where the run was last rolled back to ---
++
++def attempt_out(tmp_path, folder="4188.0", events=None, run_id="v5main", rollback_key=True):
++    """An --out folder as Team 7's launcher names it, <run>/<job>.<restart>/train, with a trainer manifest."""
++    out = tmp_path / run_id / folder / "train"
++    out.mkdir(parents=True)
++    manifest = {"run_id": run_id}
++    if rollback_key:
++        manifest["rollback_events"] = events or []
++    (out / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
++    return out
++
++
++def rollback_event(step):
++    """One entry of manifest["rollback_events"], as train_week2.py writes it."""
++    return {"from_path": f"v5main/step_{step}", "step": step, "tokens": step * 1000, "branch": "main",
++            "replay_guaranteed": False}
++
++
++def test_first_attempt_tagged(tmp_path):
++    out = attempt_out(tmp_path, "4101.0")
++    writer = make_writer(out)
++    writer.write(g5_train_row(1))
++    writer.close()
++    (r,) = rows(out / "g8" / "metrics.jsonl")
++    assert (r["run_id"], r["attempt"], r["rollback_count"]) == ("v5main", "4101.0", 0)
++    assert "rollback_step" not in r
++
++
++def test_rollback_attempt_tagged_with_newest_event(tmp_path):
++    out = attempt_out(tmp_path, "4188.0", [rollback_event(900), rollback_event(500)])
++    writer = make_writer(out)
++    writer.write(g5_train_row(500))
++    writer.write(g5_train_row(501))
++    writer.close()
++    for r in rows(out / "g8" / "metrics.jsonl"):
++        assert (r["attempt"], r["rollback_count"], r["rollback_step"]) == ("4188.0", 2, 500)
++
++
++def test_manifest_without_rollback_events(tmp_path):
++    # A trainer from before #847 writes no rollback_events: count 0, as a first attempt.
++    out = attempt_out(tmp_path, "4101.0", rollback_key=False)
++    writer = make_writer(out)
++    writer.write(g5_train_row(1))
++    writer.close()
++    (r,) = rows(out / "g8" / "metrics.jsonl")
++    assert (r["attempt"], r["rollback_count"]) == ("4101.0", 0)
++
++
++def test_out_not_named_train_uses_the_whole_path(tmp_path):
++    # Not the launcher's layout (a hand-run job): the full --out path, so two attempts never share a name.
++    out = tmp_path / "runs" / "r1"
++    out.mkdir(parents=True)
++    (out / "manifest.json").write_text(json.dumps({"run_id": "r1", "rollback_events": []}), encoding="utf-8")
++    writer = make_writer(out)
++    writer.write(g5_train_row(1))
++    writer.close()
++    assert rows(out / "g8" / "metrics.jsonl")[0]["attempt"] == str(out.resolve())
++
++
++def test_no_manifest_no_tags(tmp_path):
++    writer = make_writer(tmp_path)
++    writer.write(g5_train_row(1))
++    writer.close()
++    r = rows(tmp_path / "g8" / "metrics.jsonl")[0]
++    assert not {"run_id", "attempt", "rollback_count", "rollback_step"} & set(r)
++
++
++@pytest.mark.parametrize("bad", [None, -1, "500", True, 1.5])
++def test_bad_rollback_step_refused(tmp_path, bad):
++    out = attempt_out(tmp_path, "4188.0", [{**rollback_event(500), "step": bad}])
++    with pytest.raises(ValueError, match="rollback_events"):
++        make_writer(out)
++
++
++# --- #1479: Team 5's attempt block in manifest.json, and attempt_id on each row ---
++
++OLD, NEW = "5b91d04a" * 4, "a7f3c2e1" * 4
++
++
++def lineage_out(tmp_path, attempt, folder="4188.0", events=None):
++    """An --out folder whose manifest has #1479's attempt block."""
++    out = attempt_out(tmp_path, folder, events)
++    path = out / "manifest.json"
++    manifest = json.loads(path.read_text(encoding="utf-8"))
++    manifest["attempt"] = attempt
++    path.write_text(json.dumps(manifest), encoding="utf-8")
++    return out
++
++
++def rollback_block(parent=OLD):
++    return {"id": NEW, "parent_id": parent, "reason": "rollback", "start_step": 500}
++
++
++def test_replayed_row_keeps_its_producer(tmp_path, capsys):
++    out = lineage_out(tmp_path, rollback_block(), events=[rollback_event(500)])
++    writer = make_writer(out)
++    writer.write({**g5_train_row(500), "attempt_id": OLD})  # replayed history
++    writer.write({**g5_train_row(501), "attempt_id": NEW})  # trained by this attempt
++    writer.close()
++    replay, new = rows(out / "g8" / "metrics.jsonl")
++    assert (replay["attempt_id"], new["attempt_id"]) == (OLD, NEW)
++    for r in (replay, new):
++        assert (r["written_by"], r["parent_id"], r["reason"], r["start_step"]) == (NEW, OLD, "rollback", 500)
++        assert (r["attempt"], r["rollback_count"], r["rollback_step"]) == ("4188.0", 1, 500)
++    assert "attempt_id" not in capsys.readouterr().err
++
++
++def test_legacy_row_without_attempt_id(tmp_path):
++    # A row restored from a checkpoint made before #1479 has no ID; the line gets none, not the manifest's.
++    out = lineage_out(tmp_path, rollback_block(parent=None))
++    writer = make_writer(out)
++    writer.write(g5_train_row(500))
++    writer.close()
++    (r,) = rows(out / "g8" / "metrics.jsonl")
++    assert "attempt_id" not in r
++    assert "parent_id" not in r  # unknown parent: left out
++    assert r["written_by"] == NEW
++
++
++def test_manifest_without_attempt_block_writes_todays_lines(tmp_path):
++    out = attempt_out(tmp_path, "4101.0")
++    writer = make_writer(out)
++    writer.write(g5_train_row(1))
++    writer.close()
++    (r,) = rows(out / "g8" / "metrics.jsonl")
++    assert not {"attempt_id", "written_by", "parent_id", "reason", "start_step"} & set(r)
++
++
++@pytest.mark.parametrize("bad", [
++    {"id": "", "parent_id": None, "reason": "fresh", "start_step": 0},
++    {"id": 7, "parent_id": None, "reason": "fresh", "start_step": 0},
++    {"id": NEW, "parent_id": None, "reason": "restart", "start_step": 0},
++    {"id": NEW, "parent_id": None, "reason": "fresh", "start_step": -1},
++    {"id": NEW, "parent_id": None, "reason": "fresh", "start_step": True},
++    {"id": NEW, "parent_id": 5, "reason": "fresh", "start_step": 0},
++    "not a block",
++])
++def test_bad_attempt_block_refused(tmp_path, bad):
++    out = lineage_out(tmp_path, bad)
++    with pytest.raises(ValueError, match="attempt"):
++        make_writer(out)
++
++
++@pytest.mark.parametrize("bad", ["", 7, True])
++def test_bad_row_attempt_id_refused(tmp_path, bad):
++    out = lineage_out(tmp_path, rollback_block())
++    writer = make_writer(out)
++    with pytest.raises(ValueError, match="attempt_id"):
++        writer.write({**g5_train_row(501), "attempt_id": bad})
++    writer.close()
+diff --git a/teams/08-monitoring/metrics_logger/test_metrics_writer.py b/teams/08-monitoring/metrics_logger/test_metrics_writer.py
+index d42fe73f6..66e26e3cf 100644
+--- a/teams/08-monitoring/metrics_logger/test_metrics_writer.py
++++ b/teams/08-monitoring/metrics_logger/test_metrics_writer.py
+@@ -167,3 +167,53 @@ def test_writer_router_max_vio_nan_flushes_at_once(path):
+ 
+ def test_router_max_vio_flat_list_of_numpy_scalars():
+     assert router_max_vio([np.float32(0.4), np.float32(0.2), np.float32(0.2), np.float32(0.2)]) == pytest.approx(0.6)
++
++
++# --- tags: fixed fields on every row (#847, the attempt that wrote the file) ---
++
++def test_tags_written_on_every_row(tmp_path):
++    path = tmp_path / "m.jsonl"
++    with MetricsWriter(str(path), run_id="r1", tags={"attempt": "4188.0", "rollback_count": 1,
++                                                     "rollback_step": None}) as w:
++        w.write(1, loss=2.0)
++        w.write(2, loss=1.9)
++    got = [json.loads(ln) for ln in path.read_text().splitlines()]
++    assert [(r["run_id"], r["attempt"], r["rollback_count"]) for r in got] == [("r1", "4188.0", 1)] * 2
++    assert all("rollback_step" not in r for r in got)  # a None tag is left out
++
++
++@pytest.mark.parametrize("tags", [{"step": 1}, {"time": 1}, {"run_id": "x"}, {"validation_loss": 1}, {"attempt": 1.5},
++                                  {"attempt": True}, {"attempt": [1]}, {"": "x"}])
++def test_bad_tags_refused(tmp_path, tags):
++    with pytest.raises(ValueError, match="tag"):
++        MetricsWriter(str(tmp_path / "m.jsonl"), tags=tags)
++
++
++# --- line_tags: fields for one line only (#847, the attempt that trained the row) ---
++
++def test_line_tags_go_on_their_own_line_only(tmp_path):
++    path = tmp_path / "m.jsonl"
++    with MetricsWriter(str(path), run_id="r1", tags={"written_by": "b"}) as w:
++        w.write(1, loss_ntp=2.0, line_tags={"attempt_id": "a"})
++        w.write(2, loss_ntp=1.9, line_tags={"attempt_id": "b"})
++        w.write(3, loss_ntp=1.8)
++        w.write(4, loss_ntp=1.7, line_tags={"attempt_id": None})
++    got = [json.loads(ln) for ln in path.read_text().splitlines()]
++    assert [r.get("attempt_id") for r in got] == ["a", "b", None, None]
++    assert all(r["written_by"] == "b" for r in got)
++    assert list(got[0])[:5] == ["step", "time", "run_id", "written_by", "attempt_id"]
++
++
++def test_line_tags_are_not_checked_against_metrics(tmp_path, capsys):
++    path = tmp_path / "m.jsonl"
++    with MetricsWriter(str(path)) as w:
++        w.write(1, loss_ntp=2.0, line_tags={"attempt_id": "a"})
++    assert "skipping unknown metric" not in capsys.readouterr().err
++
++
++@pytest.mark.parametrize("line_tags", [{"step": 1}, {"time": 1}, {"run_id": "x"}, {"loss_ntp": 1},
++                                       {"attempt_id": 1.5}, {"attempt_id": True}, {"": "x"}, {"written_by": "x"}])
++def test_bad_line_tags_refused(tmp_path, line_tags):
++    with MetricsWriter(str(tmp_path / "m.jsonl"), tags={"written_by": "b"}) as w:
++        with pytest.raises(ValueError, match="tag"):
++            w.write(1, loss_ntp=2.0, line_tags=line_tags)

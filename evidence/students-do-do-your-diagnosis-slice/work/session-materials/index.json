@@ -1,0 +1,1503 @@
+[
+  {
+    "file": "session-8.pdf",
+    "pages": 72,
+    "chars": 66016,
+    "page_outlines": [
+      {
+        "page": 1,
+        "heading": "At the end of Session 7, we had reached this point: token id    \u2193 fixed byte codec"
+      },
+      {
+        "page": 2,
+        "heading": "The obvious next question is: what consumes those vectors? That is what this session is about. Attention is the first place where tokens start interacting with one another. Until now, token 17 could b"
+      },
+      {
+        "page": 3,
+        "heading": "We have used the word attention since Session 1, but we have deliberately not built it yet. Now we will. Assume one token enters the attention layer as a vector:"
+      },
+      {
+        "page": 4,
+        "heading": "Each token asks a question, every other token advertises what it contains, and the best matches contribute the most information. The standard scaled dot-product attention equation says exactly the sam"
+      },
+      {
+        "page": 5,
+        "heading": "\uedd9 \uedda The whole layer on one screen, computed live. A small transformer runs inside the page: 32 dimensions, 4 heads, 2 blocks. Follow one word from the left. Its embedding splits into a query, a key an"
+      },
+      {
+        "page": 6,
+        "heading": "Step through the heads and the blocks, and pull the temperature to watch the prediction sharpen and spread. Mechanically, standard scaled dot-product attention is only four steps. 1. Score. Compare th"
+      },
+      {
+        "page": 7,
+        "heading": "M  is 0  where attention is allowed and - \u221e for a future token. It is added before softmax, so every forbidden position receives weight zero. If we are generating token 4, token 4 is allowed to read t"
+      },
+      {
+        "page": 8,
+        "heading": "\uedd9 \uedda Fact 1: every token is compared with every other token. Six tokens give 6 x 6 = 36  scores. Six hundred tokens give 600 x 600 = 360,000 . Ten thousand tokens give one hundred million scores. This "
+      },
+      {
+        "page": 9,
+        "heading": "Six tokens, four numbers each, with every value computed. Go through the five steps: Q/K/V projection, the full 36-score matrix, scaling and softmax, the causal mask, and finally the weighted sum. On "
+      },
+      {
+        "page": 10,
+        "heading": "When a model writes a reply one token at a time, it has already computed the key and value for the earlier tokens. It would be wasteful to throw those away and calculate them again every time the next"
+      },
+      {
+        "page": 11,
+        "heading": "\uedd9 \uedda Do not try to calculate the full memory bill yet. First make the difference visible. Section 10 will return to the cache formula, precision, concurrency and head sharing. The small widget below in"
+      },
+      {
+        "page": 12,
+        "heading": "grows linearly. The widget first shows how the cache accumulates one key- value pair per earlier token, then compares the two growth patterns. The detailed cache calculator comes later, after the cach"
+      },
+      {
+        "page": 13,
+        "heading": "Suppose we have one query and three old key-value pairs: query q = 2 key k \u2081  = 0.5    value v \u2081  = 10 key k \u2082  = 1.0    value v \u2082  = 20"
+      },
+      {
+        "page": 14,
+        "heading": "(q\u00d7k \u2081 )\u00d7v \u2081  + (q\u00d7k \u2082 )\u00d7v \u2082  + (q\u00d7k \u2083 )\u00d7v \u2083 Every term contains the same query q , so we can factor it out: q \u00d7 (k \u2081 v \u2081  + k \u2082 v \u2082  + k \u2083 v \u2083 ) The part inside the brackets does not need the query. "
+      },
+      {
+        "page": 15,
+        "heading": "k \u2083 ,v \u2083 ... we continually update one object: S = S + key\u00d7value"
+      },
+      {
+        "page": 16,
+        "heading": "exp(1) \u2248  2.72 exp(2) \u2248  7.39 exp(3) \u2248  20.09 total \u2248  30.20"
+      },
+      {
+        "page": 17,
+        "heading": "A different query creates different scores, a different denominator and different weights for every key. Exact softmax attention therefore needs the individual old keys to remain available when each n"
+      },
+      {
+        "page": 18,
+        "heading": "4. It gave every query a fresh distribution over the exact old keys. Different queries could select very different parts of the same history. Removing softmax gives up those guarantees. Raw dot-produc"
+      },
+      {
+        "page": 19,
+        "heading": "Section 5 \u2192  naive state writes accumulate and interfere Section 6 \u2192  the delta rule learns to correct old state Section 7 \u2192  sparse attention keeps softmax but reads fewer keys Section 13 \u2192  hybrid s"
+      },
+      {
+        "page": 20,
+        "heading": "\uedd9 \uedda One claim, shown two ways. The left path visits every old key and value. The right path reads one pre-built state. With softmax off, both outputs match exactly. Turn softmax on and the fixed-state"
+      },
+      {
+        "page": 21,
+        "heading": "The previous section compressed the past into one fixed-size state. Under the hood, that state is a matrix: a grid of numbers. You do not need to calculate that grid here. For this section, think of i"
+      },
+      {
+        "page": 22,
+        "heading": "The state variable S  is overwritten, but look at how its new contents are calculated: new state = old state + new write After the update there is only one matrix\u2014the new state. However, the"
+      },
+      {
+        "page": 23,
+        "heading": "\uedd9 \uedda Try the two writes in order. The first state makes key A return 40 . The second write creates one new state, but that state was calculated as old state plus the complete new answer. Key A therefor"
+      },
+      {
+        "page": 24,
+        "heading": "The arithmetic is simple. We discuss it because a fixed-size attention state must be able to update its memory, not merely pile up more information. Suppose key A currently returns 40 , but the answer"
+      },
+      {
+        "page": 25,
+        "heading": "\uedd9 \uedda Follow one correction. Read 40 , calculate the missing +15 , and apply it to reach 55 . The comparison at the bottom shows why adding the whole new answer produces 95  instead."
+      },
+      {
+        "page": 26,
+        "heading": "Linear attention changed the kind of memory the model uses. Sparse attention takes a different route: Keep normal softmax attention, but let each query use only a small number of keys."
+      },
+      {
+        "page": 27,
+        "heading": "How do we know which keys are best? The na\u00efve method first computes a score for every key, sorts those scores, and only then keeps the top k . score all T keys  \u2192   discover top k  \u2192   use only k valu"
+      },
+      {
+        "page": 28,
+        "heading": "\uedd9 \uedda Move k  and follow the same query through three steps. Every key is scored, only the highest k  survive, and only those values enter the final sum. The bottom bars make the catch visible: value wo"
+      },
+      {
+        "page": 29,
+        "heading": "Section 2 left one problem unresolved. The query\u2013key dot product compares the content of two token vectors. By itself, that number does not say whether the tokens are next to each other or hundreds of"
+      },
+      {
+        "page": 30,
+        "heading": "(x0, x1) \u2192  one 2D arrow Choose a small rotation angle \u03b8  for each step in the sequence. Then rotate the arrow according to the token's position: position 0 \u2192  rotate by 0 \u00d7 \u03b8"
+      },
+      {
+        "page": 31,
+        "heading": "Both arrows rotate further, but they rotate together. The angle between them stays the same, so their positional relationship stays the same. RoPE turns relative token distance into relative rotation "
+      },
+      {
+        "page": 32,
+        "heading": "8/15/26, 9:33 AM Axiom \u2014 Learning OS https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 32/72"
+      },
+      {
+        "page": 33,
+        "heading": "\uedd9 \uedda A one-screen RoPE demonstration. Switch RoPE off to see that identical content vectors cannot reveal distance. Switch it on and change the distance to see the relative angle and score change. Then"
+      },
+      {
+        "page": 34,
+        "heading": "the positional rule is defined at 256K It does not tell us this: the model can use a 256K context reliably The second claim is about the whole trained model. During training, every"
+      },
+      {
+        "page": 35,
+        "heading": "What the available record establishes: V4 trained at 8K, reportedly reached 256K, and used a step called DroPE before annealing. What the available record does not establish: the exact DroPE algorithm"
+      },
+      {
+        "page": 36,
+        "heading": "\uedd9 \uedda Defined is not proven. Switch between plain RoPE at 256K and the reported V4 + DroPE result. Plain RoPE shows that the rotation can still be calculated; it does not establish model quality. The Dr"
+      },
+      {
+        "page": 37,
+        "heading": "Section 3 introduced the KV cache as the saved keys and values from earlier tokens. Now we can calculate exactly how much memory that saved history needs. Start with one token in one layer."
+      },
+      {
+        "page": 38,
+        "heading": "2 \u00d7 layers \u00d7 kv_heads \u00d7 head_dim numbers per token Now let the conversation contain T  tokens. Every token has left its own K/V record behind: 2 \u00d7 layers \u00d7 kv_heads \u00d7 head_dim \u00d7 T numbers per user"
+      },
+      {
+        "page": 39,
+        "heading": "total cache bytes = 2 \u00d7 layers \u00d7 kv_heads \u00d7 head_dim \u00d7 T \u00d7 batch \u00d7 bytes_per_number For the comparison example used in this lesson\u201448 layers, 8 KV heads, head dimension 128 and bf16\u2014the raw cache at 3"
+      },
+      {
+        "page": 40,
+        "heading": "\uedd9 \uedda A progressive cache formula. Use Next multiplier to see why each factor exists. Then change context length to alter one user's cache and active users to see that private cache copied across concur"
+      },
+      {
+        "page": 41,
+        "heading": "Section 10 gave us the KV-cache formula. For this section, keep your eye on just two terms: cache size \u221d  kv_heads \u00d7 context length Grouped-query attention (GQA) reduces the first term."
+      },
+      {
+        "page": 42,
+        "heading": "For example, compare eight query heads in three arrangements: MHA:  8 query heads, 8 K/V heads GQA:  8 query heads, 2 K/V heads MQA:  8 query heads, 1 K/V head"
+      },
+      {
+        "page": 43,
+        "heading": "\uedd9 \uedda A head-sharing visual. Switch between MHA, GQA and MQA to see eight query heads reuse fewer stored K/V heads. Then increase context length. 8/15/26, 9:33 AM Axiom \u2014 Learning OS"
+      },
+      {
+        "page": 44,
+        "heading": "Sharing makes the cache line less steep, but every line continues upward because every new token still adds to the cache. Section 11 reduced the number of K/V heads stored for each token. But even wit"
+      },
+      {
+        "page": 45,
+        "heading": "If every block contains m  tokens, the number of long-range entries falls from roughly T  to T / m : stored positions before: T stored positions after:  T / m"
+      },
+      {
+        "page": 46,
+        "heading": "can also miss a useful block. A real architecture must protect important recent detail and train the summaries and indexer well; the widget below demonstrates the storage-and-read scaling idea, not th"
+      },
+      {
+        "page": 47,
+        "heading": "\uedd9 \uedda A two-stage sequence-compression visual. Increase the number of tokens represented by each block and watch the number of stored positions fall. Then change top-k and watch expensive attention read"
+      },
+      {
+        "page": 48,
+        "heading": "So far, each attention mechanism may have sounded like a complete replacement for the others: standard attention OR"
+      },
+      {
+        "page": 49,
+        "heading": "many fixed-state layers     \u2192  process and combine information cheaply occasional sparse-attention layers     \u2192  revisit selected earlier tokens directly"
+      },
+      {
+        "page": 50,
+        "heading": "more D layers \u2192  lower serving-memory cost, more compression more G layers \u2192  more frequent exact access, larger KV cache V4 kept DDDGDDDG  from the 1.78B seed model to the 120B run. That is meaningfu"
+      },
+      {
+        "page": 51,
+        "heading": "\uedd9 \uedda Compare three depth schedules. Each D  block compresses history into a fixed-size state; each G  block gives the model another opportunity to read selected earlier tokens directly. Switch among th"
+      },
+      {
+        "page": 52,
+        "heading": "Everything so far has described memory inside the current sequence window. Now suppose we split a very long document into chunks. Chunk 1 ends, its internal attention state is discarded, and chunk 2 b"
+      },
+      {
+        "page": 53,
+        "heading": "It is also a severe compression. One vector cannot preserve every sentence from every earlier chunk. It can only carry a useful summary signal. First, the vector is written with stop-gradient: memory "
+      },
+      {
+        "page": 54,
+        "heading": "\uedd9 \uedda The Memory Stream is a small nudge from the previous chunk, not a copy of the old chunk and not a replacement for the current token. Try the boundary. Read chunk 1, cross the boundary, and ask the"
+      },
+      {
+        "page": 55,
+        "heading": "adjust the learned gate: a closed gate ignores the memory, while the default small gate creates roughly a 6% nudge. The red crossed arrow is the stop- gradient rule\u2014information moves forward, but trai"
+      },
+      {
+        "page": 56,
+        "heading": "1. Position must still make sense The positional mechanism must remain meaningful at the target length, either because the model was trained there natively or because a method such as DroPE, NTK-aware"
+      },
+      {
+        "page": 57,
+        "heading": "A positional function may extrapolate forever while the model's competence does not. 6. Evaluation has to test understanding, not only retrieval A model can sometimes find one planted sentence in a hu"
+      },
+      {
+        "page": 58,
+        "heading": "256K token window in English-equivalent content              \u2193 ~1/3 as much comparable Telugu content The accelerator does not care. It charges us per token either way."
+      },
+      {
+        "page": 59,
+        "heading": "\uedd9 \uedda A context-readiness board. Choose a target context and a model configuration. The board checks the six conditions above and reports which constraint fails first and by how much. Beside it, the sam"
+      },
+      {
+        "page": 60,
+        "heading": "advertised context length is useful only when we know which of these constraints is actually binding. We should not end this session by pretending V5's attention architecture has already been chosen."
+      },
+      {
+        "page": 61,
+        "heading": "Which V4 decisions are now evidence, which are merely defaults, and what must be re-tested for V5? This is also where the cohort contributes. The candidate techniques and"
+      },
+      {
+        "page": 62,
+        "heading": "OPEN QUESTION NEEDS hardware/software stack. rather than inheritance Whether the Memory Stream still earns its place once the normal context window is"
+      },
+      {
+        "page": 63,
+        "heading": "\uedd9 \uedda A V5 attention decision board. Build a candidate from the choices in this session: layer schedule, position scheme, extension policy, sparse or compressed attention, head layout, cache precision, "
+      },
+      {
+        "page": 64,
+        "heading": "named numerically. The output is a candidate specification, which is what an architecture proposal should eventually become. Everything in this session can now be organised around two basic strategies"
+      },
+      {
+        "page": 65,
+        "heading": "8K \u2192  256K The limitation is that an extension method has a practical ceiling. We cannot assume that because 32x worked, 320x or 3,200x will also work. Road 2: build long, then train long"
+      },
+      {
+        "page": 66,
+        "heading": "\uedd9 \uedda Before the assignment, put an actual target on the problem: 32K? 256K?"
+      },
+      {
+        "page": 67,
+        "heading": "The fork behind the whole session. One road trains at an affordable length and stretches the positional behaviour afterwards. The other changes the architecture enough to make long-sequence training p"
+      },
+      {
+        "page": 68,
+        "heading": "The app should first make this mechanism obvious: Q \u00d7 K   \u2193 scores"
+      },
+      {
+        "page": 69,
+        "heading": "here is what existed       \u2193 here is the problem people hit       \u2193"
+      },
+      {
+        "page": 70,
+        "heading": "Standard attention, absolute learned positions, sinusoidal, RoPE, ALiBi, MQA, GQA, sliding window, attention sinks, NTK-aware scaling, YaRN, linear attention, the delta rule and Gated DeltaNet, MLA, s"
+      },
+      {
+        "page": 71,
+        "heading": "the live link, the GitHub repository, and a README that lists the sources used for the chronology. The chronology needs sources because dates are exactly where an AI agent"
+      },
+      {
+        "page": 72,
+        "heading": "Transcript Studio The Admin E R A  V 5  S e s s i o n  8  S t u d i o"
+      }
+    ]
+  },
+  {
+    "file": "session-9.pdf",
+    "pages": 60,
+    "chars": 57904,
+    "page_outlines": [
+      {
+        "page": 1,
+        "heading": "tokens embeddings [B, T, D] transformer blocks"
+      },
+      {
+        "page": 2,
+        "heading": "s\ue02cnity check. Session 8 focused on attention, but the hidden state came from a full transformer block, not attention alone. Section 2 showed us residual stream, FFN, SwiGLU, RMSNorm and pre-norm, just"
+      },
+      {
+        "page": 3,
+        "heading": "Two sub-layers. Each one is normalised on the way in, and each one adds its result back to what it was given. That line running straight through the middle is the residual stream. Every sub-layer read"
+      },
+      {
+        "page": 4,
+        "heading": "Why four? Nobody derived it as a law. The 2017 paper used it, it worked, and the field kept variants of the pattern. Treat numbers like this as engineering defaults, not mathematical constants. Modern"
+      },
+      {
+        "page": 5,
+        "heading": "Three matrices instead of two would cost 50% more, so d_ff shrinks to compensate: DESIGN PARAMETER CALCULATION PARAMETERS Two-matrix, 134.2M SwiGLU at 11,008 135.3M"
+      },
+      {
+        "page": 6,
+        "heading": "Pre-norm leaves the residual path cleaner. It is the common modern default for deep decoder-only LLMs. At d_model = 4,096: COMPONENT PARAMETER CALCULATION PARAMETERS"
+      },
+      {
+        "page": 7,
+        "heading": "So give every word a vector of its own, the same width as the hidden state, and compare the two with a dot product. A word whose vector points the same way as the hidden state scores high. VECTOR EXAM"
+      },
+      {
+        "page": 8,
+        "heading": "SETUP MATRICES COST Untied  and two matrices Tied  used for both one matrix Tying halves the parameters and often helps quality, because a token's input meaning"
+      },
+      {
+        "page": 9,
+        "heading": "\uedd9 \uedda One hidden st\ue02cte meeting \ue02c voc\ue02cbul\ue02cry, row by row. Hover \ue02cny word to see its weight row \ue02cnd the dot product th\ue02ct becomes its logit. Ch\ue02cnge the context \ue02cnd w\ue02ctch which rows rise. Our re\ue02cl he\ue02cd, V ="
+      },
+      {
+        "page": 10,
+        "heading": "Suppose the vocabulary has five tokens and the model produces these logits: TOKEN LOGIT Delhi 2.0 Mumbai 1.0"
+      },
+      {
+        "page": 11,
+        "heading": "TOKEN PROBABILITY banana 0.368 runs 0.223 Total 12.347 1.000"
+      },
+      {
+        "page": 12,
+        "heading": "EVENTS PROBABILITY SURPRISE One event Two independent events Surprises add. That is why the logarithm is there."
+      },
+      {
+        "page": 13,
+        "heading": "Suppose the true distribution is not one token but a spread. Over many examples, the word after \"the capital of India is\" actually comes out like this: TOKEN  (THE WORLD)  (THE MODEL) Delhi 0.60 0.598"
+      },
+      {
+        "page": 14,
+        "heading": "TOKEN CONTRIBUTION TO  Chennai banana runs"
+      },
+      {
+        "page": 15,
+        "heading": "For \ue02c one-hot t\ue02crget, cross-entropy \ue02cnd KL divergence \ue02cre the s\ue02cme number. Hold on to that. Distillation, the RLHF penalty, DPO and GRPO are all the same KL with something other than a one-hot in the "
+      },
+      {
+        "page": 16,
+        "heading": "\uedd9 \uedda C\ue02crry this forw\ue02crd: the loss is simple, but the output-he\ue02cd gr\ue02cdient is dense over the whole voc\ue02cbul\ue02cry. Th\ue02ct is why the he\ue02cd becomes both \ue02c memory problem \ue02cnd \ue02c st\ue02cbility problem."
+      },
+      {
+        "page": 17,
+        "heading": "beside \ue02c numeric\ue02cl finite difference computed live, so you c\ue02cn check the gr\ue02cdient r\ue02cther th\ue02cn t\ue02cke my word for it. This is the part that gets skipped. It is also where the silent bugs live. We have a "
+      },
+      {
+        "page": 18,
+        "heading": "    tokens[:, 1:].reshape(-1),      # drop the first token: nothing predicts it ) Four things go wrong here, and all four are quiet. Sequences in a batch have different lengths, so short ones get padd"
+      },
+      {
+        "page": 19,
+        "heading": "\uedd9 \uedda Shift the wrong way, or forget to shift, and you have handed the model the answer. The loss will drop beautifully. The model will have learned to copy its input. S\ue02cnity check: \ue02c suspiciously good "
+      },
+      {
+        "page": 20,
+        "heading": "Inputs on top, t\ue02crgets below, offset by one. Four switches, one \ue02ct \ue02c time. Count the p\ue02cdding into the loss. Let the join between two p\ue02ccked documents predict \ue02ccross. Introduce \ue02cn off-by-one. Divide by"
+      },
+      {
+        "page": 21,
+        "heading": "That last line is the useful anchor. An untrained model on our vocabulary starts at a perplexity of 131,072 and a loss of ln(131,072) = 11.784. If your run does not start near there, inspect your targ"
+      },
+      {
+        "page": 22,
+        "heading": "Session 8 had two bills. The output head has its own, and it is not the one people expect. Our vocabulary is 131,072 and our width is 4,096, so: That number should look familiar. It is exactly the siz"
+      },
+      {
+        "page": 23,
+        "heading": "BATCH CONTEXT LOGITS, BF1\ue06f WITH THE BACKWARD 8 8,192 16 GiB 32 GiB 4 32,768 32 GiB 64 GiB 1 262,144 64 GiB 128 GiB"
+      },
+      {
+        "page": 24,
+        "heading": "\uedd9 \uedda Two blocks dr\ue02cwn to sc\ue02cle. The hidden st\ue02ctes on the left, the logits on the right. Slide the context out \ue02cnd w\ue02ctch one of them st\ue02cy still. 8/23/26, 6:51 PM Axiom \u2014 Learning OS"
+      },
+      {
+        "page": 25,
+        "heading": "This is an implementation interlude. The next section compares four ways to compute the same cross-entropy objective. They give the same loss. They differ in what has to exist in memory at once. To se"
+      },
+      {
+        "page": 26,
+        "heading": "Divide those and you get the number that governs everything: Useful \ue02cpproxim\ue02ction: m\ue02cny deep-le\ue02crning kernels \ue02cre limited less by \ue02crithmetic \ue02cnd more by moving d\ue02ct\ue02c through the memory hier\ue02crchy. A ker"
+      },
+      {
+        "page": 27,
+        "heading": "A fused kernel does not compute \ue02cnything different. It just refuses to write down its working. None of wh\ue02ct follows ch\ue02cnges wh\ue02ct the model le\ue02crns. The loss is the s\ue02cme number to the l\ue02cst decim\ue02cl. Wh\ue02ct"
+      },
+      {
+        "page": 28,
+        "heading": "A fused kernel does the matrix multiply and the loss in one pass over the data, writing only the scalar out. The full logits tensor is never written to memory at all. This is the memory-bandwidth argu"
+      },
+      {
+        "page": 29,
+        "heading": "\uedd9 \uedda APPROACH PEAK LOGIT MEMORY LOSS"
+      },
+      {
+        "page": 30,
+        "heading": "The s\ue02cme loss, computed two w\ue02cys. Drop the chunk size \ue02cnd w\ue02ctch pe\ue02ck memory f\ue02cll from 1\ue06f GiB to 25\ue06f MiB. The two losses \ue02cgree to every decim\ue02cl shown. The head is also where a training run can quietly "
+      },
+      {
+        "page": 31,
+        "heading": "Three fixes, in the order the field found them. z-loss. Add a small penalty on the normaliser itself: It pins log Z near zero. Used in OLMo and Chameleon. Costs one hyperparameter. Logit soft-capping."
+      },
+      {
+        "page": 32,
+        "heading": "\uedd9 \uedda alone. The 2026 result has centering winning on training stability. That is a different measurement from the size of log Z, and reading it as the latter is the mistake I"
+      },
+      {
+        "page": 33,
+        "heading": "Four runs from one identic\ue02cl st\ue02crt: pl\ue02cin, z-loss, soft-c\ue02cp, centering. Scrub the step slider \ue02cnd w\ue02ctch log Z w\ue02clk \ue02cw\ue02cy from zero. Re\ue02cd the fin\ue02cl numbers off the p\ue02cnel. z-loss pins it to 0.07. Soft-c\ue02c"
+      },
+      {
+        "page": 34,
+        "heading": "It works, and it is still in PyTorch as AdaptiveLogSoftmaxWithLoss. It is worth knowing when it applies: an extremely large vocabulary, heavy frequency skew, and a willingness to accept a hierarchical"
+      },
+      {
+        "page": 35,
+        "heading": "h_t head token t+1 h_t head 1 token t+1 head 2 token t+2"
+      },
+      {
+        "page": 36,
+        "heading": "\uedd9 \uedda It composes with continuous batching and prefix caching, and needs nothing extra resident in memory. Speculative decoding needs a second model in VRAM. By 2026, MTP-style heads are no longer just "
+      },
+      {
+        "page": 37,
+        "heading": "\uedd9 \uedda One he\ue02cd, then four. The trunk is sh\ue02cred, e\ue02cch he\ue02cd predicts one position further out, \ue02cnd the four losses \ue02cdd. W\ue02ctch he\ue02cd \ue06e's loss sit \ue02cbove he\ue02cd 1's: predicting four tokens \ue02che\ue02cd is genuinely h\ue02c"
+      },
+      {
+        "page": 38,
+        "heading": "Next-token cross-entropy is the main objective, and it is not the only term in a real pre-training loss. This section is a catalog, not a new spine. Each item below is an auxiliary term or data arrang"
+      },
+      {
+        "page": 39,
+        "heading": "Every one of these is added to the main loss with a coefficient. Every coefficient is a decision that should be measured rather than inherited blindly. Pre-training is done. Now we want a model that a"
+      },
+      {
+        "page": 40,
+        "heading": "\uedd9 \uedda The prompt greyed out, the completion tr\ue02cined on. Flip the toggle to tr\ue02cin on the prompt too, \ue02cnd w\ue02ctch the contributing token count ch\ue02cnge. 8/23/26, 6:51 PM Axiom \u2014 Learning OS"
+      },
+      {
+        "page": 41,
+        "heading": "Now the harder problem. Some things have no correct token. If a user asks for advice, there is no single right answer to cross-entropy against. But a person can look at two answers and say which is be"
+      },
+      {
+        "page": 42,
+        "heading": "\uedd9 \uedda Two things worth noticing. Only the gap matters. Add a constant to every reward and the loss is unchanged. The reward model has no absolute scale, exactly like logits under softmax."
+      },
+      {
+        "page": 43,
+        "heading": "Dr\ue02cg the two rew\ue02crds. The loss follows the g\ue02cp between them. Now shift both by the s\ue02cme \ue02cmount \ue02cnd w\ue02ctch nothing h\ue02cppen. Th\ue02ct is the property DPO exploits. We have a reward model. Now make the languag"
+      },
+      {
+        "page": 44,
+        "heading": "This section is not asking you to master policy gradients yet. It is here because PPO shows why alignment training became expensive: it needs extra models, fresh samples and a KL anchor. The naive obj"
+      },
+      {
+        "page": 45,
+        "heading": "QUANTITY VALUE Old policy 0.20 New policy 0.35 Ratio"
+      },
+      {
+        "page": 46,
+        "heading": "\uedd9 \uedda Four boxes: policy, reference, rew\ue02crd, v\ue02clue. Two \ue02cre tr\ue02cined, two \ue02cre frozen. Switch to DPO \ue02cnd GRPO \ue02cnd w\ue02ctch four become two. 8/23/26, 6:51 PM Axiom \u2014 Learning OS"
+      },
+      {
+        "page": 47,
+        "heading": "Here is the result that changed alignment practice. That constrained objective in Section 17 has a closed-form optimum. You can write the best policy down without searching for it: Wh\ue02ct I \ue02cm \ue02csking yo"
+      },
+      {
+        "page": 48,
+        "heading": "DPO is the RLHF objective with the rew\ue02crd model substituted \ue02cw\ue02cy. No reward model to train, no value network, no sampling loop. Two models in memory instead of four, and an ordinary supervised loss ov"
+      },
+      {
+        "page": 49,
+        "heading": "DPO removed the reward model but also gave up online learning. For reasoning, where a correct answer can be checked, we want to stay online. So delete something else. First, what a baseline is, becaus"
+      },
+      {
+        "page": 50,
+        "heading": "prompt completion 1 reward 0.9 \u00b7 advantage +1.52 completion 2"
+      },
+      {
+        "page": 51,
+        "heading": "\uedd9 \uedda This is why reasoning training scaled so fast in 2025 and 2026. Where answers can be checked, the most fragile component simply disappeared. C\ue02crry this forw\ue02crd: GRPO keeps online s\ue02cmpling but remo"
+      },
+      {
+        "page": 52,
+        "heading": "One prompt, two completions, one preference, three routes to the s\ue02cme upd\ue02cte. Spend the time on the DPO t\ue02cb. log Z is on \ue02c slider, both rew\ue02crd v\ue02clues move \ue02cs you dr\ue02cg it, \ue02cnd the loss does not ch\ue02cnge "
+      },
+      {
+        "page": 53,
+        "heading": "METHOD WHAT IT CHANGES NEEDS PAIRS? NEEDS A REFERENCE"
+      },
+      {
+        "page": 54,
+        "heading": "match it. Now the first argument to KL is a full distribution rather than a one-hot, and the H(p) term from Section 5 is no longer zero. It is a constant with respect to the student, so it does not ch"
+      },
+      {
+        "page": 55,
+        "heading": "C\ue02crry this forw\ue02crd: distill\ue02ction is KL \ue02cg\ue02cinst \ue02c te\ue02ccher distribution, \ue02cnd the KL direction ch\ue02cnges student beh\ue02cvior. Every loss in this course, in one place. Read the middle column. LOSS KL AGAINST W"
+      },
+      {
+        "page": 56,
+        "heading": "LOSS KL AGAINST WHAT WHERE IT IS USED DPO the reference policy, reward model cancelled Section 18 GRPO the same, value network cancelled Section 19"
+      },
+      {
+        "page": 57,
+        "heading": "\uedd9 \uedda One KL divergence with \ue02c sw\ue02cpp\ue02cble first \ue02crgument. Ch\ue02cnge wh\ue02ct you comp\ue02cre \ue02cg\ue02cinst \ue02cnd the loss ch\ue02cnges its n\ue02cme: cross-entropy, l\ue02cbel smoothing, distill\ue02ction, the RLHF pen\ue02clty."
+      },
+      {
+        "page": 58,
+        "heading": "Session 7 factored the front door and won 93.75%. Session 9 has shown that the back door is still a dense 536.9M matrix, and that the standard escape is unavailable to us because there is nothing to t"
+      },
+      {
+        "page": 59,
+        "heading": "to be \ue02ct session nine of twenty. One notebook, one loss harness, and one thing you have to get right by reading rather than by guessing. hidden = model(tokens)"
+      },
+      {
+        "page": 60,
+        "heading": "5. Compute perplexity, and show that an untrained model sits near your vocabulary size. If it does not, find the bug before you go further. 6. Compare tied against untied head parameter counts on your"
+      }
+    ]
+  },
+  {
+    "file": "session 10.pdf",
+    "pages": 41,
+    "chars": 25933,
+    "page_outlines": [
+      {
+        "page": 1,
+        "heading": "Session 9 left us holding a single number. The model reads a batch, produces logits, compares them against the truth, and hands back one scalar called the loss. tokens model logits loss"
+      },
+      {
+        "page": 2,
+        "heading": "How does \ue02c single number re\ue02cch b\ue02cck \ue02cnd move billions of weights, \ue02cnd while it runs for weeks, how do we know it is working? Two ideas have been quietly doing work in this course without ever being pr"
+      },
+      {
+        "page": 3,
+        "heading": "9/11/26, 10:15 PM Axiom \u2014 Learning OS https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 3/41"
+      },
+      {
+        "page": 4,
+        "heading": "The second is the floating point number, which we have written as bf16 since Session 7 as though its meaning were self-evident. It is not, and the newer formats only become readable once the original "
+      },
+      {
+        "page": 5,
+        "heading": "A gradient is one number attached to one weight, saying how much the loss would change if that single weight moved. A step is one complete pass of the loop: read some data, compute the loss, compute e"
+      },
+      {
+        "page": 6,
+        "heading": "WEIGHT LOSS 3.000 16.000 3.001 16.064 The loss rose by  when the weight rose by , so:"
+      },
+      {
+        "page": 7,
+        "heading": "9/11/26, 10:15 PM Axiom \u2014 Learning OS https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 7/41"
+      },
+      {
+        "page": 8,
+        "heading": "A tr\ue02cining loop visu\ue02clised one step \ue02ct \ue02c time. A sm\ue02cll network \ue02cttempts to predict \ue02c v\ue02clue, the loss is displ\ue02cyed \ue02cs \ue02c coloured b\ue02cr, \ue02cnd \ue02cs you click \"step\" the loss decre\ue02cses while the weights inside"
+      },
+      {
+        "page": 9,
+        "heading": "\uedd9 \uedda The nudge, done live. Move the weight, then ch\ue02cnge how big the nudge is, \ue02cnd w\ue02ctch the slope settle on the s\ue02cme \ue02cnswer from either side."
+      },
+      {
+        "page": 10,
+        "heading": "A real model is a long chain of steps, and a weight near the front never touches the loss directly. It has to work through everything downstream of it. x h = w1 \u00b7 x y = w2 \u00b7 h loss = (y \u2212 t)\u00b2 Here  is"
+      },
+      {
+        "page": 11,
+        "heading": "That is the whole of backpropagation, and it sounds grander than it is: one number comes back from the loss, and each link multiplies it by one local factor. Nudging  and measuring, as we did above, g"
+      },
+      {
+        "page": 12,
+        "heading": "\uedd9 \uedda One link \ue02ct \ue02c time. Step b\ue02cckw\ue02crds through the ch\ue02cin \ue02cnd w\ue02ctch e\ue02cch multiplic\ue02ction \ue02cs it h\ue02cppens, ending on the \ue06f\ue06e we found by nudging. 9/11/26, 10:15 PM Axiom \u2014 Learning OS"
+      },
+      {
+        "page": 13,
+        "heading": "Four links by hand is pleasant enough, but several hundred layers is not, so the computer keeps notes for us. Every time it multiplies or adds during the forward pass it records what it did and what w"
+      },
+      {
+        "page": 14,
+        "heading": "Everything above assembles into five lines, and every training run in the world is these five lines repeated until the data runs out. logits = model(batch)          # forward loss   = loss_fn(logits, "
+      },
+      {
+        "page": 15,
+        "heading": "\uedd9 \uedda The whole step on one screen. Press Step \ue02cnd w\ue02ctch the loss return \ue02cs gr\ue02cdients, the gr\ue02cdients become \ue02cn upd\ue02cte, \ue02cnd the weights move. Ch\ue02cnge the t\ue02crget \ue02cnd the gr\ue02cdients ch\ue02cnge sign. The two b\ue02crs"
+      },
+      {
+        "page": 16,
+        "heading": "There is a tension at the centre of every run. We want a large batch, because averaging over more samples gives a steadier gradient, and the accelerator wants a small one, because a large batch will n"
+      },
+      {
+        "page": 17,
+        "heading": "\uedd9 \uedda For scale, V4 trained with a micro-batch of 7 per GPU and a global batch of 56 across one eight-GPU node, which is a good deal smaller than most people imagine."
+      },
+      {
+        "page": 18,
+        "heading": "Gr\ue02cdients piling up. Add micro-b\ue02ctches one \ue02ct \ue02c time \ue02cnd w\ue02ctch the buffer fill, then comp\ue02cre the result \ue02cg\ue02cinst the s\ue02cme ex\ue02cmples run \ue02cs \ue02c single l\ue02crge b\ue02ctch. A bug lived inside every major training f"
+      },
+      {
+        "page": 19,
+        "heading": "What the frameworks did instead was average the three averages: The short micro-batch, holding half as many tokens, was given exactly the same vote as the long ones, and the result comes out 15.4% wro"
+      },
+      {
+        "page": 20,
+        "heading": "\uedd9 \uedda The bug, \ue02cnd how it hid. Both w\ue02cys of combining the losses, side by side, \ue02ct 15.\ue06e% \ue02cp\ue02crt. Now m\ue02cke the token counts equ\ue02cl \ue02cnd w\ue02ctch the error drop to zero."
+      },
+      {
+        "page": 21,
+        "heading": "A computer has a fixed number of bits and must store values as large as 50,000 and as small as 0.00000001 in the same box. Plain counting cannot stretch that far, so the bits are divided between three"
+      },
+      {
+        "page": 22,
+        "heading": "\uedd9 \uedda Every step of the construction, shown. The exponent bits \ue02cdded from their pl\ue02cce v\ue02clues, the bi\ue02cs t\ue02cken off, the m\ue02cntiss\ue02c re\ue02cd \ue02cs \ue02c bin\ue02cry fr\ue02cction, then the three pieces multiplied together. Click"
+      },
+      {
+        "page": 23,
+        "heading": "Three formats matter for training, and one column of this table explains why the industry settled where it did. FORMAT BITS EXPONENT MANTISSA SMALLEST IT HOLDS"
+      },
+      {
+        "page": 24,
+        "heading": "GRADIENT IN FP1\ue06f IN BF1\ue06f losing digits fine becomes exactly zero fine A gradient of zero means that weight does not move, so the model quietly"
+      },
+      {
+        "page": 25,
+        "heading": "\uedd9 \uedda A gr\ue02cdient shrinking. Slide it down \ue02cnd w\ue02ctch fp1\ue06f give up while bf1\ue06f keeps going. Then switch loss sc\ue02cling on \ue02cnd w\ue02ctch the s\ue02cme gr\ue02cdient survive."
+      },
+      {
+        "page": 26,
+        "heading": "Once the trade is clear, the 2026 formats read easily. FORMAT BITS EXPONENT MANTISSA DECIMAL DIGITS fp8 E4M3 8 4 3 1.2 fp8 E5M2 8 5 2 0.9"
+      },
+      {
+        "page": 27,
+        "heading": "\uedd9 \uedda C\ue02crry this forw\ue02crd: we do not shrink everything equ\ue02clly. We shrink where the error does not \ue02cccumul\ue02cte. 9/11/26, 10:15 PM Axiom \u2014 Learning OS"
+      },
+      {
+        "page": 28,
+        "heading": "Sixteen numbers sh\ue02cring one exponent. Ch\ue02cnge the block size \ue02cnd w\ue02ctch the cost per v\ue02clue f\ue02cll, then put \ue02cn outlier in \ue02cnd w\ue02ctch wh\ue02ct sh\ue02cring costs you. A single unusual batch can end a run that has go"
+      },
+      {
+        "page": 29,
+        "heading": "\uedd9 \uedda m\ue02ckes it the most useful tr\ue02cce on \ue02cny d\ue02cshbo\ue02crd. The norm \ue02cnd the loss, on one \ue02cxis. The spike \ue02crrives in the norm \ue02ct step 2\ue06e \ue02cnd only re\ue02cches the loss \ue02ct step 2\ue06f. Set the c\ue02cp \ue02cnd w\ue02ctch it"
+      },
+      {
+        "page": 30,
+        "heading": "Running a finished model requires only its weights. Training one requires far more, and this arithmetic sets up the next three sessions. WHAT MUST BE HELD BYTES PER WEIGHT the weight itself, in bf16 2"
+      },
+      {
+        "page": 31,
+        "heading": "MODEL TRAINING STATE ALONE 120B 1,788 GiB An 80 GB accelerator therefore holds about a 5.4B model and has nothing left over for the activations it also needs."
+      },
+      {
+        "page": 32,
+        "heading": "\uedd9 \uedda Five things held for every weight. Slide the model size up \ue02cnd find the point where one 80 GB c\ue02crd runs out, which h\ue02cppens sooner th\ue02cn most people expect."
+      },
+      {
+        "page": 33,
+        "heading": "Four traces, each catching something the others cannot. TRACE WHAT IT CATCHES loss whether the model is learning at all grad norm trouble, before the loss shows it"
+      },
+      {
+        "page": 34,
+        "heading": "model learns perfectly well, we simply pay four times as much and wait four times as long, and nothing in the loss will ever mention it. C\ue02crry this forw\ue02crd: the loss tells you whether it is le\ue02crning. "
+      },
+      {
+        "page": 35,
+        "heading": "\uedd9 \uedda Wh\ue02ct the m\ue02cchine is \ue02cctu\ue02clly doing. The s\ue02cme run \ue02ct 8% \ue02cnd \ue02ct \ue06e5%, with the d\ue02cys it would t\ue02cke shown beside e\ue02cch. The loss curve is identic\ue02cl in both."
+      },
+      {
+        "page": 36,
+        "heading": "V4 recorded eight failures during its run, and what they share matters more than any one of them. FAILURE WHAT HAPPENED Silent checkpoint"
+      },
+      {
+        "page": 37,
+        "heading": "Two details from the run are worth carrying. Dropout was set to zero in every reversible model, because a reversible backward pass needs a repeatable forward pass and one dropout mask would have broke"
+      },
+      {
+        "page": 38,
+        "heading": "QUESTION WHAT WOULD SETTLE IT What precision do we train in? bf16 is safe, fp8 is proven, NVFP4 is faster and needs Blackwell."
+      },
+      {
+        "page": 39,
+        "heading": "Verify one gradient by hand. Nudge a weight, measure how the loss changed, and compare against what backward()  reported. They should agree to several decimals, and if they do not, you have found some"
+      },
+      {
+        "page": 40,
+        "heading": "Studio The Admin E R A  V 5  S e s s i o n  1 0 E R A  V 5  S e s s i o n  1 0"
+      },
+      {
+        "page": 41,
+        "heading": "PREVIOUS Session \ue070 - Loss Functions & Out\u2026 NEXT Session 11 - Optimizers \ue02cnd Le\ue02cr\u2026"
+      }
+    ]
+  },
+  {
+    "file": "session 11.pdf",
+    "pages": 39,
+    "chars": 34150,
+    "page_outlines": [
+      {
+        "page": 1,
+        "heading": "Session 10 defined the training step as five lines of code, one of which was left unspecified. loss.backward()  computes a gradient for every weight, and optimizer.step()  then uses those gradients to"
+      },
+      {
+        "page": 2,
+        "heading": "does not specify the dist\ue02cnce. The gradient computed in Session 10 was 64. That value does not prescribe a movement of 64, or of 0.64, or of any particular size. It gives a direction and a relative ur"
+      },
+      {
+        "page": 3,
+        "heading": "Five terms recur throughout the session, each given here with a representative value. The learning rate, written , is the factor that converts a gradient into a distance. For a model of our size it us"
+      },
+      {
+        "page": 4,
+        "heading": "it is set. The simplest rule that uses a gradient moves each weight against it by a fixed fraction. This is gradient descent. Take one weight starting at 0, and a loss "
+      },
+      {
+        "page": 5,
+        "heading": "The  factors out and leaves a single number multiplying it, so every step shrinks or grows the remaining distance by the same factor , and the whole behaviour of the run is decided by that one number."
+      },
+      {
+        "page": 6,
+        "heading": "\uedd9 \uedda which has curvature 20 along  and curvature 1 along . Starting from , each step multiplies  by  and  by , read exactly as above. MULTIPLIER MULTIPLIER AFTER FIVE STEPS"
+      },
+      {
+        "page": 7,
+        "heading": "\uedd9 \uedda curv\ue02cture. Gr\ue02cdient descent in two dimensions. R\ue02cise the le\ue02crning r\ue02cte \ue02cnd the steep direction st\ue02crts to oscill\ue02cte \ue02cnd then diverges, while the sh\ue02cllow"
+      },
+      {
+        "page": 8,
+        "heading": "A weight whose gradient has kept the same sign over many steps can safely be moved further than one whose gradient alternates. Using that fact requires a record of recent gradients whose size does not"
+      },
+      {
+        "page": 9,
+        "heading": "\uedd9 \uedda sign never changes, because the weight approaches the minimum from one side and never reaches it. Take the cleanest version of each shape, one alternating between  and"
+      },
+      {
+        "page": 10,
+        "heading": "\uedd9 \uedda C\ue02crry this forw\ue02crd: \ue02cn exponenti\ue02cl moving \ue02cver\ue02cge c\ue02cncels wh\ue02ct \ue02cltern\ue02ctes \ue02cnd \ue02cccumul\ue02ctes wh\ue02ct is consistent. Momentum. Enter gr\ue02cdients by h\ue02cnd \ue02cnd the \ue02cver\ue02cge follows them,"
+      },
+      {
+        "page": 11,
+        "heading": "Momentum still leaves every weight sharing one learning rate, and the weights of a language model differ enormously in how often they receive a gradient at all. Session 7 gives the clearest case. The "
+      },
+      {
+        "page": 12,
+        "heading": "the table below come from. The step is then divided by , and writing the update out shows what that does: The quantity  is a learning rate belonging to that parameter alone, and it is what gives this "
+      },
+      {
+        "page": 13,
+        "heading": "\uedd9 \uedda Per-p\ue02cr\ue02cmeter le\ue02crning r\ue02ctes. Two p\ue02cr\ue02cmeters with gr\ue02cdients \ue02c hundred times \ue02cp\ue02crt, \ue02cnd the le\ue02crning r\ue02cte e\ue02cch one is given, before \ue02cnd \ue02cfter the division."
+      },
+      {
+        "page": 14,
+        "heading": "Adam combines the two averages. The first sets the direction of the step, the second sets its scale, and a correction removes a bias they share. Both averages start at zero, so their early values are "
+      },
+      {
+        "page": 15,
+        "heading": "where  is a very small constant, usually , added only so that a weight whose gradients have all been zero is not divided by zero. Computed by hand for five steps at : STEP"
+      },
+      {
+        "page": 16,
+        "heading": "\uedd9 \uedda Ad\ue02cm, one weight, five steps. Every intermedi\ue02cte v\ue02clue \ue02cs it is computed, with bi\ue02cs correction switch\ue02cble so the first step moves between 1.00 \ue02cnd \ue06d.1\ue06f times .\u03b7"
+      },
+      {
+        "page": 17,
+        "heading": "Weights tend to grow over a long run, and large weights make a model brittle. The established remedy is L2 regularization, which adds a penalty for magnitude directly to the loss: The derivative of th"
+      },
+      {
+        "page": 18,
+        "heading": "Both weights above then shrink by . A further consequence was established in 2025. The decoupled term makes the final weights an exponential moving average of the updates applied along the way, with a"
+      },
+      {
+        "page": 19,
+        "heading": "\uedd9 \uedda L2 \ue02cg\ue02cinst decoupled dec\ue02cy. The s\ue02cme weight down both routes, identic\ue02cl while its gr\ue02cdients \ue02cre l\ue02crge \ue02cnd \ue02c hundred times \ue02cp\ue02crt when they \ue02cre sm\ue02cll."
+      },
+      {
+        "page": 20,
+        "heading": "Session 10 counted sixteen bytes for every weight in training. Two of the five entries in that count belong to the optimizer, and Section 6 identified them. WHAT IS STORED BYTES the weight, in bf16 2"
+      },
+      {
+        "page": 21,
+        "heading": "\uedd9 \uedda The 8-bit variant stores  and  in one byte each with a shared scale, using the block-scaling method from Session 10, and saves 50 GiB on a 9B model. C\ue02crry this forw\ue02crd: the optimizer is h\ue02clf of th"
+      },
+      {
+        "page": 22,
+        "heading": "The warmup in this section is a different thing from the mixture warmup band of Sessions 5 and 6, which blended a change of data distribution. Here we are ramping the learning rate itself. Section 6 e"
+      },
+      {
+        "page": 23,
+        "heading": "model is randomly initialized and almost every weight is wrong in the same direction, so every weight takes close to the full step, repeatedly. Weights are initialized at a scale of , so that a layer'"
+      },
+      {
+        "page": 24,
+        "heading": "\uedd9 \uedda Le\ue02crning r\ue02cte w\ue02crmup. The upd\ue02cte-to-weight r\ue02ctio over 10,000 steps. The l\ue02crgest r\ue02ctio the run ever sees f\ue02clls from 1\ue070.2e-\ue06d without w\ue02crmup to 2.8\ue06de-\ue06d with it."
+      },
+      {
+        "page": 25,
+        "heading": "Warmup fixes the first part of the learning rate's trajectory, and the rest of it must also be specified. Large steps early cover distance quickly and small steps late let the model settle, so every s"
+      },
+      {
+        "page": 26,
+        "heading": "warmup ~2% of steps stable flat, any length"
+      },
+      {
+        "page": 27,
+        "heading": "\uedd9 \uedda Schedule comp\ue02crison. Cosine, WSD \ue02cnd const\ue02cnt with weight \ue02cver\ue02cging on one \ue02cxis. Move the stopping point \ue02cnd e\ue02cch sh\ue02cpe yields \ue02c different qu\ue02clity of model."
+      },
+      {
+        "page": 28,
+        "heading": "Session 10 established that the global batch size is chosen independently of what fits in memory. That choice has a consequence, because it changes the appropriate learning rate. A gradient computed f"
+      },
+      {
+        "page": 29,
+        "heading": "Two separate mechanisms raise the global batch, and the learning rate distinguishes neither of them. Session 10 built gradient accumulation, which runs several micro-batches one after another and step"
+      },
+      {
+        "page": 30,
+        "heading": "\uedd9 \uedda \ue02cccumul\ue02ction steps \ue02cre the s\ue02cme ch\ue02cnge, bec\ue02cuse only the glob\ue02cl b\ue02ctch enters the rule. 9/11/26, 10:38 PM Axiom \u2014 Learning OS"
+      },
+      {
+        "page": 31,
+        "heading": "B\ue02ctch size \ue02cnd le\ue02crning r\ue02cte. The line\ue02cr rule \ue02cg\ue02cinst the squ\ue02cre-root rule, \ue02cnd the point \ue02ct which doubling the b\ue02ctch produces no further improvement. Finding the learning rate by sweeping it on a sma"
+      },
+      {
+        "page": 32,
+        "heading": "Carrying the value from width 256 across to width 4,096 would overstate it by a factor of sixteen. muP changes how the initialization scale and the per-layer learning rates depend on width, so that th"
+      },
+      {
+        "page": 33,
+        "heading": "\uedd9 \uedda Le\ue02crning r\ue02cte tr\ue02cnsfer. Loss \ue02cg\ue02cinst le\ue02crning r\ue02cte \ue02ct four widths, with the minim\ue02c drifting leftw\ue02crds under the st\ue02cnd\ue02crd p\ue02cr\ue02cmeteriz\ue02ction \ue02cnd \ue02cligning under muP."
+      },
+      {
+        "page": 34,
+        "heading": "Adam treats a weight matrix as a collection of independent numbers and scales each one separately. A matrix is not a collection of independent numbers. It maps an input vector to an output vector, and"
+      },
+      {
+        "page": 35,
+        "heading": "standard. When both sides are tuned equally the advantage is real but modest, and it decreases as the model grows. Muon introduces a failure of its own. Making every direction equally strong lets the "
+      },
+      {
+        "page": 36,
+        "heading": "This session settles four decisions. We train with AdamW and decoupled decay, excluding normalization scales and biases from it. We warm up over the first few thousand steps, and we log the update-to-"
+      },
+      {
+        "page": 37,
+        "heading": "Reproduce Adam by hand. Take one weight and five gradients, compute , , ,  and the resulting step yourself, then check each against PyTorch. They should agree to several decimal places. Disable bias c"
+      },
+      {
+        "page": 38,
+        "heading": "Studio The Admin E R A  V 5  S e s s i o n  1 1  S t u d i o E R A  V 5  S e s s i o n  1 1  S t u d i o"
+      },
+      {
+        "page": 39,
+        "heading": "PREVIOUS Session 10 - The Tr\ue02cining Loop 9/11/26, 10:38 PM Axiom \u2014 Learning OS https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 39/39"
+      }
+    ]
+  },
+  {
+    "file": "session 12.pdf",
+    "pages": 31,
+    "chars": 28656,
+    "page_outlines": [
+      {
+        "page": 1,
+        "heading": "A single graphics card has a fixed amount of memory. The largest cards available to us hold 80 GB. Our model has about 30 billion numbers in it, and every one of those numbers has to be stored somewhe"
+      },
+      {
+        "page": 2,
+        "heading": "WHAT IS STORED FOR ONE WEIGHT BYTES the weight, in the 16-bit format used for arithmetic 2 its gradient, the number saying how it should change 2 a 32-bit copy of the weight, kept for accuracy 4"
+      },
+      {
+        "page": 3,
+        "heading": "Seven words are used throughout the session, and each is given here with a number attached. A GPU is one graphics card, and it is the unit of compute we buy. In this session every GPU has 80 GB of mem"
+      },
+      {
+        "page": 4,
+        "heading": "P is the size of one complete copy of the model's parameters, measured in bytes. For a 30 billion parameter model held in 16-bit format, P is 60 GB. Communication in this session is always measured in"
+      },
+      {
+        "page": 5,
+        "heading": "The detail. The averaging step is what makes the arrangement correct. Averaging the gradients from eight GPUs, each of which processed 32 sequences, produces exactly the gradient that a single GPU wou"
+      },
+      {
+        "page": 6,
+        "heading": "\uedd9 \uedda D\ue02ct\ue02c p\ue02cr\ue02cllelism. Four GPUs holding identic\ue02cl weights \ue02cnd different s\ue02cmples. Step through split, gr\ue02cdients, \ue02cver\ue02cge \ue02cnd upd\ue02cte. The re\ue02cdout gives the l\ue02crgest difference between \ue02cny two weight copi"
+      },
+      {
+        "page": 7,
+        "heading": "The averaging step above has a name, and there are three operations of its kind that appear throughout this session. Each one involves every GPU at once. All-reduce combines a value from every GPU and"
+      },
+      {
+        "page": 8,
+        "heading": "\uedd9 \uedda C\ue02crry this forw\ue02crd: \ue02c reduce-sc\ue02ctter followed by \ue02cn \ue02cll-g\ue02cther is \ue02cn \ue02cll-reduce, \ue02cnd the p\ue02cir costs the s\ue02cme \ue02cs the whole. The three collective oper\ue02ctions. A four by four grid of GPUs \ue02cnd"
+      },
+      {
+        "page": 9,
+        "heading": "\uedd9 \uedda result p\ue02cnel beside it shows wh\ue02ct \ue02cll-reduce produces, \ue02cnd the fin\ue02cl step m\ue02ctches it ex\ue02cctly. The ring \ue02cll-reduce. The s\ue02cme four GPUs \ue02crr\ue02cnged in \ue02c ring, with e\ue02cch"
+      },
+      {
+        "page": 10,
+        "heading": "Sending data between GPUs takes time, and that time is not free. While a GPU is waiting for numbers to arrive, it is not computing. The question for any distributed run is whether the waiting is small"
+      },
+      {
+        "page": 11,
+        "heading": "COMPUTE PER STEP 2P OVER INFINIBAND"
+      },
+      {
+        "page": 12,
+        "heading": "\uedd9 \uedda The cost of communic\ue02ction. Compute \ue02cnd network dr\ue02cwn \ue02cs two b\ue02crs on \ue02cn \ue02cxis pinned from 0 to 10 seconds. The c\ue02crd control moves only the compute b\ue02cr. The link control moves only the network b\ue02cr."
+      },
+      {
+        "page": 13,
+        "heading": "Look again at what data parallelism stores. Every GPU holds the full 16 bytes for every weight, and the copies are identical. Eight GPUs therefore hold eight identical copies of 447 GiB of state, whic"
+      },
+      {
+        "page": 14,
+        "heading": "Stage 3 splits the weights themselves. Each GPU stores one slice of the model. When the forward pass reaches a layer, the GPUs collect that layer's weights from each other, use them, and discard them "
+      },
+      {
+        "page": 15,
+        "heading": "\uedd9 \uedda ZeRO st\ue02cges. Eight GPUs \ue02cnd eight weights, where GPU k owns weight k. Step through the st\ue02cges \ue02cnd count the solid cells in one GPU box. The division shown bene\ue02cth the figure produces the bytes per"
+      },
+      {
+        "page": 16,
+        "heading": "Applying the table above to our own model narrows the choice to two arrangements. 8 GPUS 1\ue06f GPUS \ue06d2 GPUS \ue06f\ue06e GPUS data parallelism 447.0 GiB 447.0 GiB 447.0 GiB 447.0 GiB"
+      },
+      {
+        "page": 17,
+        "heading": "The detail. Those figures cover the training state only. Activations are additional, and their size is set by the batch size and the sequence length. Room has to be left for them, which pushes the pra"
+      },
+      {
+        "page": 18,
+        "heading": "\uedd9 \uedda The memory w\ue02cll. GiB per GPU \ue02cg\ue02cinst GPU count on log \ue02cxes, with one line per \ue02crr\ue02cngement \ue02cnd the 7\ue06e.5 GiB c\ue02crd dr\ue02cwn \ue02cs \ue02c rule. A line is s\ue02ctur\ue02cted where it fits. Two of the four never re\ue02cch it."
+      },
+      {
+        "page": 19,
+        "heading": "A GPU is not the only memory in the machine. A node has system memory, usually far more of it than the GPUs have, and it has solid-state storage beyond that. State that is needed rarely can be kept in"
+      },
+      {
+        "page": 20,
+        "heading": "Sections 6 to 8 described an idea. Two pieces of software implement it, and the choice between them is a practical one. DeepSpeed is the library Microsoft released alongside the ZeRO paper. It is conf"
+      },
+      {
+        "page": 21,
+        "heading": "ZERO STAGES OFFLOAD INTEGRATION DeepSpeed 1, 2 and 3 system memory and storage"
+      },
+      {
+        "page": 22,
+        "heading": "the pass reaches the first layer. Those gradients can begin their journey immediately, while the earlier layers are still being computed. The detail. Gradients are collected into buckets, and a bucket"
+      },
+      {
+        "page": 23,
+        "heading": "\uedd9 \uedda Overl\ue02cpping communic\ue02ction with compute. One step on \ue02c pinned \ue02cxis, with twelve l\ue02cyer blocks \ue02cbove \ue02cnd the tr\ue02cnsfers they trigger below. Dr\ue02cg the bucket size down \ue02cnd the tr\ue02cnsfers move under the"
+      },
+      {
+        "page": 24,
+        "heading": "Blackwell is the current generation of NVIDIA hardware, following the generation the H100 belongs to. The B200 and GB200 are Blackwell cards. Their arithmetic units can multiply 8-bit floating point n"
+      },
+      {
+        "page": 25,
+        "heading": "shared scale byte, which is 0.0625 bytes for every parameter across the two tensors. The 32-bit copy and the two running averages account for twelve of the sixteen and are unaffected, because the upda"
+      },
+      {
+        "page": 26,
+        "heading": "\uedd9 \uedda Precision. Sixteen squ\ue02cres, one per byte, grouped by wh\ue02ct sets them. Two toggles ch\ue02cnge the m\ue02ctmul form\ue02ct \ue02cnd the optimizer form\ue02ct. The four b\ue02crs bene\ue02cth comp\ue02cre the s\ue02cving in stored st\ue02cte \ue02cg\ue02cinst"
+      },
+      {
+        "page": 27,
+        "heading": "The previous run, LightningLM v0.1, used DeepSpeed at ZeRO stage 2. The configuration is worth reading because it records a set of decisions made under real constraints. SETTING VALUE"
+      },
+      {
+        "page": 28,
+        "heading": "memory fix, which records that the run hit a memory ceiling and was rescued by changing the order in which gradient buckets were assigned. Weight decay was set to zero, which was a deliberate choice f"
+      },
+      {
+        "page": 29,
+        "heading": "faster. Gradient bucketing and overlap are enabled from the start, since they reduce the fraction without reducing the volume. Four questions remain open. QUESTION WHAT WOULD SETTLE IT"
+      },
+      {
+        "page": 30,
+        "heading": "Simulate ZeRO1, ZeRO2, and ZeRO3. Show how the memory and computation chanages. Submit your ipynb notebook, and GitHub Repo link with a detailed README that explains that YOU have understood these con"
+      },
+      {
+        "page": 31,
+        "heading": "The Admin E R A  V 5  S e s s io n  1 2  G M e e t E R A  V 5  S e s s io n  1 2  G M e e t Watch on"
+      }
+    ]
+  },
+  {
+    "file": "session 13.pdf",
+    "pages": 67,
+    "chars": 67651,
+    "page_outlines": [
+      {
+        "page": 1,
+        "heading": "Session 12 divides storage. ZeRO takes the 16 bytes per weight and spreads the optimizer state, the gradients and finally the weights across the copies. Every GPU still runs the whole model, and every"
+      },
+      {
+        "page": 2,
+        "heading": "holds 74.5 GiB. Take ZeRO-3 to its limit, put the entire training state at 16/N, and that one sequence still does not fit on one card. Tensor and pipeline parallelism divide the activations, because t"
+      },
+      {
+        "page": 3,
+        "heading": "MODEL TRAINING MEMORY \u2502 \u251c\u2500\u2500  Weights              \u2190  the actual model \u251c\u2500\u2500  Gradients            \u2190  how weights should change"
+      },
+      {
+        "page": 4,
+        "heading": "Adam state all duplicated 8 times. ZeRO says: \"Why is every GPU storing the s\ue02cme Ad\ue02cm optimizer st\ue02cte?\""
+      },
+      {
+        "page": 5,
+        "heading": "ZeRO-1 = memory trick. Not model-compute splitting. Then ZeRO says: \"Why \ue02cre we duplic\ue02cting gr\ue02cdients too?\" So:"
+      },
+      {
+        "page": 6,
+        "heading": "Now ZeRO says: \"Why even duplic\ue02cte the weights?\" At rest: GPU 0: 1/8 weights"
+      },
+      {
+        "page": 7,
+        "heading": "Next layer: Gather Layer 18       \u2193 compute Layer 18"
+      },
+      {
+        "page": 8,
+        "heading": "GPU0   GPU1   GPU2      GPU7  \u2193      \u2193      \u2193         \u2193 1/8 W  1/8 W  1/8 W ... 1/8 W Now one token enters."
+      },
+      {
+        "page": 9,
+        "heading": "weights stored divided AND computation = layer itself divided between GPUs That's the critical distinction."
+      },
+      {
+        "page": 10,
+        "heading": "GPU0: tokens    1\u2013512 GPU1: tokens  513\u20131024 GPU2: tokens 1025\u20131536 ..."
+      },
+      {
+        "page": 11,
+        "heading": "\"Why does every GPU need to execute every l\ue02cyer?\" Suppose there are 96 layers and 8 GPUs. GPU0 \u2192  layers  1\u201312 GPU1 \u2192  layers 13\u201324"
+      },
+      {
+        "page": 12,
+        "heading": "Every GPU computes: 1 \u2192  2 \u2192  3 \u2192  ... \u2192  96 GPU0 computes: 1 \u2192  ... \u2192  12"
+      },
+      {
+        "page": 13,
+        "heading": "\"Let's divide this one gi\ue02cnt 128K-token sequence \ue02ccross GPUs.\" With CP=8: GPU0: tokens      0\u201315,999 GPU1: tokens 16,000\u201331,999"
+      },
+      {
+        "page": 14,
+        "heading": "M\ue02cke extremely long sequences m\ue02cn\ue02cge\ue02cble. Your Transformer has several axes that can be cut.                          TRAINING                             \u2502"
+      },
+      {
+        "page": 15,
+        "heading": "TECHNIQUE CHILD-LEVEL EXPLANATION Context Parallel Divide one enormous sequence across GPUs Take an absurd example. You have a:"
+      },
+      {
+        "page": 16,
+        "heading": "CP \u2192  divide 256K tokens SP \u2192  reduce duplicated activation storage TP \u2192  divide enormous matrix calculations PP \u2192  divide 100+ layers"
+      },
+      {
+        "page": 17,
+        "heading": "Suppose you have 64 H200s. You could configure: TP = 8 PP = 4"
+      },
+      {
+        "page": 18,
+        "heading": "DP = 8 Group 0 \u2192  64 GPUs Group 1 \u2192  64 GPUs Group 2 \u2192  64 GPUs"
+      },
+      {
+        "page": 19,
+        "heading": "And then: TP cuts \ue02c l\ue02cyer sidew\ue02cys, PP cuts the model vertic\ue02clly by l\ue02cyers, CP cuts the input sequence by tokens, \ue02cnd ZeRO cuts the duplic\ue02cted tr\ue02cining-st\ue02cte memory."
+      },
+      {
+        "page": 20,
+        "heading": "WHAT IS STORED FOR ONE WEIGHT BYTES total 16 An 80 GB card holds 74.5 GiB and a 180 GB card holds 167.6 GiB, so the training state alone needs more than six of the smaller cards or more than"
+      },
+      {
+        "page": 21,
+        "heading": "C\ue02crry this forw\ue02crd: the tr\ue02cining st\ue02cte is \ue06e50.0 GiB, which is l\ue02crger th\ue02cn either c\ue02crd, \ue02cnd the \ue02cctiv\ue02ctions of one sequence \ue02cre 127.5 GiB. Ten terms are used throughout the session, each with a number "
+      },
+      {
+        "page": 22,
+        "heading": "A micro-batch is the group of sequences processed in one forward and backward pass. In this session a micro-batch is one sequence of 8,192 tokens. An all-reduce takes a tensor from every GPU and retur"
+      },
+      {
+        "page": 23,
+        "heading": "A single weight matrix can be too large for one GPU. Tensor parallelism cuts that matrix into slices and gives each GPU one slice. Every GPU multiplies its own slice at the same time, and the GPUs com"
+      },
+      {
+        "page": 24,
+        "heading": "TP DEGREE TRAINING STATE PER GPU 8 56.25 GiB The traffic follows from the size of one activation tensor. At TP = 8, each of the four all-reduces moves 1.75 times that tensor, in every"
+      },
+      {
+        "page": 25,
+        "heading": "\uedd9 \uedda Tensor p\ue02cr\ue02cllelism. One feed-forw\ue02crd block split \ue02ccross GPUs, with the first m\ue02ctrix divided by columns \ue02cnd the second by rows. R\ue02cising the degree \ue02cdds tr\ue02cffic per sequence, \ue02cnd the link toggle sho"
+      },
+      {
+        "page": 26,
+        "heading": "Tensor parallelism splits the large matrices, and some small operations in each layer still run on the full sequence on every GPU. Layer normalization, which rescales each token's values, is one of th"
+      },
+      {
+        "page": 27,
+        "heading": "TP DEGREE TRAINING STATE"
+      },
+      {
+        "page": 28,
+        "heading": "A model can also be divided by layers. Pipeline parallelism places the first group of layers on one GPU, the next group on the next GPU, and so on. Each GPU is called a stage. A sequence passes forwar"
+      },
+      {
+        "page": 29,
+        "heading": "A pipeline has a waiting problem. When the first micro-batch enters stage 0, every later stage has nothing to do until that micro-batch reaches it. The same happens in reverse at the end of the step. "
+      },
+      {
+        "page": 30,
+        "heading": "STAGES 8 MICRO-BATCHES 1\ue06f \ue06d2 \ue06f\ue06e 16 65.2% 48.4% 31.9% 19.0% Published papers usually write the bubble as , which divides waiting time by working time. At 8 stages and 32 micro-batches that form"
+      },
+      {
+        "page": 31,
+        "heading": "SCHEDULE, 8 STAGES, \ue06d2 MICRO-BATCHES MICRO-BATCHES HELD AT STAGE 0"
+      },
+      {
+        "page": 32,
+        "heading": "\uedd9 \uedda Pipeline schedules. A grid of st\ue02cges \ue02cg\ue02cinst time slots, filled by the chosen schedule \ue02cnd counted cell by cell. Switching the schedule ch\ue02cnges the memory held \ue02ct st\ue02cge 0 \ue02cnd le\ue02cves the w\ue02citing sh"
+      },
+      {
+        "page": 33,
+        "heading": "Some training sequences are very long. A sequence of 131,072 tokens produces sixteen times the activations of an 8,192-token sequence, which is far more than any GPU holds. Context parallelism divides"
+      },
+      {
+        "page": 34,
+        "heading": "Ring Attention connects the GPUs in a ring. Each GPU computes attention between its own queries and the block of keys and values it currently holds, then passes that block to its neighbor. After  pass"
+      },
+      {
+        "page": 35,
+        "heading": "the GPU holding the first piece has the least attention work and the GPU holding the last piece has the most. At CP = 8 the last GPU does 15 times the attention work of the first. Head-tail load balan"
+      },
+      {
+        "page": 36,
+        "heading": "\uedd9 \uedda Context p\ue02cr\ue02cllelism. One sequence of 1\ue06d1,072 tokens divided \ue02ccross GPUs, shown \ue02cs \ue02c ring, \ue02cs \ue02cn \ue02cll-g\ue02cther, \ue02cnd \ue02cs \ue02c regroup by query he\ue02cd. The lo\ue02cd p\ue02cnel comp\ue02cres one continuous piece per GPU wit"
+      },
+      {
+        "page": 37,
+        "heading": "Every form of parallelism adds traffic. The forms differ in volume and in the pattern of sending, and the pattern decides which wires can carry the traffic. The detail. One copy of our parameters in 1"
+      },
+      {
+        "page": 38,
+        "heading": "FORM THROUGH ONE NVLINK \ue06e CONNECTION"
+      },
+      {
+        "page": 39,
+        "heading": "A cluster has fast wiring inside each node and slower cables between nodes. Topology-aware placement assigns each form of parallelism to a link fast enough to carry its traffic. The forms are nested f"
+      },
+      {
+        "page": 40,
+        "heading": "be divided across the 8 data-parallel copies, because each copy needs only its own share to perform the update. The training state then falls to 19.3 GiB. Megatron-LM's guidance is to use tensor paral"
+      },
+      {
+        "page": 41,
+        "heading": "\uedd9 \uedda Topology-\ue02cw\ue02cre pl\ue02ccement. \ue06f\ue06e GPUs in 8 nodes, with GPU k of every node wired to r\ue02cil switch k. The node toggle switches between H100 nodes on NVLink \ue06e \ue02cnd B200 nodes on NVLink 5. The tensor-p\ue02cr\ue02cll"
+      },
+      {
+        "page": 42,
+        "heading": "Large runs combine every form of parallelism at once. Meta published the layout used to train Llama 3 405B, which shows the nesting from Section 9 at a scale of sixteen thousand GPUs. MFU, or model FL"
+      },
+      {
+        "page": 43,
+        "heading": "MFU against 41%. Data parallelism also fell from 128 to 8 between those rows. The long-sequence row used all-gather context parallelism, with each sequence cut into 32 chunks for its 16 context-parall"
+      },
+      {
+        "page": 44,
+        "heading": "DIMENSION DEGREE pipeline parallelism 16 expert parallelism 64, across 8 nodes data parallelism with optimizer state divided across copies"
+      },
+      {
+        "page": 45,
+        "heading": "SCHEDULE BUBBLE PARAMETERS PER DEVICE ACTIVATIONS PER DEVICE"
+      },
+      {
+        "page": 46,
+        "heading": "\uedd9 \uedda Du\ue02clPipe. One pipeline fed from one end beside one fed from both ends. In the second pipeline, e\ue02cch GPU holds two st\ue02cges, one for e\ue02cch direction. Step through the slots \ue02cnd count how long e\ue02cch pip"
+      },
+      {
+        "page": 47,
+        "heading": "DeepSeek-V4 comes in two sizes, Pro and Flash. Its report describes several parallelism problems created by the model's design, together with the solution to each. The report gives no cluster size, GP"
+      },
+      {
+        "page": 48,
+        "heading": "and up to 1.96 times for latency-sensitive work. Those figures come from inference and reinforcement-learning rollout. A hybrid division of optimizer state for Muon. Muon is an optimizer that computes"
+      },
+      {
+        "page": 49,
+        "heading": "The same two stages serve V4's other attention layers, which compress more heavily. V4 also widens its residual stream, the vector that carries each token from one layer to the next, into four paralle"
+      },
+      {
+        "page": 50,
+        "heading": "\uedd9 \uedda Two-st\ue02cge context p\ue02cr\ue02cllelism. Four GPUs holding key-v\ue02clue entries, with compression blocks dr\ue02cwn over them \ue02ct sm\ue02cll illustr\ue02ctive sizes. St\ue02cge one h\ue02cnds the bound\ue02cry entries \ue02ccross, \ue02cnd st\ue02cge two "
+      },
+      {
+        "page": 51,
+        "heading": "DeepSeek released V4.1-Flash on 10 September 2026. Its upper 20 layers compute their keys and values from the output of a single lower layer, and many of its attention layers share keys, values and in"
+      },
+      {
+        "page": 52,
+        "heading": "shared attention components keeps a lightweight executable copy, and one stage owns the parameters. Shared state on the existing sends. The shared tensors travel on the point-to-point path between sta"
+      },
+      {
+        "page": 53,
+        "heading": "\uedd9 \uedda Sh\ue02cred st\ue02cte \ue02ccross pipeline st\ue02cges. Forty l\ue02cyers dr\ue02cwn \ue02cs \ue02c column, with the output of l\ue02cyer 20 feeding the keys \ue02cnd v\ue02clues of l\ue02cyers 21 to \ue06e0. The st\ue02cge control redr\ue02cws the cuts \ue02cnd m\ue02crks every "
+      },
+      {
+        "page": 54,
+        "heading": "Every form covered so far divides something. A run picks one degree for each of them, and the degrees multiply to the number of GPUs. The degrees are chosen in a fixed order, because the memory that o"
+      },
+      {
+        "page": 55,
+        "heading": "Step 4. Add context parallelism when one sequence stops fitting. The activations grow with the sequence length, and at 131,072 tokens they reach 2,040 GiB for one sequence. Context parallelism is the "
+      },
+      {
+        "page": 56,
+        "heading": "SEQUENCE LENGTH ACTIVATIONS PER GPU"
+      },
+      {
+        "page": 57,
+        "heading": "\uedd9 \uedda Choosing \ue02c l\ue02cyout. One \ue06d0.2B model on nodes of eight B200 GPUs. Pick \ue02c sequence length \ue02cnd \ue02c node count to see the degrees the rules produce, the memory on e\ue02cch c\ue02crd, \ue02cnd which forms \ue02cre switched "
+      },
+      {
+        "page": 58,
+        "heading": "Three things are settled by this session. The model uses 96 layers, so pipeline stages divide it evenly. Tensor parallelism stays inside a node, because it communicates inside every layer and Megatron"
+      },
+      {
+        "page": 59,
+        "heading": "Every section so far has divided the activations across more GPUs. A reversible network removes most of them instead. The forward pass keeps the state that enters the stack and the state that leaves i"
+      },
+      {
+        "page": 60,
+        "heading": "The backward pass therefore walks down the stack, and at every step it reconstructs the input it needs from the output it already holds. Nothing in between has to be kept. An ordinary block adds its o"
+      },
+      {
+        "page": 61,
+        "heading": "The paper's own memory result is a batch-size measurement. On an 80 GB H100 its standard model fitted a batch of 26 and its reversible model fitted 257, which is a factor of 9.88, and the same ratio o"
+      },
+      {
+        "page": 62,
+        "heading": "\uedd9 \uedda Reversibility \ue02cg\ue02cinst the seven forms. One \ue06d0.2B model on one node of eight B200 GPUs. Switch between stored \ue02cctiv\ue02ctions \ue02cnd reversibility \ue02ct three sequence lengths, \ue02cnd re\ue02cd wh\ue02ct e\ue02cch form of"
+      },
+      {
+        "page": 63,
+        "heading": "Reversibility does not make memory free. It moves the constraint. The activations stop being the term that decides the layout, and the weights and the optimizer state become that term instead. Those a"
+      },
+      {
+        "page": 64,
+        "heading": "SEQUENCE STORED, TOTAL PER GPU REVERSIBLE, TOTAL PER GPU 8,192 72.2 GiB 56.4 GiB 32,768 120.0 GiB 57.0 GiB 131,072 311.3 GiB 59.2 GiB"
+      },
+      {
+        "page": 65,
+        "heading": "Lightning LM is the evidence that this works at scale. It trained a 120B sparse mixture-of-experts model with 20 layers, a hidden size of 4,096 and a sequence length of 8,192, on a single node of eigh"
+      },
+      {
+        "page": 66,
+        "heading": "Train a 20M LLM for 50M tokens on Google Colab (or anything else of your choice). Fix Batch size that you can run. Train again with Reversibility (report which variant worked for you, mid-point, euler"
+      },
+      {
+        "page": 67,
+        "heading": "The Admin E R A  V 5  S e s s io n  1 3  G M e e t E R A  V 5  S e s s io n  1 3  G M e e t Watch on"
+      }
+    ]
+  },
+  {
+    "file": "session 14.pdf",
+    "pages": 53,
+    "chars": 58360,
+    "page_outlines": [
+      {
+        "page": 1,
+        "heading": "The feed-forward network in each transformer layer holds most of the model's parameters. In a standard layer, every token passes through all of those parameters. STANDARD LAYER                        "
+      },
+      {
+        "page": 2,
+        "heading": "\uedd9 \uedda                                         8 \u00d7 768 = 6,144 of width is used                                         120 small networks sit idle for this to A mixture-of-experts l\ue02cyer stores m\ue02cny feed"
+      },
+      {
+        "page": 3,
+        "heading": "This session uses one model throughout. It has 48 layers, a hidden size of 2,048, and a mixture-of-experts feed-forward block in every layer. The block holds 128 small feed-forward networks, and each "
+      },
+      {
+        "page": 4,
+        "heading": "For Our reference model, per token, in 16-bit: KV HEADS CACHE PER"
+      },
+      {
+        "page": 5,
+        "heading": "The lesson only lists these numbers in the model table. I can add a two- sentence note under the table, with the 96 KiB against 768 KiB figure, if you want the reason on the page too. I'd do that as a"
+      },
+      {
+        "page": 6,
+        "heading": "A STANDARD \ue06d0.2B MODEL OUR \ue06d0.5\ue06dB MIXTURE-OF- EXPERTS MODEL"
+      },
+      {
+        "page": 7,
+        "heading": "The router, also called the gate, is a single matrix of size . It gives every token one score for each expert. Top-k means keeping the  highest scores. Our reference model keeps the top 8, so ."
+      },
+      {
+        "page": 8,
+        "heading": "A micro-batch is the group of sequences one GPU processes in one forward and backward pass. Expert parallelism places different experts on different GPUs. It is written with its degree, for example EP"
+      },
+      {
+        "page": 9,
+        "heading": "\uedd9 \uedda                    \u2502    128 scores, keep top 8     \u2502                    \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518             \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510"
+      },
+      {
+        "page": 10,
+        "heading": "whose chosen outputs \ue02cre summed with the router's weights. An expert is a small feed-forward network with the same shape as all the others in its layer. It has no attention and no embeddings of its ow"
+      },
+      {
+        "page": 11,
+        "heading": "E\ue02cch token uses the width of one st\ue02cnd\ue02crd feed-forw\ue02crd network, \ue02cssembled from 8 sm\ue02cll pieces th\ue02ct the router chooses from 128. Xiaomi's MiMo-V2.6 models, released in September 2026, follow the same p"
+      },
+      {
+        "page": 12,
+        "heading": "A model improves when it has more parameters, and it gets more expensive when each token uses more of them. A mixture-of-experts model raises the first number and keeps the second one small. C\ue02cp\ue02ccity "
+      },
+      {
+        "page": 13,
+        "heading": "Memory follows the total. All 30.53B weights must be stored and trained, even though a token uses 3.35B of them. Communication. Experts live on different GPUs, and every token has to travel to them an"
+      },
+      {
+        "page": 14,
+        "heading": "COST SET BY OUR REFERENCE MODEL weights stored total parameters 30.53B gradients and optimizer"
+      },
+      {
+        "page": 15,
+        "heading": "apart from the experts. Its active size is 8B while reading a prompt and 16B while generating, because reading a prompt runs only the lower 20 of its 40 layers. Kimi K2's report measured the effect of"
+      },
+      {
+        "page": 16,
+        "heading": "\uedd9 \uedda Active \ue02cnd tot\ue02cl. Our reference model's l\ue02cyer with its 128 experts. Ch\ue02cnge the number of experts \ue02cnd the number e\ue02cch token uses, \ue02cnd re\ue02cd the tot\ue02cl, the \ue02cctive size, the compute per token \ue02cnd the "
+      },
+      {
+        "page": 17,
+        "heading": "\uedd9 \uedda The router multiplies the token's vector by its matrix and gets one number for each expert. These numbers are called logits. A function then turns the logits into scores, the router keeps the top "
+      },
+      {
+        "page": 18,
+        "heading": "Softmax divides  by the sum over all experts, so the scores compete and add up to one. Experts 0 and 5 win with 0.320 and 0.262, and rescaling gives weights of 0.55 and 0.45. Sigmoid computes  for eac"
+      },
+      {
+        "page": 19,
+        "heading": "\uedd9 \uedda The router. One token's logits for 8 experts, turned into scores by softm\ue02cx or by sigmoid, with the top k kept \ue02cnd resc\ue02cled into weights. Token A is the ex\ue02cmple worked \ue02cbove."
+      },
+      {
+        "page": 20,
+        "heading": "\uedd9 \uedda Early mixture-of-experts models used a few large experts. Current models use many small ones, and the number of ways to choose them grows enormously. MIXTRAL, 2023                          Our ref"
+      },
+      {
+        "page": 21,
+        "heading": "The trend in expert width, measured as a fraction of the hidden size, shows the shift. MODEL EXPERT WIDTH \u00f7 HIDDEN SIZE Mixtral 8x7B 3.5"
+      },
+      {
+        "page": 22,
+        "heading": "Researchers have measured which tokens reach which experts. The result surprises most people. Most experts speci\ue02clize by the kind of token, \ue02cnd only some by the subject of the text."
+      },
+      {
+        "page": 23,
+        "heading": "STUDY MODEL FINDING OLMoE, 2024 64 experts"
+      },
+      {
+        "page": 24,
+        "heading": "\uedd9 \uedda The router and the experts train together, and this creates a loop. expert 6 is chosen a little more often         \u2502"
+      },
+      {
+        "page": 25,
+        "heading": "MiMo-V2.6, 2026. During reinforcement learning with a trainable router, one layer of the Pro model changed within 20 steps. The busiest expert went from 6 to 16 times the average load, and the share o"
+      },
+      {
+        "page": 26,
+        "heading": "\uedd9 \uedda The first methods limited how many tokens each expert could take in one batch. Every expert got a fixed number of slots, and any token beyond that was dropped."
+      },
+      {
+        "page": 27,
+        "heading": "\uedd9 \uedda C\ue02cp\ue02ccity. Tokens \ue02crriving \ue02ct 1\ue06f experts with \ue02cn uneven lo\ue02cd. R\ue02cise or lower the c\ue02cp\ue02ccity f\ue02cctor \ue02cnd count the dropped tokens, then switch to dropless \ue02cnd comp\ue02cre."
+      },
+      {
+        "page": 28,
+        "heading": "The first widely used fix for collapse adds a second term to the training loss. This auxiliary loss is small when the load is even and large when a few experts take most of the tokens. The detail. Swi"
+      },
+      {
+        "page": 29,
+        "heading": "The auxiliary loss has a drawback. Its gradient flows into the same router weights that the language loss is training, so the two objectives pull against each other. A study in 2024 measured this dire"
+      },
+      {
+        "page": 30,
+        "heading": "when choosing the top k. The weight that multiplies the expert's output still comes from the original score. choosing:   score_i + bias_i   \u2192    top 8 weighting:  score_i            \u2192    rescaled into"
+      },
+      {
+        "page": 31,
+        "heading": "updates them separately at 0.001 each. Its report explains that balancing the combined load can hide an imbalance inside one of the two kinds of tokens. The Lightning LM models, a family trained by Th"
+      },
+      {
+        "page": 32,
+        "heading": "\uedd9 \uedda Coll\ue02cpse \ue02cnd b\ue02cl\ue02cncing. Tokens flow to 1\ue06f experts over tr\ue02cining steps. Run it with no b\ue02cl\ue02cncing, with \ue02cn \ue02cuxili\ue02cry loss, \ue02cnd with the bi\ue02cs method, \ue02cnd w\ue02ctch the lo\ue02cds \ue02cnd the count of de\ue02cd experts"
+      },
+      {
+        "page": 33,
+        "heading": "\uedd9 \uedda Every balancing method counts the load over some group of tokens. That group can be one sequence, one micro-batch on one GPU, or the whole batch across all GPUs."
+      },
+      {
+        "page": 34,
+        "heading": "MODEL BALANCED OVER PERPLEXITY BENCHMARK CHANGE 512 sequences 8.038 MMLU 41.63 \u2192  43.48 15B total, 2.54B active 16 sequences 5.778 512 sequences 5.603 GSM8K 48.07 \u2192  54.28"
+      },
+      {
+        "page": 35,
+        "heading": "\uedd9 \uedda B\ue02cl\ue02cncing scope. Micro-b\ue02ctches of code, m\ue02cths \ue02cnd prose routed to 1\ue06f experts. Switch between b\ue02cl\ue02cncing e\ue02cch micro-b\ue02ctch \ue02cnd b\ue02cl\ue02cncing the whole b\ue02ctch, \ue02cnd re\ue02cd how expert use ch\ue02cnges by subject."
+      },
+      {
+        "page": 36,
+        "heading": "\uedd9 \uedda A mixture-of-experts model does not have to start from random weights. A standard model that already works can be turned into one, and a mixture-of- experts model with a few experts can be turned "
+      },
+      {
+        "page": 37,
+        "heading": "METHOD HOW THE EXPERTS START MEASURED RESULT Google, 2022 and only the router is new budget Partition, Qwen1.5-MoE,"
+      },
+      {
+        "page": 38,
+        "heading": "STUDY GROWTH METHOD RESULT Orthogonal Growth, Microsoft"
+      },
+      {
+        "page": 39,
+        "heading": "\uedd9 \uedda Growing experts. One st\ue02cnd\ue02crd feed-forw\ue02crd network turned into experts by copying, p\ue02crtitioning \ue02cnd dropping, then cloned into m\ue02cny. Switch the routing between h\ue02crd top-k \ue02cnd prob\ue02cbilistic selecti"
+      },
+      {
+        "page": 40,
+        "heading": "Our reference model's experts hold 28.99B parameters, far more than one GPU should train alone. Expert parallelism places different experts on different GPUs. ONE B200 NODE, EP = 8, 128 experts per la"
+      },
+      {
+        "page": 41,
+        "heading": "\uedd9 \uedda 9. unpermute: GPU 2 puts results back in the original token order and adds the  10. next layer: attention at home again, and the router decides afresh Expert p\ue02cr\ue02cllelism moves tokens to experts, \ue02c"
+      },
+      {
+        "page": 42,
+        "heading": "\uedd9 \uedda average  tokens. An estimate from the B200's compute and memory speed puts the point where its matrix units stop waiting on memory at about 280 tokens per expert, so 4,096 is comfortably above it."
+      },
+      {
+        "page": 43,
+        "heading": "\uedd9 \uedda chosen expert, \ue02cnd its digit is the token's home GPU. Step through route, disp\ue02ctch, compute \ue02cnd combine, \ue02cnd ch\ue02cnge the link to re\ue02cd the tr\ue02cffic \ue02cnd the time for \ue02c full sequence."
+      },
+      {
+        "page": 44,
+        "heading": "\ue02cnd it le\ue02cves the \ue02cctiv\ue02ctions of e\ue02cch token where they were. The detail. Our reference model's dense parts, which are attention, router and embeddings, hold 1.54B parameters. Its experts hold 28.99B. "
+      },
+      {
+        "page": 45,
+        "heading": "Two methods reduce the cost of communication and uneven load. DeepSeek- V3's DualPipe schedule runs the all-to-all of one micro-batch while the GPU computes another. For serving, DeepSeek's EPLB place"
+      },
+      {
+        "page": 46,
+        "heading": "MODEL TOTAL / ACTIVE LAYERS /"
+      },
+      {
+        "page": 47,
+        "heading": "DeepSeek-V4.1-Flash. Every one of its 40 layers is a mixture-of-experts layer, and the routed experts hold about 544B of its 552B parameters. It was trained from scratch on 45T tokens. Its weights sho"
+      },
+      {
+        "page": 48,
+        "heading": "The layout is decided by the two sizes of the model, in a fixed order. Step 1. Count the total and the active size. The total sets the training state: 30.53B parameters at 16 bytes each is 455 GiB. Th"
+      },
+      {
+        "page": 49,
+        "heading": "LAYOUT GPUS TRAINING STATE TOTAL WITH ONE SEQUENCE FITS"
+      },
+      {
+        "page": 50,
+        "heading": "\uedd9 \uedda Choosing \ue02c l\ue02cyout. Our reference model on H100 or B200 nodes. Ch\ue02cnge the node type \ue02cnd the expert-p\ue02cr\ue02cllel degree, \ue02cnd re\ue02cd the memory on e\ue02cch c\ue02crd, the tokens per expert \ue02cnd the \ue02cll-to-\ue02cll time."
+      },
+      {
+        "page": 51,
+        "heading": "If V5 uses a mixture-of-experts design, several choices follow from this session. Balancing. A per-expert bias used only for choosing, with an update speed near 0.001, a sequence-level loss near 0.000"
+      },
+      {
+        "page": 52,
+        "heading": "QUESTION WHAT WOULD SETTLE IT From scratch or grown from a dense model? The planned training budget relative to the dense"
+      },
+      {
+        "page": 53,
+        "heading": "The Admin E R A  5  S e s s io n  1 4  S t u d io E R A  5  S e s s io n  1 4  S t u d io Watch on"
+      }
+    ]
+  }
+]

@@ -1,0 +1,517 @@
+{
+  "status": "REAL_DATA_V0_RETOKENIZED_ENGINEERING_CANDIDATE",
+  "tokenizer": {
+    "tokenizer_sha256": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5",
+    "table_file_sha256": "0b2b499e58ae644362c6ef7f6413aef833cf4707d41433931f47bc4990ad72b0",
+    "table_content_sha256": "47d411a9c6cae6fa2075935567243e51f4efbc377ccef3eef42c32fce66f869f",
+    "vocab_size": 131072,
+    "pos_dim": 32,
+    "bos_id": 130725,
+    "pad_id": 130726
+  },
+  "eos_token_id": 36,
+  "token_storage": "little-endian uint32; one structural EOS appended per document; NOT part of text BPB denominator",
+  "source_manifest_sha256": "9a8435c44deda0f07d6ac26f9beb952b67aaf1d14fa5304bd22622ff3381e176",
+  "source_tokenizer_sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+  "splits": {
+    "train": {
+      "documents": 200530,
+      "content_tokens": 31664159,
+      "stored_tokens": 31864689,
+      "utf8_text_bytes": 156841011,
+      "documents_with_changed_token_count": 0,
+      "mixture": {
+        "domain": {
+          "code": {
+            "documents": 3592,
+            "content_tokens": 5859142,
+            "utf8_bytes": 21909044
+          },
+          "general": {
+            "documents": 12796,
+            "content_tokens": 10748686,
+            "utf8_bytes": 49931914
+          },
+          "indic": {
+            "documents": 180333,
+            "content_tokens": 7885590,
+            "utf8_bytes": 56148052
+          },
+          "long_context": {
+            "documents": 1184,
+            "content_tokens": 2846227,
+            "utf8_bytes": 12293296
+          },
+          "science_math": {
+            "documents": 2625,
+            "content_tokens": 4324514,
+            "utf8_bytes": 16558705
+          }
+        },
+        "language": {
+          "python": {
+            "documents": 3592,
+            "content_tokens": 5859142,
+            "utf8_bytes": 21909044
+          },
+          "en": {
+            "documents": 16605,
+            "content_tokens": 17919427,
+            "utf8_bytes": 78783915
+          },
+          "hi": {
+            "documents": 3760,
+            "content_tokens": 2886044,
+            "utf8_bytes": 22738542
+          },
+          "kn": {
+            "documents": 20644,
+            "content_tokens": 499995,
+            "utf8_bytes": 3562289
+          },
+          "mr": {
+            "documents": 19612,
+            "content_tokens": 500000,
+            "utf8_bytes": 3625699
+          },
+          "te": {
+            "documents": 19221,
+            "content_tokens": 499837,
+            "utf8_bytes": 3377243
+          },
+          "ta": {
+            "documents": 16467,
+            "content_tokens": 499999,
+            "utf8_bytes": 3872459
+          },
+          "bn": {
+            "documents": 19126,
+            "content_tokens": 499863,
+            "utf8_bytes": 3678392
+          },
+          "as": {
+            "documents": 18065,
+            "content_tokens": 499998,
+            "utf8_bytes": 3214068
+          },
+          "ml": {
+            "documents": 18605,
+            "content_tokens": 499995,
+            "utf8_bytes": 3864638
+          },
+          "or": {
+            "documents": 11070,
+            "content_tokens": 499986,
+            "utf8_bytes": 2262355
+          },
+          "pa": {
+            "documents": 12188,
+            "content_tokens": 499999,
+            "utf8_bytes": 2520949
+          },
+          "gu": {
+            "documents": 21575,
+            "content_tokens": 499874,
+            "utf8_bytes": 3431418
+          }
+        },
+        "source_id": {
+          "codeparrot_permissive_python": {
+            "documents": 3592,
+            "content_tokens": 5859142,
+            "utf8_bytes": 21909044
+          },
+          "wikipedia_general_en": {
+            "documents": 4557,
+            "content_tokens": 3262103,
+            "utf8_bytes": 14138357
+          },
+          "sangraha_verified_hindi": {
+            "documents": 1813,
+            "content_tokens": 1200667,
+            "utf8_bytes": 9511913
+          },
+          "sangraha_synthetic_hindi": {
+            "documents": 1012,
+            "content_tokens": 969923,
+            "utf8_bytes": 7358483
+          },
+          "sangraha_unverified_hindi": {
+            "documents": 935,
+            "content_tokens": 715454,
+            "utf8_bytes": 5868146
+          },
+          "wikipedia_long_en": {
+            "documents": 1184,
+            "content_tokens": 2846227,
+            "utf8_bytes": 12293296
+          },
+          "openwebmath_science_math": {
+            "documents": 2625,
+            "content_tokens": 4324514,
+            "utf8_bytes": 16558705
+          },
+          "cosmopedia_v2": {
+            "documents": 1365,
+            "content_tokens": 945110,
+            "utf8_bytes": 5084501
+          },
+          "fineweb_edu": {
+            "documents": 4986,
+            "content_tokens": 4956092,
+            "utf8_bytes": 23770852
+          },
+          "wikipedia_en": {
+            "documents": 1888,
+            "content_tokens": 1585381,
+            "utf8_bytes": 6938204
+          },
+          "week4_samanantar_target": {
+            "documents": 176573,
+            "content_tokens": 4999546,
+            "utf8_bytes": 33409510
+          }
+        },
+        "license_id": {
+          "bsd-3-clause": {
+            "documents": 850,
+            "content_tokens": 1443325,
+            "utf8_bytes": 5310856
+          },
+          "apache-2.0": {
+            "documents": 1479,
+            "content_tokens": 2481785,
+            "utf8_bytes": 9456725
+          },
+          "mit": {
+            "documents": 1100,
+            "content_tokens": 1691545,
+            "utf8_bytes": 6250673
+          },
+          "unlicense": {
+            "documents": 46,
+            "content_tokens": 59321,
+            "utf8_bytes": 215569
+          },
+          "bsd-2-clause": {
+            "documents": 108,
+            "content_tokens": 168021,
+            "utf8_bytes": 623206
+          },
+          "isc": {
+            "documents": 9,
+            "content_tokens": 15145,
+            "utf8_bytes": 52015
+          },
+          "cc-by-sa-3.0-and-gfdl": {
+            "documents": 5741,
+            "content_tokens": 6108330,
+            "utf8_bytes": 26431653
+          },
+          "cc-by-4.0": {
+            "documents": 3760,
+            "content_tokens": 2886044,
+            "utf8_bytes": 22738542
+          },
+          "odc-by-1.0": {
+            "documents": 2625,
+            "content_tokens": 4324514,
+            "utf8_bytes": 16558705
+          },
+          "odc-by (repository metadata)": {
+            "documents": 1365,
+            "content_tokens": 945110,
+            "utf8_bytes": 5084501
+          },
+          "odc-by": {
+            "documents": 4986,
+            "content_tokens": 4956092,
+            "utf8_bytes": 23770852
+          },
+          "cc-by-sa-3.0 AND gfdl": {
+            "documents": 1888,
+            "content_tokens": 1585381,
+            "utf8_bytes": 6938204
+          },
+          "cc-by-nc-4.0": {
+            "documents": 176573,
+            "content_tokens": 4999546,
+            "utf8_bytes": 33409510
+          }
+        }
+      }
+    },
+    "validation": {
+      "documents": 5729,
+      "content_tokens": 2694054,
+      "stored_tokens": 2699783,
+      "utf8_text_bytes": 12709572,
+      "documents_with_changed_token_count": 0,
+      "mixture": {
+        "domain": {
+          "code": {
+            "documents": 454,
+            "content_tokens": 813333,
+            "utf8_bytes": 2974249
+          },
+          "general": {
+            "documents": 940,
+            "content_tokens": 757262,
+            "utf8_bytes": 3446181
+          },
+          "indic": {
+            "documents": 3974,
+            "content_tokens": 488554,
+            "utf8_bytes": 3685598
+          },
+          "long_context": {
+            "documents": 131,
+            "content_tokens": 301104,
+            "utf8_bytes": 1332929
+          },
+          "science_math": {
+            "documents": 230,
+            "content_tokens": 333801,
+            "utf8_bytes": 1270615
+          }
+        },
+        "language": {
+          "python": {
+            "documents": 454,
+            "content_tokens": 813333,
+            "utf8_bytes": 2974249
+          },
+          "en": {
+            "documents": 1301,
+            "content_tokens": 1392167,
+            "utf8_bytes": 6049725
+          },
+          "hi": {
+            "documents": 466,
+            "content_tokens": 388562,
+            "utf8_bytes": 3020130
+          },
+          "bn": {
+            "documents": 343,
+            "content_tokens": 10000,
+            "utf8_bytes": 71956
+          },
+          "ta": {
+            "documents": 327,
+            "content_tokens": 9998,
+            "utf8_bytes": 77523
+          },
+          "gu": {
+            "documents": 443,
+            "content_tokens": 10000,
+            "utf8_bytes": 68827
+          },
+          "te": {
+            "documents": 388,
+            "content_tokens": 9999,
+            "utf8_bytes": 67663
+          },
+          "pa": {
+            "documents": 231,
+            "content_tokens": 9999,
+            "utf8_bytes": 50670
+          },
+          "or": {
+            "documents": 231,
+            "content_tokens": 9998,
+            "utf8_bytes": 45274
+          },
+          "mr": {
+            "documents": 414,
+            "content_tokens": 10000,
+            "utf8_bytes": 72080
+          },
+          "kn": {
+            "documents": 403,
+            "content_tokens": 9999,
+            "utf8_bytes": 71529
+          },
+          "ml": {
+            "documents": 350,
+            "content_tokens": 9999,
+            "utf8_bytes": 76516
+          },
+          "as": {
+            "documents": 378,
+            "content_tokens": 10000,
+            "utf8_bytes": 63430
+          }
+        },
+        "source_id": {
+          "codeparrot_permissive_python": {
+            "documents": 454,
+            "content_tokens": 813333,
+            "utf8_bytes": 2974249
+          },
+          "wikipedia_general_en": {
+            "documents": 539,
+            "content_tokens": 380164,
+            "utf8_bytes": 1659854
+          },
+          "sangraha_verified_hindi": {
+            "documents": 203,
+            "content_tokens": 133949,
+            "utf8_bytes": 1068993
+          },
+          "sangraha_unverified_hindi": {
+            "documents": 120,
+            "content_tokens": 102291,
+            "utf8_bytes": 826475
+          },
+          "sangraha_synthetic_hindi": {
+            "documents": 143,
+            "content_tokens": 152322,
+            "utf8_bytes": 1124662
+          },
+          "wikipedia_long_en": {
+            "documents": 131,
+            "content_tokens": 301104,
+            "utf8_bytes": 1332929
+          },
+          "openwebmath_science_math": {
+            "documents": 230,
+            "content_tokens": 333801,
+            "utf8_bytes": 1270615
+          },
+          "cosmopedia_v2": {
+            "documents": 67,
+            "content_tokens": 47848,
+            "utf8_bytes": 250648
+          },
+          "fineweb_edu": {
+            "documents": 246,
+            "content_tokens": 249127,
+            "utf8_bytes": 1185590
+          },
+          "wikipedia_en": {
+            "documents": 88,
+            "content_tokens": 80123,
+            "utf8_bytes": 350089
+          },
+          "week4_samanantar_target": {
+            "documents": 3508,
+            "content_tokens": 99992,
+            "utf8_bytes": 665468
+          }
+        },
+        "license_id": {
+          "mit": {
+            "documents": 117,
+            "content_tokens": 169420,
+            "utf8_bytes": 636770
+          },
+          "apache-2.0": {
+            "documents": 196,
+            "content_tokens": 386875,
+            "utf8_bytes": 1387821
+          },
+          "bsd-3-clause": {
+            "documents": 119,
+            "content_tokens": 227473,
+            "utf8_bytes": 843813
+          },
+          "bsd-2-clause": {
+            "documents": 14,
+            "content_tokens": 21391,
+            "utf8_bytes": 75282
+          },
+          "isc": {
+            "documents": 5,
+            "content_tokens": 5346,
+            "utf8_bytes": 21037
+          },
+          "unlicense": {
+            "documents": 3,
+            "content_tokens": 2828,
+            "utf8_bytes": 9526
+          },
+          "cc-by-sa-3.0-and-gfdl": {
+            "documents": 670,
+            "content_tokens": 681268,
+            "utf8_bytes": 2992783
+          },
+          "cc-by-4.0": {
+            "documents": 466,
+            "content_tokens": 388562,
+            "utf8_bytes": 3020130
+          },
+          "odc-by-1.0": {
+            "documents": 230,
+            "content_tokens": 333801,
+            "utf8_bytes": 1270615
+          },
+          "odc-by (repository metadata)": {
+            "documents": 67,
+            "content_tokens": 47848,
+            "utf8_bytes": 250648
+          },
+          "odc-by": {
+            "documents": 246,
+            "content_tokens": 249127,
+            "utf8_bytes": 1185590
+          },
+          "cc-by-sa-3.0 AND gfdl": {
+            "documents": 88,
+            "content_tokens": 80123,
+            "utf8_bytes": 350089
+          },
+          "cc-by-nc-4.0": {
+            "documents": 3508,
+            "content_tokens": 99992,
+            "utf8_bytes": 665468
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "bytes": 262709077,
+      "sha256": "2297fece8a0c4feca48b2f3a6a1a678e41535520f389a8d994873d5088cdd7dd"
+    },
+    "train.tokens.uint32.bin": {
+      "bytes": 127458756,
+      "sha256": "e08ff9d7f6e89f6fb694da64c6ba8468284e4ad9545866af739c6dc7daae9795"
+    },
+    "validation.jsonl": {
+      "bytes": 15775203,
+      "sha256": "01a3c9ac76f2b0388922e77a9b71beb18409472a87935ff78035c293b19fb7ca"
+    },
+    "validation.tokens.uint32.bin": {
+      "bytes": 10799132,
+      "sha256": "fa0e16fb77d64f3c86af7b059018d13451544011bc6f0e94bfc5f4b9c12658c4"
+    },
+    "artifacts/raw_table_v0_P32.npz": {
+      "bytes": 819060,
+      "sha256": "0b2b499e58ae644362c6ef7f6413aef833cf4707d41433931f47bc4990ad72b0"
+    },
+    "artifacts/tokenizer_v0.json": {
+      "bytes": 8033633,
+      "sha256": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5"
+    }
+  },
+  "checks": {
+    "all_text_hashes_preserved": true,
+    "all_documents_exact_byte_roundtrip": true,
+    "exact_train_validation_overlap": 0,
+    "source_group_overlap": 0
+  },
+  "g9_full_fingerprint_check": "NOT_RUN; old proxy check is not full clearance",
+  "official_week2_holdout": "NOT_THIS_DATASET; person2 supplies approved holdout",
+  "weight_tying": "Model choice; identical dataset usable with tied or untied heads",
+  "source_limitations": [
+    "Candidate uses CC-BY-NC-4.0 Samanantar material; preserve restricted-source provenance.",
+    "No fresh fluent human review of all languages or semantic/near-duplicate guarantee.",
+    "Code is still Python-only; math-heavy science coverage is unchanged.",
+    "Historical Week 4 cleaning cannot be undone; only target text is extracted, no new normalization of stored content.",
+    "Agentic and GSM8K reasoning lanes excluded from base-pretraining candidate.",
+    "Flat token streams require a loader respecting document boundaries and exact resume/data-order state; not a complete training harness.",
+    "Content tokens differ from assistant-only supervised target counts."
+  ],
+  "wall_seconds": 292.4375838999986
+}

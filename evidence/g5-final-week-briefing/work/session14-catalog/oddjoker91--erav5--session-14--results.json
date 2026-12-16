@@ -1,0 +1,36 @@
+{
+  "repo": "oddjoker91/erav5",
+  "path": "session-14/results",
+  "url": "https://github.com/oddjoker91/erav5/tree/57006aa1d0be9160194a46336990026b9a4af763/session-14/results",
+  "branch": "57006aa1d0be9160194a46336990026b9a4af763",
+  "commit": "57006aa1d0be9160194a46336990026b9a4af763",
+  "items": [
+    {
+      "name": "dense_vs_moe.png",
+      "path": "session-14/results/dense_vs_moe.png",
+      "contentType": "file"
+    },
+    {
+      "name": "holdings_moe_20261009_224607.csv",
+      "path": "session-14/results/holdings_moe_20261009_224607.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "holdings_zero3_20261009_221725.csv",
+      "path": "session-14/results/holdings_zero3_20261009_221725.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "metrics_moe_20261009_224607.csv",
+      "path": "session-14/results/metrics_moe_20261009_224607.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "metrics_zero3_20261009_221725.csv",
+      "path": "session-14/results/metrics_zero3_20261009_221725.csv",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

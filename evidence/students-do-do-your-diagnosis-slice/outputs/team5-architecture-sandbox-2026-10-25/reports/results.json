@@ -1,0 +1,248 @@
+{
+  "status": "PASS",
+  "scope": "Six tiny independent 50-step single-GPU FP32 runs; one pair per arm. Not a model-quality ranking.",
+  "original_submission": "UNCHANGED",
+  "arms": {
+    "latent": {
+      "pair_status": "PASS: byte-identical loss/validation and final tensors",
+      "runs": [
+        {
+          "repeat": "a",
+          "total_parameters": 13770528,
+          "output_head_parameters": 12582912,
+          "first_train_ntp": 11.783290504390358,
+          "last_train_ntp": 11.125077486038208,
+          "first_ten_train_ntp_mean": 11.778639535342567,
+          "last_ten_train_ntp_mean": 11.203240589980037,
+          "initial_validation_ntp": 11.806644743072368,
+          "final_validation_ntp": 11.266724454861167,
+          "valid_training_targets": 10301,
+          "training_step_seconds": 12.69442509999817,
+          "training_step_gpu_hours": 0.0035262291944439363,
+          "tokens_per_second": 811.4585669579857,
+          "peak_allocated_gib": 0.4648308753967285,
+          "gradient_norm_min": 1.0550286769866943,
+          "gradient_norm_max": 2.4390716552734375,
+          "clipped_steps": 50,
+          "router_assignment_counts_by_layer": [
+            [
+              5253,
+              5303,
+              4900,
+              5146
+            ],
+            [
+              4998,
+              5379,
+              4925,
+              5300
+            ]
+          ],
+          "state_sha256": "4baf475e6cd4cffd8e54b97b5759d84ded3cbc6c561bf84afd35e3419252297e"
+        },
+        {
+          "repeat": "b",
+          "total_parameters": 13770528,
+          "output_head_parameters": 12582912,
+          "first_train_ntp": 11.783290504390358,
+          "last_train_ntp": 11.125077486038208,
+          "first_ten_train_ntp_mean": 11.778639535342567,
+          "last_ten_train_ntp_mean": 11.203240589980037,
+          "initial_validation_ntp": 11.806644743072368,
+          "final_validation_ntp": 11.266724454861167,
+          "valid_training_targets": 10301,
+          "training_step_seconds": 12.437535399999433,
+          "training_step_gpu_hours": 0.003454870944444287,
+          "tokens_per_second": 828.218748225671,
+          "peak_allocated_gib": 0.4648308753967285,
+          "gradient_norm_min": 1.0550286769866943,
+          "gradient_norm_max": 2.4390716552734375,
+          "clipped_steps": 50,
+          "router_assignment_counts_by_layer": [
+            [
+              5253,
+              5303,
+              4900,
+              5146
+            ],
+            [
+              4998,
+              5379,
+              4925,
+              5300
+            ]
+          ],
+          "state_sha256": "4baf475e6cd4cffd8e54b97b5759d84ded3cbc6c561bf84afd35e3419252297e"
+        }
+      ]
+    },
+    "standard": {
+      "pair_status": "PASS: byte-identical loss/validation and final tensors",
+      "runs": [
+        {
+          "repeat": "a",
+          "total_parameters": 13751712,
+          "output_head_parameters": 12582912,
+          "first_train_ntp": 11.79136983757345,
+          "last_train_ntp": 11.124714612960815,
+          "first_ten_train_ntp_mean": 11.785711730248298,
+          "last_ten_train_ntp_mean": 11.182999170494647,
+          "initial_validation_ntp": 11.784273455851258,
+          "final_validation_ntp": 11.197515058052607,
+          "valid_training_targets": 10301,
+          "training_step_seconds": 9.350390600000537,
+          "training_step_gpu_hours": 0.0025973307222223714,
+          "tokens_per_second": 1101.6652074405756,
+          "peak_allocated_gib": 0.46448278427124023,
+          "gradient_norm_min": 1.0389090776443481,
+          "gradient_norm_max": 2.542797803878784,
+          "clipped_steps": 50,
+          "router_assignment_counts_by_layer": [
+            [
+              5067,
+              5234
+            ],
+            [
+              5285,
+              5016
+            ]
+          ],
+          "state_sha256": "fae429cf789d3e8a29cbe07fb035043e67c963fbf6d799ec81545d726e2e17e8"
+        },
+        {
+          "repeat": "b",
+          "total_parameters": 13751712,
+          "output_head_parameters": 12582912,
+          "first_train_ntp": 11.79136983757345,
+          "last_train_ntp": 11.124714612960815,
+          "first_ten_train_ntp_mean": 11.785711730248298,
+          "last_ten_train_ntp_mean": 11.182999170494647,
+          "initial_validation_ntp": 11.784273455851258,
+          "final_validation_ntp": 11.197515058052607,
+          "valid_training_targets": 10301,
+          "training_step_seconds": 9.392876400001114,
+          "training_step_gpu_hours": 0.002609132333333643,
+          "tokens_per_second": 1096.6821622393304,
+          "peak_allocated_gib": 0.46448278427124023,
+          "gradient_norm_min": 1.0389090776443481,
+          "gradient_norm_max": 2.542797803878784,
+          "clipped_steps": 50,
+          "router_assignment_counts_by_layer": [
+            [
+              5067,
+              5234
+            ],
+            [
+              5285,
+              5016
+            ]
+          ],
+          "state_sha256": "fae429cf789d3e8a29cbe07fb035043e67c963fbf6d799ec81545d726e2e17e8"
+        }
+      ]
+    },
+    "autograd": {
+      "pair_status": "PASS: byte-identical loss/validation and final tensors",
+      "runs": [
+        {
+          "repeat": "a",
+          "total_parameters": 13770528,
+          "output_head_parameters": 12582912,
+          "first_train_ntp": 11.783290504390358,
+          "last_train_ntp": 11.125077486038208,
+          "first_ten_train_ntp_mean": 11.778639428650584,
+          "last_ten_train_ntp_mean": 11.2032406164196,
+          "initial_validation_ntp": 11.806644743072368,
+          "final_validation_ntp": 11.266724454861167,
+          "valid_training_targets": 10301,
+          "training_step_seconds": 9.478103699999792,
+          "training_step_gpu_hours": 0.0026328065833332755,
+          "tokens_per_second": 1086.8207740753276,
+          "peak_allocated_gib": 0.4648308753967285,
+          "gradient_norm_min": 1.0550286769866943,
+          "gradient_norm_max": 2.4390716552734375,
+          "clipped_steps": 50,
+          "router_assignment_counts_by_layer": [
+            [
+              5253,
+              5303,
+              4900,
+              5146
+            ],
+            [
+              4998,
+              5379,
+              4925,
+              5300
+            ]
+          ],
+          "state_sha256": "00817a8cd8289770eb1d66e39157a559b78be5e6af7876fe7e22e01f8daa73fa"
+        },
+        {
+          "repeat": "b",
+          "total_parameters": 13770528,
+          "output_head_parameters": 12582912,
+          "first_train_ntp": 11.783290504390358,
+          "last_train_ntp": 11.125077486038208,
+          "first_ten_train_ntp_mean": 11.778639428650584,
+          "last_ten_train_ntp_mean": 11.2032406164196,
+          "initial_validation_ntp": 11.806644743072368,
+          "final_validation_ntp": 11.266724454861167,
+          "valid_training_targets": 10301,
+          "training_step_seconds": 9.380694700000276,
+          "training_step_gpu_hours": 0.0026057485277778546,
+          "tokens_per_second": 1098.1063054956576,
+          "peak_allocated_gib": 0.4648308753967285,
+          "gradient_norm_min": 1.0550286769866943,
+          "gradient_norm_max": 2.4390716552734375,
+          "clipped_steps": 50,
+          "router_assignment_counts_by_layer": [
+            [
+              5253,
+              5303,
+              4900,
+              5146
+            ],
+            [
+              4998,
+              5379,
+              4925,
+              5300
+            ]
+          ],
+          "state_sha256": "00817a8cd8289770eb1d66e39157a559b78be5e6af7876fe7e22e01f8daa73fa"
+        }
+      ]
+    }
+  },
+  "reconstruction_vs_autograd_loss_trace_max_abs_loss_difference": 7.535204478159585e-07,
+  "reconstruction_vs_autograd_validation_trace_max_abs_loss_difference": 1.017774540201799e-07,
+  "total_training_step_gpu_hours": 0.017426118305555367,
+  "correctness": {
+    "status": "PASS",
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "measurements": {
+      "cpu_reconstruction_gradient_max_abs_error": 6.938893903907228e-18,
+      "cuda_reconstruction_gradient_max_abs_error": 2.3283064365386963e-09,
+      "stack_saved_tensor_elements_including_parameter_references": {
+        "reconstruct": 1544,
+        "autograd": 954644
+      }
+    },
+    "torch": "2.5.1",
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU"
+  },
+  "optional_100m": {
+    "status": "INSTANTIATED_CPU_ONLY_NO_FORWARD_NO_TRAINING",
+    "total_parameters": 100821888,
+    "parts": {
+      "kronecker": 3145728,
+      "body": 47344512,
+      "output_head": 50331648
+    },
+    "config": "configs/optional_100m_kaggle.json",
+    "ddp_status": "NOT_VERIFIED_FOR_THIS_NEW_ARCHITECTURE"
+  }
+}

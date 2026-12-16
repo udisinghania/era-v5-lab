@@ -1,0 +1,1672 @@
+{
+  "payload": {
+    "schema": "g5-growth-study/1",
+    "study_id": "g5-controller-final",
+    "mode": "engineering",
+    "plan_sha256": "af4d5e4d326475162ab20eef23e09409e0e4a8d7dfc4fb32ccf390552802d301",
+    "inputs": {
+      "train": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\outputs\\preflight-fixture-eos-cpu\\train.shard-windows.json",
+        "sha256": "1e51dc9cdfe34f4aa13a5adf1711b9f3843e7a45595da7d1386af84c3f975da4"
+      },
+      "heldout": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\outputs\\study-validation.jsonl",
+        "sha256": "3d27f1a01291b91ebafb33148d3e5c270b8d7574b1b4221a8f0c9f71ea6c5b9a"
+      },
+      "tokenizer": {
+        "path": "C:\\Users\\udisi\\Downloads\\tokenizer_latest.json",
+        "sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b"
+      },
+      "byte_table": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week3-p1536\\tables\\raw_table_P32.npz",
+        "sha256": "8b5b0e7ca3d13732f714217703057d249e8595feda52d9db8383175a807f6c43"
+      },
+      "train_cache/tokens.bin": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\outputs\\preflight-fixture-eos-cpu\\windows\\tokens.bin",
+        "sha256": "1ed545217b9868486a163596b2a24b562c675533097d1e9c6ca3d838c8379d3a"
+      },
+      "train_cache/windows.bin": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\outputs\\preflight-fixture-eos-cpu\\windows\\windows.bin",
+        "sha256": "3a22434917403e0ce3752d752f24dd9a5454b420d8ada6d8386d46904b34e1ff"
+      },
+      "train_cache/document_hashes.bin": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\outputs\\preflight-fixture-eos-cpu\\windows\\document_hashes.bin",
+        "sha256": "4e8cd24d5e36b9897b4706ba63204e2de8016430ee3400052184ca4cf28758f3"
+      },
+      "train_cache/metadata.json": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\outputs\\preflight-fixture-eos-cpu\\windows\\metadata.json",
+        "sha256": "eba1ddf125866c3e70f9f640e1f6b475a42d3255224b7b94c322bf5afe0b06da"
+      }
+    },
+    "repo": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher",
+    "runtime": {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\runtime-study-g5-controller-final.yaml",
+      "sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5"
+    },
+    "code_files": {
+      "teams/05-architecture/harness/train_week2.py": "68a5c8e9afe7ea175d602bd8009afac1ed811a84228ae1a4808771676bd48470",
+      "teams/05-architecture/harness/launch_growth_study.py": "a92203124a35290acc9374bf6959e7483a8654811c11d561587e9f46a1412751",
+      "teams/05-architecture/harness/prepare_growth_stage.py": "8ef2002a5d36e03929ca76f67efd76e59c6031b86fb17338abb77b9cd47de131",
+      "teams/05-architecture/harness/sizing.py": "4916afd60ffbcb2f7bc46e05741be61fabdacb92ae35945787dc80bdc842acee",
+      "teams/05-architecture/harness/week2/__init__.py": "7df6cb65c461da9498d38962670e74f923d01d718a36f244d7e7711a4f34ea26",
+      "teams/05-architecture/harness/week2/artifacts.py": "ad250925f0832f0f8e65dedb4946618783b0ead9f4614ea0ce7a335bd51477ea",
+      "teams/05-architecture/harness/week2/config.py": "3c5c0017b141237a46ccc492695ab64b94aa374c652260248f2a50efa1f95cf8",
+      "teams/05-architecture/harness/week2/data.py": "13185fe5babbaf16a28af3e33076fe7ebbedadc2760782ad2156bdfcfaedddb8",
+      "teams/05-architecture/harness/week2/evaluation.py": "145613d4da0ee0d2679678575f99e0f58207754851d8255feb362c17d232e52d",
+      "teams/05-architecture/harness/week2/growth_checkpoint.py": "6cc419874d586925b341bfd4944b537b00a39f643ca4f2c18df56f06fb1a5bb0",
+      "teams/05-architecture/harness/week2/growth_depth.py": "205a8bd908792b452ae06a5ab089588bb63be347d0f628b4216f02bf3300c77d",
+      "teams/05-architecture/harness/week2/growth_experts.py": "cfac5400266ffac7f87a14e5086a03e03d13f11d9b1a5a8a59a013dc7879ccda",
+      "teams/05-architecture/harness/week2/growth_native.py": "fbca96e45e66ef66df246d717cdc894b9b7b56c806a5ae51176993daff310d89",
+      "teams/05-architecture/harness/week2/growth_optimizer.py": "4003f923d04eb0497ee8c5d290f05a354aa71199df79e5afc3c5e90ef9a43020",
+      "teams/05-architecture/harness/week2/growth_reference.py": "b9c4953e26a1014c07ad116e9e9c94e3cbdd7f1325ea76acf54d6f612409dd76",
+      "teams/05-architecture/harness/week2/growth_sparse.py": "752457fa02932f8a981164e71762df743d9be833ffbea3fa781220af957ec7e5",
+      "teams/05-architecture/harness/week2/growth_study.py": "b5cbefc147c2e1984a7fefdd950200093f76997e969dffdad00acbf9b77399b1",
+      "teams/05-architecture/harness/week2/kas_terms.py": "2a9538a14eb8b6bdd7e0bb0302f1bcc1f76e4447a449511b1bc002474251e831",
+      "teams/05-architecture/harness/week2/kas_v2.py": "142ee90cc37c880cd6615148330f768bb07e1c5fc5d2fdae92920a8b8b116118",
+      "teams/05-architecture/harness/week2/model.py": "e3387366eece4817a62f217b4979adbcb9dd88c995560b1225a461a24abead97",
+      "teams/05-architecture/harness/week2/optim.py": "ae0901cd36f49f7e9f820c019247e3f31dc82c7280b08d6de31feb87951086f2",
+      "teams/05-architecture/harness/week2/raw_vocab.py": "38a01aebd8bc3ef3b4f674d2028d5db7eb90f3908398a9fa5d41fd39f430b3ac",
+      "teams/05-architecture/harness/week2/scoring.py": "36c2e2478140deedd915affa905530d34f43fb7f8f57944509a1d9f042ade113",
+      "teams/05-architecture/harness/week2/shard_windows.py": "bc59d89da30f2b42110f071abf16b6af8f0e60ea9aa16b5c69c9ae16aa3ee5af",
+      "teams/05-architecture/harness/week2/team7_checkpoints.py": "d1c0056393725d1a07f193ca6c1ad73154bd27ee039ea5177127352c5b6fdf15",
+      "teams/05-architecture/harness/week2/tst.py": "b26b7c2d327a7bbb11bf132d790d0fdb2c21532f871a87037c8b850cd8027a50",
+      "teams/05-architecture/harness/week2/unigram.py": "b534db4285bf95788f45a03492829945ea1e9046aebbac308c2a73dc4804e3f1",
+      "teams/05-architecture/harness/week2/watchdog.py": "48166592815d16c9a3c240d5ac6a3a734eed985f5b2a5a853c5dced9446646cd",
+      "teams/07-infrastructure/ckpt/ckpt.py": "0117d1571c9d5229951a9ddb5f85d3e237b37fda5e420a192eacc722c91ab565"
+    },
+    "torch": "2.5.1",
+    "seeds": [
+      1234,
+      1235
+    ],
+    "protocol": {
+      "boundary_policy": "bos_then_text_and_eos",
+      "token_unit": "loss_targets_including_eos",
+      "rounding": "complete_batch_ceiling",
+      "device": "cpu",
+      "max_process_seconds": 120
+    },
+    "acceptance": {
+      "strict_loading": true,
+      "exact_resume": true,
+      "matched_loss_targets": true,
+      "scientific_result": false
+    },
+    "stages": [
+      {
+        "key": "dense-s1234",
+        "id": "dense",
+        "kind": "dense",
+        "parent": null,
+        "seed": 1234,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "aaa8f2a76daba93ea8e335820097c555711beec7060280d841e686e3473e0b65"
+        },
+        "initial_sampler_sha256": "10e147ed6c0dca69f26710599ad09693e1afcd99f5b87c8307f4a0871f1bd23b",
+        "cumulative_loss_targets": 16,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\dense-s1234.yaml",
+          "sha256": "68c444eb04e8a43e15f4d1eadf7c3938156153522db4d1d039601ca3b7789336"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "dense",
+            "official_step_time": false,
+            "instructor_expert_ffn": 32,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "dense",
+              "official_step_time": false,
+              "instructor_expert_ffn": 32,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 1,
+              "top_k": 1,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 32
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 2,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1234,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/dense-s1234.yaml",
+                "sha256": "68c444eb04e8a43e15f4d1eadf7c3938156153522db4d1d039601ca3b7789336"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {},
+        "comparison": null,
+        "initial_batches": 0,
+        "parameter_count": 8590993
+      },
+      {
+        "key": "dense-s1235",
+        "id": "dense",
+        "kind": "dense",
+        "parent": null,
+        "seed": 1235,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "cb0ae743b90995888d1a522af61e3ca6532d1d2bed2fa39c73aa7affc2474f8c"
+        },
+        "initial_sampler_sha256": "69720eecaa32937054b107c6b601a8cdc862c9ae5d344ba21471b31dbc1397b1",
+        "cumulative_loss_targets": 16,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\dense-s1235.yaml",
+          "sha256": "d102f44c8234a6ad9e13b01b964016da1b9371356c83d000c6ba43c038329c85"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "dense",
+            "official_step_time": false,
+            "instructor_expert_ffn": 32,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "dense",
+              "official_step_time": false,
+              "instructor_expert_ffn": 32,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 1,
+              "top_k": 1,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 32
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 2,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1235,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/dense-s1235.yaml",
+                "sha256": "d102f44c8234a6ad9e13b01b964016da1b9371356c83d000c6ba43c038329c85"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {},
+        "comparison": null,
+        "initial_batches": 0,
+        "parameter_count": 8590993
+      },
+      {
+        "key": "dense_control-s1234",
+        "id": "dense_control",
+        "kind": "continue",
+        "parent": "dense-s1234",
+        "seed": 1234,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "88de45b31cea5677a38a867ba2420599943327788c60742cb965962c6c89519e"
+        },
+        "initial_sampler_sha256": "aaa8f2a76daba93ea8e335820097c555711beec7060280d841e686e3473e0b65",
+        "cumulative_loss_targets": 32,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\dense_control-s1234.yaml",
+          "sha256": "e28dc94df0b281c98747d7dbb1bbff07ebce2ea21c5aa128e6e1d053db3e3483"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "dense_control",
+            "official_step_time": false,
+            "instructor_expert_ffn": 32,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "dense_control",
+              "official_step_time": false,
+              "instructor_expert_ffn": 32,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 1,
+              "top_k": 1,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 32
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 2,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1234,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/dense_control-s1234.yaml",
+                "sha256": "e28dc94df0b281c98747d7dbb1bbff07ebce2ea21c5aa128e6e1d053db3e3483"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {},
+        "comparison": "upcycle",
+        "initial_batches": 2,
+        "parameter_count": 8590993
+      },
+      {
+        "key": "dense_control-s1235",
+        "id": "dense_control",
+        "kind": "continue",
+        "parent": "dense-s1235",
+        "seed": 1235,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "50bcee10fb41402981590045c7a6ab8519c3f172b78e26b492105173495c58a0"
+        },
+        "initial_sampler_sha256": "cb0ae743b90995888d1a522af61e3ca6532d1d2bed2fa39c73aa7affc2474f8c",
+        "cumulative_loss_targets": 32,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\dense_control-s1235.yaml",
+          "sha256": "cb6f8efb1520ad12af733c880ac53cee20e917648c2c724fd56d81dd159c01db"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "dense_control",
+            "official_step_time": false,
+            "instructor_expert_ffn": 32,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "dense_control",
+              "official_step_time": false,
+              "instructor_expert_ffn": 32,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 1,
+              "top_k": 1,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 32
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 2,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1235,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/dense_control-s1235.yaml",
+                "sha256": "cb6f8efb1520ad12af733c880ac53cee20e917648c2c724fd56d81dd159c01db"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {},
+        "comparison": "upcycle",
+        "initial_batches": 2,
+        "parameter_count": 8590993
+      },
+      {
+        "key": "moe-s1234",
+        "id": "moe",
+        "kind": "upcycle",
+        "parent": "dense-s1234",
+        "seed": 1234,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "88de45b31cea5677a38a867ba2420599943327788c60742cb965962c6c89519e"
+        },
+        "initial_sampler_sha256": "aaa8f2a76daba93ea8e335820097c555711beec7060280d841e686e3473e0b65",
+        "cumulative_loss_targets": 32,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\moe-s1234.yaml",
+          "sha256": "73bcdc8e1684a4a5371a5aeb42be7a0d9ca29c8940198a54585304df556309d6"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "moe",
+            "official_step_time": false,
+            "instructor_expert_ffn": 4,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "moe",
+              "official_step_time": false,
+              "instructor_expert_ffn": 4,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 8,
+              "top_k": 2,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 4
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 2,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1234,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/moe-s1234.yaml",
+                "sha256": "73bcdc8e1684a4a5371a5aeb42be7a0d9ca29c8940198a54585304df556309d6"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {
+          "perturbation_rms": 0.001,
+          "router_std": 0.01,
+          "seed": 101234
+        },
+        "comparison": "upcycle",
+        "initial_batches": 2,
+        "parameter_count": 8591217
+      },
+      {
+        "key": "moe-s1235",
+        "id": "moe",
+        "kind": "upcycle",
+        "parent": "dense-s1235",
+        "seed": 1235,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "50bcee10fb41402981590045c7a6ab8519c3f172b78e26b492105173495c58a0"
+        },
+        "initial_sampler_sha256": "cb0ae743b90995888d1a522af61e3ca6532d1d2bed2fa39c73aa7affc2474f8c",
+        "cumulative_loss_targets": 32,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\moe-s1235.yaml",
+          "sha256": "27d8e29765d6296827b0ea100cc8e3eb08571911f14f73f469e582d1e9ee8192"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "moe",
+            "official_step_time": false,
+            "instructor_expert_ffn": 4,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "moe",
+              "official_step_time": false,
+              "instructor_expert_ffn": 4,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 8,
+              "top_k": 2,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 4
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 2,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1235,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/moe-s1235.yaml",
+                "sha256": "27d8e29765d6296827b0ea100cc8e3eb08571911f14f73f469e582d1e9ee8192"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {
+          "perturbation_rms": 0.001,
+          "router_std": 0.01,
+          "seed": 101235
+        },
+        "comparison": "upcycle",
+        "initial_batches": 2,
+        "parameter_count": 8591217
+      },
+      {
+        "key": "depth-s1234",
+        "id": "depth",
+        "kind": "depth",
+        "parent": "moe-s1234",
+        "seed": 1234,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "038918897ad9fd0a1c13ac9f44e1c5e746d71cf7d9cb804f29b2310694c23866"
+        },
+        "initial_sampler_sha256": "88de45b31cea5677a38a867ba2420599943327788c60742cb965962c6c89519e",
+        "cumulative_loss_targets": 48,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\depth-s1234.yaml",
+          "sha256": "4d62f29f3463685418b66747ba81c6ec47b13846df3134c57b88d9952c426a2f"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "depth",
+            "official_step_time": false,
+            "instructor_expert_ffn": 4,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "depth",
+              "official_step_time": false,
+              "instructor_expert_ffn": 4,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 8,
+              "top_k": 2,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 4
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 3,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1234,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/depth-s1234.yaml",
+                "sha256": "4d62f29f3463685418b66747ba81c6ec47b13846df3134c57b88d9952c426a2f"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {
+          "layer_map": [
+            0,
+            1,
+            1
+          ]
+        },
+        "comparison": null,
+        "initial_batches": 4,
+        "parameter_count": 8593681
+      },
+      {
+        "key": "depth-s1235",
+        "id": "depth",
+        "kind": "depth",
+        "parent": "moe-s1235",
+        "seed": 1235,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "1d206af4578f3685f7aee57e6d20ab315127da0b24439db2ca6082379f4ba3a0"
+        },
+        "initial_sampler_sha256": "50bcee10fb41402981590045c7a6ab8519c3f172b78e26b492105173495c58a0",
+        "cumulative_loss_targets": 48,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\depth-s1235.yaml",
+          "sha256": "dce2c33069d1b83ab7637f3800b4e52509dc8d727583da852bcc480e4b2c62d1"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "depth",
+            "official_step_time": false,
+            "instructor_expert_ffn": 4,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "depth",
+              "official_step_time": false,
+              "instructor_expert_ffn": 4,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 8,
+              "top_k": 2,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 4
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 3,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1235,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/depth-s1235.yaml",
+                "sha256": "dce2c33069d1b83ab7637f3800b4e52509dc8d727583da852bcc480e4b2c62d1"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {
+          "layer_map": [
+            0,
+            1,
+            1
+          ]
+        },
+        "comparison": null,
+        "initial_batches": 4,
+        "parameter_count": 8593681
+      },
+      {
+        "key": "experts-s1234",
+        "id": "experts",
+        "kind": "experts",
+        "parent": "depth-s1234",
+        "seed": 1234,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "f7c3e9604ed3136a2267770623985c78c6e7849c63478dc8bda399edd5c1759b"
+        },
+        "initial_sampler_sha256": "038918897ad9fd0a1c13ac9f44e1c5e746d71cf7d9cb804f29b2310694c23866",
+        "cumulative_loss_targets": 64,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\experts-s1234.yaml",
+          "sha256": "baec6d8a50bfdf557203d44da6c5452cb8046bfbed7d6b1edbf7754accca9b46"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "experts",
+            "official_step_time": false,
+            "instructor_expert_ffn": 4,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "experts",
+              "official_step_time": false,
+              "instructor_expert_ffn": 4,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 16,
+              "top_k": 2,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 4
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 3,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1234,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/experts-s1234.yaml",
+                "sha256": "baec6d8a50bfdf557203d44da6c5452cb8046bfbed7d6b1edbf7754accca9b46"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {
+          "perturbation_rms": 0.001,
+          "seed": 201234
+        },
+        "comparison": null,
+        "initial_batches": 6,
+        "parameter_count": 8598673
+      },
+      {
+        "key": "experts-s1235",
+        "id": "experts",
+        "kind": "experts",
+        "parent": "depth-s1235",
+        "seed": 1235,
+        "budget": {
+          "steps": 2,
+          "loss_targets": 16,
+          "content_targets": 16,
+          "eos_targets": 0,
+          "requested_minimum": 16,
+          "rounding_overflow": 0,
+          "final_sampler_sha256": "ee40770e633949226d8d51a0dd3c8173171ca11eb99205bc5e50ad8eaab25c7d"
+        },
+        "initial_sampler_sha256": "1d206af4578f3685f7aee57e6d20ab315127da0b24439db2ca6082379f4ba3a0",
+        "cumulative_loss_targets": 64,
+        "arm": {
+          "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\configs\\arms\\study-g5-controller-final\\experts-s1235.yaml",
+          "sha256": "87f3a362e3db514d97979be5d66773eb5fe25fedcf1261fed0f059286cd953c6"
+        },
+        "resolved_config": {
+          "intended": {
+            "arm": "experts",
+            "official_step_time": false,
+            "instructor_expert_ffn": 4,
+            "loaded_expert_ffn": null,
+            "mlp_ratio": null,
+            "activation_intended": "SwiGLU",
+            "position_intended": "RoPE",
+            "tied_embeddings_intended": true,
+            "comparison_final": false,
+            "owner": "Deepjyoti Saha",
+            "profile": "T2",
+            "lead_intent": {
+              "arm": "experts",
+              "official_step_time": false,
+              "instructor_expert_ffn": 4,
+              "loaded_expert_ffn": null,
+              "mlp_ratio": null,
+              "activation_intended": "SwiGLU",
+              "position_intended": "RoPE",
+              "tied_embeddings_intended": true,
+              "comparison_final": false,
+              "owner": "Deepjyoti Saha"
+            }
+          },
+          "model": {
+            "activation": "swiglu",
+            "position": "rope",
+            "rope_theta": 10000.0,
+            "rotary_fraction": 1.0,
+            "norm_eps": 1e-05,
+            "mtp_weight": 0.0,
+            "moe": {
+              "bias": false,
+              "bias_gamma": 0.001,
+              "num_experts": 16,
+              "top_k": 2,
+              "num_shared": 0,
+              "dispatch": "loop",
+              "ffn_hidden": 4
+            },
+            "embedding": "ke1",
+            "attn_impl": "eager",
+            "mtp": false,
+            "reversible": false,
+            "ce_impl": "torch",
+            "vocab_size": 131072,
+            "block_size": 8,
+            "n_layer": 3,
+            "n_head": 4,
+            "n_kv_head": 2,
+            "n_embd": 16,
+            "ke_max_pos": 32,
+            "attn_pattern": [
+              "G",
+              "G",
+              "G"
+            ],
+            "head_mode": "kas_v2"
+          },
+          "optim": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "schedule": "wsd",
+            "name": "muon",
+            "lr": 0.001,
+            "weight_decay": 0.0,
+            "muon_lr": 0.006,
+            "warmup_frac": 0.05,
+            "decay_frac": 0.1,
+            "final_lr_frac": 0.0,
+            "head_sgd": false
+          },
+          "run": {
+            "micro_batch_size": 1,
+            "eval_every_steps": 50,
+            "compile": false,
+            "flush_every_steps": 10,
+            "steps": 2,
+            "max_time_min": 100000,
+            "seed": 1235,
+            "batch_size": 1,
+            "grad_clip": 1.0,
+            "dtype": "fp32",
+            "tst": false
+          },
+          "approval": {
+            "status": "pending",
+            "reference": null
+          },
+          "evaluation": {
+            "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+            "approved": false
+          },
+          "provenance": {
+            "arm_sources": [
+              {
+                "path": "configs/arms/study-g5-controller-final/experts-s1235.yaml",
+                "sha256": "87f3a362e3db514d97979be5d66773eb5fe25fedcf1261fed0f059286cd953c6"
+              },
+              {
+                "path": "configs/arms/dryrun2.yaml",
+                "sha256": "2553f3c6f4d0ec647aa439aa7d448aead2d30ad2e35b3b2ffe84b25af1bcdc77"
+              },
+              {
+                "path": "configs/arms/exp2_muon.yaml",
+                "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+              },
+              {
+                "path": "configs/arms/t2.yaml",
+                "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+              }
+            ],
+            "runtime_sha256": "82c49d29d764663b77b62922a071f048603d4424b17556a38dca88ca5c81d8e5",
+            "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+            "plan_hash_normalization": "UTF-8 with LF newlines",
+            "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+            "expert_width_source": "model.moe.ffn_hidden",
+            "lead_explicit_choices": {
+              "model.reversible": false,
+              "model.mtp": false
+            },
+            "g6_inheritance": "not loaded; explicit G5 declarations only"
+          }
+        },
+        "conversion": {
+          "perturbation_rms": 0.001,
+          "seed": 201235
+        },
+        "comparison": null,
+        "initial_batches": 6,
+        "parameter_count": 8598673
+      }
+    ],
+    "launch_blockers": [],
+    "checkpoint_readiness": null,
+    "total_unique_scheduled_loss_targets": 160
+  },
+  "sha256": "ab3518ad07f6cb3833d1a18c0bff82096ff0cb813531b6a939723ee59816d5c5"
+}

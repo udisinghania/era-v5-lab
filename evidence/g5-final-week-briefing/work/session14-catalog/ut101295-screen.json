@@ -1,0 +1,58 @@
+{
+  "login": "ut101295",
+  "contributions": 3,
+  "candidate_repositories": 1,
+  "repositories_screened": [
+    {
+      "repo": "ut101295/era-v5",
+      "error": null,
+      "url": "https://github.com/ut101295/era-v5"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "ut101295/era-v5",
+      "path": "session-14",
+      "url": "https://github.com/ut101295/era-v5/tree/HEAD/session-14",
+      "branch": "3bd26c801b51e70d4949cb8b7504e8ee978343dd",
+      "commit": "3bd26c801b51e70d4949cb8b7504e8ee978343dd",
+      "items": [
+        {
+          "name": "moe-upcycle",
+          "path": "session-14/moe-upcycle",
+          "contentType": "directory"
+        },
+        {
+          "name": "plan",
+          "path": "session-14/plan",
+          "contentType": "directory"
+        },
+        {
+          "name": "research",
+          "path": "session-14/research",
+          "contentType": "directory"
+        },
+        {
+          "name": "WALKTHROUGH.md",
+          "path": "session-14/WALKTHROUGH.md",
+          "contentType": "file"
+        },
+        {
+          "name": "assignment.md",
+          "path": "session-14/assignment.md",
+          "contentType": "file"
+        },
+        {
+          "name": "session-notes.md",
+          "path": "session-14/session-notes.md",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

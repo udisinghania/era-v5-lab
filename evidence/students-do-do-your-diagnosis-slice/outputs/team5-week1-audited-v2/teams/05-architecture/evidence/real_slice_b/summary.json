@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "initial_probe": {
+    "ce": 11.822250235218144,
+    "bpb": 4.875335594443715,
+    "perplexity": 136250.47996771944
+  },
+  "final_probe": {
+    "ce": 11.671591905861003,
+    "bpb": 4.813206143526985,
+    "perplexity": 117194.69678904056
+  },
+  "initial_validation": {
+    "ce": 11.818071879220122,
+    "bpb": 4.364885555637492,
+    "perplexity": 135682.3646780211
+  },
+  "final_validation": {
+    "ce": 11.81537977961734,
+    "bpb": 4.363891255823562,
+    "perplexity": 135317.5854692567
+  },
+  "train_first_ce": 11.831428527832031,
+  "train_last_ce": 11.74393081665039,
+  "every_train_step_decreased": false,
+  "wall_seconds": 4.233356400000048,
+  "nan_count": 0,
+  "note": "No held-out quality claim; compare exact loss.txt across independent runs"
+}

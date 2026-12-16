@@ -1,0 +1,6926 @@
+{
+ "async_save": true,
+ "branch": "main",
+ "committed_at": 1795492974.1506834,
+ "env": {
+  "code_sha256": "43031e732b8d435aef57af816718004f480af9944951df4cc8f767fa9f4e7a89",
+  "config_sha256": "873ff5fc122c9c1899e5769bd9ed052afcea90d005add33ce37506f8e95ec267",
+  "cuda": "12.4",
+  "embedding_policy_id": "none",
+  "git_dirty": true,
+  "git_sha": "eef1834d0c9f85ef53e8a541e0e9b6f12600f539",
+  "git_sha_source": "git",
+  "image_digest": "unknown",
+  "nccl": "none",
+  "numpy": "2.2.5",
+  "omp_num_threads": "1",
+  "python": "3.12.5",
+  "tokenizer_sha": "unknown",
+  "torch": "2.5.1+cu124"
+ },
+ "files": {
+  ".metadata": {
+   "bytes": 278452,
+   "sha256": "dc64d51e952fc8991c9dc2cc07b0faac65a8df8712c0b3b3401ff2be53ceef0f"
+  },
+  "__0_0.distcp": {
+   "bytes": 1460422272,
+   "sha256": "3b6dc8babf924c9d8fbd846e1ae9a2e1860a315543ca3162ec28e196c032ddd1"
+  },
+  "extra_rank0.json": {
+   "bytes": 37178,
+   "sha256": "7438509f64be474ce7d5b89bb747a8beb983c7e95da63052975aa427d2473fff"
+  }
+ },
+ "frozen": {
+  "codec.G": "10181fe0-05d67795",
+  "codec.Phi": "19782862-1fec8cdc",
+  "embedding.lengths": "43e9239b-06790ac2",
+  "embedding.rows": "63e75972-523b504f"
+ },
+ "keys": {
+  "model.blocks.0.attn.k.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.attn.o.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.attn.q.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.attn.v.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.1.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.1.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.1.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.10.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.10.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.10.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.11.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.11.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.11.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.12.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.12.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.12.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.13.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.13.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.13.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.14.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.14.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.14.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.15.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.15.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.15.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.2.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.2.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.2.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.3.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.3.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.3.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.4.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.4.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.4.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.5.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.5.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.5.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.6.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.6.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.6.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.7.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.7.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.7.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.8.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.8.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.8.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.9.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.9.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.9.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.router.weight": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.router_bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.shared.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.shared.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.shared.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.n1.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.n2.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.k.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.o.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.q.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.v.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.1.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.1.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.1.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.10.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.10.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.10.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.11.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.11.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.11.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.12.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.12.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.12.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.13.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.13.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.13.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.14.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.14.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.14.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.15.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.15.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.15.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.2.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.2.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.2.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.3.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.3.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.3.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.4.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.4.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.4.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.5.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.5.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.5.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.6.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.6.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.6.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.7.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.7.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.7.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.8.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.8.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.8.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.9.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.9.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.9.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.router.weight": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.router_bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.shared.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.shared.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.shared.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.n1.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.n2.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.attn.k.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.attn.o.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.attn.q.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.attn.v.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.1.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.1.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.1.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.10.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.10.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.10.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.11.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.11.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.11.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.12.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.12.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.12.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.13.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.13.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.13.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.14.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.14.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.14.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.15.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.15.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.15.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.2.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.2.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.2.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.3.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.3.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.3.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.4.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.4.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.4.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.5.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.5.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.5.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.6.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.6.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.6.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.7.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.7.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.7.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.8.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.8.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.8.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.9.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.9.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.9.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.router.weight": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.router_bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.shared.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.shared.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.shared.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.n1.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.n2.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.attn.k.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.attn.o.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.attn.q.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.attn.v.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.1.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.1.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.1.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.10.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.10.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.10.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.11.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.11.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.11.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.12.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.12.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.12.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.13.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.13.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.13.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.14.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.14.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.14.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.15.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.15.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.15.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.2.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.2.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.2.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.3.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.3.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.3.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.4.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.4.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.4.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.5.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.5.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.5.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.6.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.6.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.6.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.7.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.7.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.7.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.8.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.8.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.8.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.9.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.9.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.9.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.router.weight": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.router_bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.shared.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.shared.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.shared.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.n1.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.n2.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.attn.k.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.attn.o.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.attn.q.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.attn.v.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.1.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.1.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.1.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.10.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.10.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.10.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.11.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.11.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.11.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.12.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.12.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.12.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.13.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.13.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.13.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.14.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.14.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.14.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.15.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.15.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.15.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.2.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.2.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.2.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.3.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.3.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.3.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.4.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.4.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.4.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.5.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.5.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.5.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.6.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.6.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.6.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.7.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.7.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.7.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.8.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.8.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.8.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.9.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.9.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.9.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.router.weight": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.router_bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.shared.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.shared.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.shared.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.n1.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.n2.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.attn.k.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.attn.o.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.attn.q.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.attn.v.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.1.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.1.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.1.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.10.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.10.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.10.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.11.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.11.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.11.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.12.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.12.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.12.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.13.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.13.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.13.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.14.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.14.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.14.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.15.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.15.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.15.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.2.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.2.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.2.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.3.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.3.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.3.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.4.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.4.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.4.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.5.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.5.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.5.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.6.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.6.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.6.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.7.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.7.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.7.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.8.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.8.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.8.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.9.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.9.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.9.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.router.weight": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.router_bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.shared.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.shared.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.shared.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.n1.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.n2.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.attn.k.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.attn.o.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.attn.q.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.attn.v.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.1.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.1.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.1.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.10.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.10.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.10.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.11.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.11.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.11.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.12.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.12.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.12.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.13.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.13.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.13.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.14.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.14.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.14.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.15.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.15.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.15.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.2.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.2.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.2.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.3.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.3.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.3.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.4.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.4.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.4.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.5.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.5.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.5.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.6.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.6.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.6.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.7.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.7.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.7.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.8.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.8.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.8.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.9.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.9.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.9.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.router.weight": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.router_bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.shared.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.shared.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.shared.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.n1.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.n2.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.attn.k.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.attn.o.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.attn.q.weight": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.attn.v.weight": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.1.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.1.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.1.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.10.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.10.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.10.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.11.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.11.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.11.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.12.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.12.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.12.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.13.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.13.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.13.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.14.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.14.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.14.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.15.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.15.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.15.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.2.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.2.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.2.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.3.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.3.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.3.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.4.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.4.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.4.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.5.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.5.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.5.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.6.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.6.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.6.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.7.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.7.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.7.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.8.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.8.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.8.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.9.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.9.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.9.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.router.weight": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.router_bias": [
+   [
+    16
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.shared.0.down.weight": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.shared.0.gate.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.shared.0.up.weight": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.n1.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.n2.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.codec.G": [
+   [
+    256,
+    64
+   ],
+   "torch.float64"
+  ],
+  "model.codec.Phi": [
+   [
+    32,
+    32
+   ],
+   "torch.float64"
+  ],
+  "model.embedding.lengths": [
+   [
+    131072
+   ],
+   "torch.int64"
+  ],
+  "model.embedding.projection.weight": [
+   [
+    512,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "model.embedding.rows": [
+   [
+    131072,
+    32
+   ],
+   "torch.uint8"
+  ],
+  "model.head.W_out": [
+   [
+    512,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "model.head.beta": [
+   [
+    33
+   ],
+   "torch.float32"
+  ],
+  "model.head.tok_c": [
+   [
+    64,
+    512
+   ],
+   "torch.float32"
+  ],
+  "model.head.tok_u": [
+   [
+    131072,
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.head.unigram": [
+   [
+    131072
+   ],
+   "torch.float32"
+  ],
+  "model.norm.weight": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.k.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.o.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.q.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.v.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.1.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.1.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.1.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.10.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.10.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.10.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.11.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.11.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.11.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.12.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.12.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.12.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.13.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.13.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.13.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.14.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.14.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.14.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.15.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.15.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.15.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.2.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.2.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.2.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.3.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.3.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.3.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.4.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.4.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.4.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.5.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.5.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.5.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.6.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.6.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.6.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.7.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.7.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.7.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.8.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.8.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.8.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.9.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.9.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.9.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.router.weight.buf": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.shared.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.shared.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.shared.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n1.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n1.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n2.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n2.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.k.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.o.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.q.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.v.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.1.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.1.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.1.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.10.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.10.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.10.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.11.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.11.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.11.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.12.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.12.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.12.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.13.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.13.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.13.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.14.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.14.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.14.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.15.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.15.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.15.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.2.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.2.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.2.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.3.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.3.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.3.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.4.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.4.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.4.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.5.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.5.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.5.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.6.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.6.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.6.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.7.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.7.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.7.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.8.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.8.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.8.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.9.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.9.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.9.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.router.weight.buf": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.shared.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.shared.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.shared.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n1.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n1.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n2.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n2.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.attn.k.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.attn.o.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.attn.q.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.attn.v.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.1.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.1.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.1.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.10.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.10.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.10.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.11.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.11.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.11.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.12.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.12.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.12.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.13.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.13.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.13.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.14.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.14.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.14.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.15.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.15.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.15.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.2.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.2.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.2.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.3.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.3.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.3.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.4.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.4.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.4.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.5.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.5.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.5.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.6.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.6.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.6.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.7.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.7.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.7.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.8.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.8.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.8.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.9.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.9.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.9.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.router.weight.buf": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.shared.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.shared.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.shared.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n1.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n1.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n2.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n2.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.attn.k.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.attn.o.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.attn.q.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.attn.v.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.1.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.1.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.1.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.10.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.10.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.10.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.11.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.11.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.11.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.12.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.12.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.12.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.13.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.13.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.13.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.14.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.14.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.14.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.15.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.15.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.15.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.2.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.2.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.2.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.3.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.3.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.3.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.4.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.4.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.4.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.5.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.5.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.5.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.6.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.6.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.6.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.7.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.7.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.7.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.8.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.8.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.8.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.9.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.9.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.9.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.router.weight.buf": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.shared.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.shared.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.shared.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n1.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n1.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n2.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n2.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.attn.k.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.attn.o.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.attn.q.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.attn.v.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.1.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.1.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.1.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.10.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.10.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.10.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.11.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.11.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.11.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.12.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.12.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.12.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.13.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.13.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.13.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.14.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.14.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.14.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.15.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.15.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.15.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.2.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.2.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.2.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.3.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.3.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.3.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.4.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.4.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.4.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.5.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.5.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.5.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.6.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.6.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.6.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.7.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.7.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.7.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.8.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.8.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.8.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.9.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.9.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.9.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.router.weight.buf": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.shared.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.shared.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.shared.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n1.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n1.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n2.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n2.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.attn.k.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.attn.o.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.attn.q.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.attn.v.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.1.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.1.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.1.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.10.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.10.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.10.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.11.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.11.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.11.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.12.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.12.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.12.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.13.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.13.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.13.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.14.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.14.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.14.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.15.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.15.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.15.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.2.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.2.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.2.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.3.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.3.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.3.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.4.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.4.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.4.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.5.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.5.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.5.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.6.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.6.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.6.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.7.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.7.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.7.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.8.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.8.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.8.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.9.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.9.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.9.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.router.weight.buf": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.shared.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.shared.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.shared.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n1.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n1.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n2.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n2.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.attn.k.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.attn.o.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.attn.q.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.attn.v.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.1.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.1.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.1.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.10.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.10.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.10.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.11.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.11.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.11.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.12.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.12.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.12.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.13.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.13.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.13.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.14.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.14.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.14.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.15.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.15.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.15.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.2.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.2.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.2.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.3.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.3.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.3.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.4.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.4.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.4.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.5.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.5.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.5.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.6.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.6.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.6.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.7.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.7.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.7.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.8.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.8.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.8.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.9.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.9.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.9.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.router.weight.buf": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.shared.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.shared.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.shared.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n1.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n1.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n2.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n2.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.attn.k.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.attn.o.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.attn.q.weight.buf": [
+   [
+    512,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.attn.v.weight.buf": [
+   [
+    128,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.1.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.1.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.1.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.10.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.10.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.10.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.11.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.11.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.11.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.12.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.12.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.12.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.13.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.13.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.13.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.14.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.14.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.14.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.15.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.15.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.15.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.2.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.2.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.2.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.3.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.3.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.3.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.4.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.4.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.4.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.5.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.5.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.5.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.6.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.6.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.6.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.7.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.7.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.7.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.8.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.8.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.8.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.9.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.9.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.9.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.router.weight.buf": [
+   [
+    16,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.shared.0.down.weight.buf": [
+   [
+    512,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.shared.0.gate.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.shared.0.up.weight.buf": [
+   [
+    768,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n1.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n1.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n2.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n2.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.embedding.projection.weight.exp_avg": [
+   [
+    512,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.embedding.projection.weight.exp_avg_sq": [
+   [
+    512,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.embedding.projection.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.W_out.exp_avg": [
+   [
+    512,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.W_out.exp_avg_sq": [
+   [
+    512,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.W_out.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.beta.exp_avg": [
+   [
+    33
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.beta.exp_avg_sq": [
+   [
+    33
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.beta.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_c.exp_avg": [
+   [
+    64,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_c.exp_avg_sq": [
+   [
+    64,
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_c.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_u.exp_avg": [
+   [
+    131072,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_u.exp_avg_sq": [
+   [
+    131072,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_u.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.unigram.exp_avg": [
+   [
+    131072
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.unigram.exp_avg_sq": [
+   [
+    131072
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.unigram.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.exp_avg": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.exp_avg_sq": [
+   [
+    512
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.step": [
+   [],
+   "torch.float32"
+  ]
+ },
+ "loader_global": true,
+ "next_batch": {
+  "position": 2,
+  "sha256": "bab0f07566ca886da3d1a97a96c6975af9efc812d21f6aa93bdcaf58a6f12088"
+ },
+ "probe_loss": {
+  "cuda:NVIDIA GeForce RTX 3070 Laptop GPU": "402cc25e80000000"
+ },
+ "reason": "final",
+ "run_id": "kas-cuda-validation",
+ "schema": "v5-ckpt/2",
+ "stall_s": 32.719,
+ "state_digest": "e75e286c50a87b4c6c220c9b577360fe85ca8da3988c6dbb5b9884d5e84f9a11",
+ "step": 1,
+ "store": "local",
+ "tokens": 64,
+ "total_bytes": 1460737902,
+ "world_size": 1
+}

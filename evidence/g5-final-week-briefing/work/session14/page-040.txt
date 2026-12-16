@@ -1,0 +1,24 @@
+Our reference model's experts hold 28.99B parameters, far more than one GPU
+should train alone. Expert parallelism places different experts on different
+GPUs.
+ONE B200 NODE, EP = 8, 128 experts per layer
+GPU 0: experts   0 to  15        GPU 4: experts  64 to  79
+GPU 1: experts  16 to  31        GPU 5: experts  80 to  95
+GPU 2: experts  32 to  47        GPU 6: experts  96 to 111
+GPU 3: experts  48 to  63        GPU 7: experts 112 to 127
+Every token then travels to the GPUs that hold its 8 experts and comes back.
+1. attention runs at home on GPU 2               (full copy of attention on eve
+2. router runs at home: token "the" scores 128 experts, keeps 8
+      picks experts 3, 17, 40, 41, 77, 90, 101, 126
+3. look up the fixed map, e ÷ 16:
+      3 → GPU0  17 → GPU1  40 → GPU2  41 → GPU2  77 → GPU4  90 → GPU5  101 → GPU6  126 → GPU7
+      (40 and 41 are at home, so those two copies never leave)
+4. count: GPU 2 now knows how many tokens it will send to each of the 8 GPUs
+5. exchange the counts: a tiny all-to-all of just those numbers,
+      so every GPU knows how much it is about to receive and can set aside spac
+6. dispatch: the real all-to-all sends the token vectors
+7. each GPU runs its 16 experts on whatever arrived
+8. combine: results go back along the same paths, in reverse
+1. Expert Prllelism
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 40/53

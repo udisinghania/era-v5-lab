@@ -1,0 +1,17 @@
+{
+  "commit": "a163b14f368455cfae37248bbdab68ac91958c5f",
+  "pytest": "69 passed",
+  "unittest": "69 passed",
+  "EXP1_preflight": "5/5 valid with tokenizer-v0/raw-table checks",
+  "EXP1_cpu_smoke": "5/5 completed; norm_eps 1e-5",
+  "repeat_resume_explicit_empty": "identical losses and final model hashes at LR 1e-3",
+  "metric_contract": "canonical keys present",
+  "scope": "CPU integration only; T1 full vocabulary; two steps, context 8, batch 1; synthetic inputs; no official BPB or timing result",
+  "remaining_quality_requirements": [
+    "approved resolution and evaluation authorization",
+    "agreed training input/mixture",
+    "official holdout hashes, slice sidecar and full G9 evidence",
+    "GPU BF16 full budget and three seeds for winner selection"
+  ],
+  "sources_unchanged_during_checks": true
+}

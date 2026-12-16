@@ -1,0 +1,90 @@
+{
+  "login": "rjvim",
+  "contributions": 15,
+  "repositories_checked": 68,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "rjvim/era-v5-session14-moe-upcycling",
+      "branch": "main",
+      "score": 18,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rjvim/era-v5-session14-moe-upcycling"
+    },
+    {
+      "repo": "rjvim/era-v5-session13-reversibility",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 13 - reversible LLM training: baseline vs euler vs midpoint, 20M params / 50M tokens",
+      "fork": false,
+      "url": "https://github.com/rjvim/era-v5-session13-reversibility"
+    },
+    {
+      "repo": "rjvim/era-v5-session12-zero-simulator",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rjvim/era-v5-session12-zero-simulator"
+    },
+    {
+      "repo": "rjvim/era-v5-session11-adam-by-hand",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rjvim/era-v5-session11-adam-by-hand"
+    },
+    {
+      "repo": "rjvim/era-v5-session10-truth-loop",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rjvim/era-v5-session10-truth-loop"
+    },
+    {
+      "repo": "rjvim/era-v5-session9-loss-harness",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 9 \u2014 a loss harness for decoder-only LMs. Shift verification in strings, padding/document-boundary masking, tied vs untied heads, chunked cross-entropy, and a t+2 MTP head. Every README number asserted by 134 invariants against results.json.",
+      "fork": false,
+      "url": "https://github.com/rjvim/era-v5-session9-loss-harness"
+    },
+    {
+      "repo": "rjvim/era-v5-session8-attention",
+      "branch": "main",
+      "score": 9,
+      "description": "Every attention mechanism 2017\u20132026, in the order it shipped. Verified dates, honest trade-offs, and what comes next.",
+      "fork": false,
+      "url": "https://github.com/rjvim/era-v5-session8-attention"
+    },
+    {
+      "repo": "rjvim/era-v5-session7-reversible-kronecker",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 7 \u2014 Problem 5: reversible Kronecker embedding and the byte-logit head",
+      "fork": false,
+      "url": "https://github.com/rjvim/era-v5-session7-reversible-kronecker"
+    },
+    {
+      "repo": "rjvim/era-v5-session6-data-ledger",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rjvim/era-v5-session6-data-ledger"
+    },
+    {
+      "repo": "rjvim/tsai-era5-session2-demo",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rjvim/tsai-era5-session2-demo"
+    }
+  ],
+  "known": []
+}

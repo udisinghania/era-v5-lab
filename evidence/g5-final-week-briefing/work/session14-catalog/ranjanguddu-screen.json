@@ -1,0 +1,103 @@
+{
+  "login": "ranjanguddu",
+  "contributions": 1,
+  "candidate_repositories": 5,
+  "repositories_screened": [
+    {
+      "repo": "ranjanguddu/EVA4-Session-14",
+      "error": null,
+      "url": "https://github.com/ranjanguddu/EVA4-Session-14"
+    },
+    {
+      "repo": "ranjanguddu/ERA-v5",
+      "error": null,
+      "url": "https://github.com/ranjanguddu/ERA-v5"
+    },
+    {
+      "repo": "ranjanguddu/ERA-03",
+      "error": null,
+      "url": "https://github.com/ranjanguddu/ERA-03"
+    },
+    {
+      "repo": "ranjanguddu/ERA-04",
+      "error": null,
+      "url": "https://github.com/ranjanguddu/ERA-04"
+    },
+    {
+      "repo": "ranjanguddu/cutout-random-erasing",
+      "error": null,
+      "url": "https://github.com/ranjanguddu/cutout-random-erasing"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "ranjanguddu/EVA4-Session-14",
+      "path": "",
+      "url": "https://github.com/ranjanguddu/EVA4-Session-14",
+      "branch": null,
+      "commit": null,
+      "items": [
+        {
+          "name": "Depth maps",
+          "path": "Depth maps",
+          "contentType": "directory"
+        },
+        {
+          "name": "background",
+          "path": "background",
+          "contentType": "directory"
+        },
+        {
+          "name": "fg_bg",
+          "path": "fg_bg",
+          "contentType": "directory"
+        },
+        {
+          "name": "fg_bg_mask",
+          "path": "fg_bg_mask",
+          "contentType": "directory"
+        },
+        {
+          "name": "fg_mask",
+          "path": "fg_mask",
+          "contentType": "directory"
+        },
+        {
+          "name": "foreground",
+          "path": "foreground",
+          "contentType": "directory"
+        },
+        {
+          "name": "Find_Data_Stats.py",
+          "path": "Find_Data_Stats.py",
+          "contentType": "file"
+        },
+        {
+          "name": "Genearte_FG_BG_Image.ipynb",
+          "path": "Genearte_FG_BG_Image.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "ReadMe.md",
+          "path": "ReadMe.md",
+          "contentType": "file"
+        },
+        {
+          "name": "depth_generator.ipynb",
+          "path": "depth_generator.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "util_function.py",
+          "path": "util_function.py",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

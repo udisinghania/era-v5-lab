@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="49.862" timestamp="2026-12-09T18:20:46.191014+05:30" hostname="Phoenix"><testcase classname="teams.05-architecture.tests.test_week2_rollback_recovery.RollbackRecoveryTests" name="test_corrupt_rollback_target_falls_back_to_zero_on_destination_branch" time="18.744"><failure message="ValueError: too many values to unpack (expected 1)">teams\05-architecture\tests\test_week2_rollback_recovery.py:84: in test_corrupt_rollback_target_falls_back_to_zero_on_destination_branch
+    self.corrupt(store, latest['path'])
+teams\05-architecture\tests\test_week2_rollback_recovery.py:60: in corrupt
+    shard, = (store / path).glob('*.distcp')
+E   ValueError: too many values to unpack (expected 1)</failure></testcase><testcase classname="teams.05-architecture.tests.test_week2_rollback_recovery.RollbackRecoveryTests" name="test_no_usable_allowed_checkpoint_holds_instead_of_restoring_abandoned_head" time="11.900"><failure message="ValueError: too many values to unpack (expected 1)">teams\05-architecture\tests\test_week2_rollback_recovery.py:98: in test_no_usable_allowed_checkpoint_holds_instead_of_restoring_abandoned_head
+    self.corrupt(store, entry['path'])
+teams\05-architecture\tests\test_week2_rollback_recovery.py:60: in corrupt
+    shard, = (store / path).glob('*.distcp')
+E   ValueError: too many values to unpack (expected 1)</failure></testcase><testcase classname="teams.05-architecture.tests.test_week2_rollback_recovery.RollbackRecoveryTests" name="test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage" time="13.539"><failure message="AssertionError: 'SMOKE_NOT_A_QUALITY_RESULT' != 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT'&#10;- SMOKE_NOT_A_QUALITY_RESULT&#10;? ^^  -&#10;+ DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT&#10;? ^^^^^^^ +++++">teams\05-architecture\tests\test_week2_rollback_recovery.py:77: in test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage
+    self.assertEqual(resumed['status'], 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT')
+E   AssertionError: 'SMOKE_NOT_A_QUALITY_RESULT' != 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT'
+E   - SMOKE_NOT_A_QUALITY_RESULT
+E   ? ^^  -
+E   + DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT
+E   ? ^^^^^^^ +++++</failure></testcase></testsuite></testsuites>

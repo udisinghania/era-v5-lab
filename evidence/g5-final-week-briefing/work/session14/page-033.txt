@@ -1,0 +1,18 @@
+ 
+Every balancing method counts the load over some group of tokens. That group
+can be one sequence, one micro-batch on one GPU, or the whole batch across
+all GPUs.
+BALANCED OVER EACH MICRO-BATCH              BALANCED OVER THE WHOLE BATCH
+a micro-batch of only code                  code, maths and prose together
+must still use every expert evenly          experts can divide the work by subj
+Blncing over  smll group forces every group to use every expert,
+which blocks experts from specilizing.
+The detail. The Qwen team measured this in 2025. Most frameworks counted
+the load in each micro-batch, which holds only a few sequences, so the rule
+applied almost sequence by sequence. They changed the count to cover the
+whole batch by adding the counts across GPUs before computing the loss.
+MODEL BALANCED OVER PERPLEXITY BENCHMARK CHANGE
+3.4B total, 0.6B active 4 sequences 8.167
+1. Blncing Scope
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 33/53

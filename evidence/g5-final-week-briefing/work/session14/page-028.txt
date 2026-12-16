@@ -1,0 +1,33 @@
+The first widely used fix for collapse adds a second term to the training loss.
+This auxiliary loss is small when the load is even and large when a few experts
+take most of the tokens.
+The detail. Switch Transformer's version is
+where  is the number of experts,  is the fraction of tokens sent to expert ,
+and  is the average router probability given to expert . The count  has no
+gradient, because choosing the top k is a step with no slope. The probability 
+has a gradient. Minimizing the product lowers the router's probabilities for busy
+experts and raises them for idle ones.
+Take  and .
+STATE
+perfectly even, every 0.01
+collapsed onto one expert, 1 1.28
+Switch tested values of  from 0.1 to 0.00001 and chose 0.01. Our reference
+model's configuration uses 0.001.
+12. Auxiliry Losses
+L  =aux α⋅N⋅  f P ∑i=1
+N i i
+N f 
+i i
+P 
+i i f 
+i
+P 
+i
+N=128 α=0.01
+F  P  ∑ I I L  
+AUX
+f =i P =i 1/128 1/128
+f =P =1
+α
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 28/53

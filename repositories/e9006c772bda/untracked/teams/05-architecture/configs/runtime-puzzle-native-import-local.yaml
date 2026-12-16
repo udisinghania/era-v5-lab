@@ -1,0 +1,39 @@
+approval:
+  reference: null
+  status: pending
+budgets:
+  T1:
+    max_time_min: 30
+    steps: 245
+  T2:
+    max_time_min: 90
+    steps: 1221
+  T3:
+    max_time_min: 120
+    steps: 1221
+contract:
+  lead_snapshot: 3a2f898b990d253d8422419f31e147ae65ec1747
+evaluation:
+  approved: false
+  boundary_policy: bos_then_all_text_tokens_document_isolated
+model:
+  activation: swiglu
+  moe:
+    bias: false
+    bias_gamma: 0.0
+  mtp_weight: 0.0
+  norm_eps: 1.0e-05
+  position: rope
+  rope_theta: 10000.0
+  rotary_fraction: 1.0
+optim:
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  schedule: constant
+run:
+  compile: false
+  eval_every_steps: 20000
+  flush_every_steps: 10
+  micro_batch_size: 1

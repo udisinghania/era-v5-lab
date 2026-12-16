@@ -1,0 +1,56 @@
+{
+  "repo": "pyru/TSAI",
+  "path": "",
+  "url": "https://github.com/pyru/TSAI/tree/main",
+  "branch": "main",
+  "commit": "a5da2b00ac4f60615027702ed0a5658dc095e993",
+  "items": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "background.js",
+      "path": "background.js",
+      "contentType": "file"
+    },
+    {
+      "name": "demo_popup.html",
+      "path": "demo_popup.html",
+      "contentType": "file"
+    },
+    {
+      "name": "manifest.json",
+      "path": "manifest.json",
+      "contentType": "file"
+    },
+    {
+      "name": "mock_chrome.js",
+      "path": "mock_chrome.js",
+      "contentType": "file"
+    },
+    {
+      "name": "popup.css",
+      "path": "popup.css",
+      "contentType": "file"
+    },
+    {
+      "name": "popup.html",
+      "path": "popup.html",
+      "contentType": "file"
+    },
+    {
+      "name": "popup.js",
+      "path": "popup.js",
+      "contentType": "file"
+    },
+    {
+      "name": "test_page.html",
+      "path": "test_page.html",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

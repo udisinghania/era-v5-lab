@@ -1,0 +1,23 @@
+test_attention_geometry_config_contracts (test_frontier.BudgetTests) ... ok
+test_attention_incremental_cache_matches_full_sequence (test_frontier.BudgetTests) ... ok
+test_attention_mechanisms_and_router_scores_forward_backward_deterministic (test_frontier.BudgetTests) ... ok
+test_exact_valid_token_budget_and_sampler_resume (test_frontier.BudgetTests) ... ok
+test_model_grouped_kv_cache_decode_matches_prefix_recompute (test_frontier.BudgetTests) ... ok
+test_bias_selection_uses_unbiased_gates_and_one_update (test_frontier.FrontierTests) ... ok
+test_boundary_positions_and_cross_document_mask (test_frontier.FrontierTests) ... ok
+test_callback_rng_isolation (test_frontier.FrontierTests) ... ok
+test_dense_prefix_has_no_router (test_frontier.FrontierTests) ... ok
+test_excess_loss_hook_updates_and_restores (test_frontier.FrontierTests) ... ok
+test_factorized_tied_output_formula_and_gradients (test_frontier.FrontierTests) ... ok
+test_g7_open_sizes_does_not_waive_sources (test_frontier.FrontierTests) ... ok
+test_ke_adapter_variance_and_gradient (test_frontier.FrontierTests) ... ok
+test_mup_attention_formula (test_frontier.FrontierTests) ... ok
+test_padding_capacity_and_shared_path (test_frontier.FrontierTests) ... ok
+test_smooth_transition_and_floor (test_frontier.FrontierTests) ... ok
+test_softcap_is_smooth_bounded_and_qk_toggle (test_frontier.FrontierTests) ... ok
+test_wsd_coupled_to_anneal (test_frontier.FrontierTests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.620s
+
+OK

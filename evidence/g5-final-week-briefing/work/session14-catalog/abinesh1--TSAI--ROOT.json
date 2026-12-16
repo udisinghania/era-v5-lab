@@ -1,0 +1,36 @@
+{
+  "repo": "abinesh1/TSAI",
+  "path": "",
+  "url": "https://github.com/abinesh1/TSAI/tree/master",
+  "branch": "master",
+  "commit": "89b52326c524ef203263c306a4329f57ebab8e8d",
+  "items": [
+    {
+      "name": "Assignment1",
+      "path": "Assignment1",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment2",
+      "path": "Assignment2",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment3",
+      "path": "Assignment3",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment4",
+      "path": "Assignment4",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment5",
+      "path": "Assignment5",
+      "contentType": "directory"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

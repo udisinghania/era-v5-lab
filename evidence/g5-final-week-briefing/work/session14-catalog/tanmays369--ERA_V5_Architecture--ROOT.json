@@ -1,0 +1,56 @@
+{
+  "repo": "tanmays369/ERA_V5_Architecture",
+  "path": "",
+  "url": "https://github.com/tanmays369/ERA_V5_Architecture/tree/main",
+  "branch": "main",
+  "commit": "8212b07f4d517ac159a63e2dff3532edb6bdf919",
+  "items": [
+    {
+      "name": "Dharshan",
+      "path": "Dharshan",
+      "contentType": "directory"
+    },
+    {
+      "name": "Udit",
+      "path": "Udit",
+      "contentType": "directory"
+    },
+    {
+      "name": "Vedang",
+      "path": "Vedang",
+      "contentType": "directory"
+    },
+    {
+      "name": "deepjyotisaha",
+      "path": "deepjyotisaha",
+      "contentType": "directory"
+    },
+    {
+      "name": "revantg",
+      "path": "revantg",
+      "contentType": "directory"
+    },
+    {
+      "name": "shivman",
+      "path": "shivman",
+      "contentType": "directory"
+    },
+    {
+      "name": "vardhan",
+      "path": "vardhan",
+      "contentType": "directory"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    },
+    {
+      "name": "SYNTHESIS.md",
+      "path": "SYNTHESIS.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

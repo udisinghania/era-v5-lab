@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "completed_steps": 200,
+  "parameters": 99122560,
+  "world_size": 2,
+  "initial_validation": {
+    "ce": 11.874645704819686,
+    "perplexity": 143579.72069254876,
+    "bpb": 3.9019851921802275,
+    "tokens": 461,
+    "bytes": 2024
+  },
+  "final_validation": {
+    "ce": 6.941405985205396,
+    "perplexity": 1034.2232958689665,
+    "bpb": 2.2809323360434477,
+    "tokens": 461,
+    "bytes": 2024
+  },
+  "train_first_ce": 11.845372438430786,
+  "train_last_ce": 5.642187237739563,
+  "every_train_step_decreased": false,
+  "nan_count": 0,
+  "rank_models_identical": true,
+  "final_model_sha256": "c63941e5521908634eed60ea5b27ea1316b70bd2463d5aff43f85495b67c05ac",
+  "tokens_seen": 102400,
+  "wall_seconds": 261.31441648199996,
+  "note": "Stability/completion only; real-data step losses may rise"
+}

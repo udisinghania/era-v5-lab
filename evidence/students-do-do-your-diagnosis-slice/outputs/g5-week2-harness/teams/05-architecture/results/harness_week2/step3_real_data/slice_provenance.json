@@ -1,0 +1,106 @@
+{
+  "parent_dataset_manifest_sha256": "03257d039b29dcfe084e6740e79666312c740f00e39b58b060795c000889b6fb",
+  "selection": "First complete source document per python/en/hi/or with 8..256 content tokens; no text edits. Full-context check uses first complete source document.",
+  "selected": {
+    "train": {
+      "records": [
+        {
+          "id": "rec_01f4980c1e5034861dfd56cc",
+          "language": "python",
+          "domain": "code",
+          "source_id": "codeparrot_permissive_python",
+          "license_id": "apache-2.0",
+          "group_id": "grp_d71217375cb4b91659b4",
+          "content_sha256": "0d6b67bd8f00461dae2597f38fbafe5d451858007340a0a9a5c858312fda9aca",
+          "content_tokens": 254
+        },
+        {
+          "id": "rec_00338cd5fdc7acd090bf8964",
+          "language": "en",
+          "domain": "general",
+          "source_id": "wikipedia_general_en",
+          "license_id": "cc-by-sa-3.0-and-gfdl",
+          "group_id": "grp_9f3fa744a749bf1e70bf",
+          "content_sha256": "70ede2e9367615b376856afb48289a69ee156d0e019f0c91e7326a9ec5364bde",
+          "content_tokens": 110
+        },
+        {
+          "id": "rec_009062cf0c14b41f0d9bb38d",
+          "language": "hi",
+          "domain": "indic",
+          "source_id": "sangraha_synthetic_hindi",
+          "license_id": "cc-by-4.0",
+          "group_id": "grp_9960011b4b3d739a85a2",
+          "content_sha256": "e1990ed40e8fafe400792d65b3c2c5d740c3e137b83975d60e65d223ca89cf6a",
+          "content_tokens": 226
+        },
+        {
+          "id": "ea36ef2e884647789e30afd64ee330264f80a3ae97fce0d3dd2bf3eb9aeb797c:or",
+          "language": "or",
+          "domain": "indic",
+          "source_id": "week4_samanantar_target",
+          "license_id": "cc-by-nc-4.0",
+          "group_id": "ea36ef2e884647789e30afd64ee330264f80a3ae97fce0d3dd2bf3eb9aeb797c",
+          "content_sha256": "def23bb7e7ad6566f7dfbdfd38f21b98ef33e98058e3746f43d6a70172113549",
+          "content_tokens": 47
+        }
+      ],
+      "content_tokens": 637,
+      "utf8_text_bytes": 3504,
+      "sha256": "d44469404ccdf7f720d3b762516ff6ee439d42ad287a8a014cbdb2f4eb8b7482",
+      "full_context_record_id": "rec_002c368fec18e9ca703b94ac",
+      "full_context_record_content_tokens": 3387
+    },
+    "validation": {
+      "records": [
+        {
+          "id": "rec_071d346234e6fd489b8ee66f",
+          "language": "python",
+          "domain": "code",
+          "source_id": "codeparrot_permissive_python",
+          "license_id": "bsd-3-clause",
+          "group_id": "grp_75e9103645d2f2e1e20f",
+          "content_sha256": "d9b0d555a2b9f230b00ff23a6aa3bc09a6afcd9d7cef2f791f4c37f829ba9a53",
+          "content_tokens": 221
+        },
+        {
+          "id": "rec_0537e33219db08ec7eb5c61b",
+          "language": "en",
+          "domain": "general",
+          "source_id": "wikipedia_general_en",
+          "license_id": "cc-by-sa-3.0-and-gfdl",
+          "group_id": "grp_b8d5cad3b9b1c1f7b0a0",
+          "content_sha256": "366de3cec6f06adf776113fd7b286c9e6ec8e13a46e0ea0df9949dd2cd433955",
+          "content_tokens": 90
+        },
+        {
+          "id": "rec_003955e62c2edbf3b2ca47de",
+          "language": "hi",
+          "domain": "indic",
+          "source_id": "sangraha_verified_hindi",
+          "license_id": "cc-by-4.0",
+          "group_id": "grp_ecbedaee947761e32824",
+          "content_sha256": "bfbfed5c20bd0618372ab95857320c6d83524faa43c4df61402af46e8e3dcadd",
+          "content_tokens": 256
+        },
+        {
+          "id": "eac6589f5ecb2dfefc414b1aad781a827b7040e764093a912f45a7e447ee7210:or",
+          "language": "or",
+          "domain": "indic",
+          "source_id": "week4_samanantar_target",
+          "license_id": "cc-by-nc-4.0",
+          "group_id": "eac6589f5ecb2dfefc414b1aad781a827b7040e764093a912f45a7e447ee7210",
+          "content_sha256": "9395c39d3a6458c4673c3a4900bde27ea4a516b5a0d1a10c338d87070cbc310a",
+          "content_tokens": 16
+        }
+      ],
+      "content_tokens": 583,
+      "utf8_text_bytes": 3553,
+      "sha256": "9f38fc876d06ed010e7a72d0b3ce1c3399e73758e6858d84769a77fcdde4d914",
+      "full_context_record_id": "rec_0078fb2bb9e1f1c777533da1",
+      "full_context_record_content_tokens": 333
+    }
+  },
+  "purpose": "Engineering integration only; NOT approved official holdout or experiment result",
+  "g9_full_check": "NOT_RUN"
+}

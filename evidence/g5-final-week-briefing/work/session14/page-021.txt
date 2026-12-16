@@ -1,0 +1,23 @@
+The trend in expert width, measured as a fraction of the hidden size, shows the
+shift.
+MODEL EXPERT WIDTH ÷ HIDDEN SIZE
+Mixtral 8x7B 3.5
+Llama 4 1.6
+Our reference model 0.375
+DeepSeek-V3 and Kimi K2 0.286
+Qwen3-Next and Qwen3.5 0.25
+Krajewski and colleagues fitted a scaling law with granularity as a variable, and
+they found that experts the size of a full feed-forward network are "not optimal
+at almost any computational budget".
+Shared experts. A shared expert is used by every token, which gives common
+knowledge one place to live. In DeepSeekMoE's 2B model, removing the shared
+expert and adding one more routed expert at the same compute raised the loss
+on the Pile from 1.808 to 2.414. DeepSeek-V3, Kimi K2, GLM and DeepSeek-
+V4.1-Flash use one shared expert. Our reference model, gpt-oss, MiniMax-M2
+and MiMo-V2.6 use none, and the OLMoE study found shared experts gave no
+benefit in its setting.
+Crry this forwrd: current models use mny smll experts becuse
+they give the router more combintions, nd some dd one shred
+expert for knowledge tht every token needs.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 21/53

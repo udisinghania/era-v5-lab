@@ -1,0 +1,28 @@
+This session uses one model throughout. It has 48 layers, a hidden size of
+2,048, and a mixture-of-experts feed-forward block in every layer. The block
+holds 128 small feed-forward networks, and each token uses 8 of them.
+PART VALUE
+layers 48
+hidden size 2,048
+attention 32 query heads and 4 key-value heads, 128
+dimensions each
+small feed-forward networks
+per layer 128
+used per token 8
+width of each small network 768
+vocabulary 151,936
+This is the published shape of Qwen3-30B-A3B, an open model from 2025.
+Using a real shape means every number below can be checked against the
+released model.
+GQA
+The ratio of 32 to 4 is grouped-query attention (GQA). Every query head still
+asks its own question, but the key and value heads are shared: 32 ÷ 4 = 8, so
+each group of 8 query heads reads from one shared key/value head.
+query heads:  Q0..Q7   Q8..Q15   Q16..Q23   Q24..Q31
+                 │          │           │           │
+KV heads:       KV0       KV1        KV2        KV3
+Why share them: the KV cache. During generation the model keeps every past
+token's keys and values in memory. That cache grows with the number of KV
+heads, and it is what limits long context and batch size when serving.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 3/53

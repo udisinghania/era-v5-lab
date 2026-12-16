@@ -1,0 +1,19 @@
+ 
+                                        8 × 768 = 6,144 of width is used
+                                        120 small networks sit idle for this to
+A mixture-of-experts lyer stores mny feed-forwrd networks nd
+runs only the few tht the router picks for ech token.
+That one change lets the number of parameters grow while the work done for
+each token stays small. It also creates three new problems, and each of them is
+a part of this session.
+1. Choosing. A small network called the router has to decide which few
+networks each token uses.
+2. Balancing. Left alone, the router sends most tokens to a few favourites, and
+the rest never learn.
+3. Placing. The networks are spread across GPUs, so every token travels to
+the GPUs that hold its choices and travels back.
+A fourth topic is how such a model is built. It can be trained from scratch, and it
+can also be grown from a smaller model that already works.
+1. Introduction
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 2/53

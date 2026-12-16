@@ -1,0 +1,65 @@
+{
+ "model": "qwen2.5-1.5b",
+ "hf_id": "Qwen/Qwen2.5-1.5B",
+ "revision": "e5dfabbcffd9b0c7b31d89b82c5a6b72e663f32c",
+ "model_args": "pretrained=/kaggle/working/g9_models/Qwen__Qwen2.5-1.5B__e5dfabbcffd9,dtype=bfloat16,max_length=4096",
+ "tag": "rotation_udit_qwen25_arc_challenge",
+ "tasks": [
+  "arc_challenge"
+ ],
+ "limit": null,
+ "samples_file": null,
+ "batch_size": "1",
+ "generation_cap": [
+  "cleared generation_config.max_new_tokens=2048"
+ ],
+ "scored_logits_only": true,
+ "sdpa_gqa": "repeat_kv + memory-efficient kernel",
+ "started_utc": "2026-11-03T14:35:46+00:00",
+ "wall_seconds": 6540.3,
+ "env": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "vram_fraction_cap": 0.986,
+  "lm_eval": "0.4.13",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "accelerate": "1.15.0",
+  "datasets": "5.1.0"
+ },
+ "gpu_before": {
+  "error": "ValueError('too many values to unpack (expected 5)')"
+ },
+ "gpu_after": {
+  "error": "ValueError('too many values to unpack (expected 5)')"
+ },
+ "results": {
+  "arc_challenge": {
+   "name": "arc_challenge",
+   "alias": "arc_challenge",
+   "sample_len": 1172,
+   "acc,none": 0.4948805460750853,
+   "acc_stderr,none": 0.014610624890309135,
+   "acc_norm,none": 0.5477815699658704,
+   "acc_norm_stderr,none": 0.014544519880633823
+  }
+ },
+ "versions": {
+  "arc_challenge": 1.0
+ },
+ "n-shot": {
+  "arc_challenge": 25
+ },
+ "n-samples": {
+  "arc_challenge": {
+   "original": 1172,
+   "effective": 1172
+  }
+ },
+ "higher_is_better": {
+  "arc_challenge": {
+   "acc": true,
+   "acc_norm": true
+  }
+ }
+}

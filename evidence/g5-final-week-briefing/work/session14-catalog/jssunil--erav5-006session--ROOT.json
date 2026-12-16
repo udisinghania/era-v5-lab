@@ -1,0 +1,51 @@
+{
+  "repo": "jssunil/erav5-006session",
+  "path": "",
+  "url": "https://github.com/jssunil/erav5-006session/tree/main",
+  "branch": "main",
+  "commit": "d10f27c7a530bb516e5c22a2ba75ea3be489c85d",
+  "items": [
+    {
+      "name": "src",
+      "path": "src",
+      "contentType": "directory"
+    },
+    {
+      "name": "submission_artifacts",
+      "path": "submission_artifacts",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "CLAUDE.md",
+      "path": "CLAUDE.md",
+      "contentType": "file"
+    },
+    {
+      "name": "Explainer.md",
+      "path": "Explainer.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "run_demo.py",
+      "path": "run_demo.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

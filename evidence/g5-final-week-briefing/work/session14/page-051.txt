@@ -1,0 +1,21 @@
+If V5 uses a mixture-of-experts design, several choices follow from this
+session.
+Balancing. A per-expert bias used only for choosing, with an update speed
+near 0.001, a sequence-level loss near 0.0001, and load counted across the
+whole batch.
+No dropped tokens. Dropless routing with grouped expert computation.
+Expert parallelism inside a node. EP = 8 on one node, with ZeRO-1 for the
+dense parts.
+A stable router. 32-bit router computation, and a frozen router during
+reinforcement learning.
+Several questions remain open.
+QUESTION WHAT WOULD SETTLE IT
+Dense or mixture-of-
+experts?
+The compute budget, the memory available, and
+whether serving can hold all the total parameters.
+What total and active size? A target quality, and the ratio of total to active that
+the hardware can hold.
+20. V5 Decisions
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 51/53

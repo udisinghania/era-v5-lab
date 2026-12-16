@@ -1,0 +1,107 @@
+{
+  "repo": "sureshmantha/erav5",
+  "path": "",
+  "url": "https://github.com/sureshmantha/erav5/tree/main",
+  "branch": "main",
+  "commit": "79ed9dbe32809e9ea6536030edd391b1886ef6a1",
+  "items": [
+    {
+      "name": "G7_ERA_V5_Consolidated_Four_Repos_Murthy_Pending",
+      "path": "G7_ERA_V5_Consolidated_Four_Repos_Murthy_Pending",
+      "contentType": "directory"
+    },
+    {
+      "name": "G7_ERA_V5_DeepSpeed_ADR_and_Code_Gap_Reports",
+      "path": "G7_ERA_V5_DeepSpeed_ADR_and_Code_Gap_Reports",
+      "contentType": "directory"
+    },
+    {
+      "name": "configs",
+      "path": "configs",
+      "contentType": "directory"
+    },
+    {
+      "name": "data",
+      "path": "data",
+      "contentType": "directory"
+    },
+    {
+      "name": "dataparallelZeRO",
+      "path": "dataparallelZeRO",
+      "contentType": "directory"
+    },
+    {
+      "name": "docs",
+      "path": "docs",
+      "contentType": "directory"
+    },
+    {
+      "name": "mixtureofexperts",
+      "path": "mixtureofexperts",
+      "contentType": "directory"
+    },
+    {
+      "name": "modelpipelineparallel",
+      "path": "modelpipelineparallel",
+      "contentType": "directory"
+    },
+    {
+      "name": "optimizers",
+      "path": "optimizers",
+      "contentType": "directory"
+    },
+    {
+      "name": "submission_artifacts",
+      "path": "submission_artifacts",
+      "contentType": "directory"
+    },
+    {
+      "name": "teams/07-infrastructure",
+      "path": "teams/07-infrastructure",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": "v5exec",
+      "path": "v5exec",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "Bharat_V5_40B_Mixture_Curriculum_README.md",
+      "path": "Bharat_V5_40B_Mixture_Curriculum_README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "run_demo.py",
+      "path": "run_demo.py",
+      "contentType": "file"
+    },
+    {
+      "name": "validate_plan.py",
+      "path": "validate_plan.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

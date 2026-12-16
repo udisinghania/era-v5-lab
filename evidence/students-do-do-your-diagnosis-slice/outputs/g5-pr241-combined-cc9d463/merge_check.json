@@ -1,0 +1,18 @@
+{
+  "main": "cc9d463b3a6fe55a9ca06c37d01b12fb3b14e14d",
+  "pr241": "ecd9cfda89dd2648c17fdb7ca2d578f2eb30d59d",
+  "merge_tree": "ff5745f3760ba2d3880800c44b61700023b98f92",
+  "conflicts": false,
+  "changes": [
+    "teams/05-architecture/configs/arms/muon_screen/muon_1e-1.yaml",
+    "teams/05-architecture/configs/arms/muon_screen/muon_1e-2.yaml",
+    "teams/05-architecture/configs/arms/muon_screen/muon_1e-3.yaml",
+    "teams/05-architecture/docs/HARNESS_WEEK2.md",
+    "teams/05-architecture/harness/train_week2.py",
+    "teams/05-architecture/harness/week2/config.py",
+    "teams/05-architecture/harness/week2/optim.py",
+    "teams/05-architecture/tests/test_week2_optim.py"
+  ],
+  "pytest": "99 passed in 20.02s",
+  "checkout_modified": false
+}

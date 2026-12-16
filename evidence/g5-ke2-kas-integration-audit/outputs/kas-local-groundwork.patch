@@ -1,0 +1,399 @@
+diff --git a/teams/05-architecture/harness/week2/artifacts.py b/teams/05-architecture/harness/week2/artifacts.py
+index a419bae2..6ebcc42c 100644
+--- a/teams/05-architecture/harness/week2/artifacts.py
++++ b/teams/05-architecture/harness/week2/artifacts.py
+@@ -5,6 +5,7 @@ import hashlib
+ import json
+ import numpy as np
+ from tokenizers import Tokenizer
++from .raw_vocab import VocabHoleError, raw_token_bytes
+ 
+ import os
+ V0_SHA256 = os.environ.get("TOKBPB_SHA", "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5")
+@@ -46,8 +47,6 @@ class Artifacts:
+         self.tokenizer = Tokenizer.from_file(str(tokenizer_path))
+         self.tokenizer.no_padding()
+         self.tokenizer.no_truncation()
+-        if self.tokenizer.get_vocab_size(with_added_tokens=True) != expected_vocab:
+-            raise ValueError("Vocabulary mismatch")
+         with np.load(table_path, allow_pickle=False) as z:
+             if int(z["format_version"]) != 2 or str(z["kind"]) != "raw":
+                 raise ValueError(
+@@ -69,7 +68,10 @@ class Artifacts:
+             expected_vocab,
+         ):
+             raise ValueError("Invalid table shape")
+-        if np.any(self.lengths <= 0) or np.any(self.lengths > self.pos_dim):
++        if np.any(self.lengths == 0):
++            tid = int(np.flatnonzero(self.lengths == 0)[0])
++            raise VocabHoleError(f"token id {tid} yields an empty byte string in the raw table")
++        if np.any(self.lengths < 0) or np.any(self.lengths > self.pos_dim):
+             raise ValueError("Invalid byte lengths")
+         h = hashlib.sha256(f"ke2-table-v2|raw|{self.pos_dim}|".encode())
+         h.update(np.ascontiguousarray(self.bytes).tobytes())
+@@ -78,23 +80,10 @@ class Artifacts:
+             raise ValueError("Table content hash mismatch")
+         # Independently check all rows against the tokenizer JSON, not just sample text.
+         spec = json.loads(Path(tokenizer_path).read_text(encoding="utf8"))
+-        alphabet = list(range(33, 127)) + list(range(161, 173)) + list(range(174, 256))
+-        chars = alphabet.copy()
+-        extra = 0
+-        for b in range(256):
+-            if b not in alphabet:
+-                alphabet.append(b)
+-                chars.append(256 + extra)
+-                extra += 1
+-        inverse = {chr(c): b for b, c in zip(alphabet, chars)}
+-        pieces = {i: piece for piece, i in spec["model"]["vocab"].items()}
+-        added = {a["id"]: a["content"] for a in spec.get("added_tokens", [])}
+-        for i in range(expected_vocab):
+-            expected = (
+-                added[i].encode("utf8")
+-                if i in added
+-                else bytes(inverse[c] for c in pieces[i])
+-            )
++        raw_rows = raw_token_bytes(spec, expected_vocab, max_bytes=self.pos_dim)
++        if self.tokenizer.get_vocab_size(with_added_tokens=True) != expected_vocab:
++            raise ValueError("Vocabulary mismatch")
++        for i, expected in enumerate(raw_rows):
+             actual = self.bytes[i, : int(self.lengths[i])].tobytes()
+             if expected != actual:
+                 raise ValueError(f"Raw table/tokenizer row mismatch at ID {i}")
+diff --git a/teams/05-architecture/harness/week2/model.py b/teams/05-architecture/harness/week2/model.py
+index 3cb184c1..1de3c35c 100644
+--- a/teams/05-architecture/harness/week2/model.py
++++ b/teams/05-architecture/harness/week2/model.py
+@@ -273,7 +273,15 @@ class LanguageModel(nn.Module):
+         self.head = nn.Linear(m["n_embd"], m["vocab_size"], bias=False)
+ 
+     def hidden(self, ids, valid):
+-        x = self.embedding(ids)
++        return self.hidden_from_embeddings(self.embedding(ids), valid)
++
++    def hidden_from_embeddings(self, x, valid):
++        """Run the normal stack on caller-supplied [B, T, n_embd] inputs.
++
++        Recipe code owns any embedding aggregation and its validity mask. This
++        path applies no additional embedding lookup or aggregation. Positions
++        retain the stack's existing RoPE treatment at the supplied sequence length.
++        """
+         for block in self.blocks:
+             x = block(x, valid)
+         return self.norm(x)
+diff --git a/teams/05-architecture/tests/test_week2_artifacts.py b/teams/05-architecture/tests/test_week2_artifacts.py
+index ed22dec1..c129b683 100644
+--- a/teams/05-architecture/tests/test_week2_artifacts.py
++++ b/teams/05-architecture/tests/test_week2_artifacts.py
+@@ -9,7 +9,7 @@ from tokenizers import Tokenizer, models
+ 
+ TEAM = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(TEAM / "harness"))
+-from week2.artifacts import Artifacts, sha256
++from week2.artifacts import Artifacts, VocabHoleError, sha256
+ from week2.data import DocumentWindows
+ 
+ 
+@@ -96,6 +96,20 @@ class ArtifactTests(unittest.TestCase):
+         with self.assertRaisesRegex(ValueError, "reconstruct"):
+             self.load().encode("A")
+ 
++    def test_vocab_hole_raises_explicit_error_instead_of_key_error(self):
++        spec = json.loads(self.tokpath.read_text(encoding="utf8"))
++        del spec["model"]["vocab"]["b"]
++        self.tokpath.write_text(json.dumps(spec), encoding="utf8")
++        self.save()
++        with self.assertRaisesRegex(VocabHoleError, "token id 1.*hole"):
++            self.load()
++
++    def test_empty_table_row_raises_vocab_hole_error(self):
++        self.lengths[1] = 0
++        self.save()
++        with self.assertRaisesRegex(VocabHoleError, "token id 1.*empty"):
++            self.load()
++
+     def test_duplicate_heldout_ids_rejected(self):
+         path = self.root / "heldout.jsonl"
+         path.write_text(
+diff --git a/teams/05-architecture/harness/week2/raw_vocab.py b/teams/05-architecture/harness/week2/raw_vocab.py
+new file mode 100644
+--- /dev/null
++++ b/teams/05-architecture/harness/week2/raw_vocab.py
+@@ -0,0 +1,48 @@
++"""Strict raw tokenizer bytes, matching Team 4's public byte-table contract.
++
++ByteLevel pieces are byte encodings, not standalone Unicode text. In particular,
++decoding a single token can replace an incomplete UTF-8 sequence with U+FFFD.
++Added tokens instead use their literal UTF-8 content, including special tokens.
++"""
++
++
++class VocabHoleError(ValueError):
++    """A vocabulary ID is absent or has no bytes; never substitute an empty row."""
++
++
++def raw_token_bytes(spec, vocab_size, max_bytes=32):
++    """Return exact bytes in ID order without calling tokenizer.decode().
++
++    The frozen p1536 tokenizer uses a ByteLevel BPE vocabulary. The inverse
++    alphabet and added-token precedence follow teams/04-ke2/src/ke2/tokenizer.py.
++    A missing or empty token raises VocabHoleError, as in Team 4's strict builder.
++    Overlength tokens fail rather than being truncated to the codec's limit.
++    """
++    alphabet = list(range(33, 127)) + list(range(161, 173)) + list(range(174, 256))
++    chars = alphabet.copy()
++    extra = 0
++    for byte in range(256):
++        if byte not in alphabet:
++            alphabet.append(byte)
++            chars.append(256 + extra)
++            extra += 1
++    inverse = {chr(char): byte for byte, char in zip(alphabet, chars)}
++    pieces = {tid: piece for piece, tid in spec["model"]["vocab"].items()}
++    added = {token["id"]: token["content"] for token in spec.get("added_tokens", [])}
++    rows = []
++    for tid in range(vocab_size):
++        if tid in added:
++            raw = added[tid].encode("utf8")
++        elif tid in pieces:
++            try:
++                raw = bytes(inverse[char] for char in pieces[tid])
++            except KeyError as error:
++                raise ValueError(f"Token ID {tid} contains a non-ByteLevel character") from error
++        else:
++            raise VocabHoleError(f"token id {tid} has no vocabulary entry (hole in id space)")
++        if not raw:
++            raise VocabHoleError(f"token id {tid} yields an empty byte string")
++        if len(raw) > max_bytes:
++            raise ValueError(f"Token ID {tid} has {len(raw)} bytes, exceeding limit {max_bytes}")
++        rows.append(raw)
++    return tuple(rows)
+diff --git a/teams/05-architecture/tests/test_week2_embedding_inputs.py b/teams/05-architecture/tests/test_week2_embedding_inputs.py
+new file mode 100644
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_embedding_inputs.py
+@@ -0,0 +1,55 @@
++"""The recipe can supply embeddings without changing normal model semantics."""
++
++import copy
++import unittest
++from unittest.mock import patch
++
++import torch
++
++from test_week2_model import fixture
++from week2.model import LanguageModel
++
++
++class EmbeddingInputTests(unittest.TestCase):
++    def models_and_inputs(self):
++        cfg, rows, lengths = fixture()
++        torch.manual_seed(1234)
++        model = LanguageModel(cfg["model"], rows, lengths)
++        ids = torch.tensor([[0, 2, 3, 1], [2, 3, 1, 0]])
++        valid = torch.tensor([[True, True, True, False], [True, True, False, False]])
++        return model, ids, valid
++
++    def test_precomputed_embeddings_match_hidden_and_logits_exactly(self):
++        model, ids, valid = self.models_and_inputs()
++        model.eval()
++        with torch.no_grad():
++            hidden = model.hidden_from_embeddings(model.embedding(ids), valid)
++            torch.testing.assert_close(hidden, model.hidden(ids, valid), rtol=0, atol=0)
++            torch.testing.assert_close(model.head(hidden), model(ids, valid), rtol=0, atol=0)
++
++    def test_gradients_match_including_the_input_projection(self):
++        normal, ids, valid = self.models_and_inputs()
++        supplied = copy.deepcopy(normal)
++        normal(ids, valid).square().sum().backward()
++        supplied.head(supplied.hidden_from_embeddings(supplied.embedding(ids), valid)).square().sum().backward()
++        for (name, parameter), (other_name, other) in zip(normal.named_parameters(), supplied.named_parameters()):
++            self.assertEqual(name, other_name)
++            if parameter.grad is None:
++                self.assertIsNone(other.grad)
++            else:
++                torch.testing.assert_close(parameter.grad, other.grad, rtol=0, atol=0)
++
++    def test_supplied_sequence_uses_its_own_length_without_an_embedding_lookup(self):
++        model, ids, valid = self.models_and_inputs()
++        embedded = model.embedding(ids).detach()[:, :2].requires_grad_()
++        keys = tuple(model.state_dict())
++        with patch.object(model.embedding, "forward", side_effect=AssertionError("unexpected lookup")):
++            hidden = model.hidden_from_embeddings(embedded, valid[:, :2])
++            self.assertEqual(hidden.shape, embedded.shape)
++            model.head(hidden).square().sum().backward()
++        self.assertTrue(torch.isfinite(embedded.grad).all())
++        self.assertEqual(tuple(model.state_dict()), keys)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_head_interface.py b/teams/05-architecture/tests/test_week2_head_interface.py
+new file mode 100644
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_head_interface.py
+@@ -0,0 +1,80 @@
++"""Shared output-head contracts for the trainer, optimizer and Team 9.
++
++These checks exercise the actual LanguageModel head, including every parameter
++it registers. Main still has the legacy dense head: these are compatibility
++groundwork, not evidence of selected KAS-arm correctness or reference parity.
++"""
++
++import copy
++import io
++import unittest
++
++import numpy as np
++import torch
++
++from test_week2_model import fixture
++from week2.model import LanguageModel
++from week2.optim import Optimizers, build_optimizer
++
++
++class HeadInterfaceTests(unittest.TestCase):
++    def test_every_actual_head_and_input_parameter_is_only_on_adamw(self):
++        cfg, rows, lengths = fixture()
++        cfg["optim"].update(name="muon", muon_lr=0.003)
++        model = LanguageModel(cfg["model"], rows, lengths)
++        optimizer = build_optimizer(model, cfg["optim"])
++        self.assertIsInstance(optimizer, Optimizers)
++        owners = {}
++        for name, item in optimizer.named:
++            for group in item.param_groups:
++                for parameter in group["params"]:
++                    owners.setdefault(id(parameter), []).append(name)
++        self.assertEqual(set(owners), {id(p) for p in model.parameters()})
++        self.assertTrue(all(len(groups) == 1 for groups in owners.values()))
++        self.assertTrue(list(model.head.parameters()))
++        self.assertTrue(list(model.embedding.parameters()))
++        for name, parameter in model.named_parameters():
++            if name.startswith(("head.", "embedding.")):
++                self.assertEqual(owners[id(parameter)], ["adamw"], name)
++        head = {id(p) for p in model.head.parameters()}
++        inputs = {id(p) for p in model.embedding.parameters()}
++        self.assertTrue(head.isdisjoint(inputs), "input and output parameters must be untied")
++        head_storage = {p.untyped_storage().data_ptr() for p in model.head.parameters()}
++        input_storage = {p.untyped_storage().data_ptr() for p in model.embedding.parameters()}
++        self.assertTrue(head_storage.isdisjoint(input_storage), "independent parameters must not alias storage")
++
++    def test_p1536_sized_constructor_and_strict_weight_reload_preserve_scoring(self):
++        cfg, _, _ = fixture()
++        spec = copy.deepcopy(cfg["model"])
++        spec["vocab_size"] = 131072
++        ids_np = np.arange(spec["vocab_size"], dtype=np.uint32)
++        rows = np.zeros((len(ids_np), 32), dtype=np.uint8)
++        for column in range(3):
++            rows[:, column] = (ids_np >> (8 * column)) & 255
++        lengths = np.full(len(ids_np), 3, dtype=np.int16)
++        spec["ke_max_pos"] = 32
++        torch.manual_seed(12)
++        model = LanguageModel(spec, rows, lengths).eval()
++        self.assertEqual(model.head.out_features, 131072)
++        ids = torch.tensor([[130725, 130822]])
++        valid = torch.ones_like(ids, dtype=torch.bool)
++        with torch.no_grad():
++            hidden = model.hidden(ids, valid)
++            logits = model.head(hidden)
++            self.assertEqual(logits.shape, (1, 2, 131072))
++            self.assertTrue(torch.isfinite(logits).all())
++            # Team 9 selects hidden rows before invoking the head.
++            selected = model.head(hidden.reshape(-1, spec["n_embd"]))
++            self.assertEqual(selected.shape, (2, 131072))
++            torch.testing.assert_close(selected, logits.reshape(2, -1), rtol=0, atol=0)
++        checkpoint = io.BytesIO()
++        torch.save(model.state_dict(), checkpoint)
++        checkpoint.seek(0)
++        restored = LanguageModel(spec, rows, lengths).eval()
++        restored.load_state_dict(torch.load(checkpoint, weights_only=True), strict=True)
++        with torch.no_grad():
++            torch.testing.assert_close(restored(ids, valid), logits, rtol=0, atol=0)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_raw_vocab.py b/teams/05-architecture/tests/test_week2_raw_vocab.py
+new file mode 100644
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_raw_vocab.py
+@@ -0,0 +1,80 @@
++"""Raw-byte ingestion contract; independent of the private KAS implementation."""
++
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++import unittest
++
++TEAM = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(TEAM / "harness"))
++sys.path.insert(0, str(TEAM.parent / "04-ke2/src"))
++from week2.raw_vocab import VocabHoleError, raw_token_bytes
++from ke2.tokenizer import BYTE_TO_UNI, raw_bytes_for_id
++
++
++class RawVocabularyTests(unittest.TestCase):
++    def test_all_byte_values_match_team4_including_invalid_utf8(self):
++        pieces = {BYTE_TO_UNI[i]: i for i in range(256)}
++        spec = {"model": {"vocab": pieces}}
++        bundle = SimpleNamespace(added={}, id_to_piece={i: p for p, i in pieces.items()})
++        actual = raw_token_bytes(spec, 256)
++        self.assertEqual(actual, tuple(raw_bytes_for_id(bundle, i) for i in range(256)))
++        self.assertEqual(actual, tuple(bytes([i]) for i in range(256)))
++        self.assertEqual(actual[0], b"\x00")
++        self.assertEqual(actual[255], b"\xff")
++        self.assertEqual(len(set(actual)), 256)
++
++    def test_added_tokens_override_model_pieces_and_keep_literal_utf8(self):
++        spec = {
++            "model": {"vocab": {"x": 0, "y": 1}},
++            "added_tokens": [{"id": 0, "content": "<|pad|>"}, {"id": 1, "content": "नमस्ते"}],
++        }
++        self.assertEqual(raw_token_bytes(spec, 2), (b"<|pad|>", "नमस्ते".encode("utf8")))
++
++    def test_added_token_can_fill_a_model_vocab_gap(self):
++        spec = {"model": {"vocab": {"a": 0}}, "added_tokens": [{"id": 1, "content": "<s>"}]}
++        self.assertEqual(raw_token_bytes(spec, 2), (b"a", b"<s>"))
++
++    def test_missing_ids_raise_vocab_hole_error(self):
++        for pieces in ({"a": 1}, {"a": 0, "b": 2}):
++            with self.subTest(pieces=pieces), self.assertRaisesRegex(VocabHoleError, "hole in id space"):
++                raw_token_bytes({"model": {"vocab": pieces}}, 3)
++
++    def test_empty_model_and_added_tokens_raise_vocab_hole_error(self):
++        for spec in (
++            {"model": {"vocab": {"": 0}}},
++            {"model": {"vocab": {"a": 0}}, "added_tokens": [{"id": 0, "content": ""}]},
++        ):
++            with self.subTest(spec=spec), self.assertRaisesRegex(VocabHoleError, "empty byte string"):
++                raw_token_bytes(spec, 1)
++
++    def test_32_byte_limit_counts_bytes_and_never_truncates(self):
++        self.assertEqual(raw_token_bytes({"model": {"vocab": {"a" * 32: 0}}}, 1), (b"a" * 32,))
++        for spec in (
++            {"model": {"vocab": {"a" * 33: 0}}},
++            {"model": {"vocab": {}}, "added_tokens": [{"id": 0, "content": "न" * 11}]},
++        ):
++            with self.subTest(spec=spec), self.assertRaisesRegex(ValueError, "33 bytes.*limit 32"):
++                raw_token_bytes(spec, 1)
++
++    def test_non_bytelevel_piece_is_rejected_instead_of_reencoded(self):
++        with self.assertRaisesRegex(ValueError, "non-ByteLevel"):
++            raw_token_bytes({"model": {"vocab": {"न": 0}}}, 1)
++
++    def test_p1536_size_keeps_every_id_including_high_added_ids(self):
++        size = 131072
++        def piece(tid):
++            return "".join(BYTE_TO_UNI[b] for b in tid.to_bytes(3, "little"))
++        spec = {
++            "model": {"vocab": {piece(i): i for i in range(size - 1)}},
++            "added_tokens": [{"id": size - 1, "content": "<last>"}],
++        }
++        rows = raw_token_bytes(spec, size)
++        self.assertEqual(len(rows), size)
++        self.assertEqual(len(set(rows)), size)
++        self.assertEqual(rows[130822], (130822).to_bytes(3, "little"))
++        self.assertEqual(rows[-1], b"<last>")
++
++
++if __name__ == "__main__":
++    unittest.main()

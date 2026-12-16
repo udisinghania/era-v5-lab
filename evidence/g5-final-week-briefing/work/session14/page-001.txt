@@ -1,0 +1,20 @@
+The feed-forward network in each transformer layer holds most of the model's
+parameters. In a standard layer, every token passes through all of those
+parameters.
+STANDARD LAYER                          MIXTURE-OF-EXPERTS LAYER
+token                                   token
+  │                                        │
+  ▼                                        ▼
+┌──────────────────────────┐             router  ──  scores 128 small networks
+│   one feed-forward block  │               │
+│   6,144 wide              │               ▼
+│   every weight is used    │             picks 8 of them, each 768 wide
+└──────────────────────────┘               │
+                                          ▼
+Session 1: Mixture-of-Experts
+0. Why this session exists
+C o u r s e s E R A  V 5 S e s s i o n  1   -  Mi xt u r e - o f - E xp e r t s
+Tble of Contents
+Mrk Complete
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 1/53

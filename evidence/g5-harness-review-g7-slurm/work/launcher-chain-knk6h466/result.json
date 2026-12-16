@@ -1,0 +1,56 @@
+{
+  "main": "eed66f4d",
+  "d3_merged": true,
+  "d4_included": true,
+  "fixture_only": true,
+  "slurm_mocked": true,
+  "linux_to_windows_cuda_bridge": true,
+  "results": [
+    {
+      "case": "fresh_real_cuda_trainer",
+      "exit": 0,
+      "initial_commit": 0
+    },
+    {
+      "case": "committed_resume_real_cuda_trainer",
+      "exit": 0,
+      "same_final_model": true,
+      "per_attempt_metrics": true
+    },
+    {
+      "case": "rollback_launcher_not_enabled",
+      "exit": 78,
+      "trainer_not_started": true
+    },
+    {
+      "case": "claimed_only_launcher_hold",
+      "exit": 78,
+      "trainer_not_started": true,
+      "job_held_event": true
+    },
+    {
+      "case": "owner_active",
+      "exit": 78,
+      "trainer_not_started": true,
+      "pointer_unchanged": true
+    },
+    {
+      "case": "owner_ended",
+      "exit": 78,
+      "trainer_not_started": true,
+      "pointer_unchanged": true
+    },
+    {
+      "case": "owner_unknown",
+      "exit": 78,
+      "trainer_not_started": true,
+      "pointer_unchanged": true
+    },
+    {
+      "case": "owner_same_job",
+      "exit": 78,
+      "trainer_not_started": true
+    }
+  ],
+  "root": "/mnt/c/Users/udisi/Documents/Codex/2026-11-25/g5-harness-review-g7-slurm/work/launcher-chain-knk6h466"
+}

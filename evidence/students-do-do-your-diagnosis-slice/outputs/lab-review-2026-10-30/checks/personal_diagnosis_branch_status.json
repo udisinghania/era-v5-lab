@@ -1,0 +1,13 @@
+{
+  "diag-code-go-udisinghania": {
+    "rows": 150,
+    "strict_utf8": false,
+    "verdict_counts": {
+      "drop": 14,
+      "clean": 57,
+      "fix": 79
+    },
+    "medicine_present": true,
+    "medicine_bytes": 8695
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "repo": "ranjanguddu/ERA-v5",
+  "path": "",
+  "url": "https://github.com/ranjanguddu/ERA-v5",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "session-05",
+      "path": "session-05",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-06/assignment",
+      "path": "session-06/assignment",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "session-07/assignment",
+      "path": "session-07/assignment",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "session-09/assignment",
+      "path": "session-09/assignment",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Bench",
+  "tags": [
+    "english"
+  ],
+  "id": "bench",
+  "n": {
+    "prose": 13,
+    "code": 20
+  },
+  "gram_filters": [
+    "numeric_only",
+    "single_chars"
+  ],
+  "boilerplate": {},
+  "short_min": 8,
+  "short_texts": 0,
+  "short_templates_dropped": 0,
+  "items": 1,
+  "items_without_ngram": 0,
+  "item_grams": 10,
+  "canaries": 0,
+  "shards": {
+    "13": [
+      "n13-000.tsv"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "repo": "tanmays369/era-v5-data-mixture-curriculum",
+  "path": "",
+  "url": "https://github.com/tanmays369/era-v5-data-mixture-curriculum/tree/main",
+  "branch": "main",
+  "commit": "13a8b22463f45a8ab19baf4b66950fe1b8eb9ebf",
+  "items": [
+    {
+      "name": "cleaning",
+      "path": "cleaning",
+      "contentType": "directory"
+    },
+    {
+      "name": "lab",
+      "path": "lab",
+      "contentType": "directory"
+    },
+    {
+      "name": "proxy",
+      "path": "proxy",
+      "contentType": "directory"
+    },
+    {
+      "name": "results",
+      "path": "results",
+      "contentType": "directory"
+    },
+    {
+      "name": "specs",
+      "path": "specs",
+      "contentType": "directory"
+    },
+    {
+      "name": "widget",
+      "path": "widget",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "netlify.toml",
+      "path": "netlify.toml",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "serve.py",
+      "path": "serve.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

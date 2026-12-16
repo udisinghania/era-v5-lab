@@ -1,0 +1,27 @@
+{
+  "commit": "a163b14f368455cfae37248bbdab68ac91958c5f",
+  "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:40:08) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.5.1",
+    "tokenizers": "0.20.3",
+    "numpy": "2.2.5",
+    "PyYAML": "6.0.3"
+  },
+  "source_sha256": {
+    "configs\\arms\\exp1\\lr_1e-2.yaml": "f941f2c03135049ff8762883324f5800c131b2c93b28693f8e6d5b7001f03f00",
+    "configs\\arms\\exp1\\lr_1e-3.yaml": "086a8fde3734c19cf7e56a2b5d41a8151836fc8f18770bf73ca7231b6657607c",
+    "configs\\arms\\exp1\\lr_1e-4.yaml": "fb7af4bdcef09484b53bdde0c86498d3c33d0e9b3e2411dd63886918775d5418",
+    "configs\\arms\\exp1\\lr_3e-3.yaml": "004933e12e828d2751563283b9ec36e95ae6ced2ca0fb1ca2a2a5a127d315fab",
+    "configs\\arms\\exp1\\lr_3e-4.yaml": "4f4907b275c57de1ae96798f00b809ab63c4330af12cfc6087ea3e5aeb605cf9",
+    "configs\\runtime.yaml": "05b7c635c2fa3e08e269631eacca10568d1fd2843f66a02b0b7e7be85751ffd4",
+    "harness\\train_week2.py": "4b17d70f63aac3152e6caf0cf05f5a9dbbb162fa836d763b84775a9b6f6c9d6a",
+    "harness\\week2\\__init__.py": "7df6cb65c461da9498d38962670e74f923d01d718a36f244d7e7711a4f34ea26",
+    "harness\\week2\\artifacts.py": "04323c0bcf9c53a347b8fcea8956aa31472258180607f6ff890e97bb618a1ae0",
+    "harness\\week2\\config.py": "ecfb316bb2d9f237f2ebad2a41e7f1006682ea7f8cdbdef67cbda6c97f867f62",
+    "harness\\week2\\data.py": "65354d07a1f5b6caf922eb7ad390ba5b88f1bcf847004dfab7934378d6892d46",
+    "harness\\week2\\evaluation.py": "a8a2d19b76d22b32519b24d6ba9ce542a9fe1d1fe3b717121d62936a8e8727bb",
+    "harness\\week2\\model.py": "b4a432386ab8d9549e9e462ca7eb1a4ea9e82643119e02acec2d89a13ce91f5a",
+    "harness\\week2\\scoring.py": "e19a93b8766c971470330a53c00e6cd46da879668eda0e197415810640eab9da"
+  }
+}

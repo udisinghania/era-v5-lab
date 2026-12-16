@@ -1,0 +1,448 @@
+diff --git a/teams/05-architecture/docs/D4_ROLLBACK_INTEGRATION_DRAFT.md b/teams/05-architecture/docs/D4_ROLLBACK_INTEGRATION_DRAFT.md
+new file mode 100644
+index 000000000..1112a5fb3
+--- /dev/null
++++ b/teams/05-architecture/docs/D4_ROLLBACK_INTEGRATION_DRAFT.md
+@@ -0,0 +1,114 @@
++# D4 draft: explicit committed-step restore
++
++Updated against main `d8b31175` on 2 Dec 2026. #847 remains draft. The proposed
++trainer option is `--from-step` only; no skip, branch-creation or environment
++change flags are added. This document supersedes the old four-flag proposal.
++
++## Review decisions
++
++G7 recommended starting with the existing `Checkpointer.restore(from_step=...)`
++interface. The G5 lead has reviewed the narrowed revision but has not approved
++it. [TSAI's ruling](https://github.com/theschoolofai/era-v5-lab/pull/847#pullrequestreview-6096785236)
++requires rollback lineage to remain excluded from quality comparisons, retaining
++`DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT`. The launcher job-status check requested by
++that ruling has merged in #956. That does not constitute G5 approval of D4 or
++enable a rollback route in the launcher.
++
++## Trainer contract
++
++Use `--resume-committed --from-step N`, the same run ID/store, and a fresh output
++directory. N is nonnegative, including zero. Fresh/native resume and
++`--checkpoint-at-start` cannot be combined with this option.
++
++G7 claims ownership and selects the newest journal entry at exactly N, across
++branches. A missing, corrupt or incompatible explicit selection fails without
++falling back to another step. Subsequent saves continue on the restored branch
++under the new epoch; there is no source-branch selector or destination branch.
++The source/continuation contract still needs G7/G5 agreement. Ordinary committed
++resume without the option retains its latest-good/fallback behavior.
++
++Integrity, tensor/optimizer, RNG, probe, sampler and exact G5 training identity
++checks remain in force. This refresh preserves main's growth metadata, protected
++routing-window and router-optimizer compatibility checks; it does not bypass them.
++
++Main now offers `--resume-allow-change` for ordinary smoke committed resumes.
++D4 does not adopt that override: reject it with explicit `--from-step`, and stop
++later rollback-lineage resumes using it before training or external logging.
++Ordinary non-rollback smoke resumes retain main's existing behavior. This keeps
++the narrowed proposal's strict-identity policy without changing G7 or the loader
++adapter. There is no automatic migration of older checkpoints.
++
++## State, history and quality
++
++Loss/metric history, elapsed training time and token counts come from the selected
++checkpoint. Trace lengths and metric steps must agree with its committed step.
++Rollback provenance records source path, step, tokens and restored branch, with
++`replay_guaranteed: false`. It persists in later committed and native resumes.
++Rollback lineage is never eligible for quality comparison and retains the TSAI
++manifest stamp. Prior checkpoint files and attempt outputs are preserved.
++
++A zero-update restore reports the selected checkpoint path without publishing a
++duplicate. Subsequent updates use normal saves, fencing and watchdog behavior.
++Pinning and retention are G7 operations responsibilities; no procedure is removed.
++
++## Monitoring status
++
++[G9's review](https://github.com/theschoolofai/era-v5-lab/pull/847#issuecomment-7236199643)
++confirms its checkpoint watcher needs no additional trainer metadata for this
++scope. #896 merged fixes for recommitted steps and an old final checkpoint after
++rollback. Scores are keyed by checkpoint path/epoch, preserving earlier scores.
++
++G8 still needs to agree attempt-history ingestion and rollback lag accounting.
++At this pinned main, eval_lag uses the run's newest scored step and returns zero
++while training is below it, which can delay detecting a stopped watcher after
++rollback. Each new attempt also needs its own watch_jsonl ingestion identity
++mapped to the logical eval run. Those monitoring fixes belong to G8 coordination,
++not a new checkpoint identity invented by G5.
++
++Until agreement, explicit rollback with `--logger-factory` is refused before input
++loading. Subsequent rollback-lineage resumes stop before opening the external
++writer. Local metrics remain available. The hold is not removed by #896 alone.
++
++## Launcher and D3 boundary
++
++Current main still rejects `--from-step` in the production launcher. G7 must review
++and enable an explicit committed-resume allowlist/route and operations procedure
++once trainer support is accepted. #956's claim-only owner check does not by
++itself authorize rollback over committed progress. The previous attempt must be
++confirmed stopped; uncertain status remains a hold.
++
++#826 is a separate initialization change: candidates/precheck, claim, candidates
++again, then a step-zero commit barrier. D4 uses committed restore and must not call
++that initialization adapter. Test each PR independently and the pair together.
++The new-run-ID workaround for an uncommitted claim is not a rollback procedure.
++
++## Validation and remaining work
++
++Use PyTorch 2.14.1+cpu for local regression evidence. CUDA 2.14, real Slurm,
++object-store and target-filesystem validation are not claimed. Earlier counts
++against old main/#820 are historical, not validation of this refresh.
++
++Current-refresh results are recorded below. Pending: G5 lead agreement
++on narrowed behavior, G7 checkpoint/launcher/operations review, G8 monitoring
++agreement, confirmed store and target-environment acceptance. Do not mark D4/C13
++closed or infer deployment approval from local tests.
++
++## Current-main validation (2 Dec 2026)
++
++Pinned main: `d8b31175`. Functional merge revision: `4aef51e2`.
++PyTorch 2.14.1+cpu: standalone rollback and checkpoint tests passed with
++**8 passed, 3 skipped, 22 subtests passed**. Standalone skips include the
++joint-D3 case and two CUDA-only cases. The strengthened invalid-option
++regression, using otherwise valid store/run options, passed independently
++with **1 passed, 10 subtests passed**.
++
++Combined with refreshed D3, full G5/G8 tests plus both G7 T33 cases passed:
++**646 passed, 20 skipped, 160 subtests passed**. Focused combined recovery,
++rollback, checkpoint, watchdog, G8 and T33 tests passed with **36 passed,
++2 skipped, 36 subtests passed**. Includes ordinary smoke override compatibility
++and refusal of that override for explicit or inherited rollback lineage.
++
++Current Linux launcher/queue tests passed with **58 passed**. A separate
++CUDA 2.5.1 fixture bridge verified the --from-step production hold, alongside
++fresh/resume and claim-only holds. No enabled rollback route, CUDA 2.14, S3 or
++target-cluster acceptance is claimed. Scoped diff checks against main passed.
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index cfe996a34..9641495e2 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -386,7 +386,20 @@ def main():
+     p.add_argument("--family-distinct", action="store_true", help="During the routing window choose distinct parent families")
+     resume.add_argument("--puzzle-initial", type=Path, help="Hash-verified prepared A-D new-stage initializer")
+     p.add_argument("--puzzle-arm", type=Path, help="Sealed A-D arm descriptor, retained on resume")
++    p.add_argument("--from-step", type=int, help="Restore exactly this committed step; never fall back")
+     args = p.parse_args()
++    rollback_requested = args.from_step is not None
++    if rollback_requested:
++        if args.from_step < 0:
++            p.error("--from-step must be nonnegative")
++        if not args.resume_committed:
++            p.error("--from-step requires --resume-committed")
++        if args.checkpoint_at_start:
++            p.error("--from-step restores a committed checkpoint; do not combine with --checkpoint-at-start")
++        if args.resume_allow_change:
++            p.error("--from-step requires strict identity; do not combine with --resume-allow-change")
++        if args.logger_factory:
++            p.error("Draft rollback keeps --logger-factory on hold pending G8/G9 attempt-history agreement")
+     if args.puzzle_initial and not args.puzzle_arm:
+         p.error("Puzzle initialization requires its descriptor")
+     if args.puzzle_arm and (not args.growth_stage or not args.smoke):
+@@ -919,6 +932,7 @@ def main():
+     restored_step = None
+     last_requested_step = None
+     tokens = 0
++    rollback_events = []
+ 
+     def checkpoint_exit(code, cause, detail):
+         print(detail, file=sys.stderr)
+@@ -941,6 +955,7 @@ def main():
+         resumed_seconds = checkpoint["wall_seconds"]
+         if growth_stage is not None and tuple(checkpoint.get("route_window", (0, 0))) != route_window:
+             p.error("Checkpoint protection window differs")
++        rollback_events = list(checkpoint.get("rollback_events", []))
+     elif args.resume_committed:
+         inactive_mtp = model.mtp_head is not None and cfg["model"]["mtp_weight"] == 0
+         if inactive_mtp:
+@@ -966,7 +981,7 @@ def main():
+                     )
+         try:
+             info = checkpointer.restore(
+-                model, optimizers, progress, probe, allow_env_change=args.resume_allow_change
++                model, optimizers, progress, probe, from_step=args.from_step, allow_env_change=args.resume_allow_change
+             )
+             if info is None:
+                 checkpoint_exit(EXIT_FATAL, "CheckpointError", "No committed Team 7 checkpoint for this run ID")
+@@ -976,7 +991,7 @@ def main():
+                     f"this run {identity_hash} (--resume-allow-change)",
+                     flush=True,
+                 )
+-        except CheckpointError as error:
++        except (CheckpointError, ValueError) as error:
+             checkpoint_exit(EXIT_FATAL, type(error).__name__, str(error))
+         finally:
+             if inactive_mtp:
+@@ -1010,6 +1025,18 @@ def main():
+             # ordinary resume, with the steps it had left; it is not opened again.
+             start, end = history["route_window"]
+             model.start_route_sampling(end - start, start)
++        if len(trace) != completed or len(ntp_trace) != completed or any(row["step"] > completed for row in rows):
++            checkpoint_exit(EXIT_FATAL, "CheckpointError", "G5 checkpoint history does not match its committed step")
++        rollback_events = list(history.get("rollback_events", []))
++        if rollback_requested:
++            rollback_events.append({
++                "from_path": info["from_path"], "step": completed, "tokens": tokens,
++                "branch": checkpointer.branch,
++                "replay_guaranteed": False,
++            })
++        manifest["team7_checkpoint"].update({"branch": checkpointer.branch, "restore": info})
++        manifest["rollback_events"] = rollback_events
++        (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
+ 
+     if checkpoint is not None:
+         tokens = sum(row.get("train/scored_tokens", 0) for row in rows)
+@@ -1021,6 +1048,15 @@ def main():
+         if sampler_hash(stream.state_dict()) != sampler_hash(expected_sampler(study,args.growth_key,completed)):
+             p.error("Sampler cursor differs from the frozen study exposure")
+ 
++    if rollback_events:
++        if args.resume_allow_change:
++            p.error("Rollback lineage requires strict identity; --resume-allow-change is not supported")
++        if args.logger_factory:
++            p.error("Rollback lineage keeps --logger-factory on hold pending G8/G9 attempt-history agreement")
++        manifest["rollback_events"] = rollback_events
++        manifest["status"] = "DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT"
++        (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
++
+     def save_committed(reason):
+         nonlocal last_requested_step
+         if args.local_retain:
+@@ -1034,6 +1070,7 @@ def main():
+             external.flush()
+         progress.history = {
+             "trace": trace, "ntp_trace": ntp_trace, "rows": rows,
++            "rollback_events": rollback_events,
+             "wall_seconds": resumed_seconds + time.perf_counter() - started,
+         }
+         window = getattr(model, "_route_window", None)
+@@ -1444,6 +1481,7 @@ def main():
+                     "step": completed,
+                     "identity_sha256": identity_hash,
+                     "run_id": run_id,
++                    "rollback_events": rollback_events,
+                     "trace": trace,
+                     "ntp_trace": ntp_trace,
+                     "rows": rows,
+@@ -1478,7 +1516,8 @@ def main():
+                     "first_ce": ntp_trace[0] if ntp_trace else None,
+                     "last_ce": ntp_trace[-1] if ntp_trace else None,
+                     "final_model_sha256": model_hash(model),
+-                    "eligible_for_quality_comparison": full and not args.smoke,
++                    "rollback_events": rollback_events,
++                    "eligible_for_quality_comparison": full and not args.smoke and not rollback_events,
+                 },
+                 indent=2,
+             ),
+diff --git a/teams/05-architecture/tests/test_week2_rollback.py b/teams/05-architecture/tests/test_week2_rollback.py
+new file mode 100644
+index 000000000..b5ec7ae55
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_rollback.py
+@@ -0,0 +1,202 @@
++"""Minimal D4: explicit-step restore through G7's existing checkpoint contract."""
++import copy
++import itertools
++import json
++import os
++from pathlib import Path
++import sys
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++import unittest
++from unittest.mock import patch
++
++import numpy as np
++import torch
++
++from test_week2_model import TEAM, fixture
++import train_week2
++
++
++class RollbackTests(unittest.TestCase):
++    def test_invalid_options_fail_before_input_loading(self):
++        common = ['trainer']
++        for name in ('config', 'tokenizer', 'byte-table', 'train-data', 'heldout-data', 'out'):
++            common.extend([f'--{name}', 'unused'])
++        for flags in (
++            ['--from-step', '1'], ['--resume', 'unused', '--from-step', '0'],
++            ['--resume-committed', '--from-step', '-1'],
++            ['--resume-committed', '--from-step', '0', '--checkpoint-at-start'],
++            ['--smoke', '--checkpoint-store', 'unused-store', '--run-id', 'rollback',
++             '--resume-committed', '--from-step', '0', '--resume-allow-change'],
++            ['--resume-committed', '--from-step', '2', '--logger-factory', 'g5_adapter:make_writer'],
++            ['--skip', '1'], ['--branch', 'fork'], ['--allow-env-change'], ['--recover-precommit'],
++        ):
++            with self.subTest(flags=flags), patch.object(sys, 'argv', common + flags), patch.object(train_week2, 'load_runtime') as load:
++                with self.assertRaises(SystemExit) as failure:
++                    train_week2.main()
++                self.assertEqual(failure.exception.code, 2)
++                load.assert_not_called()
++
++    def test_real_explicit_step_adamw_and_muon(self):
++        for optimizer in ('adamw', 'muon'):
++            with self.subTest(optimizer=optimizer):
++                self.check_rollback(optimizer)
++
++    @unittest.skipUnless(hasattr(train_week2, 'claim_for_start'), 'Combined D3 initialization adapter required')
++    def test_initialization_then_explicit_step_restore(self):
++        for optimizer in ('adamw', 'muon'):
++            with self.subTest(optimizer=optimizer):
++                self.check_rollback(optimizer, initial_recovery=True)
++
++    @unittest.skipUnless(torch.cuda.is_available(), 'CUDA unavailable')
++    def test_real_explicit_step_cuda(self):
++        self.check_rollback('adamw', device='cuda')
++
++    @unittest.skipUnless(torch.cuda.is_available(), 'CUDA unavailable')
++    def test_real_kas_bf16_cuda_explicit_step(self):
++        from test_week2_kas_v2 import ModelIntegration
++        helper = ModelIntegration()
++        self.addCleanup(helper.doCleanups)
++        cfg, rows, lengths, _ = helper.model()
++        cfg['run']['dtype'] = 'bf16'
++        for optimizer in ('adamw', 'muon'):
++            with self.subTest(optimizer=optimizer), patch(
++                __name__ + '.fixture', side_effect=lambda: (copy.deepcopy(cfg), rows, lengths)
++            ):
++                self.check_rollback(optimizer, device='cuda', initial_recovery=hasattr(train_week2, 'claim_for_start'))
++
++    def check_rollback(self, optimizer, device='cpu', initial_recovery=False):
++        cfg, byte_rows, _ = fixture()
++        cfg['model'].update(ke_max_pos=byte_rows.shape[1], mtp_weight=0.0)
++        cfg['optim'].update(name=optimizer, muon_lr=0.01 if optimizer == 'muon' else None)
++        artifacts = SimpleNamespace(
++            bytes=byte_rows, lengths=np.ones(len(byte_rows), dtype=np.int16),
++            pos_dim=byte_rows.shape[1], bos_id=0, pad_id=1,
++            encode=lambda text: [ord(c) - ord('a') + 2 for c in text],
++            identity=lambda: {}, normalize_input=False,
++        )
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            train, val = root/'train.jsonl', root/'val.jsonl'
++            train.write_text('{"text":"aaaa"}\n{"text":"aaa"}\n')
++            val.write_text('{"text":"bbbb"}\n')
++            common = ['trainer', '--config', 'fixture.yaml', '--tokenizer', 'fixture.json',
++                      '--byte-table', 'fixture.npz', '--train-data', str(train), '--heldout-data', str(val),
++                      '--smoke', '--smoke-steps', '5', '--smoke-batch-size', '1', '--device', device]
++            if device == 'cuda':
++                common.extend(['--watchdog-s', '60'])
++            committed = ['--checkpoint-store', str(root/'store'), '--run-id', 'rollback',
++                         '--checkpoint-interval-s', '600']
++            resume = [*committed, '--resume-committed']
++            explicit = [*resume, '--from-step', '2']
++            def run(name, *flags):
++                out = root/name
++                clock = itertools.count(0, 300)
++                with patch.object(sys, 'argv', [*common, '--out', str(out), *flags]), patch.object(train_week2, 'checkpoint_clock', side_effect=lambda: next(clock)):
++                    train_week2.main()
++                return out
++            def summary(out):
++                return json.loads((out/'summary.json').read_text())
++            def entries():
++                return [json.loads(line) for line in (root/'store'/'rollback'/'commits.jsonl').read_text().splitlines()]
++            def refuse(name, flags, cause=None):
++                with patch.object(train_week2, 'set_lr_scale') as update, patch.object(Checkpointer, 'save') as save, self.assertRaises(SystemExit) as failure:
++                    run(name, *flags)
++                self.assertEqual(failure.exception.code, 78)
++                update.assert_not_called()
++                save.assert_not_called()
++                self.assertFalse((root/name/'checkpoint.pt').exists())
++                self.assertFalse((root/name/'summary.json').exists())
++                if cause:
++                    self.assertIn(cause, (root/name/'manifest.json').read_text())
++            with (
++                patch.object(train_week2, 'load_runtime', return_value=cfg),
++                patch.object(train_week2, 'Artifacts', return_value=artifacts),
++                patch.object(sys, 'path', [str(TEAM.parent/'07-infrastructure'), *sys.path]),
++                patch.dict(os.environ, {'V5_RUNS_DIR': str(root/'notes')}),
++            ):
++                from ckpt.ckpt import Checkpointer, FencedError
++                baseline = run('baseline')
++                if initial_recovery:
++                    def interrupted_save(checkpointer, *args, **kwargs):
++                        checkpointer.claim()
++                        raise SystemExit(9)
++                    with patch.object(Checkpointer, 'save', interrupted_save), self.assertRaises(SystemExit) as interrupted:
++                        run('interrupted', *committed)
++                    self.assertEqual(interrupted.exception.code, 9)
++                first = run('first', *committed, '--checkpoint-at-start', '--stop-after', '2')
++                run('later', *resume)
++                store = root/'store'/'rollback'
++                source = next(entry for entry in entries() if entry['step'] == 2)
++                source_manifest = (store/source['path']/'MANIFEST.json').read_bytes()
++                previous = entries()
++                # Restoring an already committed state does not publish another copy.
++                with patch.object(Checkpointer, 'save') as save, patch.object(train_week2, 'set_lr_scale') as update:
++                    stopped = run('no-update', *explicit, '--stop-after', '2')
++                save.assert_not_called()
++                update.assert_not_called()
++                self.assertEqual(entries(), previous)
++                self.assertEqual(summary(stopped)['team7_checkpoint_path'], source['path'])
++                checkpoint = torch.load(stopped/'checkpoint.pt', map_location='cpu', weights_only=False)
++                first_checkpoint = torch.load(first/'checkpoint.pt', map_location='cpu', weights_only=False)
++                self.assertEqual(checkpoint['step'], 2)
++                self.assertEqual(checkpoint['trace'], first_checkpoint['trace'])
++                record = summary(stopped)['rollback_events'][-1]
++                self.assertEqual(record['from_path'], source['path'])
++                self.assertEqual(record['tokens'], sum(row.get('train/scored_tokens', 0) for row in checkpoint['rows']))
++                self.assertEqual(record['branch'], source['branch'])
++                self.assertFalse(record['replay_guaranteed'])
++                self.assertNotIn('skip_batches', record)
++                # Restore an older step despite newer commits; losses/model match uninterrupted training.
++                rolled = run('rolled', *explicit)
++                self.assertEqual((rolled/'losses.txt').read_bytes(), (baseline/'losses.txt').read_bytes())
++                self.assertEqual(summary(rolled)['final_model_sha256'], summary(baseline)['final_model_sha256'])
++                self.assertFalse(summary(rolled)['eligible_for_quality_comparison'])
++                self.assertEqual((store/source['path']/'MANIFEST.json').read_bytes(), source_manifest)
++                self.assertEqual(summary(rolled)['run_id'], 'rollback')
++                self.assertEqual({entry['branch'] for entry in entries()}, {'main'})
++                manifest = json.loads((rolled/'manifest.json').read_text())
++                self.assertEqual(manifest['status'], 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT')
++                self.assertEqual(manifest['team7_checkpoint']['restore']['from_path'], source['path'])
++                rows = [json.loads(line) for line in (rolled/'metrics.jsonl').read_text().splitlines()]
++                self.assertEqual([row['step'] for row in rows], list(range(6)))
++                self.assertEqual(len((rolled/'losses.txt').read_text().splitlines()), 5)
++                inherited = run('inherited', *resume)
++                self.assertEqual(summary(inherited)['rollback_events'], summary(rolled)['rollback_events'])
++                native = run('native', '--resume', str(rolled/'checkpoint.pt'))
++                self.assertEqual(summary(native)['rollback_events'], summary(rolled)['rollback_events'])
++                for changed in (False, True):
++                    run_cfg = copy.deepcopy(cfg)
++                    if changed:
++                        run_cfg['run']['grad_clip'] = 0.5
++                    with patch.object(train_week2, 'load_runtime', return_value=run_cfg), \
++                            patch.object(train_week2, 'set_lr_scale') as update:
++                        with self.assertRaises(SystemExit) as failure:
++                            run(f'lineage-allow-change-{changed}', *resume, '--resume-allow-change')
++                    self.assertEqual(failure.exception.code, 2)
++                    update.assert_not_called()
++                for name, flags in (('committed-logger', resume), ('native-logger', ['--resume', str(rolled/'checkpoint.pt')])):
++                    with self.assertRaises(SystemExit) as failure:
++                        run(name, *flags, '--logger-factory', 'g5_adapter:make_writer')
++                    self.assertEqual(failure.exception.code, 2)
++                zero = run('zero', *resume, '--from-step', '0')
++                self.assertEqual(summary(zero)['final_model_sha256'], summary(baseline)['final_model_sha256'])
++                self.assertEqual((zero/'losses.txt').read_bytes(), (baseline/'losses.txt').read_bytes())
++                refuse('missing', [*resume, '--from-step', '999'])
++                with patch.object(Checkpointer, 'restore', side_effect=FencedError('new owner')):
++                    refuse('fenced', explicit)
++                with patch.object(artifacts, 'identity', return_value={'changed': True}):
++                    refuse('identity', explicit)
++                import ckpt.ckpt as ckpt_module
++                original_env = ckpt_module.env_manifest
++                def changed_env(*args, **kwargs):
++                    result = original_env(*args, **kwargs)
++                    result['image_digest'] = 'changed-image'
++                    return result
++                with patch.object(ckpt_module, 'env_manifest', changed_env):
++                    refuse('environment', explicit)
++                # A corrupt explicitly selected step must not fall back to another intact commit.
++                selected = [entry for entry in entries() if entry['step'] == 2][-1]
++                extra = store/selected['path']/'extra_rank0.json'
++                extra.write_bytes(extra.read_bytes() + b'corrupt')
++                refuse('corrupt', explicit)

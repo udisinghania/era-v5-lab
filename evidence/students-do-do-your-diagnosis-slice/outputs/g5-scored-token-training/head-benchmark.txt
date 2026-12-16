@@ -1,0 +1,9 @@
+NVIDIA GeForce RTX 3070 Laptop GPU 2.5.1
+512/2048 dense median_ms=58.7 peak_increment_mib=3714
+512/2048 scored median_ms=16.6 peak_increment_mib=1025
+1024/2048 dense median_ms=58.7 peak_increment_mib=3714
+1024/2048 scored median_ms=32.3 peak_increment_mib=1921
+1536/2048 dense median_ms=59.2 peak_increment_mib=3714
+1536/2048 scored median_ms=46.9 peak_increment_mib=2818
+2048/2048 dense median_ms=60.0 peak_increment_mib=3714
+2048/2048 scored median_ms=60.7 peak_increment_mib=3714

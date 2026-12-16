@@ -1,0 +1,44 @@
+[
+  {
+    "id": 6096787354,
+    "node_id": "PRR_kwDOVUobY88AAAABa2WXmg",
+    "user": {
+      "login": "theschoolofai",
+      "id": 49971681,
+      "node_id": "MDQ6VXNlcjQ5OTcxNjgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/49971681?u=7e1ec314539c5449dfc8d213c025992d52d91906&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/theschoolofai",
+      "html_url": "https://github.com/theschoolofai",
+      "followers_url": "https://api.github.com/users/theschoolofai/followers",
+      "following_url": "https://api.github.com/users/theschoolofai/following{/other_user}",
+      "gists_url": "https://api.github.com/users/theschoolofai/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/theschoolofai/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/theschoolofai/subscriptions",
+      "organizations_url": "https://api.github.com/users/theschoolofai/orgs",
+      "repos_url": "https://api.github.com/users/theschoolofai/repos",
+      "events_url": "https://api.github.com/users/theschoolofai/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/theschoolofai/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "TSAI review.\n\nDraft approach note (teams/05-architecture/lab5/router_balance/README.md) for Team 5's Lab 5 router-balance task, with dry run 2 evenness figures from run_report.py, one reproduce command, and a table of test arms.\n\nSuggestions:\n- The dry run 2 numbers are said to come from \"run_report.py (#829) on #869's metrics.jsonl\", but the reproduce command uses a placeholder (`<#869's metrics.jsonl>`) and no output is pasted; a fixed path plus the report excerpt would make the table checkable.\n- Line 78 mixes the two readings: \"stays above 5 times the even share (31.25%) through step 300 (38.3%), and drops to 31.1% at step 350\" - 31.1% is below 31.25%, so say plainly that the run first crosses back under the 5x line at step 350, or is 38.3% the value at step 300 and the peak earlier?\n- The stated rule for recommending a setting (\"keeps every layer above the 20% evenness line throughout\") would keep the current run, since the run only fails early; say whether early steps count, otherwise the recommendation rule and the \"balancing is not working\" finding do not line up.\n\nThis stays a draft until the code and evidence are in. I review it again when you mark it ready.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/theschoolofai/era-v5-lab/pull/892#pullrequestreview-6096787354",
+    "pull_request_url": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/892",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/theschoolofai/era-v5-lab/pull/892#pullrequestreview-6096787354"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/892"
+      }
+    },
+    "submitted_at": "2026-11-28T08:36:57Z",
+    "commit_id": "04e726773d36047cc1600e7839bec4541249a093"
+  }
+]

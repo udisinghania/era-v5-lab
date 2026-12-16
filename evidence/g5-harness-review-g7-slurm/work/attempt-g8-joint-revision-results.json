@@ -1,0 +1,39 @@
+{
+  "g5_base": "4f283d57 plus initializer correction",
+  "g8_head": "d852a3c7",
+  "runtime": "PyTorch 2.14.1+cpu",
+  "cases": [
+    {
+      "case": "first",
+      "reason": "fresh",
+      "writer_opened_after_manifest": true,
+      "row_producers_preserved": true,
+      "rows": 2
+    },
+    {
+      "case": "resumed",
+      "reason": "resume",
+      "writer_opened_after_manifest": true,
+      "row_producers_preserved": true,
+      "rows": 4
+    },
+    {
+      "case": "rolled",
+      "reason": "rollback",
+      "writer_opened_after_manifest": true,
+      "row_producers_preserved": true,
+      "rows": 4
+    },
+    {
+      "case": "native",
+      "reason": "resume",
+      "writer_opened_after_manifest": true,
+      "row_producers_preserved": true,
+      "rows": 4
+    }
+  ],
+  "fake_clickhouse": true,
+  "test_only_hold_suppressions": 3,
+  "production_hold_changed": false,
+  "stored_rows_have_producer_ids": true
+}

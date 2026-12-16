@@ -1,0 +1,31 @@
+when choosing the top k. The weight that multiplies the expert's output still
+comes from the original score.
+choosing:   score_i + bias_i   →    top 8
+weighting:  score_i            →    rescaled into the 8 weights
+after each step:
+expert was busier than average   →   bias_i goes down by 0.001
+expert was quieter than average  →   bias_i goes up by 0.001
+The bis steers which experts re chosen nd leves the grdient of
+the lnguge loss untouched.
+The detail. With  as the update speed, after each training step every bias
+moves by
+In the router example from Section 7, adding a bias of −0.5 to expert 5 lowers its
+sigmoid score for selection from 0.858 to 0.358. Expert 2 at 0.769 is chosen in
+its place, and expert 0 keeps its weight from the original scores.
+The original study, by Wang and colleagues, found  best. At 1B
+parameters the auxiliary loss gave a perplexity of 9.56 with a maximum
+violation of 0.72, and the bias method gave 9.50 with 0.04. At 3B the numbers
+were 7.97 with 0.52 against 7.92 with 0.04.
+DeepSeek-V3 adopted the method in 2024 with  for the first 14.3T
+training tokens and 0 for the last 500B. It kept a very small sequence-level
+auxiliary loss with a weight of 0.0001, to stop extreme imbalance within a single
+sequence. This combination is now the common recipe. GLM-4.5, Kimi K2,
+DeepSeek-V4, Ling and MiMo use it.
+DeepSeek-V4.1-Flash, released in September 2026, trains on text and images. It
+keeps two sets of biases, one for text tokens and one for image tokens, and
+γ
+b ←i b +i γ⋅sign( −load load )i
+γ=0.001
+γ=0.001
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 30/53

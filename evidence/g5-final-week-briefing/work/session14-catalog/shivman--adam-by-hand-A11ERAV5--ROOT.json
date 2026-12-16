@@ -1,0 +1,46 @@
+{
+  "repo": "shivman/adam-by-hand-A11ERAV5",
+  "path": "",
+  "url": "https://github.com/shivman/adam-by-hand-A11ERAV5/tree/main",
+  "branch": "main",
+  "commit": "d4575fc5f73634dc5557e5371d838cf5522db68b",
+  "items": [
+    {
+      "name": "figures",
+      "path": "figures",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "_build_notebook.py",
+      "path": "_build_notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "optimizer_loop.py",
+      "path": "optimizer_loop.py",
+      "contentType": "file"
+    },
+    {
+      "name": "results.json",
+      "path": "results.json",
+      "contentType": "file"
+    },
+    {
+      "name": "session11_optimizer.ipynb",
+      "path": "session11_optimizer.ipynb",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

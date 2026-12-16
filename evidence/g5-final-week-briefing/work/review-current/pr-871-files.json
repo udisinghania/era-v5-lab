@@ -1,0 +1,14 @@
+[
+  {
+    "sha": "3981a33fab671727e50d2a62b35cb69f226f6514",
+    "filename": "teams/05-architecture/configs/arms/dryrun2.yaml",
+    "status": "modified",
+    "additions": 2,
+    "deletions": 1,
+    "changes": 3,
+    "blob_url": "https://github.com/theschoolofai/era-v5-lab/blob/93f7f9c9ccf895db8f94803da1b4f043fcac046d/teams%2F05-architecture%2Fconfigs%2Farms%2Fdryrun2.yaml",
+    "raw_url": "https://github.com/theschoolofai/era-v5-lab/raw/93f7f9c9ccf895db8f94803da1b4f043fcac046d/teams%2F05-architecture%2Fconfigs%2Farms%2Fdryrun2.yaml",
+    "contents_url": "https://api.github.com/repos/theschoolofai/era-v5-lab/contents/teams%2F05-architecture%2Fconfigs%2Farms%2Fdryrun2.yaml?ref=93f7f9c9ccf895db8f94803da1b4f043fcac046d",
+    "patch": "@@ -1,6 +1,7 @@\n # Dry run 2 training recipe (week-4 task 3). Values from TSAI, 05 Architecture, 22 Nov 2026, taken from the KE2\n # team's runs and NOT validated at the lab's batch size: \"treat these as a starting point, not a tuned answer\".\n-# The model stays exp2_muon's T2 shape; the KE2/KAS head (Udit, week-4 task 1) is added to this arm when it lands.\n+# The model is exp2_muon's T2 shape with the KE2/KAS input and head (model.head_mode: kas_v2, #717, below).\n+# Dry run 2 (dryrun2-1234, 27 Nov 2026) ran with this arm; its manifest.json shows head_mode kas_v2 (TSAI, 28 Nov).\n inherit: exp2_muon.yaml\n intended:\n   arm: dryrun2"
+  }
+]

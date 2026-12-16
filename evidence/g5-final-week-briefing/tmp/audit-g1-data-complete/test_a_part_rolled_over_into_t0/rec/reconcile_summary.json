@@ -1,0 +1,87 @@
+{
+  "tool": "reconcile_shards.py",
+  "code_sha256": "6f4b61a1887ac35f0c0f49b8beb9b2a7d310ba58955d7ed727298d5763729287",
+  "inputs": {
+    "ledger_files": {
+      "heldout/code-go.parquet": "f77f0f1c816a6af524a2f8432083f9d54e3e90332ec582b77dd6342d5934c08d",
+      "train/code-go.parquet": "f4b156ccd086f26f0140edb556fde7e1aef0cef567c3077762a073452023b654",
+      "train/en-dclm.parquet": "139eeec6a3a6905fa29d120c70db8923568f65fc96a77ed2594ef23f33e37ede"
+    },
+    "shard_files": {
+      "shards_summary.json": "07ceb0044813a7bad72b7325bf967e727464c68390699d3c9145a85357c4a10d",
+      "code-go-train-000000.docs.parquet": "701430919c53497288f066b1175c51ba056e80dd120d8201f44ddb9b9e1421c4",
+      "code-go-train-000000.json": "314b5cb76f7a12a765082c4f92bc169eb2c807774d9529f6e657c6edd704ea6a",
+      "code-go-train-000000.quality_report.json": "f623e92fdc95ef1aaf61c3e6a8264f89cbcbfdea9fac48fc5aa42c5d0aeef11c",
+      "code-go-train-000001b.docs.parquet": "3f2527ff73dd40f41b32a7777266ea0dacde9368f1a6463b08694b2d5fc09383",
+      "code-go-train-000001b.json": "25ec94c7c1f879f460a242a40fb7f5c851e45c092c40afc760baa9e7081c4c80",
+      "code-go-train-000001b.quality_report.json": "a311a666ed5af65114af44e937a9c39f2199e967f824a876cb88964a6da8b294",
+      "code-go-train-000001.docs.parquet": "ee0950a1df3af1b0eb6fc52309936bd055c6da013c17e506380b2d439c28c043",
+      "code-go-train-000001.json": "71dc1952543b456384d250df9d8cebaa3847ab5186a24948f60de532cfd1a8be",
+      "code-go-train-000001.quality_report.json": "0c8220a1b1472bb62cdafe3bc0ffe7979283947c617b47919f0f3c9d9e498829",
+      "en-dclm-train-000000.docs.parquet": "1d30e5f6b28de41f258d1cdae4d404f2d0b1b66ea22928b7b1bb92bde26914b6",
+      "en-dclm-train-000000.json": "4d1525e1b7a4f531c8e12420f547b2959d4b65cef3e9a9bb5ce8a25cc6be8ef1",
+      "en-dclm-train-000000.quality_report.json": "a0b8c27efe810378c04366b6b64967b96ef6ad92f70a5047b20f3c6089bbd8fd"
+    }
+  },
+  "packs": [
+    "code-go",
+    "en-dclm"
+  ],
+  "ledger_rows": 13,
+  "kept": 9,
+  "in_shards": 7,
+  "totals": {
+    "in_shard": 7,
+    "left_out:secret": 1,
+    "not_sharded": 1
+  },
+  "by_pack": {
+    "code-go": {
+      "heldout": {
+        "not_sharded": 1
+      },
+      "train": {
+        "in_shard": 5,
+        "left_out:secret": 1
+      }
+    },
+    "en-dclm": {
+      "train": {
+        "in_shard": 2
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "every document in a shard is a kept document at its ledger position",
+      "ok": true,
+      "detail": "0 shard row(s) at no kept ledger position, 0 with another doc_id"
+    },
+    {
+      "check": "no document is in two shards",
+      "ok": true,
+      "detail": "0 position(s) in more than one shard"
+    },
+    {
+      "check": "every document the writer left out is a kept document of that part, and none is also in a shard",
+      "ok": true,
+      "detail": "0 left-out doc_id(s) not kept there, 0 both left out and in a shard"
+    },
+    {
+      "check": "each shard manifest's doc_count = its docs.parquet rows",
+      "ok": true,
+      "detail": "0 shard(s) differ, e.g. "
+    },
+    {
+      "check": "every kept document of a selected pack is in a shard or left out for a stated reason",
+      "ok": true,
+      "detail": "all accounted"
+    },
+    {
+      "check": "every selected pack holds kept documents in the ledger",
+      "ok": true,
+      "detail": "all present"
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,14 @@
+# REVIEW DRAFT — Team 5, 25 October 2026.
+# These defaults are illustrative, not lab-approved or experimentally selected.
+seed: {default: 42, source: 'Team 5 provisional repeatability seed'}
+device: {default: cpu, source: 'Team 5 initial CPU smoke test; GPU verification pending'}
+vocab_size: {default: 256, source: 'Synthetic token vocabulary; actual tokenizer pending'}
+hidden_dim: {default: 128, source: 'Team 5 provisional tiny model; KE2 dimension pending'}
+layers: {default: 2, source: 'Team 5 provisional low-cost baseline'}
+heads: {default: 4, source: 'Team 5 provisional; must divide hidden_dim'}
+context_length: {default: 64, source: 'Team 5 provisional short sequence'}
+batch_size: {default: 2, source: 'Team 5 provisional memory budget'}
+steps: {default: 20, source: 'Smoke test only; insufficient for quality comparisons'}
+learning_rate: {default: 0.0003, source: 'Team 5 provisional AdamW learning rate; untuned'}
+embedding_type: {default: standard, source: 'Working reference until Team 4 KE2 interface arrives'}
+data_mode: {default: synthetic, source: 'Plumbing test; real data and validation pending'}

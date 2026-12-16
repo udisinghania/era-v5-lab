@@ -1,0 +1,10 @@
+{
+  "cpu_trace_identical": true,
+  "cpu_total_trace_identical": true,
+  "cpu_models_identical": true,
+  "cpu_resume_trace_identical": true,
+  "cpu_resume_model_identical": true,
+  "cuda_trace_identical": true,
+  "cuda_total_trace_identical": true,
+  "cuda_models_identical": true
+}

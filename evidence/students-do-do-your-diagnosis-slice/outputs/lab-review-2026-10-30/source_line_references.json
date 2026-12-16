@@ -1,0 +1,214 @@
+{
+  "teams/05-architecture/harness/check_config.py": [
+    {
+      "line": 23,
+      "text": "def merge(base: list[dict], override_path: Path | None) -> list[dict]:"
+    },
+    {
+      "line": 24,
+      "text": "by_key = {item[\"key\"]: dict(item) for item in base}"
+    }
+  ],
+  "teams/05-architecture/harness/train.py": [
+    {
+      "line": 28,
+      "text": "def byte_buffers(vocab: int, pos_dim: int) -> tuple[torch.Tensor, torch.Tensor]:"
+    },
+    {
+      "line": 102,
+      "text": "vocab = int(cfg[\"tiny.vocab\"])"
+    },
+    {
+      "line": 105,
+      "text": "raw, lengths = byte_buffers(vocab, pos_dim)"
+    },
+    {
+      "line": 141,
+      "text": "vocab = int(cfg[\"tiny.vocab\"])"
+    },
+    {
+      "line": 148,
+      "text": "def gpu_alloc_gb(device: torch.device) -> float:"
+    },
+    {
+      "line": 154,
+      "text": "def run(cfg: dict, out_dir: Path, device: torch.device) -> None:"
+    },
+    {
+      "line": 156,
+      "text": "torch.manual_seed(seed)"
+    },
+    {
+      "line": 158,
+      "text": "optimizer = torch.optim.AdamW(model.parameters(), lr=float(cfg[\"optim.lr\"]))"
+    },
+    {
+      "line": 179,
+      "text": "(ntp + mtp).backward()"
+    },
+    {
+      "line": 194,
+      "text": "\"lr\": float(cfg[\"optim.lr\"]),"
+    },
+    {
+      "line": 195,
+      "text": "\"gpu_alloc_gb\": gpu_alloc_gb(device),"
+    },
+    {
+      "line": 198,
+      "text": "(out_dir / \"losses.txt\").write_text(\"\\n\".join(f\"{item:.8f}\" for item in losses) + \"\\n\")"
+    }
+  ],
+  "teams/05-architecture/configs/config_v0.yaml": [
+    {
+      "line": 14,
+      "text": "- key: optim.lr"
+    },
+    {
+      "line": 31,
+      "text": "- key: embedding.ke2_output_dim"
+    }
+  ],
+  "teams/05-architecture/configs/small/tiny_moe.yaml": [
+    {
+      "line": 3,
+      "text": "- key: optim.lr"
+    },
+    {
+      "line": 33,
+      "text": "- key: tiny.vocab"
+    }
+  ],
+  "teams/05-architecture/experiments/plan_v0.md": [
+    {
+      "line": 3,
+      "text": "Draft for the Saturday gate. Each arm has a metric, a pass bar, and GPU hours."
+    },
+    {
+      "line": 6,
+      "text": "| Arm | What changes | Metric | Pass bar | GPU hours |"
+    },
+    {
+      "line": 8,
+      "text": "| seed-match | Two launches, seed 1234, tiny MoE, a new batch each step | `loss` | The two `losses.txt` files are identical | 0.05 |"
+    },
+    {
+      "line": 10,
+      "text": "| log-names | Same tiny run | the six names below | Every step writes all six. `gpu_alloc_gb` is read from the CUDA allocator and is 0 on CPU | 0.05 |"
+    },
+    {
+      "line": 12,
+      "text": "Names the harness writes, from the Sunday G5 list. G8 still has to confirm units and cadence:"
+    },
+    {
+      "line": 19,
+      "text": "- `gpu_alloc_gb` is `torch.cuda.memory_allocated` after the step, in GB. This run is CPU, so the value is 0."
+    }
+  ],
+  "teams/04-ke2/output_shape.md": [
+    {
+      "line": 3,
+      "text": "**Status:** draft v0, 27 Oct. Both P = 32 and P = 64 are supported; P = 32 is recommended."
+    },
+    {
+      "line": 14,
+      "text": "| KE2 code | `(B, T, D)`, with `D = 256 \u00b7 P` | float32 |"
+    },
+    {
+      "line": 15,
+      "text": "| Projection `Linear(D, d_model, bias=False)` | `(B, T, d_model)` | float32 |"
+    },
+    {
+      "line": 42,
+      "text": "| Projection parameters at `d_model = 768` | 6.29 M | 12.58 M |"
+    }
+  ],
+  "teams/03-tokenizer/v0/SHA256SUMS": [
+    {
+      "line": 2,
+      "text": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5  v0/tokenizer.json"
+    }
+  ],
+  "teams/10-post-training/special-tokens/special_tokens_v0.md": [
+    {
+      "line": 10,
+      "text": "- **256 reserved token IDs (`0..255`):** G3 reserves the full 256-ID block. Assigned IDs below are frozen; unassigned IDs in `0..255` are reserved (`<|reserved_003|>` .. `<|reserved_255|>`)."
+    },
+    {
+      "line": 23,
+      "text": "TSAI reserves 256 token IDs (`0..255`). Every chat marker below is registered as **one special token** in the tokenizer, never plain text:"
+    },
+    {
+      "line": 51,
+      "text": "All remaining 247 IDs in `0..255` (`003..023`, `030..255`) are reserved by TSAI as `<|reserved_003|>` through `<|reserved_255|>`."
+    }
+  ],
+  "teams/08-monitoring/metrics/metric_list_v0.yaml": [
+    {
+      "line": 46,
+      "text": "- name: gpu_alloc_gb"
+    },
+    {
+      "line": 47,
+      "text": "unit: GiB"
+    },
+    {
+      "line": 56,
+      "text": "- name: gradient_norm"
+    },
+    {
+      "line": 66,
+      "text": "source: Not written yet. Proposed for G5 to work out from gradient_norm and the clipping threshold"
+    },
+    {
+      "line": 68,
+      "text": "notes: True when gradient_norm is above the threshold and the gradients were scaled down."
+    },
+    {
+      "line": 87,
+      "text": "- name: validation_loss"
+    },
+    {
+      "line": 103,
+      "text": "# crashes than gpu_alloc_gb."
+    },
+    {
+      "line": 109,
+      "text": "notes: Memory used on the whole GPU by all processes, not only PyTorch. Stored in bytes, while gpu_alloc_gb"
+    }
+  ],
+  "teams/06-performance/models/reversible.py": [
+    {
+      "line": 3,
+      "text": "p_next = p_prev + 2h * f(p_curr)        inverse: p_prev = p_next - 2h * f(p_curr)"
+    }
+  ],
+  "teams/06-performance/models/moe.py": [
+    {
+      "line": 22,
+      "text": "per step (forward, invert, recompute) with the same routing (replayed), so counts triple exactly;"
+    },
+    {
+      "line": 29,
+      "text": "* DISPATCH = {\"loop\": dispatch_loop}: per-expert gather -> expert -> index_add_."
+    },
+    {
+      "line": 76,
+      "text": "out.index_add_(0, idx, moe.experts[e](x[idx]) * w[idx].unsqueeze(1).to(x.dtype))"
+    }
+  ],
+  ".github/workflows/pr-guard.yml": [
+    {
+      "line": 30,
+      "text": "const MAX_BYTES = 5 * 1024 * 1024;"
+    },
+    {
+      "line": 53,
+      "text": "if (p.length < 4) return `\\`${path}\\`: put code and data files in a topic folder, for example teams/${p[1]}/<topic>/<file>. Only .md documents may sit directly in the team folder.`;"
+    },
+    {
+      "line": 76,
+      "text": "if (data.size > MAX_BYTES) problems.push(`\\`${f.filename}\\`: the file is larger than 5 MB.`);"
+    }
+  ]
+}

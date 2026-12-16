@@ -1,0 +1,26 @@
+{
+  "login": "raj-harit-v2",
+  "contributions": 21,
+  "repositories_checked": 9,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "raj-harit-v2/ERAv5_Main",
+      "branch": "All_ERAV5",
+      "score": 5,
+      "description": "ERAv5_Main",
+      "fork": false,
+      "url": "https://github.com/raj-harit-v2/ERAv5_Main"
+    },
+    {
+      "repo": "raj-harit-v2/Assign_007",
+      "branch": "main",
+      "score": 5,
+      "description": "ERAv5_Assign_007: Problem #4 Fourier codec + coach demo.",
+      "fork": false,
+      "url": "https://github.com/raj-harit-v2/Assign_007"
+    }
+  ],
+  "known": []
+}

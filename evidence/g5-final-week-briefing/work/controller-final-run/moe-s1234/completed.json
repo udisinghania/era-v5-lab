@@ -1,0 +1,30 @@
+{
+  "study_sha256": "ab3518ad07f6cb3833d1a18c0bff82096ff0cb813531b6a939723ee59816d5c5",
+  "stage_key": "moe-s1234",
+  "steps": 2,
+  "loss_targets": 16,
+  "content_targets": 16,
+  "eos_targets": 0,
+  "cumulative_loss_targets": 32,
+  "parent_receipt_sha256": "208691db8359e1dc8605c309a11a1f7fadad29295f2fbbccf3054fbd7be37330",
+  "quality_result": false,
+  "files": {
+    "checkpoint": {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\controller-final-run\\moe-s1234\\attempts\\0001\\checkpoint.pt",
+      "sha256": "97d3b26e70dd2a547a1bb2e460ca91addfa343ac370612addb46fb7a0600a6fc"
+    },
+    "manifest": {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\controller-final-run\\moe-s1234\\attempts\\0001\\manifest.json",
+      "sha256": "520469252fe1a05fa6d4692d9889aced959591d311b1e6fe4b42a706c2e40e83"
+    },
+    "summary": {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\controller-final-run\\moe-s1234\\attempts\\0001\\summary.json",
+      "sha256": "3844a3a8ed04fef551a0455074fb24074e28b3f9570262e13549182f677ff837"
+    },
+    "metrics": {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\controller-final-run\\moe-s1234\\attempts\\0001\\metrics.jsonl",
+      "sha256": "90886ad37f803d3a2b8454cf46aadc2b087f0cca4e9569193712bd79fa322316"
+    }
+  },
+  "seal": "82585fae36799f8ec39454491f54f63de06c7b1389179516b2c5178fcfb52653"
+}

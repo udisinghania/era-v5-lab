@@ -1,0 +1,66 @@
+{
+  "repo": "shank343/erav5a11",
+  "path": "",
+  "url": "https://github.com/shank343/erav5a11",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "plots",
+      "path": "plots",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "adam_report.html",
+      "path": "adam_report.html",
+      "contentType": "file"
+    },
+    {
+      "name": "adamw_lib.py",
+      "path": "adamw_lib.py",
+      "contentType": "file"
+    },
+    {
+      "name": "mlp_lib.py",
+      "path": "mlp_lib.py",
+      "contentType": "file"
+    },
+    {
+      "name": "part1_adam_hand.py",
+      "path": "part1_adam_hand.py",
+      "contentType": "file"
+    },
+    {
+      "name": "part2_bias_correction.py",
+      "path": "part2_bias_correction.py",
+      "contentType": "file"
+    },
+    {
+      "name": "part3_warmup_ratio.py",
+      "path": "part3_warmup_ratio.py",
+      "contentType": "file"
+    },
+    {
+      "name": "part4_cosine_vs_wsd.py",
+      "path": "part4_cosine_vs_wsd.py",
+      "contentType": "file"
+    },
+    {
+      "name": "part5_lr_sweep.py",
+      "path": "part5_lr_sweep.py",
+      "contentType": "file"
+    },
+    {
+      "name": "verify_with_pytorch.py",
+      "path": "verify_with_pytorch.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

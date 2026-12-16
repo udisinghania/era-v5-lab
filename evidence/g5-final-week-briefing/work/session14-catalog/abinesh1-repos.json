@@ -1,0 +1,82 @@
+{
+  "login": "abinesh1",
+  "contributions": 15,
+  "repositories_checked": 33,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "abinesh1/ERAV5-S12",
+      "branch": "main",
+      "score": 5,
+      "description": "ZeRO stages 1/2/3 simulated across 32 virtual GPUs in NumPy: same training run bit-for-bit, 32x less memory per GPU. Measured, not asserted.",
+      "fork": false,
+      "url": "https://github.com/abinesh1/ERAV5-S12"
+    },
+    {
+      "repo": "abinesh1/ERAV5-S11",
+      "branch": "main",
+      "score": 5,
+      "description": "Adam reproduced by hand, bias correction priced, per-layer update ratios, cosine vs WSD with both sides tuned, and an LR-vs-width sweep",
+      "fork": false,
+      "url": "https://github.com/abinesh1/ERAV5-S11"
+    },
+    {
+      "repo": "abinesh1/ERAV5-S09",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/abinesh1/ERAV5-S09"
+    },
+    {
+      "repo": "abinesh1/ERAV5-S10",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/abinesh1/ERAV5-S10"
+    },
+    {
+      "repo": "abinesh1/ERAV5-S07",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/abinesh1/ERAV5-S07"
+    },
+    {
+      "repo": "abinesh1/ERAV5-S06",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/abinesh1/ERAV5-S06"
+    },
+    {
+      "repo": "abinesh1/ERAV5-S05",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/abinesh1/ERAV5-S05"
+    },
+    {
+      "repo": "abinesh1/TSAI",
+      "branch": "master",
+      "score": 5,
+      "description": "Assignment files for EIP4",
+      "fork": false,
+      "url": "https://github.com/abinesh1/TSAI"
+    },
+    {
+      "repo": "abinesh1/ERA",
+      "branch": "master",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/abinesh1/ERA"
+    }
+  ],
+  "known": []
+}

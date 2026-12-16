@@ -1,0 +1,66 @@
+{
+  "repo": "smitasasindran/era4",
+  "path": "",
+  "url": "https://github.com/smitasasindran/era4/tree/master",
+  "branch": "master",
+  "commit": "aa0976e5eb4eff1ceac6ef19332e20e10b5b12c7",
+  "items": [
+    {
+      "name": "Session1",
+      "path": "Session1",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session12",
+      "path": "Session12",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session16",
+      "path": "Session16",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session17",
+      "path": "Session17",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session2",
+      "path": "Session2",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session3",
+      "path": "Session3",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session4",
+      "path": "Session4",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session5",
+      "path": "Session5",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session7",
+      "path": "Session7",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

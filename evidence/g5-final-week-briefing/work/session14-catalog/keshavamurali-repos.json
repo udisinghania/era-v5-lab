@@ -1,0 +1,82 @@
+{
+  "login": "keshavamurali",
+  "contributions": 13,
+  "repositories_checked": 28,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "keshavamurali/erav5-attention-mechanisms",
+      "branch": "main",
+      "score": 5,
+      "description": "A tutorial on different attention mechanisms",
+      "fork": false,
+      "url": "https://github.com/keshavamurali/erav5-attention-mechanisms"
+    },
+    {
+      "repo": "keshavamurali/erav5-assignment06",
+      "branch": "main",
+      "score": 5,
+      "description": "Assignment 06 of ERA V5. Example of training data execution system.",
+      "fork": false,
+      "url": "https://github.com/keshavamurali/erav5-assignment06"
+    },
+    {
+      "repo": "keshavamurali/erav5-assignment05",
+      "branch": "main",
+      "score": 5,
+      "description": "ERAV5 Session-5 Assignment. README.md describing mixture-and-curriculum plan for V5 training",
+      "fork": false,
+      "url": "https://github.com/keshavamurali/erav5-assignment05"
+    },
+    {
+      "repo": "keshavamurali/wiki-indic-tokenizer",
+      "branch": "main",
+      "score": 5,
+      "description": "ERAV5 Assignment 2. Multilingual BPE Tokenizer \u2014 India Wikipedia Articles ",
+      "fork": false,
+      "url": "https://github.com/keshavamurali/wiki-indic-tokenizer"
+    },
+    {
+      "repo": "keshavamurali/tsai_session15",
+      "branch": "main",
+      "score": 5,
+      "description": "TSAI Assignment for Session 15",
+      "fork": false,
+      "url": "https://github.com/keshavamurali/tsai_session15"
+    },
+    {
+      "repo": "keshavamurali/tsai_session09",
+      "branch": "main",
+      "score": 5,
+      "description": "TSAI Assignment for Session09. Architecture explanation and the bug fix.",
+      "fork": false,
+      "url": "https://github.com/keshavamurali/tsai_session09"
+    },
+    {
+      "repo": "keshavamurali/tsai_session08",
+      "branch": "master",
+      "score": 5,
+      "description": "TSAI Assignment for Session08. AI Agent that searches the web for a query posed in Telegram, puts result in a Google Sheet and Emails the sheet.",
+      "fork": false,
+      "url": "https://github.com/keshavamurali/tsai_session08"
+    },
+    {
+      "repo": "keshavamurali/tsai_session07",
+      "branch": "master",
+      "score": 5,
+      "description": "TSAI Assignment for Session 7. Chrome plugin that stores the visited webpages as embedding, and provides page directly from there.",
+      "fork": false,
+      "url": "https://github.com/keshavamurali/tsai_session07"
+    },
+    {
+      "repo": "keshavamurali/tsai_session06",
+      "branch": "main",
+      "score": 5,
+      "description": "Trip planner using Agentic AI. Uses Perception, Memory, Decision, Act model",
+      "fork": false,
+      "url": "https://github.com/keshavamurali/tsai_session06"
+    }
+  ],
+  "known": []
+}

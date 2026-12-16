@@ -1,0 +1,149 @@
+{
+  "login": "saitej123",
+  "contributions": 44,
+  "candidate_repositories": 27,
+  "repositories_screened": [
+    {
+      "repo": "saitej123/S14Code",
+      "error": null,
+      "url": "https://github.com/saitej123/S14Code/tree/main"
+    },
+    {
+      "repo": "saitej123/session-14-assignment-saitej123",
+      "error": null,
+      "url": "https://github.com/saitej123/session-14-assignment-saitej123/tree/master"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-14",
+      "error": null,
+      "url": "https://github.com/saitej123/ERA-V5-Week-14/tree/master"
+    },
+    {
+      "repo": "saitej123/G10-Local-Run-ERA-V5",
+      "error": null,
+      "url": "https://github.com/saitej123/G10-Local-Run-ERA-V5/tree/main"
+    },
+    {
+      "repo": "saitej123/ERA-V1--PyTorch",
+      "error": null,
+      "url": "https://github.com/saitej123/ERA-V1--PyTorch/tree/master"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "saitej123/S14Code",
+      "path": "",
+      "url": "https://github.com/saitej123/S14Code/tree/main",
+      "branch": "main",
+      "commit": "18b42262bc8940631971e7dd4e842690131fc0ad",
+      "items": [
+        {
+          "name": ".github",
+          "path": ".github",
+          "contentType": "directory"
+        },
+        {
+          "name": "proofs",
+          "path": "proofs",
+          "contentType": "directory"
+        },
+        {
+          "name": "s13code",
+          "path": "s13code",
+          "contentType": "directory"
+        },
+        {
+          "name": "tests",
+          "path": "tests",
+          "contentType": "directory"
+        },
+        {
+          "name": ".env.example",
+          "path": ".env.example",
+          "contentType": "file"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "LICENSE",
+          "path": "LICENSE",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "pyproject.toml",
+          "path": "pyproject.toml",
+          "contentType": "file"
+        },
+        {
+          "name": "uv.lock",
+          "path": "uv.lock",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    },
+    {
+      "repo": "saitej123/session-14-assignment-saitej123",
+      "path": "",
+      "url": "https://github.com/saitej123/session-14-assignment-saitej123/tree/master",
+      "branch": "master",
+      "commit": "c8934c16369583841d681b41b609d538580db71a",
+      "items": [
+        {
+          "name": "Project - Description.ipynb",
+          "path": "Project - Description.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "employment.csv",
+          "path": "employment.csv",
+          "contentType": "file"
+        },
+        {
+          "name": "personal_info.csv",
+          "path": "personal_info.csv",
+          "contentType": "file"
+        },
+        {
+          "name": "session14.py",
+          "path": "session14.py",
+          "contentType": "file"
+        },
+        {
+          "name": "test_notebook.ipynb",
+          "path": "test_notebook.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "update_status.csv",
+          "path": "update_status.csv",
+          "contentType": "file"
+        },
+        {
+          "name": "vehicles.csv",
+          "path": "vehicles.csv",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

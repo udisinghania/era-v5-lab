@@ -1,0 +1,9 @@
+{
+  "file_sha256": "6f231a537808844ef48ddcdbc0b135a5cd87dcbb9aed07ce203096780af7c6d2",
+  "format_version": 1,
+  "identity_sha256": "89b9e39396599a58e0d42aa6bb05c81b22a0c8059d643712a2e90b23df99c0c4",
+  "payload": "checkpoint-fe3580683a3d843592912a4380043e835655cb512a2bde041f376a3d31ed3ac0.pt",
+  "payload_sha256": "fe3580683a3d843592912a4380043e835655cb512a2bde041f376a3d31ed3ac0",
+  "stage_id": "expert_no_warm",
+  "step": 8
+}

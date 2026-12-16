@@ -1,0 +1,10 @@
+{
+  "tests": "69 pytest and 69 unittest passed",
+  "T1_T2_T3_preflight": "0 errors each",
+  "default_smoke_norm_eps": 1e-05,
+  "implicit_fixture_read": false,
+  "repeat_and_explicit_empty": "byte-identical loss traces and model hashes",
+  "checkpoint_resume": "byte-identical losses and model hash",
+  "quality_gates": "non-smoke missing-resolution and CPU restrictions retained; approval fields unchanged",
+  "scope": "T1 full vocabulary; 2 CPU steps, context 8, batch 1; not a quality result"
+}

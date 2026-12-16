@@ -1,0 +1,22 @@
+{
+ "schema_version": "shard-v1",
+ "dataset_version": "test",
+ "shard_id": "code-go-train-000000",
+ "format": "brahmic_u32_v2+doc_index",
+ "token_dtype": "uint32",
+ "payload_uri": "code-go-train-000000.bin",
+ "payload_sha256": "cc54576a8fd19d634e0618a178c51ba74d66168fb4e65f52809028be53b8419f",
+ "payload_bytes": 6828,
+ "index_uri": "code-go-train-000000.idx.npy",
+ "index_sha256": "319b802299fe3dd050df0b336a10007cabeae4fa7eb4d80c795c8bf5a1e6cc00",
+ "doc_count": 40,
+ "token_count": 1451,
+ "eos_token_id": 130822,
+ "tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+ "pack_id": "code-go",
+ "language": "go",
+ "script": "Latn",
+ "domain": "code",
+ "capability_lane": "code",
+ "split": "train"
+}

@@ -1,0 +1,31 @@
+{
+  "repo": "nikshrimali/TSAI_EVA",
+  "path": "14_MiDaS_PlaneRCNN",
+  "url": "https://github.com/nikshrimali/TSAI_EVA/tree/HEAD/14_MiDaS_PlaneRCNN",
+  "branch": "1724ea28764416c294f68fe8ef1e664935202ae0",
+  "commit": "1724ea28764416c294f68fe8ef1e664935202ae0",
+  "items": [
+    {
+      "name": "assets",
+      "path": "14_MiDaS_PlaneRCNN/assets",
+      "contentType": "directory"
+    },
+    {
+      "name": "MidasCNN.ipynb",
+      "path": "14_MiDaS_PlaneRCNN/MidasCNN.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "PlaneRCNN.ipynb",
+      "path": "14_MiDaS_PlaneRCNN/PlaneRCNN.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "14_MiDaS_PlaneRCNN/README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "PlaneRCNN and MiDaS\n\n\n\n\nSubmitted by - Nikhil Shrimali\n\n\n\n\nAgenda - Generating depth information of the images\n\n\nNow as we already have helmet, mask, PPE, and boots dataset from last assignment's collective efforts at TSAI, the next task is to get depth information out from the images, we use below two models\n\n\n\n\n\n\nMiDaS\n Mixing Datasets for Zero-shot Cross-dataset Transfer from Intel\n\n\n\n\n\n\nPlaneRCNN\n This model proposes a deep neural architecture, PlaneR-CNN, that detects arbitrary number of planes, and reconstructs piecewise planar surfaces from a single RGB image.\n\n\n\n\n\n\nOutput Generated:\n\n\nDataset Output\n \n <- Drive link to the output generated from above models\n\n\nMiDaS Output\n\n\n\n\nPlaneRCNNS Output\n\n\n\n",
+  "error": null
+}

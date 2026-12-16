@@ -1,0 +1,12 @@
+test_bad_geometry_rejected (test_nov1_pack.PlanningPackTests.test_bad_geometry_rejected) ... ok
+test_bad_token_budget_rejected (test_nov1_pack.PlanningPackTests.test_bad_token_budget_rejected) ... ok
+test_exp5_unresolved_not_fabricated (test_nov1_pack.PlanningPackTests.test_exp5_unresolved_not_fabricated) ... ok
+test_expert_single_variable_changes (test_nov1_pack.PlanningPackTests.test_expert_single_variable_changes) ... ok
+test_instructor_sizes (test_nov1_pack.PlanningPackTests.test_instructor_sizes) ... ok
+test_lr_log_spacing (test_nov1_pack.PlanningPackTests.test_lr_log_spacing) ... ok
+test_pack_valid_and_honestly_pending (test_nov1_pack.PlanningPackTests.test_pack_valid_and_honestly_pending) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.571s
+
+OK

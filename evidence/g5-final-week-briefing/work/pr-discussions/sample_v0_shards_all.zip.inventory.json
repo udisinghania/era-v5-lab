@@ -1,0 +1,1032 @@
+[
+  {
+    "name": "sample_v0_shards/cleaning_pipeline.json",
+    "bytes": 196,
+    "crc32": "9fe80fb8"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000000.bin",
+    "bytes": 267662296,
+    "crc32": "1c2adad5"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000000.docs.parquet",
+    "bytes": 1222903,
+    "crc32": "8d03200b"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000000.idx.npy",
+    "bytes": 322976,
+    "crc32": "6426404a"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000000.json",
+    "bytes": 1431,
+    "crc32": "fc800555"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000000.quality_report.json",
+    "bytes": 1103,
+    "crc32": "048220be"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000001.bin",
+    "bytes": 94540724,
+    "crc32": "8860f898"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000001.docs.parquet",
+    "bytes": 442099,
+    "crc32": "1c63a884"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000001.idx.npy",
+    "bytes": 113296,
+    "crc32": "692c70b6"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000001.json",
+    "bytes": 1430,
+    "crc32": "523d8814"
+  },
+  {
+    "name": "sample_v0_shards/code-cpp-train-000001.quality_report.json",
+    "bytes": 974,
+    "crc32": "e4e48e44"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000000.bin",
+    "bytes": 226795308,
+    "crc32": "b3fec5aa"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000000.docs.parquet",
+    "bytes": 1654342,
+    "crc32": "8b6e5fb0"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000000.idx.npy",
+    "bytes": 452840,
+    "crc32": "cc52aab4"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000000.json",
+    "bytes": 1424,
+    "crc32": "aae8c7ec"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000000.quality_report.json",
+    "bytes": 2085,
+    "crc32": "9c207f8c"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000001.bin",
+    "bytes": 81023800,
+    "crc32": "90cee9f9"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000001.docs.parquet",
+    "bytes": 608168,
+    "crc32": "65de4365"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000001.idx.npy",
+    "bytes": 161840,
+    "crc32": "5201c3c9"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000001.json",
+    "bytes": 1423,
+    "crc32": "0d231064"
+  },
+  {
+    "name": "sample_v0_shards/code-go-train-000001.quality_report.json",
+    "bytes": 1207,
+    "crc32": "7a700dec"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000000.bin",
+    "bytes": 224015020,
+    "crc32": "3c9c94bf"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000000.docs.parquet",
+    "bytes": 1813885,
+    "crc32": "e744d569"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000000.idx.npy",
+    "bytes": 499504,
+    "crc32": "21807dfb"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000000.json",
+    "bytes": 1438,
+    "crc32": "65c4d6a4"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000000.quality_report.json",
+    "bytes": 1122,
+    "crc32": "21e01c92"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000001.bin",
+    "bytes": 79513284,
+    "crc32": "4c3ac771"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000001.docs.parquet",
+    "bytes": 667067,
+    "crc32": "379ce341"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000001.idx.npy",
+    "bytes": 177960,
+    "crc32": "155ec831"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000001.json",
+    "bytes": 1437,
+    "crc32": "2967d44e"
+  },
+  {
+    "name": "sample_v0_shards/code-java-train-000001.quality_report.json",
+    "bytes": 986,
+    "crc32": "f0bc9280"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000000.bin",
+    "bytes": 232813992,
+    "crc32": "1e0e9108"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000000.docs.parquet",
+    "bytes": 2414936,
+    "crc32": "4ebeee85"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000000.idx.npy",
+    "bytes": 684200,
+    "crc32": "ff221412"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000000.json",
+    "bytes": 1445,
+    "crc32": "1652401d"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000000.quality_report.json",
+    "bytes": 1675,
+    "crc32": "d8a3f56e"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000001.bin",
+    "bytes": 82615432,
+    "crc32": "6986eab1"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000001.docs.parquet",
+    "bytes": 891337,
+    "crc32": "78de3d09"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000001.idx.npy",
+    "bytes": 243664,
+    "crc32": "9a6e455f"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000001.json",
+    "bytes": 1444,
+    "crc32": "fc6b9c7e"
+  },
+  {
+    "name": "sample_v0_shards/code-js-ts-train-000001.quality_report.json",
+    "bytes": 1102,
+    "crc32": "6b73a7c0"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000000.bin",
+    "bytes": 242150352,
+    "crc32": "84a608d8"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000000.docs.parquet",
+    "bytes": 1579261,
+    "crc32": "3d8e9611"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000000.idx.npy",
+    "bytes": 425904,
+    "crc32": "2fee43df"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000000.json",
+    "bytes": 1452,
+    "crc32": "90d2b4a9"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000000.quality_report.json",
+    "bytes": 2396,
+    "crc32": "54b107ca"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000001.bin",
+    "bytes": 86037204,
+    "crc32": "7eb06244"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000001.docs.parquet",
+    "bytes": 582280,
+    "crc32": "ae513fa9"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000001.idx.npy",
+    "bytes": 153064,
+    "crc32": "ff49f109"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000001.json",
+    "bytes": 1451,
+    "crc32": "de7b9502"
+  },
+  {
+    "name": "sample_v0_shards/code-python-train-000001.quality_report.json",
+    "bytes": 1202,
+    "crc32": "c4de2930"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000000.bin",
+    "bytes": 238125020,
+    "crc32": "698c3c4d"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000000.docs.parquet",
+    "bytes": 1297184,
+    "crc32": "36d22cfe"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000000.idx.npy",
+    "bytes": 345064,
+    "crc32": "cd8dca34"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000000.json",
+    "bytes": 1438,
+    "crc32": "40966f0c"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000000.quality_report.json",
+    "bytes": 1310,
+    "crc32": "17bbfe93"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000001.bin",
+    "bytes": 84161164,
+    "crc32": "604e3f9e"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000001.docs.parquet",
+    "bytes": 464220,
+    "crc32": "ecc281fc"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000001.idx.npy",
+    "bytes": 120360,
+    "crc32": "99993d92"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000001.json",
+    "bytes": 1437,
+    "crc32": "0fa486b4"
+  },
+  {
+    "name": "sample_v0_shards/code-rust-train-000001.quality_report.json",
+    "bytes": 1000,
+    "crc32": "d49eb59c"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000000.bin",
+    "bytes": 215842712,
+    "crc32": "c860e436"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000000.docs.parquet",
+    "bytes": 1342262,
+    "crc32": "f33f0578"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000000.idx.npy",
+    "bytes": 360392,
+    "crc32": "f444c0df"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000000.json",
+    "bytes": 1439,
+    "crc32": "c7e7c688"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000000.quality_report.json",
+    "bytes": 8795,
+    "crc32": "22bab38d"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000001.bin",
+    "bytes": 71125864,
+    "crc32": "c53f1dd3"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000001.docs.parquet",
+    "bytes": 452835,
+    "crc32": "5716e953"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000001.idx.npy",
+    "bytes": 118016,
+    "crc32": "f9484c00"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000001.json",
+    "bytes": 1438,
+    "crc32": "cb0c9998"
+  },
+  {
+    "name": "sample_v0_shards/en-dclm-train-000001.quality_report.json",
+    "bytes": 3590,
+    "crc32": "af493017"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000000.bin",
+    "bytes": 211983772,
+    "crc32": "94a5d61d"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000000.docs.parquet",
+    "bytes": 1575651,
+    "crc32": "4d437971"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000000.idx.npy",
+    "bytes": 427688,
+    "crc32": "eb1f2d7a"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000000.json",
+    "bytes": 1481,
+    "crc32": "357cc579"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000000.quality_report.json",
+    "bytes": 3340,
+    "crc32": "9532aa2d"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000001.bin",
+    "bytes": 70650692,
+    "crc32": "8ecf400e"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000001.docs.parquet",
+    "bytes": 538940,
+    "crc32": "6b8a1583"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000001.idx.npy",
+    "bytes": 141936,
+    "crc32": "a8115f4a"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000001.json",
+    "bytes": 1480,
+    "crc32": "601f4c13"
+  },
+  {
+    "name": "sample_v0_shards/en-fineweb-edu-train-000001.quality_report.json",
+    "bytes": 1599,
+    "crc32": "83110f5f"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000000.bin",
+    "bytes": 202850488,
+    "crc32": "935b294b"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000000.docs.parquet",
+    "bytes": 3921341,
+    "crc32": "896150bf"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000000.idx.npy",
+    "bytes": 1174360,
+    "crc32": "ee2ebe5f"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000000.json",
+    "bytes": 1512,
+    "crc32": "853d45d7"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000000.quality_report.json",
+    "bytes": 21384,
+    "crc32": "0cc64b40"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000001.bin",
+    "bytes": 67847052,
+    "crc32": "e58edb34"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000001.docs.parquet",
+    "bytes": 1386595,
+    "crc32": "a633ff93"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000001.idx.npy",
+    "bytes": 392200,
+    "crc32": "da16ead6"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000001.json",
+    "bytes": 1510,
+    "crc32": "a166993c"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-synth-train-000001.quality_report.json",
+    "bytes": 8433,
+    "crc32": "fee31b06"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000000.bin",
+    "bytes": 201373200,
+    "crc32": "85b36acb"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000000.docs.parquet",
+    "bytes": 1880022,
+    "crc32": "51dc1fab"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000000.idx.npy",
+    "bytes": 522408,
+    "crc32": "ba897ef7"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000000.json",
+    "bytes": 1475,
+    "crc32": "b36c1b28"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000000.quality_report.json",
+    "bytes": 20733,
+    "crc32": "4641b4fb"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000001.bin",
+    "bytes": 67115432,
+    "crc32": "67cf02f4"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000001.docs.parquet",
+    "bytes": 654478,
+    "crc32": "758d8ae1"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000001.idx.npy",
+    "bytes": 175432,
+    "crc32": "f189cb73"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000001.json",
+    "bytes": 1474,
+    "crc32": "03a1d528"
+  },
+  {
+    "name": "sample_v0_shards/en-nemotroncc-train-000001.quality_report.json",
+    "bytes": 7758,
+    "crc32": "f7089172"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-fw2-train-000000.bin",
+    "bytes": 28512704,
+    "crc32": "fb0b13b5"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-fw2-train-000000.docs.parquet",
+    "bytes": 316788,
+    "crc32": "f40bbca9"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-fw2-train-000000.idx.npy",
+    "bytes": 85768,
+    "crc32": "407eecdc"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-fw2-train-000000.json",
+    "bytes": 1453,
+    "crc32": "fe7a26a2"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-fw2-train-000000.quality_report.json",
+    "bytes": 891,
+    "crc32": "9879215b"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-sangraha-v-train-000000.bin",
+    "bytes": 32060264,
+    "crc32": "a35a1c8b"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-sangraha-v-train-000000.docs.parquet",
+    "bytes": 304205,
+    "crc32": "afd61eaf"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-sangraha-v-train-000000.idx.npy",
+    "bytes": 81032,
+    "crc32": "931fb147"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-sangraha-v-train-000000.json",
+    "bytes": 1495,
+    "crc32": "e822b76c"
+  },
+  {
+    "name": "sample_v0_shards/ind-bn-sangraha-v-train-000000.quality_report.json",
+    "bytes": 1001,
+    "crc32": "317fb037"
+  },
+  {
+    "name": "sample_v0_shards/ind-gu-fw2-train-000000.bin",
+    "bytes": 64266032,
+    "crc32": "4706e0a0"
+  },
+  {
+    "name": "sample_v0_shards/ind-gu-fw2-train-000000.docs.parquet",
+    "bytes": 663788,
+    "crc32": "01227198"
+  },
+  {
+    "name": "sample_v0_shards/ind-gu-fw2-train-000000.idx.npy",
+    "bytes": 181648,
+    "crc32": "4772231d"
+  },
+  {
+    "name": "sample_v0_shards/ind-gu-fw2-train-000000.json",
+    "bytes": 1454,
+    "crc32": "cc31c82a"
+  },
+  {
+    "name": "sample_v0_shards/ind-gu-fw2-train-000000.quality_report.json",
+    "bytes": 889,
+    "crc32": "26fc09d6"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-fw2-train-000000.bin",
+    "bytes": 35956296,
+    "crc32": "758d12cf"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-fw2-train-000000.docs.parquet",
+    "bytes": 407695,
+    "crc32": "e8ee90e2"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-fw2-train-000000.idx.npy",
+    "bytes": 110320,
+    "crc32": "572a2201"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-fw2-train-000000.json",
+    "bytes": 1453,
+    "crc32": "ca5f7491"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-fw2-train-000000.quality_report.json",
+    "bytes": 887,
+    "crc32": "6352be72"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-hplt-train-000000.bin",
+    "bytes": 32363888,
+    "crc32": "c3d01e07"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-hplt-train-000000.docs.parquet",
+    "bytes": 257188,
+    "crc32": "b90b648c"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-hplt-train-000000.idx.npy",
+    "bytes": 67224,
+    "crc32": "4681788d"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-hplt-train-000000.json",
+    "bytes": 1458,
+    "crc32": "65c242ef"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-hplt-train-000000.quality_report.json",
+    "bytes": 1719,
+    "crc32": "875bfbba"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-indiccorp-train-000000.bin",
+    "bytes": 37374460,
+    "crc32": "f00aadca"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-indiccorp-train-000000.docs.parquet",
+    "bytes": 2931062,
+    "crc32": "ca8dd509"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-indiccorp-train-000000.idx.npy",
+    "bytes": 877480,
+    "crc32": "0c633b9e"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-indiccorp-train-000000.json",
+    "bytes": 1490,
+    "crc32": "2339ed97"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-indiccorp-train-000000.quality_report.json",
+    "bytes": 1027,
+    "crc32": "f0baa681"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-s-train-000000.bin",
+    "bytes": 23956908,
+    "crc32": "aa13e4ac"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-s-train-000000.docs.parquet",
+    "bytes": 228733,
+    "crc32": "dfeb580a"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-s-train-000000.idx.npy",
+    "bytes": 59872,
+    "crc32": "e1bf4548"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-s-train-000000.json",
+    "bytes": 1494,
+    "crc32": "ce93815a"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-s-train-000000.quality_report.json",
+    "bytes": 865,
+    "crc32": "273b675c"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-v-train-000000.bin",
+    "bytes": 37018676,
+    "crc32": "cf47d635"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-v-train-000000.docs.parquet",
+    "bytes": 426313,
+    "crc32": "9aad9a87"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-v-train-000000.idx.npy",
+    "bytes": 116000,
+    "crc32": "fc5a9f3e"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-v-train-000000.json",
+    "bytes": 1495,
+    "crc32": "543b4c5a"
+  },
+  {
+    "name": "sample_v0_shards/ind-hi-sangraha-v-train-000000.quality_report.json",
+    "bytes": 1052,
+    "crc32": "22b840cc"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-fw2-train-000000.bin",
+    "bytes": 18951880,
+    "crc32": "f0c37e1b"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-fw2-train-000000.docs.parquet",
+    "bytes": 231227,
+    "crc32": "a92c1659"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-fw2-train-000000.idx.npy",
+    "bytes": 62016,
+    "crc32": "0182a9e2"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-fw2-train-000000.json",
+    "bytes": 1452,
+    "crc32": "3faa1c9e"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-fw2-train-000000.quality_report.json",
+    "bytes": 886,
+    "crc32": "8631d500"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-s-train-000000.bin",
+    "bytes": 20870408,
+    "crc32": "3c6d07dd"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-s-train-000000.docs.parquet",
+    "bytes": 163632,
+    "crc32": "5e43d5b0"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-s-train-000000.idx.npy",
+    "bytes": 41616,
+    "crc32": "dfd50049"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-s-train-000000.json",
+    "bytes": 1494,
+    "crc32": "f5f618cf"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-s-train-000000.quality_report.json",
+    "bytes": 870,
+    "crc32": "3a899a37"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-v-train-000000.bin",
+    "bytes": 19045544,
+    "crc32": "fc8c10d8"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-v-train-000000.docs.parquet",
+    "bytes": 250663,
+    "crc32": "90e61983"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-v-train-000000.idx.npy",
+    "bytes": 66968,
+    "crc32": "5ef610c4"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-v-train-000000.json",
+    "bytes": 1494,
+    "crc32": "9a90b02b"
+  },
+  {
+    "name": "sample_v0_shards/ind-kn-sangraha-v-train-000000.quality_report.json",
+    "bytes": 978,
+    "crc32": "3abb96f9"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-fw2-train-000000.bin",
+    "bytes": 28586700,
+    "crc32": "bcddc586"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-fw2-train-000000.docs.parquet",
+    "bytes": 332382,
+    "crc32": "3d1ca8fa"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-fw2-train-000000.idx.npy",
+    "bytes": 90136,
+    "crc32": "63bbd1b7"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-fw2-train-000000.json",
+    "bytes": 1453,
+    "crc32": "62dfabf2"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-fw2-train-000000.quality_report.json",
+    "bytes": 884,
+    "crc32": "41460da5"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-sangraha-v-train-000000.bin",
+    "bytes": 29037184,
+    "crc32": "c773404a"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-sangraha-v-train-000000.docs.parquet",
+    "bytes": 357317,
+    "crc32": "fc6e4dcf"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-sangraha-v-train-000000.idx.npy",
+    "bytes": 97448,
+    "crc32": "a16477cf"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-sangraha-v-train-000000.json",
+    "bytes": 1495,
+    "crc32": "1d1e106c"
+  },
+  {
+    "name": "sample_v0_shards/ind-mr-sangraha-v-train-000000.quality_report.json",
+    "bytes": 1081,
+    "crc32": "3f5bcac2"
+  },
+  {
+    "name": "sample_v0_shards/ind-sa-fw2-train-000000.bin",
+    "bytes": 55763728,
+    "crc32": "ce9bea72"
+  },
+  {
+    "name": "sample_v0_shards/ind-sa-fw2-train-000000.docs.parquet",
+    "bytes": 180230,
+    "crc32": "379e2994"
+  },
+  {
+    "name": "sample_v0_shards/ind-sa-fw2-train-000000.idx.npy",
+    "bytes": 45472,
+    "crc32": "db2467a3"
+  },
+  {
+    "name": "sample_v0_shards/ind-sa-fw2-train-000000.json",
+    "bytes": 1453,
+    "crc32": "cdbc2fbe"
+  },
+  {
+    "name": "sample_v0_shards/ind-sa-fw2-train-000000.quality_report.json",
+    "bytes": 890,
+    "crc32": "70a83b8c"
+  },
+  {
+    "name": "sample_v0_shards/ind-ta-sangraha-v-train-000000.bin",
+    "bytes": 17989044,
+    "crc32": "e9325259"
+  },
+  {
+    "name": "sample_v0_shards/ind-ta-sangraha-v-train-000000.docs.parquet",
+    "bytes": 206148,
+    "crc32": "e175e976"
+  },
+  {
+    "name": "sample_v0_shards/ind-ta-sangraha-v-train-000000.idx.npy",
+    "bytes": 54496,
+    "crc32": "e7a7a604"
+  },
+  {
+    "name": "sample_v0_shards/ind-ta-sangraha-v-train-000000.json",
+    "bytes": 1494,
+    "crc32": "b0abdba4"
+  },
+  {
+    "name": "sample_v0_shards/ind-ta-sangraha-v-train-000000.quality_report.json",
+    "bytes": 920,
+    "crc32": "5b5f9656"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-fw2-train-000000.bin",
+    "bytes": 19033368,
+    "crc32": "57efd536"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-fw2-train-000000.docs.parquet",
+    "bytes": 175857,
+    "crc32": "147fa141"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-fw2-train-000000.idx.npy",
+    "bytes": 45496,
+    "crc32": "16528dd7"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-fw2-train-000000.json",
+    "bytes": 1452,
+    "crc32": "ddfed4e3"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-fw2-train-000000.quality_report.json",
+    "bytes": 889,
+    "crc32": "18fcb3f7"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-s-train-000000.bin",
+    "bytes": 19125664,
+    "crc32": "2c38771a"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-s-train-000000.docs.parquet",
+    "bytes": 140788,
+    "crc32": "29def6f1"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-s-train-000000.idx.npy",
+    "bytes": 35488,
+    "crc32": "31b35b73"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-s-train-000000.json",
+    "bytes": 1494,
+    "crc32": "0c096199"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-s-train-000000.quality_report.json",
+    "bytes": 876,
+    "crc32": "961c5c9d"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-v-train-000000.bin",
+    "bytes": 21306640,
+    "crc32": "e6fcb12f"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-v-train-000000.docs.parquet",
+    "bytes": 257649,
+    "crc32": "44e2ee2e"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-v-train-000000.idx.npy",
+    "bytes": 68880,
+    "crc32": "815e823e"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-v-train-000000.json",
+    "bytes": 1494,
+    "crc32": "34696570"
+  },
+  {
+    "name": "sample_v0_shards/ind-te-sangraha-v-train-000000.quality_report.json",
+    "bytes": 920,
+    "crc32": "1dfe0787"
+  },
+  {
+    "name": "sample_v0_shards/math-finemath-train-000000.bin",
+    "bytes": 154329064,
+    "crc32": "4bf7513f"
+  },
+  {
+    "name": "sample_v0_shards/math-finemath-train-000000.docs.parquet",
+    "bytes": 845781,
+    "crc32": "c5e83b6c"
+  },
+  {
+    "name": "sample_v0_shards/math-finemath-train-000000.idx.npy",
+    "bytes": 224840,
+    "crc32": "4f3b3a7b"
+  },
+  {
+    "name": "sample_v0_shards/math-finemath-train-000000.json",
+    "bytes": 1460,
+    "crc32": "1afcdb28"
+  },
+  {
+    "name": "sample_v0_shards/math-finemath-train-000000.quality_report.json",
+    "bytes": 5424,
+    "crc32": "1c3f022c"
+  },
+  {
+    "name": "sample_v0_shards/math-megamath-train-000000.bin",
+    "bytes": 135920540,
+    "crc32": "8e99252d"
+  },
+  {
+    "name": "sample_v0_shards/math-megamath-train-000000.docs.parquet",
+    "bytes": 540926,
+    "crc32": "1f6dd204"
+  },
+  {
+    "name": "sample_v0_shards/math-megamath-train-000000.idx.npy",
+    "bytes": 137992,
+    "crc32": "69b4d7c2"
+  },
+  {
+    "name": "sample_v0_shards/math-megamath-train-000000.json",
+    "bytes": 1460,
+    "crc32": "89a15bf5"
+  },
+  {
+    "name": "sample_v0_shards/math-megamath-train-000000.quality_report.json",
+    "bytes": 9307,
+    "crc32": "6d475165"
+  },
+  {
+    "name": "sample_v0_shards/sci-finepdfs-train-000000.bin",
+    "bytes": 157882124,
+    "crc32": "252c68b1"
+  },
+  {
+    "name": "sample_v0_shards/sci-finepdfs-train-000000.docs.parquet",
+    "bytes": 203475,
+    "crc32": "dec1ab58"
+  },
+  {
+    "name": "sample_v0_shards/sci-finepdfs-train-000000.idx.npy",
+    "bytes": 48080,
+    "crc32": "8c257698"
+  },
+  {
+    "name": "sample_v0_shards/sci-finepdfs-train-000000.json",
+    "bytes": 1455,
+    "crc32": "f7bb87c9"
+  },
+  {
+    "name": "sample_v0_shards/sci-finepdfs-train-000000.quality_report.json",
+    "bytes": 998,
+    "crc32": "a1da6b04"
+  }
+]

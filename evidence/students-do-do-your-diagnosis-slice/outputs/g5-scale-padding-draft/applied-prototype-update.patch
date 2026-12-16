@@ -1,0 +1,146 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 6ada013..04f5245 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -57,6 +57,12 @@ def scored_ntp_loss(model, ids, targets):
+     return token_nll(model.head(hidden[scored]), targets[scored]).sum()
+ 
+ 
++def microbatch_widths(valid, micro_batch_size):
++    """Return the maximum live prefix in each right-padded CPU microbatch."""
++    row_widths = valid.sum(dim=1)
++    return [max(1, int(rows.max())) for rows in row_widths.split(micro_batch_size)]
++
++
+ def apply_resolution(cfg, resolution):
+     allowed = {
+         "approval.status",
+@@ -161,6 +167,11 @@ def main():
+         action="store_true",
+         help="Opt in to sparse batched MoE, global SDPA, scored CE and batched Muon",
+     )
++    p.add_argument(
++        "--no-trim-padding",
++        action="store_true",
++        help="Keep fixed-width training batches for A/B comparison with the scale prototype",
++    )
+     p.add_argument(
+         "--logger-factory",
+         help="module:function returning writer(out_dir) with write/flush/close",
+@@ -304,6 +315,7 @@ def main():
+                 "Heldout report must bind this file/document count to full-set zero matches"
+             )
+     fast = args.scale_prototype
++    trim_padding = fast and not args.no_trim_padding
+     eval_batch_tokens = (
+         max(4_096, cfg["model"]["block_size"]) if fast else EVAL_BATCH_TOKENS
+     )
+@@ -339,6 +351,7 @@ def main():
+         "torch": torch.__version__,
+         "smoke": args.smoke,
+         "scale_prototype": fast,
++        "trim_training_padding": trim_padding,
+         "eval_batch_tokens": eval_batch_tokens,
+     }
+     # Resume checks bind the checkpoint to the resolved inputs and source hashes.
+@@ -432,19 +445,32 @@ def main():
+             if device.type == "cuda":
+                 torch.cuda.synchronize()
+             tick = time.perf_counter()
+-            x, y, lengths = stream.next(device)
++            # Derive widths and counts from the CPU batch before moving tensors to CUDA.
++            x, y, lengths = stream.next("cpu" if trim_padding else device)
+             optimizer.zero_grad(set_to_none=True)
+-            count = int((y != -100).sum())
++            micro = cfg["run"]["micro_batch_size"]
++            input_positions = x.numel()
++            valid = y != -100
++            count = int(valid.sum())
+             mtp_count = (
+-                int((y[:, 1:] != -100).sum()) if model.mtp_head is not None else 0
++                int(valid[:, 1:].sum()) if model.mtp_head is not None else 0
+             )
++            if trim_padding:
++                widths = microbatch_widths(valid, micro)
++                batch_width = max(widths)
++                x = x[:, :batch_width].to(device)
++                y = y[:, :batch_width].to(device)
++            else:
++                widths = [x.shape[1]] * ((len(x) + micro - 1) // micro)
+             total = 0.0
+             ntp_value = 0.0
+             mtp_value = 0.0
+             micro_losses = []
+-            micro = cfg["run"]["micro_batch_size"]
+-            for start in range(0, len(x), micro):
+-                tx, ty = x[start : start + micro], y[start : start + micro]
++            backbone_positions = 0
++            for start, width in zip(range(0, len(x), micro), widths):
++                tx = x[start : start + micro, :width]
++                ty = y[start : start + micro, :width]
++                backbone_positions += tx.numel()
+                 # Normalize each microbatch by the full batch target count.
+                 with amp():
+                     mtp = None
+@@ -521,10 +547,12 @@ def main():
+                 "gradient_norm": float(norm),
+                 "gradient_clipping_applied": float(norm) > cfg["run"]["grad_clip"],
+                 "train/scored_tokens": count,
+-                "train/input_positions": x.numel(),
++                "train/input_positions": input_positions,
+                 "train/utf8_bytes": int(lengths.sum()),
++                "perf/backbone_positions": backbone_positions,
+                 "perf/step_ms": ms,
+-                "tokens_per_second": x.numel() / (ms / 1000),
++                "perf/scored_tokens_per_second": count / (ms / 1000),
++                "tokens_per_second": input_positions / (ms / 1000),
+                 "gpu_alloc_gb": (
+                     torch.cuda.memory_allocated() / 1024**3
+                     if device.type == "cuda"
+diff --git a/teams/05-architecture/tests/test_week2_scale_prototype.py b/teams/05-architecture/tests/test_week2_scale_prototype.py
+index 74278d8..a08c9d5 100644
+--- a/teams/05-architecture/tests/test_week2_scale_prototype.py
++++ b/teams/05-architecture/tests/test_week2_scale_prototype.py
+@@ -4,7 +4,7 @@ import unittest
+ import torch
+ 
+ from test_week2_model import fixture
+-from train_week2 import scored_ntp_loss
++from train_week2 import microbatch_widths, scored_ntp_loss
+ from week2.evaluation import token_nll
+ from week2.model import GQA, LanguageModel
+ from week2.optim import BatchedMuon, Muon
+@@ -106,3 +106,33 @@ class ScalePrototypeTests(unittest.TestCase):
+         for p, q in zip(parameters, replicas):
+             torch.testing.assert_close(q, p, atol=1e-3, rtol=1e-3)
+         self.assertNotIn(replicas[-1], batch.state)
++
++    def test_trim_widths_preserve_microbatch_order_and_partial_batch(self):
++        lengths = torch.tensor([2, 4, 1, 0, 3])
++        valid = torch.arange(8) < lengths[:, None]
++        self.assertEqual(microbatch_widths(valid, 2), [4, 1, 3])
++
++    def test_trim_preserves_ntp_and_mtp_losses_and_gradients(self):
++        self.spec["mtp"] = True
++        model = LanguageModel(self.spec, self.rows, self.lengths, scale_prototype=True)
++        trimmed = copy.deepcopy(model)
++        ids = torch.arange(16).reshape(2, 8)
++        valid = torch.arange(8) < torch.tensor([[2], [5]])
++        targets = ids.masked_fill(~valid, -100)
++        [width] = microbatch_widths(valid, 2)
++
++        def losses(lm, x, y):
++            ntp_logits, mtp_logits = lm(x, y != -100, return_mtp=True)
++            return (
++                token_nll(ntp_logits, y).sum(),
++                token_nll(mtp_logits[:, :-1], y[:, 1:]).sum(),
++            )
++
++        full = losses(model, ids, targets)
++        cropped = losses(trimmed, ids[:, :width], targets[:, :width])
++        for a, b in zip(full, cropped):
++            torch.testing.assert_close(a, b)
++        sum(full).backward()
++        sum(cropped).backward()
++        for a, b in zip(model.parameters(), trimmed.parameters()):
++            torch.testing.assert_close(a.grad, b.grad, atol=4e-6, rtol=2e-5)

@@ -1,0 +1,20 @@
+{
+  "g5": "bd107445",
+  "g8": "5ed623b8",
+  "runtime": "2.14.1+cpu",
+  "initializer_reason": "absent",
+  "producer_ids_preserved": true,
+  "writer_open_after_manifest": true,
+  "watcher_reason": "",
+  "subsequent_resume_parent_correct": true,
+  "fake_clickhouse": true,
+  "logger_hold_bypassed": false,
+  "scope": "real trainer with injected initializer metadata policy; not full scientific initialization",
+  "targeted_suite": {
+    "passed": 41,
+    "failed": 0,
+    "runtime": "PyTorch 2.14.1+cpu"
+  },
+  "working_branch_clean": true,
+  "code_or_pr_changes": false
+}

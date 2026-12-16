@@ -1,0 +1,59 @@
+{
+  "shard_id": "code-js-ts-train-000001",
+  "rows_read": 30449,
+  "docs_in_shard": 30441,
+  "left_out": {
+    "secret": 8,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "1994edf92d226653",
+      "40bfd1e350830ed1",
+      "0374964c6640e38d",
+      "3d05bcf385c26bf9",
+      "efb7cd8d2893afa8",
+      "d44a5fd693de04fd",
+      "0fe550024cac997d",
+      "0260f7a2ad82aaba"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.122,
+    "median": 0.251,
+    "p99": 0.446,
+    "max": 0.808
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "3438a095094d8367",
+      "n_tokens": 1198,
+      "n_chars": 1482
+    },
+    {
+      "doc_id": "f6209f13fc73e0a4",
+      "n_tokens": 3357,
+      "n_chars": 4334
+    },
+    {
+      "doc_id": "70220baba12a868f",
+      "n_tokens": 603,
+      "n_chars": 781
+    },
+    {
+      "doc_id": "1577e2f21612e156",
+      "n_tokens": 4454,
+      "n_chars": 5835
+    },
+    {
+      "doc_id": "facee701ecaad320",
+      "n_tokens": 3652,
+      "n_chars": 4824
+    }
+  ]
+}

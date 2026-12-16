@@ -1,0 +1,103 @@
+{
+  "login": "RaviNaik",
+  "contributions": 28,
+  "repositories_checked": 37,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "RaviNaik/ERA",
+      "branch": "main",
+      "score": 4,
+      "description": "Welcome to the ERA course repository \u2014 a central hub for all versions and sessions of the ERA curriculum.",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA"
+    },
+    {
+      "repo": "RaviNaik/ERA-SESSION17",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-SESSION17"
+    },
+    {
+      "repo": "RaviNaik/ERA-SESSION12",
+      "branch": "main",
+      "score": 4,
+      "description": "ERA-SESSION12 - PyTorch Lightning & Gradio",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-SESSION12"
+    },
+    {
+      "repo": "RaviNaik/ERA-SESSION11",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-SESSION11"
+    },
+    {
+      "repo": "RaviNaik/ERA-SESSION10",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-SESSION10"
+    },
+    {
+      "repo": "RaviNaik/ERA-SESSION9",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-SESSION9"
+    },
+    {
+      "repo": "RaviNaik/ERA-SESSION8",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-SESSION8"
+    },
+    {
+      "repo": "RaviNaik/ERA-SESSION7",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-SESSION7"
+    },
+    {
+      "repo": "RaviNaik/ERA-S6-Assignment-Solution",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-S6-Assignment-Solution"
+    },
+    {
+      "repo": "RaviNaik/ERA-S6-BackPropagation",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-S6-BackPropagation"
+    },
+    {
+      "repo": "RaviNaik/ERA-S5",
+      "branch": "main",
+      "score": 4,
+      "description": "Assignment for ERA Session5: Re-structuring the code",
+      "fork": false,
+      "url": "https://github.com/RaviNaik/ERA-S5"
+    }
+  ],
+  "known": [
+    [
+      "RaviNaik/ERA",
+      "v5/session14/moe_experiments"
+    ]
+  ]
+}

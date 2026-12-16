@@ -1,0 +1,70 @@
+C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\g5-attention-followup\teams\05-architecture\harness\week2\model.py:175: UserWarning: Memory efficient kernel not used because: (Triggered internally at C:\cb\pytorch_1000000000000\work\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:773.)
+  heads = F.scaled_dot_product_attention(
+C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\g5-attention-followup\teams\05-architecture\harness\week2\model.py:175: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at C:\cb\pytorch_1000000000000\work\aten\src\ATen/native/transformers/sdp_utils_cpp.h:558.)
+  heads = F.scaled_dot_product_attention(
+C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\g5-attention-followup\teams\05-architecture\harness\week2\model.py:175: UserWarning: Flash attention kernel not used because: (Triggered internally at C:\cb\pytorch_1000000000000\work\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:775.)
+  heads = F.scaled_dot_product_attention(
+C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\g5-attention-followup\teams\05-architecture\harness\week2\model.py:175: UserWarning: Torch was not compiled with flash attention. (Triggered internally at C:\cb\pytorch_1000000000000\work\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:599.)
+  heads = F.scaled_dot_product_attention(
+C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\g5-attention-followup\teams\05-architecture\harness\week2\model.py:175: UserWarning: CuDNN attention kernel not used because: (Triggered internally at C:\cb\pytorch_1000000000000\work\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:777.)
+  heads = F.scaled_dot_product_attention(
+C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\g5-attention-followup\teams\05-architecture\harness\week2\model.py:175: UserWarning: CuDNN attention has been runtime disabled. (Triggered internally at C:\cb\pytorch_1000000000000\work\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:528.)
+  heads = F.scaled_dot_product_attention(
+{
+  "scope": "SYNTHETIC_ATTENTION_ONLY_NOT_QUALITY",
+  "torch": "2.5.1",
+  "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "seq_len": 1024,
+  "batch_size": 2,
+  "repeats": 10,
+  "seed": 1234,
+  "dtype": "bf16",
+  "results": {
+    "eager": {
+      "median_ms": 8.057099999859929,
+      "errors": {
+        "output": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "input_grad": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "weight_grad": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "observed_attention_ops": [],
+      "peak_allocated_bytes": 390333440,
+      "before_over_after": 1.0
+    },
+    "sdpa": {
+      "median_ms": 9.550850005325628,
+      "errors": {
+        "output": {
+          "max_abs": 0.00390625,
+          "relative_l2": 0.0032348816748708487
+        },
+        "input_grad": {
+          "max_abs": 1.4901161193847656e-08,
+          "relative_l2": 0.0035367775708436966
+        },
+        "weight_grad": {
+          "max_abs": 3.5762786865234375e-07,
+          "relative_l2": 0.003498454112559557
+        }
+      },
+      "observed_attention_ops": [
+        "aten::_scaled_dot_product_attention_math",
+        "aten::scaled_dot_product_attention"
+      ],
+      "peak_allocated_bytes": 409207808,
+      "before_over_after": 0.843600307340941
+    },
+    "flash": {
+      "unavailable": "No available kernel. Aborting execution."
+    }
+  }
+}

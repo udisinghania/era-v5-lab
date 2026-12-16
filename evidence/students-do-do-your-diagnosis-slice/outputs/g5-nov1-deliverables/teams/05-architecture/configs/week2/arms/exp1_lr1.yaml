@@ -1,0 +1,18 @@
+arm_id: EXP1-LR1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+experiment: EXP-1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+profile: T1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+seeds: [1234]  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_wall_hours_per_seed: 0.5  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_devices: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+hypothesis: Select a stable peak LR before T2 ablations.  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+primary_metric: val/bpb  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+readiness: blocked_pending_shared_contracts  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+additional_blocker: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+overrides:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  optimizer:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+    peak_lr: 0.0001  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  budget:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+    training_input_tokens: 2097152  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+    step_count: 256  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  evaluation:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+    eval_every_steps: 64  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum

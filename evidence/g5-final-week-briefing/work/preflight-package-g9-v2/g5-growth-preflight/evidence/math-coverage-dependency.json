@@ -1,0 +1,60 @@
+{
+  "review_date_IST": "2026-11-28",
+  "source_commit": "baa55c148a5e454d389fa5034c27cd0147a74910",
+  "source_url": "https://github.com/tanmays369/era-v5-lab/commit/baa55c148a5e454d389fa5034c27cd0147a74910",
+  "owning_pr": "https://github.com/theschoolofai/era-v5-lab/pull/909",
+  "coverage_request": "https://github.com/theschoolofai/era-v5-lab/pull/931",
+  "fingerprint_version": "v3",
+  "set_sha256": "876f3b866e5ef3fcb7632735d791bd484dfa5f17fa0799408602c9d79c91061a",
+  "math": {
+    "name": "MATH (Hendrycks competition mathematics)",
+    "tags": [
+      "english",
+      "math"
+    ],
+    "n": {
+      "prose": 13,
+      "code": 20
+    },
+    "items": 5000,
+    "items_without_ngram": 0,
+    "item_grams": 638110,
+    "short_texts": 397,
+    "canaries": 0
+  },
+  "review_status": "PR909 open; v2 retained as checker default. MATH-enabled v3 is a pinned candidate audit dependency, not an approved silent default replacement.",
+  "reported_external_results": {
+    "source": "Tanmay commit message; not independently rerun here",
+    "DeepMath_shard9": {
+      "flagged": 302,
+      "sampled": 3000
+    },
+    "DeepMath_shard0": {
+      "flagged": 2,
+      "sampled": 3000
+    }
+  },
+  "our_shards": {
+    "explicit_math_packs": [
+      "math-finemath",
+      "math-megamath"
+    ],
+    "explicit_DeepMath_pack": false,
+    "recorded_fingerprint_version": "v2",
+    "AoPS_source_lineage": "Not established from shard manifests; do not infer absence from pack labels."
+  },
+  "impact": "Structural/hash audit remains valid. Benchmark clearance does not extend to newly covered MATH. No sustained growth training has run; no trained comparison needs to be rerun.",
+  "experiment_gate": [
+    "Identify exact selected training pool and provenance.",
+    "Obtain approved full-set v2 training-pool evidence; separately record explicit MATH-enabled audit results for any selected AoPS-derived data.",
+    "Keep source/budgets/seeds/data exposure matched after any exclusions.",
+    "Preserve existing v2 receipts; do not silently switch shared defaults.",
+    "DeepMath use decision remains unverified; upstream #183 is a tokenizer PR, so obtain the intended decision link."
+  ],
+  "not_done": [
+    "No MATH scan on our selected corpus yet.",
+    "No dataset exclusion, training, team message or repository/PR changes performed."
+  ],
+  "approved_baseline_update": "G9 lead confirms v2 as approved/default. MATH-enabled v3 remains an explicit supplementary audit, not a universal baseline launch gate.",
+  "g9_v3_revision_note": "G9 lead reported a different abbreviated v3 hash. The two results must not be treated as the same fingerprint revision or as interchangeable MATH clearance."
+}

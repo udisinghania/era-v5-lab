@@ -1,0 +1,55 @@
+{
+  "shard_id": "code-java-train-000001",
+  "rows_read": 22232,
+  "docs_in_shard": 22228,
+  "left_out": {
+    "secret": 4,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "76e7516d848f8c3a",
+      "5ca5c00abf8372ca",
+      "9f91438add2fb221",
+      "623455ad0e5ce357"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.143,
+    "median": 0.23,
+    "p99": 0.363,
+    "max": 2.0
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "8a07c8e5f95eee27",
+      "n_tokens": 2,
+      "n_chars": 1
+    },
+    {
+      "doc_id": "91f4b8de1c11bf4b",
+      "n_tokens": 2,
+      "n_chars": 1
+    },
+    {
+      "doc_id": "97278a0174434fe5",
+      "n_tokens": 18364,
+      "n_chars": 27945
+    },
+    {
+      "doc_id": "8d600046cfd6fa74",
+      "n_tokens": 437,
+      "n_chars": 673
+    },
+    {
+      "doc_id": "394de7af0f0c86bc",
+      "n_tokens": 13046,
+      "n_chars": 20251
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "repo": "maheshsv/erav5-loss-harness",
+  "path": "",
+  "url": "https://github.com/maheshsv/erav5-loss-harness",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "ASSIGNMENT.md",
+      "path": "ASSIGNMENT.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "build_notebook.py",
+      "path": "build_notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "loss_curves.png",
+      "path": "loss_curves.png",
+      "contentType": "file"
+    },
+    {
+      "name": "loss_harness.ipynb",
+      "path": "loss_harness.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "results.json",
+      "path": "results.json",
+      "contentType": "file"
+    },
+    {
+      "name": "training_log.txt",
+      "path": "training_log.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

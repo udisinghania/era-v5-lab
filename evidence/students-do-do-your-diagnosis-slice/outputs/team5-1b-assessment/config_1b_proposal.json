@@ -1,0 +1,65 @@
+{
+  "status": "DESIGN_PROPOSAL_NOT_IMPLEMENTED_NOT_TRAINED",
+  "model_type": "team5_kronecker_decoder_proposal",
+  "parameter_target": "approximately 1B TOTAL trainable parameters; dense baseline",
+  "vocab_size": 131072,
+  "hidden_size": 1536,
+  "intermediate_size": 5632,
+  "num_hidden_layers": 24,
+  "num_attention_heads": 24,
+  "num_key_value_heads": 8,
+  "head_dim": 64,
+  "hidden_act": "silu",
+  "normalization": "rmsnorm",
+  "rms_norm_eps": 1e-05,
+  "position_encoding": "rope",
+  "rope_theta": 10000,
+  "max_position_embeddings": 1024,
+  "attention_bias": false,
+  "mlp_bias": false,
+  "attention_dropout": 0.0,
+  "embedding": {
+    "type": "kronecker_only",
+    "char_dim": 256,
+    "pos_dim": 32,
+    "codec_dim": 8192,
+    "mode": "dynamic",
+    "byte_mapping": "exact ByteLevel token bytes; DO NOT decode individual tokens through replacement UTF-8",
+    "tokenizer_sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff"
+  },
+  "output_head": {
+    "type": "dense_linear_logits",
+    "tie_word_embeddings": false,
+    "note": "Output classifier, not a conventional input embedding; separate KE-factorized output experiment pending"
+  },
+  "bos_token_id": 130725,
+  "eos_token_id": 36,
+  "pad_token_id": 130726,
+  "estimated_trainable_parameters": 987833856,
+  "training_proposal": {
+    "initial_context_length": 512,
+    "microbatch_per_gpu": 1,
+    "gradient_accumulation": "choose after memory measurement",
+    "precision": "FP16 autocast with loss scaling on T4; FP32 optimizer state",
+    "distributed": "FSDP or ZeRO sharding; not plain replicated DDP by default",
+    "activation_checkpointing": true,
+    "pilot_tokens": 100000000,
+    "dataset_pool_tokens": 1000000000,
+    "long_term_reference_tokens": 20000000000,
+    "token_storage": "uint32"
+  },
+  "sources": {
+    "hard_requirements": "User: approximately 1B TOTAL; Brahmic tokenizer; Kronecker input embedding only; no training yet; Kaggle T4 x2 and 30 remaining hours",
+    "embedding": "Local kronecker-embeddings implementation; Brahmic tokenizer artifact",
+    "gqa_and_silu_inspiration": "LiquidAI/LFM2.5-24B-A2B config; simplified dense Transformer only, no conv/MoE claim",
+    "rope_and_rmsnorm_inspiration": "allenai/OLMoE-1B-7B-0125 config; MoE not copied",
+    "dimensions": "Team 5 analytical proposal balancing about 1B total; not measured or tuned",
+    "training_and_mixture": "Planning assumptions requiring hardware pilot and team review"
+  },
+  "limitations": [
+    "Custom proposal; AutoModel cannot load this without implementing/registering the architecture.",
+    "Existing team5-draft harness is synthetic/standard embedding and is incompatible; it is superseded as the intended architecture, not silently converted.",
+    "No weights allocated, training launched, new corpus downloaded or packed.",
+    "Exact counts require instantiated implementation; estimate excludes buffers and optimizer state."
+  ]
+}

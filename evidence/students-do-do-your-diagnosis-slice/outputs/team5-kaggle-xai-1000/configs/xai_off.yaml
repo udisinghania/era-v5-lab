@@ -1,0 +1,83 @@
+meta:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  profile: kaggle_100m_pilot  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+embedding:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  output_dim: 384  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  ke2:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    status: reference_only  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    output_dim: 384  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+model:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  d_ff: 512  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  hidden_size: 384  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  num_layers: 8  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+attention:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  v_head_dim: 64  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  kv_lora_rank: 16  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  q_lora_rank: 16  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  qk_nope_head_dim: 48  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  qk_rope_head_dim: 16  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  sliding_window_size: 16  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  rope_scaling:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    original_max_position_embeddings: 128  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  query_heads: 6  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  kv_heads: 2  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  qk_head_dim: 64  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+moe:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  num_shared_experts: 1  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  num_experts: 8  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  num_experts_per_tok: 2  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  shared_experts: 1  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  moe_intermediate_size: 512  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  shared_intermediate_size: 512  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  latent_size: 192  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+training:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  steps: 1000  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  batch_size: 1  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  warmup_steps: 100  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  sequence_length: 128  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+distributed:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  activation_checkpointing: true  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  dp_size: 2  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  ep_size: 1  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  tp_size: 1  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  cp_size: 1  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  zero_stage: 0  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  stage3_param_persistence_threshold: 0  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  reduce_bucket_size_elements: 100000  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  stage3_prefetch_bucket_size_elements: 100000  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  overlap_comm: false  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+data_curriculum:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  global_tokens_per_step: 512  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  stage_1_warmup:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    seq_len: 128  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    rope_theta: 1000000.0  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    moe_aux_loss_coeff: 0.01  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  stage_2_main:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    seq_len: 128  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    rope_theta: 1000000.0  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    moe_aux_loss_coeff: 0.005  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  stage_3_anneal:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    seq_len: 128  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    rope_theta: 1000000.0  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    moe_aux_loss_coeff: 0.001  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+evaluation:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  eval_batches: 2  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  eval_every_steps: 2  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+optimizer:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  optimizer_type: muon_adamw_hybrid  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  mup_enabled: false  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+output:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  loss_chunk_tokens: 32  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+explainability:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  enable_logit_lens: true  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  tap_every_steps: 2  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  enabled: false  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  logit_lens_every_steps: 2  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  sae_probe:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    enabled: true  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+    kind: random_topk_reference  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+checkpointing:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  save_every_steps: 2  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  keep_last_n: 2  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+data:  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  mode: deterministic_slice  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval
+  slice_documents: 64  # source: G5 explicit XAI/1000-step verification experiment, 26 Oct; not TSAI production approval

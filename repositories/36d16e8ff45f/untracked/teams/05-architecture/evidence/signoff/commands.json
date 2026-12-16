@@ -1,0 +1,162 @@
+[
+  {
+    "name": "base_no_flags",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/check_config.py",
+      "teams/05-architecture/configs/config_v0.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "WAITING embedding.output_dim: TSAI/G7 sizing decision\nWAITING embedding.ke2.output_dim: G4 output-shape contract\nWAITING model.d_ff: TSAI/G7 sizing decision\nWAITING model.hidden_size: TSAI/G7 sizing decision\nWAITING model.num_layers: TSAI/G7 sizing decision\nWAITING attention.v_head_dim: TSAI/G7 sizing decision\nWAITING attention.kv_lora_rank: TSAI/G7 sizing decision\nWAITING attention.q_lora_rank: TSAI/G7 sizing decision\nWAITING attention.qk_nope_head_dim: TSAI/G7 sizing decision\nWAITING attention.qk_rope_head_dim: TSAI/G7 sizing decision\nWAITING attention.sliding_window_size: TSAI/G7 sizing decision\nWAITING attention.rope_scaling.original_max_position_embeddings: TSAI/G7 sizing decision\nWAITING attention.query_heads: TSAI/G7 sizing decision\nWAITING attention.kv_heads: TSAI/G7 sizing decision\nWAITING attention.qk_head_dim: TSAI/G7 sizing decision\nWAITING moe.num_shared_experts: TSAI/G7 sizing decision\nWAITING moe.num_experts: TSAI/G7 sizing decision\nWAITING moe.num_experts_per_tok: TSAI/G7 sizing decision\nWAITING moe.shared_experts: TSAI/G7 sizing decision\nWAITING moe.moe_intermediate_size: TSAI/G7 sizing decision\nWAITING moe.shared_intermediate_size: TSAI/G7 sizing decision\nWAITING moe.latent_size: TSAI/G7 sizing decision\nWAITING training.sequence_length: TSAI/G7 sizing decision\nWAITING distributed.dp_size: TSAI/G7 sizing decision\nWAITING distributed.ep_size: TSAI/G7 sizing decision\nWAITING distributed.tp_size: TSAI/G7 sizing decision\nWAITING distributed.cp_size: TSAI/G7 sizing decision\nWAITING distributed.stage3_param_persistence_threshold: TSAI/G7 sizing decision\nWAITING distributed.reduce_bucket_size_elements: TSAI/G7 sizing decision\nWAITING distributed.stage3_prefetch_bucket_size_elements: TSAI/G7 sizing decision\nWAITING data_curriculum.global_tokens_per_step: TSAI/G7 sizing decision\nWAITING data_curriculum.stage_1_warmup.seq_len: TSAI/G7 sizing decision\nWAITING data_curriculum.stage_2_main.seq_len: TSAI/G7 sizing decision\nWAITING data_curriculum.stage_3_anneal.seq_len: TSAI/G7 sizing decision\n34 declared pending sizes; dimension checks deferred; NOT a runnable production configuration\n0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "tiny_override",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/check_config.py",
+      "teams/05-architecture/configs/config_v0.yaml",
+      "--override",
+      "teams/05-architecture/configs/tiny_moe.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "tiny_executable",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/check_config.py",
+      "--override",
+      "teams/05-architecture/configs/tiny_moe.yaml",
+      "--require-executable"
+    ],
+    "exit_code": 0,
+    "stdout": "0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "check_research_moe.yaml",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/check_config.py",
+      "--override",
+      "teams/05-architecture/configs/research_moe.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "check_tiny_moe_slot.yaml",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/check_config.py",
+      "--override",
+      "teams/05-architecture/configs/tiny_moe_slot.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "check_tiny_moe_sequence_aux.yaml",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/check_config.py",
+      "--override",
+      "teams/05-architecture/configs/tiny_moe_sequence_aux.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "strict_pending",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/check_config.py",
+      "--strict"
+    ],
+    "exit_code": 1,
+    "stdout": "WAITING embedding.output_dim: TSAI/G7 sizing decision\nWAITING embedding.ke2.output_dim: G4 output-shape contract\nWAITING model.d_ff: TSAI/G7 sizing decision\nWAITING model.hidden_size: TSAI/G7 sizing decision\nWAITING model.num_layers: TSAI/G7 sizing decision\nWAITING attention.v_head_dim: TSAI/G7 sizing decision\nWAITING attention.kv_lora_rank: TSAI/G7 sizing decision\nWAITING attention.q_lora_rank: TSAI/G7 sizing decision\nWAITING attention.qk_nope_head_dim: TSAI/G7 sizing decision\nWAITING attention.qk_rope_head_dim: TSAI/G7 sizing decision\nWAITING attention.sliding_window_size: TSAI/G7 sizing decision\nWAITING attention.rope_scaling.original_max_position_embeddings: TSAI/G7 sizing decision\nWAITING attention.query_heads: TSAI/G7 sizing decision\nWAITING attention.kv_heads: TSAI/G7 sizing decision\nWAITING attention.qk_head_dim: TSAI/G7 sizing decision\nWAITING moe.num_shared_experts: TSAI/G7 sizing decision\nWAITING moe.num_experts: TSAI/G7 sizing decision\nWAITING moe.num_experts_per_tok: TSAI/G7 sizing decision\nWAITING moe.shared_experts: TSAI/G7 sizing decision\nWAITING moe.moe_intermediate_size: TSAI/G7 sizing decision\nWAITING moe.shared_intermediate_size: TSAI/G7 sizing decision\nWAITING moe.latent_size: TSAI/G7 sizing decision\nWAITING training.sequence_length: TSAI/G7 sizing decision\nWAITING distributed.dp_size: TSAI/G7 sizing decision\nWAITING distributed.ep_size: TSAI/G7 sizing decision\nWAITING distributed.tp_size: TSAI/G7 sizing decision\nWAITING distributed.cp_size: TSAI/G7 sizing decision\nWAITING distributed.stage3_param_persistence_threshold: TSAI/G7 sizing decision\nWAITING distributed.reduce_bucket_size_elements: TSAI/G7 sizing decision\nWAITING distributed.stage3_prefetch_bucket_size_elements: TSAI/G7 sizing decision\nWAITING data_curriculum.global_tokens_per_step: TSAI/G7 sizing decision\nWAITING data_curriculum.stage_1_warmup.seq_len: TSAI/G7 sizing decision\nWAITING data_curriculum.stage_2_main.seq_len: TSAI/G7 sizing decision\nWAITING data_curriculum.stage_3_anneal.seq_len: TSAI/G7 sizing decision\nattention.kv_heads: MISSING_VALUE\nattention.kv_lora_rank: MISSING_VALUE\nattention.q_lora_rank: MISSING_VALUE\nattention.qk_head_dim: MISSING_VALUE\nattention.qk_nope_head_dim: MISSING_VALUE\nattention.qk_rope_head_dim: MISSING_VALUE\nattention.query_heads: MISSING_VALUE\nattention.rope_scaling.original_max_position_embeddings: MISSING_VALUE\nattention.sliding_window_size: MISSING_VALUE\nattention.v_head_dim: MISSING_VALUE\ndata_curriculum.global_tokens_per_step: MISSING_VALUE\ndata_curriculum.stage_1_warmup.seq_len: MISSING_VALUE\ndata_curriculum.stage_2_main.seq_len: MISSING_VALUE\ndata_curriculum.stage_3_anneal.seq_len: MISSING_VALUE\ndistributed.cp_size: MISSING_VALUE\ndistributed.dp_size: MISSING_VALUE\ndistributed.ep_size: MISSING_VALUE\ndistributed.reduce_bucket_size_elements: MISSING_VALUE\ndistributed.stage3_param_persistence_threshold: MISSING_VALUE\ndistributed.stage3_prefetch_bucket_size_elements: MISSING_VALUE\ndistributed.tp_size: MISSING_VALUE\nembedding.ke2.output_dim: MISSING_VALUE\nembedding.output_dim: MISSING_VALUE\nmodel.d_ff: MISSING_VALUE\nmodel.hidden_size: MISSING_VALUE\nmodel.num_layers: MISSING_VALUE\nmoe.latent_size: MISSING_VALUE\nmoe.moe_intermediate_size: MISSING_VALUE\nmoe.num_experts: MISSING_VALUE\nmoe.num_experts_per_tok: MISSING_VALUE\nmoe.num_shared_experts: MISSING_VALUE\nmoe.shared_experts: MISSING_VALUE\nmoe.shared_intermediate_size: MISSING_VALUE\ntraining.sequence_length: MISSING_VALUE\n34 declared pending sizes; dimension checks deferred; NOT a runnable production configuration\n34 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "cpu_full_a",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/train.py",
+      "--seed",
+      "1234",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\signoff\\cpu_final\\full_a"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"initial_probe\": {\n    \"ce\": 11.696768018934462,\n    \"bpb\": 3.2661037190991045,\n    \"perplexity\": 120182.6585367782,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"final_probe\": {\n    \"ce\": 9.532127380371094,\n    \"bpb\": 2.6616683033774096,\n    \"perplexity\": 13795.909033812843,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"initial_validation\": {\n    \"ce\": 11.823228018624443,\n    \"bpb\": 3.142136500220592,\n    \"perplexity\": 136383.76857920905,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"final_validation\": {\n    \"ce\": 11.490733555385045,\n    \"bpb\": 3.0537729004134966,\n    \"perplexity\": 97805.25193862856,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"train_first_ce\": 11.696767171223959,\n  \"train_last_ce\": 9.538369920518663,\n  \"every_train_step_decreased\": true,\n  \"wall_seconds\": 18.234686500014504,\n  \"nan_count\": 0,\n  \"final_model_sha256\": \"5e18c81a87fea1e96712fd3037c4a00702c17452d526accadb941d9ae40a717c\",\n  \"completed_steps\": 30,\n  \"tokens_seen\": 540,\n  \"note\": \"Fixture is wiring evidence, not quality/transfer proof\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "cpu_full_b",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/train.py",
+      "--seed",
+      "1234",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\signoff\\cpu_final\\full_b"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"initial_probe\": {\n    \"ce\": 11.696768018934462,\n    \"bpb\": 3.2661037190991045,\n    \"perplexity\": 120182.6585367782,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"final_probe\": {\n    \"ce\": 9.532127380371094,\n    \"bpb\": 2.6616683033774096,\n    \"perplexity\": 13795.909033812843,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"initial_validation\": {\n    \"ce\": 11.823228018624443,\n    \"bpb\": 3.142136500220592,\n    \"perplexity\": 136383.76857920905,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"final_validation\": {\n    \"ce\": 11.490733555385045,\n    \"bpb\": 3.0537729004134966,\n    \"perplexity\": 97805.25193862856,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"train_first_ce\": 11.696767171223959,\n  \"train_last_ce\": 9.538369920518663,\n  \"every_train_step_decreased\": true,\n  \"wall_seconds\": 17.443709599989234,\n  \"nan_count\": 0,\n  \"final_model_sha256\": \"5e18c81a87fea1e96712fd3037c4a00702c17452d526accadb941d9ae40a717c\",\n  \"completed_steps\": 30,\n  \"tokens_seen\": 540,\n  \"note\": \"Fixture is wiring evidence, not quality/transfer proof\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "cpu_xai_off",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/train.py",
+      "--seed",
+      "1234",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\signoff\\cpu_final\\xai_off",
+      "--override",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\signoff\\xai_off.yaml"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"initial_probe\": {\n    \"ce\": 11.696768018934462,\n    \"bpb\": 3.2661037190991045,\n    \"perplexity\": 120182.6585367782,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"final_probe\": {\n    \"ce\": 9.532127380371094,\n    \"bpb\": 2.6616683033774096,\n    \"perplexity\": 13795.909033812843,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"initial_validation\": {\n    \"ce\": 11.823228018624443,\n    \"bpb\": 3.142136500220592,\n    \"perplexity\": 136383.76857920905,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"final_validation\": {\n    \"ce\": 11.490733555385045,\n    \"bpb\": 3.0537729004134966,\n    \"perplexity\": 97805.25193862856,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"train_first_ce\": 11.696767171223959,\n  \"train_last_ce\": 9.538369920518663,\n  \"every_train_step_decreased\": true,\n  \"wall_seconds\": 14.537876799993683,\n  \"nan_count\": 0,\n  \"final_model_sha256\": \"5e18c81a87fea1e96712fd3037c4a00702c17452d526accadb941d9ae40a717c\",\n  \"completed_steps\": 30,\n  \"tokens_seen\": 540,\n  \"note\": \"Fixture is wiring evidence, not quality/transfer proof\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "cpu_paused",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/train.py",
+      "--seed",
+      "1234",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\signoff\\cpu_final\\paused",
+      "--stop-after",
+      "15"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"STOPPED\",\n  \"initial_probe\": {\n    \"ce\": 11.696768018934462,\n    \"bpb\": 3.2661037190991045,\n    \"perplexity\": 120182.6585367782,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"final_probe\": {\n    \"ce\": 10.32829115125868,\n    \"bpb\": 2.883982146731276,\n    \"perplexity\": 30585.800712997054,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"initial_validation\": {\n    \"ce\": 11.823228018624443,\n    \"bpb\": 3.142136500220592,\n    \"perplexity\": 136383.76857920905,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"final_validation\": {\n    \"ce\": 11.613355364118304,\n    \"bpb\": 3.0863608248227115,\n    \"perplexity\": 110564.6132251572,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"train_first_ce\": 11.696767171223959,\n  \"train_last_ce\": 10.40302954779731,\n  \"every_train_step_decreased\": true,\n  \"wall_seconds\": 8.905891600006726,\n  \"nan_count\": 0,\n  \"final_model_sha256\": \"ac4c3653cb6aaa8fb210d232eed83bd5016469a5e8d71f98467a63853eb25718\",\n  \"completed_steps\": 15,\n  \"tokens_seen\": 270,\n  \"note\": \"Fixture is wiring evidence, not quality/transfer proof\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "cpu_resumed",
+    "command": [
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+      "teams/05-architecture/harness/train.py",
+      "--seed",
+      "1234",
+      "--out",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\signoff\\cpu_final\\resumed",
+      "--resume",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\signoff\\cpu_final\\paused\\checkpoint.pt"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"initial_probe\": {\n    \"ce\": 11.696768018934462,\n    \"bpb\": 3.2661037190991045,\n    \"perplexity\": 120182.6585367782,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"final_probe\": {\n    \"ce\": 9.532127380371094,\n    \"bpb\": 2.6616683033774096,\n    \"perplexity\": 13795.909033812843,\n    \"tokens\": 18,\n    \"bytes\": 93\n  },\n  \"initial_validation\": {\n    \"ce\": 11.823228018624443,\n    \"bpb\": 3.142136500220592,\n    \"perplexity\": 136383.76857920905,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"final_validation\": {\n    \"ce\": 11.490733555385045,\n    \"bpb\": 3.0537729004134966,\n    \"perplexity\": 97805.25193862856,\n    \"tokens\": 14,\n    \"bytes\": 76\n  },\n  \"train_first_ce\": 11.696767171223959,\n  \"train_last_ce\": 9.538369920518663,\n  \"every_train_step_decreased\": true,\n  \"wall_seconds\": 9.97235520000686,\n  \"nan_count\": 0,\n  \"final_model_sha256\": \"5e18c81a87fea1e96712fd3037c4a00702c17452d526accadb941d9ae40a717c\",\n  \"completed_steps\": 30,\n  \"tokens_seen\": 540,\n  \"note\": \"Fixture is wiring evidence, not quality/transfer proof\"\n}\n",
+    "stderr": ""
+  }
+]

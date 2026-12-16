@@ -1,0 +1,289 @@
+{
+  "tiny_gpu_a": {
+    "steps": 500,
+    "continuous_steps": true,
+    "manifest_parameters": 18744960,
+    "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "precision": "fp32",
+    "world_size": 1,
+    "backend": "plain",
+    "train_loss_start": 11.815128349535392,
+    "train_loss_end": 8.278217418481272,
+    "train_loss_first50_mean": 11.673048568589799,
+    "train_loss_last50_mean": 8.840372516177137,
+    "validation": [
+      {
+        "step": 0,
+        "val_loss_ntp": 11.820814076075168,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 50,
+        "val_loss_ntp": 11.506163344290508,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 100,
+        "val_loss_ntp": 10.923181477198215,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 150,
+        "val_loss_ntp": 10.395005354007655,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 200,
+        "val_loss_ntp": 9.97151560866357,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 250,
+        "val_loss_ntp": 9.612029310868731,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 300,
+        "val_loss_ntp": 9.357365712660728,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 350,
+        "val_loss_ntp": 9.20627700977462,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 400,
+        "val_loss_ntp": 9.133240913539485,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 450,
+        "val_loss_ntp": 9.079363511553074,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 500,
+        "val_loss_ntp": 9.022154824638562,
+        "valid_tokens": 3908
+      }
+    ],
+    "all_reported_values_finite": true,
+    "valid_tokens": 320598,
+    "training_step_seconds": 127.73218729847576,
+    "aggregate_tokens_per_second": 2509.923354329232,
+    "peak_memory_GiB": 0.5408334732055664,
+    "route_counts_consistent": true,
+    "expert_token_percent": [
+      [
+        25.63,
+        24.44,
+        24.45,
+        25.49
+      ],
+      [
+        26.0,
+        23.65,
+        24.66,
+        25.69
+      ]
+    ],
+    "last_step_expert_counts": [
+      [
+        90,
+        171,
+        156,
+        288
+      ],
+      [
+        155,
+        177,
+        64,
+        309
+      ]
+    ],
+    "config": {
+      "model": {
+        "embedding": "kronecker",
+        "vocab_size": 131072,
+        "pos_dim": 32,
+        "hidden_size": 128,
+        "layers": 2,
+        "heads": 4,
+        "experts": 4,
+        "top_k": 1,
+        "intermediate_size": 256,
+        "context_length": 128,
+        "rope_theta": 10000.0,
+        "norm_eps": 1e-05
+      },
+      "training": {
+        "seed": 42,
+        "global_batch": 8,
+        "micro_batch": 1,
+        "steps": 500,
+        "learning_rate": 0.0001,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "eps": 1e-10,
+        "weight_decay": 0.0,
+        "gradient_clip": 1.0,
+        "router_aux_coefficient": 0.01,
+        "precision": "fp32",
+        "schedule": "constant",
+        "eval_every": 50,
+        "eval_windows": 32,
+        "flush_every": 10
+      }
+    }
+  },
+  "tiny_gpu_b": {
+    "steps": 500,
+    "continuous_steps": true,
+    "manifest_parameters": 18744960,
+    "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "precision": "fp32",
+    "world_size": 1,
+    "backend": "plain",
+    "train_loss_start": 11.815128349535392,
+    "train_loss_end": 8.278217418481272,
+    "train_loss_first50_mean": 11.673048568589799,
+    "train_loss_last50_mean": 8.840372516177137,
+    "validation": [
+      {
+        "step": 0,
+        "val_loss_ntp": 11.820814076075168,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 50,
+        "val_loss_ntp": 11.506163344290508,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 100,
+        "val_loss_ntp": 10.923181477198215,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 150,
+        "val_loss_ntp": 10.395005354007655,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 200,
+        "val_loss_ntp": 9.97151560866357,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 250,
+        "val_loss_ntp": 9.612029310868731,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 300,
+        "val_loss_ntp": 9.357365712660728,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 350,
+        "val_loss_ntp": 9.20627700977462,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 400,
+        "val_loss_ntp": 9.133240913539485,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 450,
+        "val_loss_ntp": 9.079363511553074,
+        "valid_tokens": 3908
+      },
+      {
+        "step": 500,
+        "val_loss_ntp": 9.022154824638562,
+        "valid_tokens": 3908
+      }
+    ],
+    "all_reported_values_finite": true,
+    "valid_tokens": 320598,
+    "training_step_seconds": 129.50240340072196,
+    "aggregate_tokens_per_second": 2475.6142865392776,
+    "peak_memory_GiB": 0.5408334732055664,
+    "route_counts_consistent": true,
+    "expert_token_percent": [
+      [
+        25.63,
+        24.44,
+        24.45,
+        25.49
+      ],
+      [
+        26.0,
+        23.65,
+        24.66,
+        25.69
+      ]
+    ],
+    "last_step_expert_counts": [
+      [
+        90,
+        171,
+        156,
+        288
+      ],
+      [
+        155,
+        177,
+        64,
+        309
+      ]
+    ],
+    "config": {
+      "model": {
+        "embedding": "kronecker",
+        "vocab_size": 131072,
+        "pos_dim": 32,
+        "hidden_size": 128,
+        "layers": 2,
+        "heads": 4,
+        "experts": 4,
+        "top_k": 1,
+        "intermediate_size": 256,
+        "context_length": 128,
+        "rope_theta": 10000.0,
+        "norm_eps": 1e-05
+      },
+      "training": {
+        "seed": 42,
+        "global_batch": 8,
+        "micro_batch": 1,
+        "steps": 500,
+        "learning_rate": 0.0001,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "eps": 1e-10,
+        "weight_decay": 0.0,
+        "gradient_clip": 1.0,
+        "router_aux_coefficient": 0.01,
+        "precision": "fp32",
+        "schedule": "constant",
+        "eval_every": 50,
+        "eval_windows": 32,
+        "flush_every": 10
+      }
+    }
+  },
+  "comparison": {
+    "loss_trace.jsonl": {
+      "byte_identical": true,
+      "sha256": "b979baccda85cbbed26002ca84a519620688c8a2403556d435572c5e3bc906dd"
+    },
+    "validation_trace.jsonl": {
+      "byte_identical": true,
+      "sha256": "035fabc9a7a058ba20b92a377dc6c173081eae4fa98b7b039426ed2bef45a119"
+    }
+  },
+  "recorded_sources_match_current_files": true
+}

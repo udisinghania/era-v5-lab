@@ -1,0 +1,1 @@
+{"parts": {"train/packA/part-00000.parquet": {"pack_id": "packA", "status": "written", "shard_id": "packA-train-000000", "rows_read": 6}}}

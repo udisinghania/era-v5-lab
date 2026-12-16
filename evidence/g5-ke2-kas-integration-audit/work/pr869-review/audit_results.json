@@ -1,0 +1,212 @@
+{
+  "pr_head": "0d3df057b7f214f43d095b76a36d59b6cc057d8a",
+  "identity_sha256_matches": true,
+  "recomputed_identity_sha256": "7e84e3106d8e436841a3ee7b7c859bceb7b60606cd935a7071fbe1a56877cdf0",
+  "source_hash_matches_against_public_pr_tree": {
+    "train_week2.py": [
+      "git_blob",
+      "LF"
+    ],
+    "raw_vocab.py": [
+      "git_blob",
+      "LF"
+    ],
+    "optim.py": [
+      "git_blob",
+      "LF"
+    ],
+    "__init__.py": [
+      "git_blob",
+      "LF"
+    ],
+    "config.py": [
+      "git_blob",
+      "LF"
+    ],
+    "data.py": [
+      "git_blob",
+      "LF"
+    ],
+    "kas_v2.py": [
+      "git_blob",
+      "LF"
+    ],
+    "tst.py": [
+      "git_blob",
+      "LF"
+    ],
+    "kas_terms.py": [
+      "git_blob",
+      "LF"
+    ],
+    "scoring.py": [
+      "git_blob",
+      "LF"
+    ],
+    "watchdog.py": [
+      "git_blob",
+      "LF"
+    ],
+    "model.py": [
+      "git_blob",
+      "LF"
+    ],
+    "team7_checkpoints.py": [
+      "git_blob",
+      "LF"
+    ],
+    "evaluation.py": [
+      "git_blob",
+      "LF"
+    ],
+    "artifacts.py": [
+      "git_blob",
+      "LF"
+    ],
+    "unigram.py": [
+      "git_blob",
+      "LF"
+    ]
+  },
+  "metric_rows": 1222,
+  "training_rows": 1221,
+  "exact_steps_1_through_1221": true,
+  "nonfinite_values": [],
+  "eval_steps": [
+    0,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000,
+    1050,
+    1100,
+    1150,
+    1200,
+    1221
+  ],
+  "expert_metric_rows": 24,
+  "expert_metric_keys": [
+    "step",
+    "train/ce_loss",
+    "loss_total",
+    "loss_ntp",
+    "loss_mtp",
+    "mtp_weight",
+    "loss",
+    "lr",
+    "gradient_norm",
+    "gradient_clipping_applied",
+    "train/scored_tokens",
+    "train/input_positions",
+    "train/utf8_bytes",
+    "perf/step_ms",
+    "tokens_per_second",
+    "gpu_alloc_gb",
+    "expert_load",
+    "val/nll_nats",
+    "val/utf8_bytes",
+    "val/scored_tokens",
+    "val/bpb",
+    "val/perplexity",
+    "val/encoded_utf8_bytes",
+    "val/slices/as/bpb",
+    "val/slices/as/nll_nats",
+    "val/slices/as/utf8_bytes",
+    "val/slices/as/scored_tokens",
+    "val/slices/bn/bpb",
+    "val/slices/bn/nll_nats",
+    "val/slices/bn/utf8_bytes",
+    "val/slices/bn/scored_tokens",
+    "val/slices/code/bpb",
+    "val/slices/code/nll_nats",
+    "val/slices/code/utf8_bytes",
+    "val/slices/code/scored_tokens",
+    "val/slices/en/bpb",
+    "val/slices/en/nll_nats",
+    "val/slices/en/utf8_bytes",
+    "val/slices/en/scored_tokens",
+    "val/slices/gu/bpb",
+    "val/slices/gu/nll_nats",
+    "val/slices/gu/utf8_bytes",
+    "val/slices/gu/scored_tokens",
+    "val/slices/hi/bpb",
+    "val/slices/hi/nll_nats",
+    "val/slices/hi/utf8_bytes",
+    "val/slices/hi/scored_tokens",
+    "val/slices/kn/bpb",
+    "val/slices/kn/nll_nats",
+    "val/slices/kn/utf8_bytes",
+    "val/slices/kn/scored_tokens",
+    "val/slices/math/bpb",
+    "val/slices/math/nll_nats",
+    "val/slices/math/utf8_bytes",
+    "val/slices/math/scored_tokens",
+    "val/slices/ml/bpb",
+    "val/slices/ml/nll_nats",
+    "val/slices/ml/utf8_bytes",
+    "val/slices/ml/scored_tokens",
+    "val/slices/mr/bpb",
+    "val/slices/mr/nll_nats",
+    "val/slices/mr/utf8_bytes",
+    "val/slices/mr/scored_tokens",
+    "val/slices/or/bpb",
+    "val/slices/or/nll_nats",
+    "val/slices/or/utf8_bytes",
+    "val/slices/or/scored_tokens",
+    "val/slices/pa/bpb",
+    "val/slices/pa/nll_nats",
+    "val/slices/pa/utf8_bytes",
+    "val/slices/pa/scored_tokens",
+    "val/slices/sci/bpb",
+    "val/slices/sci/nll_nats",
+    "val/slices/sci/utf8_bytes",
+    "val/slices/sci/scored_tokens",
+    "val/slices/ta/bpb",
+    "val/slices/ta/nll_nats",
+    "val/slices/ta/utf8_bytes",
+    "val/slices/ta/scored_tokens",
+    "val/slices/te/bpb",
+    "val/slices/te/nll_nats",
+    "val/slices/te/utf8_bytes",
+    "val/slices/te/scored_tokens",
+    "val/groups/english_bpb",
+    "val/groups/code_bpb",
+    "val/groups/indic_mean_bpb",
+    "val/three_group_bpb",
+    "muon_lr"
+  ],
+  "bpb_recalculation_max_abs": 4.440892098500626e-16,
+  "first_last_ce_match": true,
+  "final_bpb": 2.056086544775662,
+  "max_gradient_norm": 26.870561599731445,
+  "completed": true,
+  "final_checkpoint_pointer_matches": true,
+  "committed_steps": [
+    0,
+    195,
+    350,
+    513,
+    672,
+    836,
+    993,
+    1150,
+    1221
+  ],
+  "caveat": "Metadata and metric consistency checks only; checkpoint weights and original unredacted manifest are not included."
+}

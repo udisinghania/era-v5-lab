@@ -1,0 +1,278 @@
+=== PDF PAGE 19 ===
+And then:
+TP cuts  lyer sidewys, PP cuts the model verticlly by lyers, CP
+cuts the input sequence by tokens, nd ZeRO cuts the duplicted
+trining-stte memory.
+That distinction is the missing piece behind your table.
+A training run spreads its work across many GPUs. The simplest arrangement
+copies the whole model onto every GPU and gives each copy different data.
+This arrangement is called data parallelism. That arrangement stops working
+once a single copy of the model no longer fits on one GPU, or once the
+working memory of a single long sequence no longer fits. This session
+covers the ways to divide the model itself, and the sequence itself, across
+GPUs.
+One model is used for every calculation. It has 30.2 billion parameters in 96
+layers, with a hidden size of 5,120 and 40 attention heads. An attention head
+is one of the parallel attention calculations inside a layer, and each of ours
+works on 128 dimensions.
+Training one weight requires more memory than the weight itself.
+WHAT IS STORED FOR ONE WEIGHT BYTES
+the weight, in 16-bit format 2
+its gradient, in 16-bit format 2
+a 32-bit master copy of the weight 4
+the optimizer's two running averages, in 32-bit format 8
+1. Introduction
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 19/67
+
+=== PDF PAGE 20 ===
+WHAT IS STORED FOR ONE WEIGHT BYTES
+total 16
+An 80 GB card holds 74.5 GiB and a 180 GB card holds 167.6 GiB, so the
+training state alone needs more than six of the smaller cards or more than
+two of the larger ones.
+The detail. The parameter count follows from the shape. Our 40 attention
+heads share 8 sets of keys and values, called key-value heads. Eight key-
+value heads of 128 dimensions give keys and values of width 1,024, which is
+one fifth of the query width.
+The feed-forward network uses three matrices that connect the hidden size
+of 5,120 to an inner size of 16,384.
+The embedding tables are left out of this count.
+The forward pass also stores intermediate results, called activations, which
+the backward pass needs. Korthikanti and colleagues published a count in
+2022 of every tensor a transformer layer keeps. With FlashAttention, which
+computes attention without storing the full table of attention scores, the
+count comes to about 34 bytes per token per unit of hidden size. The count
+was made for a slightly different layer design, so 34 is an estimate for ours.
+Across 96 layers that is 127.5 GiB of activations for one sequence of 8,192
+tokens.
+30.2×10  weights×9 16 bytes=483.2 GB=450.0 GiB
+2×5120 +2 2×5120×1024=62.9M attention parameters per layer
+3×5120×16384=251.7M feed-forward parameters per layer
+(62.9+251.7)M×96 layers=30.2×109
+8192 tokens×5120×34 bytes=1.33 GiB per layer
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 20/67
+
+=== PDF PAGE 54 ===
+Every form covered so far divides something. A run picks one degree for
+each of them, and the degrees multiply to the number of GPUs.
+The degrees are chosen in a fixed order, because the memory that one form
+saves decides whether the next form is needed at all.
+The detail. The order below runs from the cheapest decision to the most
+expensive.
+Step 1. Count the two numbers. For our model that is a training state of
+450.0 GiB and 127.5 GiB of activations for one sequence of 8,192 tokens.
+Step 2. Set tensor parallelism to the number of GPUs in one node. That is 8,
+and our 8 key-value heads cap it at 8 as well. Sequence parallelism runs at
+the same degree. A GPU now holds 56.25 GiB of state and 15.9 GiB of
+activations, which is the 72.2 GiB from Section 4.
+Step 3. Divide the optimizer state across the data-parallel copies. The 12
+bytes per weight for the master copy and the two running averages are
+needed on one GPU only during the update. At 8 copies the state falls to 19.3
+GiB, and a GPU holds 35.3 GiB. This step adds no communication, so it is
+always taken when there is more than one copy.
+1. Choosing  Lyout
+GPUs=TP×CP×PP×DP
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 54/67
+
+=== PDF PAGE 55 ===
+Step 4. Add context parallelism when one sequence stops fitting. The
+activations grow with the sequence length, and at 131,072 tokens they reach
+2,040 GiB for one sequence. Context parallelism is the only form that divides
+a single sample.
+Step 5. Add pipeline parallelism when the state still does not fit. Pipeline
+stages divide the state by the number of stages. Our model at 35.3 GiB per
+GPU does not need them, and a 400B model on the same hardware would.
+Step 6. Give the remaining GPUs to data parallelism. With 64 GPUs and
+tensor parallelism at 8, that leaves 8 copies.
+Step 7. Check the global batch. The global batch is the data-parallel degree
+multiplied by the micro-batch and the number of accumulation steps. The
+token budget for the run fixes the global batch, so a large data-parallel
+degree forces a small micro-batch.
+Step 8. Check the bubble if there is a pipeline. The waiting share from
+Section 6 is , so 8 stages need about 32 micro-batches
+to hold it near 18%.
+Step 9. Measure the step time. The arithmetic produces candidate layouts,
+and the measured throughput chooses between them. Section 10 gives two
+layouts on the same hardware that reached 43% and 38% of the GPUs'
+arithmetic capacity.
+Take one node of 8 B200 GPUs, where each card holds 167.6 GiB. Tensor
+parallelism is 8, so there are no data-parallel copies, and steps 3 and 6 return
+nothing. Context parallelism would have to share the same 8 GPUs with
+tensor parallelism, which raises the state per GPU by as much as it lowers the
+activations, so step 4 returns nothing as well. The sequence length alone
+decides.
+(p−1)/(m+p−1)
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 55/67
+
+=== PDF PAGE 58 ===
+Three things are settled by this session. The model uses 96 layers, so
+pipeline stages divide it evenly. Tensor parallelism stays inside a node,
+because it communicates inside every layer and Megatron-LM's
+measurements found it best kept within one server. Sequence parallelism
+always accompanies tensor parallelism, because the activation budget in
+Section 4 depends on it.
+Four questions remain open.
+QUESTION WHAT WOULD SETTLE IT
+TP 8 with data parallelism
+across nodes, or a
+pipeline added as well?
+A measured step time for both on our cluster, with
+activations and communication buffers included.
+Which context parallelism
+for the long-context
+stage?
+The target sequence length, the attention masks
+the data needs, and the Ulysses degrees available
+once TP = 8 leaves 5 query heads on each GPU.
+Which pipeline schedule,
+if a pipeline is used?
+The activation memory of 1F1B against the smaller
+bubble of the interleaved schedule, measured at
+our micro-batch count.
+TP 4 or TP 8 on B200
+nodes?
+A measured step time for both, since the TP = 4
+total of 144.4 GiB fits a B200 card of 167.6 GiB.
+15. V5 Decisions
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 58/67
+
+=== PDF PAGE 59 ===
+Every section so far has divided the activations across more GPUs. A
+reversible network removes most of them instead. The forward pass keeps
+the state that enters the stack and the state that leaves it, and the backward
+pass rebuilds every layer's activations as it needs them, by running the
+layer's update in reverse.
+The memory this saves does not depend on the number of layers. A 96-layer
+model and a 20-layer model store the same two boundary states.
+The detail. The method used here was published in November 2025 by Gal,
+Eliasof, Turek, Ascher, Treister and Haber, as Reversing Lrge Lnguge
+Models for Efficient Trining nd Fine-Tuning. It treats the layer index as a
+step in time and advances the residual stream with a rule that can be run in
+both directions. Write  for the residual stream entering layer , and  for
+the whole transformer block, attention followed by the feed-forward network.
+The midpoint rule is
+where  is a fixed step size. Reading that line from right to left recovers the
+state two layers back.
+1. Reversibility
+pℓ ℓ f  
+θ  
+ℓ
+p =ℓ+1 p +ℓ−1 2h⋅f  (p )θ  
+ℓ
+ℓ
+h
+p =ℓ−1 p −ℓ+1 2h⋅f  (p )θ  
+ℓ
+ℓ
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 59/67
+
+=== PDF PAGE 60 ===
+The backward pass therefore walks down the stack, and at every step it
+reconstructs the input it needs from the output it already holds. Nothing in
+between has to be kept.
+An ordinary block adds its output to its own input, as .
+That rule cannot be reversed, because recovering  would need 
+, which is computed from the state being recovered. The reversible rule adds
+the block's output to the state two layers back, and it evaluates the block at
+the state in between, which is the state the backward pass already holds.
+This is not the same as recomputation, which Section 1 counted at 34 bytes
+per token per unit of hidden size. Recomputation stores the input of every
+group of layers and runs those layers forward again during the backward
+pass. A reversible stack stores no layer inputs at all, and it rebuilds them by
+running the rule backward.
+The cost is compute. Each layer's block runs once in the forward pass and
+once more during the backward pass. The authors estimate the overhead at
+30% to 50% of a step, on the reasoning that a backward pass already costs
+more than a forward pass, so one extra forward evaluation is a small addition.
+They measured throughput at a hidden size of 512 with 8 attention heads,
+and at 96 layers the reversible model reached 114.49 samples per second
+against 56.96 for the standard model. That gain comes from the batch size
+the saved memory allows, which was 874 against 52.
+Two constraints come with the method.
+The forward pass must be deterministic. The backward pass
+reconstructs the activations by computing the same block again, and a
+random dropout mask would make the reconstruction differ from what the
+forward pass used. The Lightning LM report treats dropout of zero as a
+correctness requirement for this reason.
+The rule is only marginally stable. The paper's analysis requires the step
+size and the blend coefficient to sit in a narrow range, and it reports that
+reversible networks can be difficult to train outside it.
+p =ℓ p +ℓ−1 f  (p )θ  
+ℓ
+ℓ−1
+pℓ−1 f  (p )θ  
+ℓ
+ℓ−1
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 60/67
+
+=== PDF PAGE 63 ===
+Reversibility does not make memory free. It moves the constraint. The
+activations stop being the term that decides the layout, and the weights and
+the optimizer state become that term instead. Those are the things ZeRO
+divides, so the decisions in Section 14 change order.
+The detail. Apply the rule to our own model. A reversible stack stores the
+state that enters the stack and the state that leaves it, which is 
+ bytes, and it needs the working memory of the one layer it is
+currently rebuilding, which is the 1.33 GiB per layer from Section 1.
+SEQUENCE STORED ACTIVATIONS REVERSIBLE ACTIVATIONS
+8,192 127.5 GiB 1.5 GiB
+32,768 510.0 GiB 5.9 GiB
+131,072 2,040.0 GiB 23.8 GiB
+The 96 in the calculation disappears, and what remains grows only with the
+number of tokens.
+Take the single node from Section 14, eight B200 GPUs with tensor
+parallelism at 8. The state per GPU is 56.25 GiB in both columns.
+17. Wht Reversibility Chnges
+2×tokens×
+5120×2
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 63/67
+
+=== PDF PAGE 65 ===
+Lightning LM is the evidence that this works at scale. It trained a 120B sparse
+mixture-of-experts model with 20 layers, a hidden size of 4,096 and a
+sequence length of 8,192, on a single node of eight GPUs, with a measured
+peak of about 256 GB per GPU. Its report gives 130.9 GB per GPU for the 9B
+model at a sequence length of 8,192, and estimates the same run at 550 to
+650 GB per GPU with stored activations. On eight 40 GB A100s, its 2B model
+at 4,096 tokens trained with a batch of 32 under reversibility, and a batch
+above 8 did not fit without it. Its integrator ran with a step size of 0.25 and a
+blend coefficient of 0.5, and the report states that these values have to be set
+explicitly because the library defaults differ.
+Two limits are worth stating plainly. The comparison numbers above 40 GB
+are estimates of what stored activations would have cost, because those
+runs were never made. Reversibility also slows a run down whenever
+memory is not the binding constraint, and the Lightning LM report gives its
+own 2B model on 80 GB cards as the case where the standard path was
+faster.
+Crry this forwrd: reversibility trdes compute for memory tht does
+not grow with depth, which moves the binding term from ctivtions to
+the trining stte nd chnges which form of prllelism is needed
+first.
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 65/67
+
+=== PDF PAGE 66 ===
+Train a 20M LLM for 50M tokens on Google Colab (or anything else of your
+choice). Fix Batch size that you can run. Train again with Reversibility (report
+which variant worked for you, mid-point, euler, etc) Train again with
+Reversibility, but push it to the maximum batch size.
+Report final loss, speed (token/s), memory peak and other findings.
+Transcript
+Studio
+The Admin
+E R A  V 5  S e s s i o n  1 3  S t u d i o
+E R A  V 5  S e s s i o n  1 3  S t u d i o
+Watch on
+GMeet
+18. Assignment
+Video
+9/19/26, 11:04 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 66/67

@@ -1,0 +1,316 @@
+{
+  "seed": 1234,
+  "config": {
+    "meta": {
+      "schema_version": 1,
+      "profile": "tiny_reference",
+      "target": "general_purpose"
+    },
+    "tokenizer": {
+      "identifier": "theschoolofai/BrahmicTokenizer-131K",
+      "sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+      "vocab_size": 131072,
+      "pad_multiple": 128,
+      "padded_vocab_size": 131072,
+      "bos_id": 130725,
+      "eos_id": 36,
+      "pad_id": 130726
+    },
+    "embedding": {
+      "type": "kronecker",
+      "output_scale": 1.0,
+      "implementation": "reference_v1",
+      "pos_dim": 32,
+      "output_dim": 96,
+      "ke2": {
+        "status": "reference_only",
+        "layout": "batch_sequence_hidden",
+        "output_dim": 96,
+        "adapter": "none"
+      }
+    },
+    "model": {
+      "hidden_size": 96,
+      "num_layers": 2,
+      "norm_eps": 1e-06,
+      "norm_type": "rmsnorm",
+      "norm_position": "pre",
+      "norm_gain": true,
+      "residual": "standard"
+    },
+    "attention": {
+      "type": "gqa",
+      "query_heads": 3,
+      "kv_heads": 1,
+      "head_dim": 32,
+      "rope_theta": 1000000.0,
+      "qk_norm": true,
+      "dropout": 0.0,
+      "bias": false
+    },
+    "moe": {
+      "activation": "swiglu",
+      "router_score_function": "softmax",
+      "type": "standard",
+      "num_experts": 8,
+      "num_experts_per_tok": 2,
+      "shared_experts": 1,
+      "routed_intermediate_size": 192,
+      "shared_intermediate_size": 192,
+      "latent_size": 48,
+      "normalize_selected_weights": true,
+      "output_scale": 1.0,
+      "aux_coefficient": 0.01,
+      "router_z_coefficient": 0.001,
+      "dropless": true
+    },
+    "output": {
+      "tie_embeddings": false,
+      "loss_chunk_tokens": 16,
+      "logit_z_coefficient": 0.0001
+    },
+    "optimizer": {
+      "policy": "muon_adamw",
+      "adamw": {
+        "learning_rate": 0.0003,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "eps": 1e-08,
+        "weight_decay": 0.01
+      },
+      "muon": {
+        "learning_rate": 0.002,
+        "momentum": 0.95,
+        "nesterov": true,
+        "ns_steps": 5,
+        "eps": 1e-07,
+        "weight_decay": 0.0
+      },
+      "embedding_weight_decay": 0.0
+    },
+    "training": {
+      "seed": 1234,
+      "steps": 3,
+      "sequence_length": 64,
+      "batch_size": 2,
+      "precision": "fp32",
+      "gradient_clip": 1.0,
+      "warmup_steps": 1,
+      "eval_every": 1,
+      "flush_every": 10
+    },
+    "data": {
+      "dataset_path": "fixture",
+      "validation_dataset_path": "auto_split",
+      "slice_documents": 64,
+      "mode": "deterministic_slice",
+      "bpb_denominator": "exact_scored_token_bytes",
+      "document_attention": "isolated",
+      "loss_normalization": "valid_tokens"
+    },
+    "distributed": {
+      "zero_stage": 0,
+      "moe_sharding_strategy": "expert_data_parallel",
+      "zero3_shard_dense_params": true,
+      "keep_router_in_fp32_under_zero": true,
+      "stage3_param_persistence_threshold": 0,
+      "reduce_bucket_size_elements": 100000,
+      "stage3_prefetch_bucket_size_elements": 100000,
+      "overlap_comm": false
+    },
+    "data_curriculum": {
+      "enabled": true,
+      "stage_1_warmup": {
+        "step_fraction": 0.1,
+        "seq_len": 64,
+        "rope_theta": 1000000.0,
+        "moe_aux_loss_coeff": 0.01
+      },
+      "stage_2_main": {
+        "step_fraction": 0.7,
+        "seq_len": 64,
+        "rope_theta": 1000000.0,
+        "moe_aux_loss_coeff": 0.005
+      },
+      "stage_3_anneal": {
+        "step_fraction": 0.2,
+        "seq_len": 64,
+        "rope_theta": 1000000.0,
+        "moe_aux_loss_coeff": 0.001
+      }
+    },
+    "explainability": {
+      "enabled": true,
+      "track_perplexity_and_bpb": true,
+      "track_residual_cosine_sim": true,
+      "track_attention_entropy": true,
+      "track_moe_router_metrics": true,
+      "enable_logit_lens": true,
+      "sae_tap_points": [
+        "resid_mid",
+        "mlp_out",
+        "moe_router_logits"
+      ],
+      "logit_lens_every_steps": 10,
+      "tap_every_steps": 10,
+      "sae_probe": {
+        "enabled": false,
+        "kind": "random_topk_reference",
+        "weights_path": "none",
+        "feature_count": 64,
+        "top_k": 8,
+        "dead_feature_window": 100,
+        "dead_feature_fraction_threshold": 0.95
+      }
+    }
+  },
+  "source_hashes": {
+    "AUDIT.md": "5cabb75c0e8b20de641ddd6433305a06f471aac139ec126ee327111a39cd7940",
+    "README.md": "a2131380c9dd01d4fb9d4297747a975d54cc610efef0abeb727b1f0f2ef5414b",
+    "configs\\config_v0.yaml": "ede44e7fcfb1ca86645dc1af0078c2f6694c8fd89e640ab76761f4a865bb3c0a",
+    "configs\\tiny_moe.yaml": "9adb549a6146f0e25230c9bea0935cbbb7ac6b2d60c54448322ce3936760c802",
+    "experiments\\plan_v0.md": "1971db8d9bf59b76fc1212617d660159b88015e464a4c59f1b2af22b9a57ceff",
+    "harness\\check_config.py": "a7aa6db152bcad8332d710b10664ba304398f6e6c056d3f9637a9ac4ce8e3bc2",
+    "harness\\input_utils.py": "3dba6813cc4e68f81c3028528fc2418bac864967ac0c594e89c4baec41a86b84",
+    "harness\\metrics_contract_g8.md": "6d19f8481604e1b554a4610f277482e2332c0501383e4918aab03f8ca2b6ddee",
+    "harness\\model.py": "67f318dfe5ab4f9d5ca29a85ece43b5972b53c3d6730eeaa8acff2cd5914e7c9",
+    "harness\\optimizers.py": "733a509707996152a4dde17fbe23250b39e8765a1d6509aac7b48e64b013cfd3",
+    "harness\\prepare_tokens.py": "d27a2d761e6c653a8b1c23025722ed2990ada7428beae7890c4d9f5fe5cab6fc",
+    "harness\\schema_fields.json": "7b90e4a75f257ef86453c9b6b5ba99eba1b248ada4ceceb062d8d3cf9b62eb9c",
+    "harness\\source_audit.py": "3653fd1ac8072bb553186f8ea1fabb94d711ac0481d1806550a55d90d9af25f9",
+    "harness\\train.py": "60e5d5772a6f4479b4b692bd8639cc20ddbf82d422eded77b2c90c05c7a5e548",
+    "harness\\verify_runs.py": "86aae6690f00dff3f938f0abdcbcf823754e6675fb92d3550d3791eda7d1ef86",
+    "harness\\vendor\\provenance.json": "a046a460f85fd5c08346ff7c7e7d5a3ea6dfa0400e800444d962d1013874418c",
+    "harness\\vendor\\kronecker_embeddings\\codec.py": "d9613ac99f437ee8d309450eef3d3b43e729d1cbb780d835bf3a9b36353e516a",
+    "harness\\vendor\\kronecker_embeddings\\embedding.py": "623bd6a169cb7dd3f3ac13f8f741da69ae76471901ca5ebcc26a5cfc8beddb0b",
+    "harness\\vendor\\kronecker_embeddings\\tokenizer_utils.py": "76a1a39391093207b8f043a9a8a542982c8eb60b04e1f3900675b40ef0e43bbd",
+    "harness\\vendor\\kronecker_embeddings\\_version.py": "e71bcdfe06fad6729eab94c44797527dc02b4cfdc355ab1918dfcc42ae5d3690",
+    "harness\\vendor\\kronecker_embeddings\\__init__.py": "49cccd4d77955a534f672973f2d8ba515bd2c70e21c5db0b82f2a6cf0e88b056",
+    "tests\\test_alarm_integration.py": "d5cd922a5374451500c758942abbb4918487d6df20fb0207145b5a5bde27daec",
+    "tests\\test_config.py": "8b2210482ed4f1afdc6bdabf55cfa5e14ae9c295fdcf685de28baba179e99722",
+    "tests\\test_model.py": "953dac9447fff9960215fd47eff7c7656891f8d0401d638a1b2a0caf70d782d5",
+    "tests\\test_model_integration.py": "923dd4717a4f7147b6acd8125fc82985e24b646650749779642289e041a63e03",
+    "tests\\test_native_contracts.py": "6b2fec31d4ab7cd6c4927c5e1ab8ad6a9b433a5559e312b68b326631b327fb49",
+    "tests\\test_real_data_cli.py": "2a02679a3690c8e309c9657d8d9c30ece8bd66e48816966635b00d94acd41cbe"
+  },
+  "tokenizer_sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+  "torch": "2.5.1",
+  "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:40:08) [MSC v.1938 64 bit (AMD64)]",
+  "cuda": "12.1",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "parameters": 14415968,
+  "optimizer_groups": {
+    "muon": [
+      "blocks.0.attn.q.weight",
+      "blocks.0.attn.k.weight",
+      "blocks.0.attn.v.weight",
+      "blocks.0.attn.out.weight",
+      "blocks.0.moe.router.weight",
+      "blocks.0.moe.experts.0.gate.weight",
+      "blocks.0.moe.experts.0.up.weight",
+      "blocks.0.moe.experts.0.down.weight",
+      "blocks.0.moe.experts.1.gate.weight",
+      "blocks.0.moe.experts.1.up.weight",
+      "blocks.0.moe.experts.1.down.weight",
+      "blocks.0.moe.experts.2.gate.weight",
+      "blocks.0.moe.experts.2.up.weight",
+      "blocks.0.moe.experts.2.down.weight",
+      "blocks.0.moe.experts.3.gate.weight",
+      "blocks.0.moe.experts.3.up.weight",
+      "blocks.0.moe.experts.3.down.weight",
+      "blocks.0.moe.experts.4.gate.weight",
+      "blocks.0.moe.experts.4.up.weight",
+      "blocks.0.moe.experts.4.down.weight",
+      "blocks.0.moe.experts.5.gate.weight",
+      "blocks.0.moe.experts.5.up.weight",
+      "blocks.0.moe.experts.5.down.weight",
+      "blocks.0.moe.experts.6.gate.weight",
+      "blocks.0.moe.experts.6.up.weight",
+      "blocks.0.moe.experts.6.down.weight",
+      "blocks.0.moe.experts.7.gate.weight",
+      "blocks.0.moe.experts.7.up.weight",
+      "blocks.0.moe.experts.7.down.weight",
+      "blocks.0.moe.shared.0.gate.weight",
+      "blocks.0.moe.shared.0.up.weight",
+      "blocks.0.moe.shared.0.down.weight",
+      "blocks.1.attn.q.weight",
+      "blocks.1.attn.k.weight",
+      "blocks.1.attn.v.weight",
+      "blocks.1.attn.out.weight",
+      "blocks.1.moe.router.weight",
+      "blocks.1.moe.experts.0.gate.weight",
+      "blocks.1.moe.experts.0.up.weight",
+      "blocks.1.moe.experts.0.down.weight",
+      "blocks.1.moe.experts.1.gate.weight",
+      "blocks.1.moe.experts.1.up.weight",
+      "blocks.1.moe.experts.1.down.weight",
+      "blocks.1.moe.experts.2.gate.weight",
+      "blocks.1.moe.experts.2.up.weight",
+      "blocks.1.moe.experts.2.down.weight",
+      "blocks.1.moe.experts.3.gate.weight",
+      "blocks.1.moe.experts.3.up.weight",
+      "blocks.1.moe.experts.3.down.weight",
+      "blocks.1.moe.experts.4.gate.weight",
+      "blocks.1.moe.experts.4.up.weight",
+      "blocks.1.moe.experts.4.down.weight",
+      "blocks.1.moe.experts.5.gate.weight",
+      "blocks.1.moe.experts.5.up.weight",
+      "blocks.1.moe.experts.5.down.weight",
+      "blocks.1.moe.experts.6.gate.weight",
+      "blocks.1.moe.experts.6.up.weight",
+      "blocks.1.moe.experts.6.down.weight",
+      "blocks.1.moe.experts.7.gate.weight",
+      "blocks.1.moe.experts.7.up.weight",
+      "blocks.1.moe.experts.7.down.weight",
+      "blocks.1.moe.shared.0.gate.weight",
+      "blocks.1.moe.shared.0.up.weight",
+      "blocks.1.moe.shared.0.down.weight"
+    ],
+    "adamw_decay": [
+      "head.weight"
+    ],
+    "adamw_no_decay": [
+      "embedding.projection.weight",
+      "blocks.0.n1.weight",
+      "blocks.0.n2.weight",
+      "blocks.0.attn.qnorm.weight",
+      "blocks.0.attn.knorm.weight",
+      "blocks.1.n1.weight",
+      "blocks.1.n2.weight",
+      "blocks.1.attn.qnorm.weight",
+      "blocks.1.attn.knorm.weight",
+      "norm.weight"
+    ],
+    "optimizer_order": [
+      "muon",
+      "adamw"
+    ]
+  },
+  "data_sources": [
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-data-v0\\train.jsonl.gz",
+      "sha256": "10f1d0d10888d05a0f52829deaa6a06412dedbf70448caed47e0a0d2708471c0"
+    }
+  ],
+  "validation_sources": [
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-data-v0\\validation.jsonl.gz",
+      "sha256": "8a76b0907353550020dac7659d55cf5178aff8d40ef402289e6ee899f8ddf0aa"
+    }
+  ],
+  "data_path": "outputs/team5-pilot-data-v0/train.jsonl.gz",
+  "data_mode": "deterministic_slice",
+  "evaluation_max_windows": 64,
+  "sampling": "isolated CPU torch.Generator; per-stage deterministic epoch permutations",
+  "train_text_sha256": "d365a5e99887a59f69fbcf5e9576386797910db970cf640c0ef8341e62be74b9",
+  "validation_text_sha256": "5ef2c27b7f2ecfad6f4b96476c9e8a1a16ce311acc3188281f80d0ac4fcc3c07",
+  "bpb": "NLL nats / (ln(2) * exact scored text-token bytes); raw text checked byte-identical; pretokenized bytes reconstructed with pinned ByteLevel mapping; structural BOS/EOS/PAD excluded",
+  "limitations": [
+    "Single process FP32 correctness reference",
+    "Dense evaluation of all experts is deliberately slow",
+    "Fixed fixture repeated every step is only a wiring/overfit test",
+    "No G4 KE2 implementation or midpoint claim"
+  ],
+  "sae_checkpoint_sha256": null
+}

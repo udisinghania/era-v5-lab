@@ -1,0 +1,42 @@
+{
+ ".metadata": {
+  "bytes": 12936,
+  "sha256": "fb095d0dc228cb5fb9b8d78e896eab31392a06e285d5d0556a381d9500481e7f"
+ },
+ "__0_0.distcp": {
+  "bytes": 154709,
+  "sha256": "ef2962769714927e5b1ddbcb565466760821a59dfda8135aa0e5fdf56ae07a33"
+ },
+ "__0_1.distcp": {
+  "bytes": 154709,
+  "sha256": "4439df6e4339741d07c618b3599864eb5346a4d91ad40b1a2e7d4b56e8266e5d"
+ },
+ "__0_2.distcp": {
+  "bytes": 154709,
+  "sha256": "c6b9095b02ab6115ee32b9c63f7d98a03e395c848b263d0b1fff0275776201f6"
+ },
+ "__0_3.distcp": {
+  "bytes": 141182,
+  "sha256": "dbf89230f04a8b4baa91bc94765911cc0b7e1cdb3e421bd793896f120a7c41a1"
+ },
+ "__0_4.distcp": {
+  "bytes": 141374,
+  "sha256": "1c4d47172e8988b145d09d71f48f9009a858a19fea1e84837fdd0627db4c9055"
+ },
+ "__0_5.distcp": {
+  "bytes": 139921,
+  "sha256": "f0594c58230a78778bba5f6f702e0bc5738095dce2d748015c1794e3350cbae7"
+ },
+ "__0_6.distcp": {
+  "bytes": 144652,
+  "sha256": "1a00bf01424716cf1407fb6388a62091d5e6f92ffc967b52d3471c90e7727a51"
+ },
+ "__0_7.distcp": {
+  "bytes": 160166,
+  "sha256": "f22f2f0b76d87c644c9ce818731c5c794e8ca5dd8df151f943acbe42813ea09f"
+ },
+ "extra_rank0.json": {
+  "bytes": 16100,
+  "sha256": "ce9ca29a36c441f2e8ed3f82cf9c8c9fbf08c73beb35d04d1f35a7c421dafc88"
+ }
+}

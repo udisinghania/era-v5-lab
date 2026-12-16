@@ -1,0 +1,527 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 26105dd22..1adb119fa 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -290,7 +290,20 @@ def main():
+         "design task 3). A resume inside the window continues the saved one and ignores this flag.",
+     )
+     resume.add_argument("--growth-initial", type=Path, help="Verified converted step-zero initializer for a new scientific stage")
++    p.add_argument("--local-retain", type=int, default=0, help="Local single-writer checkpoint retention; 0 disables")
++    p.add_argument("--reserve-gib", type=float, default=3.0)
++    p.add_argument("--family-distinct", action="store_true", help="During the routing window choose distinct parent families")
++    resume.add_argument("--puzzle-initial", type=Path, help="Hash-verified prepared A-D new-stage initializer")
++    p.add_argument("--puzzle-arm", type=Path, help="Sealed A-D arm descriptor, retained on resume")
+     args = p.parse_args()
++    if args.puzzle_initial and not args.puzzle_arm:
++        p.error("Puzzle initialization requires its descriptor")
++    if args.puzzle_arm and (not args.growth_stage or not args.smoke):
++        p.error("Puzzle arms require a growth stage and explicit screening mode")
++    if args.puzzle_arm and not (args.puzzle_initial or args.resume or args.resume_committed or args.prepare_only):
++        p.error("Puzzle arms require their initializer or a saved resume; random startup is forbidden")
++    if args.family_distinct and not args.puzzle_arm:
++        p.error("Family protection requires a sealed puzzle arm")
+     study = study_stage = None
+     if bool(args.growth_study) != bool(args.growth_key):
+         p.error("--growth-study and --growth-key are required together")
+@@ -302,6 +315,10 @@ def main():
+             p.error("A study stage requires --growth-stage")
+     if args.growth_initial and (study is None or args.smoke or args.prepare_only):
+         p.error("--growth-initial requires a scientific study and a new training stage")
++    if args.local_retain and (args.local_retain < 2 or not args.checkpoint_store or "://" in args.checkpoint_store):
++        p.error("Retention requires a local single-writer checkpoint store and at least two commits")
++    if args.reserve_gib < 0:
++        p.error("Disk reserve must be nonnegative")
+     if args.resume_allow_change and (not args.resume_committed or not args.smoke):
+         p.error("--resume-allow-change needs --resume-committed and --smoke")
+     if args.expert_load_every < 0:
+@@ -376,7 +393,7 @@ def main():
+             p.error("Quality runs must save checkpoint state")
+         if args.smoke_seq_len or args.smoke_batch_size:
+             p.error("Smoke shape overrides forbidden in quality runs")
+-    errors = validate(cfg)
++    errors = validate(cfg, external_route_window=bool(args.route_window))
+     if errors:
+         p.error("; ".join(errors))
+     if study is not None:
+@@ -388,9 +405,9 @@ def main():
+         growth_stage = read_stage(args.growth_stage)
+         if not args.smoke and study is None:
+             p.error("Growth integration is engineering-only until protocol/data quality inputs are frozen")
+-        if args.no_checkpoint or ((args.checkpoint_store or args.resume_committed) and study is None):
++        if args.no_checkpoint:
+             p.error("Growth integration currently requires the native file checkpoint path")
+-        if growth_stage["kind"] != "dense" and not args.prepare_only and not (args.resume or args.growth_initial or args.resume_committed):
++        if growth_stage["kind"] != "dense" and not args.prepare_only and not (args.resume or args.growth_initial or args.puzzle_initial or args.resume_committed):
+             p.error("Non-dense growth must resume a converted native stage-zero checkpoint")
+         if study_stage is not None and (growth_stage['kind'] != study_stage['kind']
+                 or growth_stage['stage_id'] != study_stage['key']
+@@ -438,13 +455,13 @@ def main():
+         train_eos = getattr(artifacts, "eos_id", None)
+         if train_eos is None:
+             p.error("run.pack needs the tokenizer's end-of-document token <|endoftext|>")
+-    if str(args.train_data).endswith('.shard-windows.json'):
+-        if cfg['run'].get('pack', False):
+-            p.error('Legacy shard-window caches cannot be repacked as document rows')
++    if str(args.train_data).endswith(".shard-windows.json"):
++        if cfg["run"].get("pack", False):
++            p.error("Repacking legacy window caches requires a separately frozen document policy")
+         from week2.shard_windows import training_windows
+-        train = training_windows(args.train_data, artifacts, cfg['model']['block_size'], engineering=args.smoke, study=study)
++        train = training_windows(args.train_data, artifacts, cfg["model"]["block_size"], engineering=args.smoke, study=study)
+     else:
+-        train = DocumentWindows(args.train_data, artifacts, cfg['model']['block_size'], eos_id=train_eos)
++        train = DocumentWindows(args.train_data, artifacts, cfg["model"]["block_size"], eos_id=train_eos)
+     val = DocumentWindows(
+         args.heldout_data,
+         artifacts,
+@@ -539,7 +556,7 @@ def main():
+         ),
+         "sources": sources,
+         "device": str(device),
+-        "torch": torch.__version__,
++        "torch": str(torch.__version__),
+         "smoke": args.smoke,
+         "consolidate_step_checks": args.consolidate_step_checks,
+     }
+@@ -556,14 +573,39 @@ def main():
+         identity.update(growth_study_sha256=study['sha256'], growth_study_key=args.growth_key,
+                         growth_study_parent=study_stage['parent'])
+     # Resume checks bind the checkpoint to the resolved inputs and source hashes.
++    route_window = (0, 0)
++    if args.route_window:
++        route_start, route_steps = map(int, args.route_window.split(":"))
++        if route_start < 0 or route_steps <= 0:
++            p.error("Invalid route window")
++        route_window = (route_start, route_start + route_steps)
++        model.start_route_sampling(route_steps, route_start)
++    if args.family_distinct and not args.route_window:
++        p.error("Family protection requires an explicit routing window")
++    puzzle_descriptor = None
++    if args.puzzle_arm:
++        identity["family_distinct"] = args.family_distinct
++        identity["route_window"] = list(route_window)
++        from week2.growth_arm_import import read_arm
++        puzzle_descriptor = read_arm(args.puzzle_arm)
++        if (puzzle_descriptor['seed'] != seed or puzzle_descriptor['budget']['steps'] != cfg['run']['steps']
++                or puzzle_descriptor['lineage']['family_distinct'] != args.family_distinct
++                or puzzle_descriptor['lineage']['route_window'] != list(route_window)):
++            p.error("Puzzle seed, fixed budget or routing policy differs")
++        identity['puzzle_arm_sha256'] = sha256(args.puzzle_arm)
+     identity_hash = hashlib.sha256(
+         json.dumps(identity, sort_keys=True).encode()
+     ).hexdigest()
+     checkpoint = None
+     run_id = args.run_id
+-    initial_path = args.resume or args.growth_initial
++    initial_path = args.resume or args.growth_initial or args.puzzle_initial
+     if initial_path:
+-        checkpoint = torch.load(initial_path, map_location=device, weights_only=False)
++        if args.puzzle_initial:
++            from week2.growth_arm_import import import_initializer
++            checkpoint = import_initializer(initial_path, puzzle_descriptor, model, optimizer, identity, identity_hash,
++                                            args.run_id or f"puzzle-{puzzle_descriptor['arm']}-s{seed}", sha256)
++        else:
++            checkpoint = torch.load(initial_path, map_location=device, weights_only=False)
+         if args.growth_initial and (checkpoint['step'] != 0 or study_stage['kind'] == 'dense'):
+             p.error("Scientific growth initialization requires a converted non-dense step-zero checkpoint")
+         if checkpoint["identity_sha256"] != identity_hash:
+@@ -640,6 +682,7 @@ def main():
+         checkpointer = Checkpointer(
+             run_id, str(args.out / "checkpoint-cache"), args.checkpoint_store,
+             config_path=str(args.config), seed=seed,
++            **({"keep_local": args.local_retain} if args.local_retain else {}),
+             frozen_keys=("embedding.rows", "embedding.lengths") + (("codec.G", "codec.Phi") if hasattr(model, "codec") else ()), code_paths=source_files,
+         )
+         if not args.resume_committed and checkpointer.store.exists("latest.json"):
+@@ -686,6 +729,8 @@ def main():
+         ntp_trace = checkpoint["ntp_trace"]
+         rows = checkpoint["rows"]
+         resumed_seconds = checkpoint["wall_seconds"]
++        if growth_stage is not None and tuple(checkpoint.get("route_window", (0, 0))) != route_window:
++            p.error("Checkpoint protection window differs")
+     elif args.resume_committed:
+         inactive_mtp = model.mtp_head is not None and cfg["model"]["mtp_weight"] == 0
+         if inactive_mtp:
+@@ -717,6 +762,8 @@ def main():
+         tokens = info["tokens"]
+         committed_path = info["from_path"]
+         history = progress.history
++        if growth_stage is not None and tuple(history.get("route_window", (0, 0))) != route_window:
++            p.error("Committed protection window differs")
+         if completed == 0:
+             optimizer.load_state_dict(history["initial_optimizer"])
+         trace = history["trace"]
+@@ -725,8 +772,10 @@ def main():
+         resumed_seconds = history["wall_seconds"]
+         if growth_stage is not None:
+             saved_growth = history.get('growth_native')
+-            if (not saved_growth or saved_growth.get('study_sha256') != study['sha256']
+-                    or saved_growth.get('study_key') != args.growth_key):
++            if (not saved_growth or saved_growth.get('study_sha256') != (study['sha256'] if study else None)
++                    or saved_growth.get('study_key') != args.growth_key
++                    or saved_growth.get('stage') != growth_stage
++                    or saved_growth.get('optimizer_layout') != growth_optimizer_layout):
+                 p.error("Committed growth checkpoint metadata differs")
+             growth_lineage = saved_growth['lineage']
+             manifest['growth_lineage'] = growth_lineage
+@@ -740,16 +789,22 @@ def main():
+ 
+     if checkpoint is not None:
+         tokens = sum(row.get("train/scored_tokens", 0) for row in rows)
++    if args.route_window and getattr(model, "_route_window", None) is None:
++        window_start, window_steps = (int(v) for v in args.route_window.split(":"))
++        model.start_route_sampling(window_steps, window_start)
+     if study is not None and not args.prepare_only:
+         from week2.growth_study import expected_sampler, sampler_hash
+         if sampler_hash(stream.state_dict()) != sampler_hash(expected_sampler(study,args.growth_key,completed)):
+             p.error("Sampler cursor differs from the frozen study exposure")
+-    if args.route_window and getattr(model, "_route_window", None) is None:
+-        window_start, window_steps = (int(v) for v in args.route_window.split(":"))
+-        model.start_route_sampling(window_steps, window_start)
+ 
+     def save_committed(reason):
+         nonlocal last_requested_step
++        if args.local_retain:
++            import shutil
++            # Staging plus local store copies may coexist while publishing.
++            projected = sum(p.numel() * p.element_size() for p in model.parameters()) * 6
++            if shutil.disk_usage(args.out).free < int(args.reserve_gib * 1024**3) + projected:
++                checkpoint_exit(EXIT_RETRY, "disk_reserve", "Disk reserve reached; retain last committed checkpoint")
+         writer.flush()
+         if external is not None:
+             external.flush()
+@@ -757,13 +812,13 @@ def main():
+             "trace": trace, "ntp_trace": ntp_trace, "rows": rows,
+             "wall_seconds": resumed_seconds + time.perf_counter() - started,
+         }
+-        if growth_stage is not None and study is not None:
+-            progress.history['growth_native'] = dict(study_sha256=study['sha256'],study_key=args.growth_key,lineage=growth_lineage)
+         window = getattr(model, "_route_window", None)
+         if window and window[1] > window[0]:
+             # The growth window (start_route_sampling) rides in the history, not in the model's
+             # tensors, so checkpoints without one keep the same keys.
+             progress.history["route_window"] = [int(window[0]), int(window[1])]
++        if growth_stage is not None:
++            progress.history['growth_native'] = dict(study_sha256=study['sha256'] if study else None,study_key=args.growth_key,lineage=growth_lineage, stage=growth_stage, optimizer_layout=growth_optimizer_layout)
+         initial_optimizer = copy.deepcopy(optimizer.state_dict()) if reason == "start" else None
+         inactive_mtp = reason == "start" and model.mtp_head is not None and cfg["model"]["mtp_weight"] == 0
+         if initial_optimizer is not None:
+@@ -783,6 +838,11 @@ def main():
+                 optimizer.load_state_dict(initial_optimizer)
+         if saved:
+             last_requested_step = completed
++            if args.local_retain:
++                if not checkpointer.wait():
++                    checkpoint_exit(EXIT_RETRY, "checkpoint", "Save did not commit; retention skipped")
++                from ckpt.ckpt import run_retention, run_url
++                run_retention(run_url(args.checkpoint_store, run_id), keep=args.local_retain, protect_every=0)
+         return saved
+ 
+     def log(row):
+@@ -800,6 +860,15 @@ def main():
+         if external is not None:
+             external.write(row)
+ 
++    if growth_stage is not None:
++        from week2.growth_runtime import enable_growth_runtime
++        for block in model.blocks:
++            enable_growth_runtime(block.moe)
++            block.moe._growth_parent_map = growth_lineage.get("parent_map")
++            block.moe.family_distinct = args.family_distinct
++            if args.family_distinct and not args.prepare_only:
++                from week2.growth_family_routing import validate_family_map
++                validate_family_map(block.moe._growth_parent_map, len(block.moe.experts), block.moe.topk)
+     writer = JsonWriter(args.out, cfg["run"]["flush_every_steps"])
+     stop_signal = None
+     signal_handlers = {}
+@@ -1018,8 +1087,19 @@ def main():
+                 eos_targets = int((y == train.eos_id).sum())
+                 row.update({"train/eos_targets": eos_targets,
+                             "train/content_tokens": count - eos_targets})
++            if growth_stage is not None:
++                row["route_sampling_active"] = model.route_sampling_active(step, cfg["model"]["moe"].get("route_sample_steps") or 0)
+             if sample_expert_load:
+                 row["expert_load"] = model.finish_expert_load()
++                families=[]
++                for layer, block in enumerate(model.blocks):
++                    stats=getattr(block.moe, "_growth_family_stats", None)
++                    if stats is not None:
++                        counts, siblings, n=stats
++                        families.append(dict(layer=layer,counts=counts.tolist(),covered_families=int((counts>0).sum()),sibling_tokens=int(siblings),tokens=int(n)))
++                        block.moe._growth_family_stats=None
++                if families:
++                    row["growth/family_participation"]=families
+             if (
+                 step % cfg["run"]["eval_every_steps"] == 0
+                 or step == cfg["run"]["steps"]
+@@ -1047,6 +1127,12 @@ def main():
+                 p.error("Completed sampler cursor differs from the frozen study")
+             if completed == cfg['run']['steps'] and tokens != study_stage['budget']['loss_targets']:
+                 p.error("Completed token exposure differs from the frozen study budget")
++        if puzzle_descriptor is not None and completed == cfg['run']['steps']:
++            from week2.growth_optimizer import tree_sha256
++            from week2.growth_study import sampler_hash
++            if (tokens != puzzle_descriptor['budget']['loss_targets']
++                    or (tree_sha256(stream.state_dict()) if puzzle_descriptor['budget'].get('sampler_kind') == 'g6-mixture' else sampler_hash(stream.state_dict())) != puzzle_descriptor['budget']['final_sampler_sha256']):
++                raise ValueError("Puzzle final token exposure or sampler differs from frozen budget")
+         # Interrupted segments must not introduce extra validation events into resume history.
+         writer.flush()
+         if external is not None:
+@@ -1074,6 +1160,7 @@ def main():
+         if not args.no_checkpoint:
+             write_native_checkpoint(
+                 {
++                    **({"route_window": list(route_window)} if growth_stage is not None else {}),
+                     "model": model.state_dict(),
+                     "optimizer": optimizer.state_dict(),
+                     "stream": stream.state_dict(),
+diff --git a/teams/05-architecture/harness/trained_recovery_runner.py b/teams/05-architecture/harness/trained_recovery_runner.py
+index 7c76a5100..4b90f2656 100644
+--- a/teams/05-architecture/harness/trained_recovery_runner.py
++++ b/teams/05-architecture/harness/trained_recovery_runner.py
+@@ -175,6 +175,7 @@ def orchestrate(args,plan):
+         base=args.out/key/'attempts'/uuid.uuid4().hex[:8]
+         paths={k:base/k for k in ('full','interrupted')}
+         common=[sys.executable,str(Path(__file__).resolve()),'--plan',str(args.plan.resolve()),'--worker','--seed',str(args.seed),'--stage',row['stage']]
++        if getattr(args,'dense_only',False):common+=['--dense-only']
+         def run(folder,extra=(),interrupt=False):
+             folder.mkdir(parents=True,exist_ok=True)
+             log=(folder/('resume.log' if '--resume' in extra else 'console.log')).open('w')
+@@ -218,10 +219,12 @@ def main():
+     p=argparse.ArgumentParser();p.add_argument('--plan',type=Path,required=True);p.add_argument('--out',type=Path)
+     p.add_argument('--seed',type=int,choices=[1234,1235],required=True);p.add_argument('--worker',action='store_true')
+     p.add_argument('--stage');p.add_argument('--folder',type=Path);p.add_argument('--resume',action='store_true');p.add_argument('--interrupt',action='store_true')
++    p.add_argument('--dense-only',action='store_true',help='Bounded six-update recovery of the pinned dense source only')
+     args=p.parse_args();plan=json.loads(args.plan.read_text(encoding='utf8'))
+     if plan['schedule']!={'steps':6,'warmup_steps':2} or plan['kill_after_step']!=2:raise ValueError('Only bounded declared engineering protocol allowed')
+     selected=[x['stage'] for x in plan['checkpoints'] if x['seed']==args.seed]
+-    if sorted(selected)!=sorted(['dense','moe','depth_terminal','experts']):raise ValueError('Four pinned trained stages required per seed')
++    expected=['dense'] if args.dense_only else ['dense','moe','depth_terminal','experts']
++    if sorted(selected)!=sorted(expected):raise ValueError('Pinned trained stages differ from the declared recovery scope')
+     if args.worker:worker(args,plan)
+     else:orchestrate(args,plan)
+ 
+diff --git a/teams/05-architecture/harness/week2/config.py b/teams/05-architecture/harness/week2/config.py
+index f5a469b38..2b4683040 100644
+--- a/teams/05-architecture/harness/week2/config.py
++++ b/teams/05-architecture/harness/week2/config.py
+@@ -184,6 +184,7 @@ def load_runtime(arm_path, runtime_path=None):
+         [
+             "num_experts",
+             "num_shared",
++            "shared_ffn_hidden",
+             "top_k",
+             "ffn_hidden",
+             "bias",
+@@ -357,7 +358,7 @@ def load_runtime(arm_path, runtime_path=None):
+     }
+ 
+ 
+-def validate(c):
++def validate(c, *, external_route_window=False):
+     errors = []
+     m = c["model"]
+     r = c["run"]
+@@ -373,6 +374,8 @@ def validate(c):
+     for k in ["vocab_size", "block_size", "n_layer", "n_head", "n_kv_head", "n_embd"]:
+         if not positive(m.get(k)):
+             errors.append("model." + k + " must be positive integer")
++    if "shared_ffn_hidden" in e and not positive(e["shared_ffn_hidden"]):
++        errors.append("model.moe.shared_ffn_hidden must be positive integer")
+     for k in ["num_experts", "top_k", "ffn_hidden"]:
+         if not positive(e.get(k)):
+             errors.append("model.moe." + k + " must be positive integer")
+@@ -425,7 +428,7 @@ def validate(c):
+             errors.append("model.moe.route_sample_bias must be true or false")
+         elif rsb and (not number(gamma) or gamma <= 0):
+             errors.append("model.moe.route_sample_bias needs balancing on (bias_gamma above 0)")
+-        elif rsb and not rs:
++        elif rsb and not rs and not external_route_window:
+             errors.append("model.moe.route_sample_bias needs a sampling window (route_sample_steps of at least 1)")
+     if m.get("activation") != "swiglu" or m.get("position") != "rope":
+         errors.append("Week2 requires SwiGLU/RoPE")
+diff --git a/teams/05-architecture/harness/week2/growth_native.py b/teams/05-architecture/harness/week2/growth_native.py
+index 4058a63b8..b3709231c 100644
+--- a/teams/05-architecture/harness/week2/growth_native.py
++++ b/teams/05-architecture/harness/week2/growth_native.py
+@@ -19,7 +19,7 @@ from .model import LanguageModel
+ from .team7_checkpoints import write_native_checkpoint
+ 
+ 
+-KINDS = {"dense", "continue", "upcycle", "depth", "experts"}
++KINDS = {"dense", "continue", "upcycle", "depth", "experts", "shared"}
+ 
+ 
+ def file_sha256(path):
+@@ -47,7 +47,7 @@ def read_stage(path):
+                 not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value) for value in parent.values()):
+             raise ValueError("Growth stage must pin parent checkpoint and manifest SHA256")
+     allowed = {"dense": set(), "continue": set(), "upcycle": {"seed", "perturbation_rms", "router_std"},
+-               "depth": {"layer_map"}, "experts": {"seed", "perturbation_rms"}}[stage["kind"]]
++               "depth": {"layer_map"}, "experts": {"seed", "perturbation_rms"}, "shared": {"channel_map"}}[stage["kind"]]
+     conversion = stage.get("conversion", {})
+     if not isinstance(conversion, dict) or set(conversion) - allowed:
+         raise ValueError("Unknown conversion settings for stage kind")
+@@ -137,7 +137,9 @@ def convert_native_stage(parent_directory, template_directory, output_directory,
+         conversion = dict(kind="same_model_continuation", entries=entries)
+         migration = dict(copied_parameters=len(entries), reset_parameters=0)
+     else:
+-        if stage["kind"] == "upcycle":
++        if stage["kind"] == "shared":
++            from .growth_shared import build_shared_growth as builder, load_shared_growth as loader
++        elif stage["kind"] == "upcycle":
+             from .growth_sparse import build_sparse_upcycle as builder, load_sparse_upcycle as loader
+         elif stage["kind"] == "depth":
+             from .growth_depth import build_depth_growth as builder, load_depth_growth as loader
+@@ -150,6 +152,8 @@ def convert_native_stage(parent_directory, template_directory, output_directory,
+     lineage = dict(parent=stage["parent"], parent_stage=source_id["growth_stage"]["stage_id"],
+                    source_cumulative_tokens=source["growth_native"].get("lineage", {}).get("source_cumulative_tokens", 0) + stage_tokens,
+                    conversion_sha256=tree_sha256(conversion), optimizer_migration=migration)
++    if "parent_map" in conversion:
++        lineage["parent_map"] = conversion["parent_map"]
+     target["model"], target["optimizer"] = target_model.state_dict(), target_optimizer.state_dict()
+     for key in ("stream", "torch_rng", "cuda_rng", "python_rng", "numpy_rng"):
+         target[key] = copy.deepcopy(source[key])
+diff --git a/teams/05-architecture/harness/week2/growth_optimizer.py b/teams/05-architecture/harness/week2/growth_optimizer.py
+index 764a37efd..a08789d98 100644
+--- a/teams/05-architecture/harness/week2/growth_optimizer.py
++++ b/teams/05-architecture/harness/week2/growth_optimizer.py
+@@ -118,6 +118,17 @@ def _verified_conversion(source, target, receipt):
+         policy = receipt["policy"]
+         state, expected = build_expert_growth(source, target, seed=policy["seed"],
+                                               perturbation_rms=policy["perturbation_rms"])
++    elif kind == "dense_selected_shared_upcycle":
++        from .growth_dense_channels import build_dense_channel_upcycle
++        policy = receipt["policy"]
++        state, expected = build_dense_channel_upcycle(source, target, seed=policy["seed"], perturbation_rms=policy["perturbation_rms"], router_std=policy["router_std"], channel_map=receipt["channel_map"])
++    elif kind == "dense_full_shared_upcycle":
++        from .growth_dense_shared import build_dense_shared_upcycle
++        policy = receipt["policy"]
++        state, expected = build_dense_shared_upcycle(source, target, seed=policy["seed"], perturbation_rms=policy["perturbation_rms"], router_std=policy["router_std"])
++    elif kind == "inherited_shared_channels":
++        from .growth_shared import build_shared_growth
++        state, expected = build_shared_growth(source, target, channel_map=receipt["channel_map"])
+     else:
+         raise ValueError(f"Unsupported conversion kind: {kind}")
+     if receipt != expected or tree_sha256(state) != tree_sha256(target.state_dict()):
+diff --git a/teams/05-architecture/harness/week2/growth_study.py b/teams/05-architecture/harness/week2/growth_study.py
+index e281bca2c..f4490fd65 100644
+--- a/teams/05-architecture/harness/week2/growth_study.py
++++ b/teams/05-architecture/harness/week2/growth_study.py
+@@ -15,7 +15,7 @@ V2_SHA = '2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a'
+ HELDOUT_SHA = '21c6e4b2df8dae9d69e254f4a00fc934d2a3c70f0675065a03724299d94312bb'
+ SOURCES_SHA = '95585a25bdccb077130432d49b6427c5ff5f756d5b43b9c7033803326f65e0d6'
+ SCHEMA = 'g5-growth-study/1'
+-KINDS = {'dense','continue','upcycle','depth','experts'}
++KINDS = {'dense','continue','upcycle','depth','experts','shared'}
+ 
+ class StudyError(ValueError):
+     pass
+diff --git a/teams/05-architecture/harness/week2/model.py b/teams/05-architecture/harness/week2/model.py
+index 84a036639..b7b7d67b8 100644
+--- a/teams/05-architecture/harness/week2/model.py
++++ b/teams/05-architecture/harness/week2/model.py
+@@ -260,7 +260,7 @@ class MoE(nn.Module):
+             SwiGLU(w, h, cfg["bias"]) for _ in range(cfg["num_experts"])
+         )
+         self.shared = nn.ModuleList(
+-            SwiGLU(w, h, cfg["bias"]) for _ in range(cfg["num_shared"])
++            SwiGLU(w, cfg.get("shared_ffn_hidden", h), cfg["bias"]) for _ in range(cfg["num_shared"])
+         )
+ 
+     def _load_from_state_dict(self, state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs):
+diff --git a/teams/05-architecture/lab5/growth/DT3_DELIVERY.md b/teams/05-architecture/lab5/growth/DT3_DELIVERY.md
+index 9b8466dce..f217f7eb1 100644
+--- a/teams/05-architecture/lab5/growth/DT3_DELIVERY.md
++++ b/teams/05-architecture/lab5/growth/DT3_DELIVERY.md
+@@ -158,7 +158,7 @@ Run 2 provides concrete comparisons, not a universal winner: C has the lowest de
+ 
+ Run 1's matched LR comparison is mixed. Run 2's common warm-up does not replace it. A six-run follow-up compares 0%, 1% and 5% warm-up after expert growth, under a declared all-group optimizer reset. Results are pending and no protocol-length validation is claimed. See the LR handoff for the changed state policy.
+ 
+-Packed rows/document masks/EOS are the #890 contract. The mixture loader and trainer/checkpoint wiring are #991/#1006 dependencies awaiting main merge, per the current handoff. Earlier local/Kaggle experiments used their staged code. DT3 must consume those interfaces rather than replace them or claim ownership. The shard exporter is historical preparation and is not needed for the current pipeline.
++Packed rows/document masks/EOS are the #890 contract. The mixture loader and trainer/checkpoint wiring are #991 (merged) and #1006 (pending) dependencies. Earlier local/Kaggle experiments used their staged code. The cleaned implementation excludes #1006-owned wiring and checks its contract only in a temporary composition. DT3 must consume those interfaces rather than replace them or claim ownership. The shard exporter is historical preparation and is not needed for the current pipeline.
+ 
+ Missing direct GPU idle measurement, target EP8 execution, unresolved target assumptions, failed router health and unmet token budgets remain explicit. DroPE, context extension, dynamic curriculum, reversibility, TQP and other owners' studies are not claimed as DT3 results.
+ 
+diff --git a/teams/05-architecture/lab5/growth/NATIVE_INTEGRATION.md b/teams/05-architecture/lab5/growth/NATIVE_INTEGRATION.md
+index c48648da1..a7ce63dca 100644
+--- a/teams/05-architecture/lab5/growth/NATIVE_INTEGRATION.md
++++ b/teams/05-architecture/lab5/growth/NATIVE_INTEGRATION.md
+@@ -1,5 +1,33 @@
+ # Native trainer growth-stage integration
+ 
++## Current main integration, 30 November
++
++The cleaned growth patch was checked on main `a485a151`, including merged #1084 and #991. **580 tests passed, 12 skipped, 125 subtests passed** in the full G5 CPU suite (PyTorch 2.14.1, Windows). A focused default-training/#1084 selection passed 56 tests and 17 subtests. The actual trainer with growth unused matches main for model, optimizer, stream, RNG, loss traces, checkpoint keys and identity hash; it does not rely on stored cross-platform numeric goldens.
++
++Fixed during integration: growth-only identity fields had invalidated ordinary-run evidence, and an optional retention addition had changed the default from two local copies to three. Growth identity/history fields are now opt-in; default retention is unchanged. A sealed arm and explicit screening stage are required before puzzle initialization/family protection, so an arm cannot silently start random experts. The duplicate per-step routing toggle was removed.
++
++**No optimizer algorithm or default grouping changed.** #1084's merged tests pass. The current studies use router Muon; TSAI's newly authorized A8 router-on-AdamW ablation is separate work, not silently enabled in growth or the queued LR package.
++
++### Cross-team source-pin compatibility
++
++The broader recheck found that G10 RouteReplay deliberately hashes the source of the shared `MoE.forward`. Optional branches inside that function broke its guard even with growth disabled. The shared function is now exactly main (SHA256 `12a237ec0ae62ee51498d1fd24972d9e21e20572e3be0a8cf1b1af4538d4b6ce`). Growth-family sampling and diagnostics live in `week2/growth_runtime.py`, activated explicitly only in growth workflows.
++
++Activation preserves parameter objects, state-dict keys and tensors. Exported state-dicts load strictly into the ordinary lab model; the runtime class is not serialized into native checkpoint weights. Activation refuses an existing instance-level forward override, and refuses an unreviewed base-forward revision. Live growth runtime and route replay are not silently composed. No G10 pin or other team's code was changed.
++
++Post-fix checks: 580 G5 tests / 125 subtests (12 skips), 41 G10 route-replay tests and six G9 model/scorer tests pass. Selected G7 checkpoint tests pass eight; G8 monitoring passes 36. G10 artifact-adapter tests have one pass and 35 skips without their external fixtures; HF rollout tests need missing Transformers and are not certified. No new GPU/distributed qualification is claimed. The queued LR package remains unchanged.
++
++### Upstream loader boundary
++
++#991 supplies the merged G6 loader. #1006 remains the owner of G5's mixture adapter, trainer CLI and CheckpointProgress hooks. Those borrowed changes are excluded from this growth implementation. Packed preparation reports #1006 as an explicit dependency and never substitutes another loader. Ordinary JSONL and legacy frozen-window growth paths stay available without that adapter.
++
++In a temporary composition with #1006 `7fbc5368`, preserving current main's strict-resume support, **18 tests passed, two real-loader environment tests skipped, ten subtests passed**. This checks the owner's stand-in adapter/trainer/resume contract, not real shards, GPU execution or a distributed loader. The dependency layer was removed afterward; it is not part of our source commit.
++
++The historical two-setting upcycle LR helper is excluded. The currently handed-off six-run expert-growth LR package is separately pinned outside this implementation; its source and running inputs are unchanged. Code changes do not retroactively requalify frozen runs or waive strict source/runtime identity checks.
++
++Machine-readable pins, results, fixes and limitations: [integration-current-main.json](evidence/integration-current-main.json).
++
++## Historical native integration notes
++
+ The growth path now uses the existing `train_week2.py` loop and original-byte BPB scorer. No second training loop or alternative optimizer algorithm is introduced.
+ 
+ ## Workflow
+diff --git a/teams/05-architecture/lab5/growth/OPEN_PR_DEPENDENCIES.md b/teams/05-architecture/lab5/growth/OPEN_PR_DEPENDENCIES.md
+index c212c1472..5fc5afb2d 100644
+--- a/teams/05-architecture/lab5/growth/OPEN_PR_DEPENDENCIES.md
++++ b/teams/05-architecture/lab5/growth/OPEN_PR_DEPENDENCIES.md
+@@ -5,7 +5,7 @@ Snapshot: 30 November 2026, public GitHub API. Status is a snapshot, not merge a
+ | PR | Revision | DT3 consequence |
+ |---|---|---|
+ | [#1084](https://github.com/theschoolofai/era-v5-lab/pull/1084) — merged | `16c5768a68a1` | Router tests after #919/#892; A6 equals current main. Consume test corrections; do not rewrite historical baselines. |
+-| [#991](https://github.com/theschoolofai/era-v5-lab/pull/991) — open | `f25bac61f0b2` | Mixture loader and resume contract. Consume G6 implementation; no duplicate shard exporter. |
++| [#991](https://github.com/theschoolofai/era-v5-lab/pull/991) — merged | `f25bac61f0b2` | Mixture loader and resume contract. Consume G6 implementation; no duplicate shard exporter. |
+ | [#1006](https://github.com/theschoolofai/era-v5-lab/pull/1006) — open, draft | `7fbc5368714e` | G5 trainer batch source/checkpoint wiring over #991. Reconcile staged local code after upstream merge; do not publish a competing copy. |
+ | [#1078](https://github.com/theschoolofai/era-v5-lab/pull/1078) — open | `c20f9dafec27` | Independent BPB scorer proof. Use integer token/byte agreement before tolerance; not a replay of our checkpoints. |
+ | [#1080](https://github.com/theschoolofai/era-v5-lab/pull/1080) — open | `e9bd14dc7825` | G7 one-GPU hang/watchdog proof; CPU rehearsal recorded, requested GPU evidence remains separate. Not our per-growth-stage kill proof. |
+diff --git a/teams/05-architecture/lab5/growth/README.md b/teams/05-architecture/lab5/growth/README.md
+index 146d460cd..01594f94e 100644
+--- a/teams/05-architecture/lab5/growth/README.md
++++ b/teams/05-architecture/lab5/growth/README.md
+@@ -35,9 +35,9 @@ The second command verifies the exact Run 2 ZIP, exports compact tables and writ
+ 
+ ## Current implementation boundary
+ 
+-The frozen study retains its original source identity. The local branch now contains merged main plus an uncommitted Run 2 patch; 118 focused tests and 47 subtests passed. This does not qualify the composed source on GPU or turn recorded checkpoint fields into an interruption proof.
++The frozen studies retain their original source identities. The cleaned opt-in implementation passes 580 G5 tests and 125 subtests on main `a485a151` (12 skips), including #1084 and an actual ordinary-trainer/main equivalence check. Shared `MoE.forward` remains exactly main for G10 source-pin compatibility; explicit growth runtime is separate. The focused G10 route-replay and G9 scorer checks also pass. [Native integration](NATIVE_INTEGRATION.md) records the fixes and CPU-only boundary.
+ 
+-#890 supplies the packed-row/document-mask/EOS contract. #991/#1006 are the mixture-loader and trainer/checkpoint-wiring dependencies awaiting main merge per the current handoff. Earlier experiments used staged versions. DT3 consumes those interfaces; it does not replace their code or introduce another shard exporter.
++#890 supplies packed rows/document masks/EOS; #991 is merged. #1006 still owns the G5 mixture adapter/trainer/checkpoint wiring. Our implementation excludes that borrowed wiring, reports the dependency explicitly and passed a temporary stand-in contract composition with it. No competing adapter or shard exporter is shipped.
+ 
+ Superseded planning/status pages were removed after consolidation into the main study and delivery map. Their historical versions remain in commit `2193296d`. Operator manuals and measured evidence remain available. The main study, delivery map and results provide the current interpretation. Target approval, failed routing, missing direct idle measurement, distributed qualification and full-token evidence remain open.
+ 
+diff --git a/teams/05-architecture/lab5/growth/REVIEW_READINESS.md b/teams/05-architecture/lab5/growth/REVIEW_READINESS.md
+index 109112eed..4a48405ed 100644
+--- a/teams/05-architecture/lab5/growth/REVIEW_READINESS.md
++++ b/teams/05-architecture/lab5/growth/REVIEW_READINESS.md
+@@ -13,8 +13,8 @@
+ | Recovery coverage | Two earlier dense records plus twelve transition qualification records. Interior maps, final A/B and newly composed GPU source are not independently certified. |
+ | LR handoff | Run 1 mixed result retained; six-run 0%/1%/5% expert-growth screen handed off. Explicit cold optimizer reset in every new arm. Wait for evidence before adding conclusions. |
+ | Routing ownership | DT4 owns tuning. DT3 reports concentration/family failures and keeps progression conditional; no A7x quality claim. |
+-| Integration/default behavior | Earlier focused tests are recorded, but current composed-source review must check ordinary training with growth unused and strict restore. #1084 merged test updates, not a training change. Do not declare those tests run on this branch yet. |
+-| Loader wiring | #991 and #1006 remain open at the snapshot; reconcile staged G5 adapter/trainer hunks after upstream lands. No new G6 exporter/loader. |
++| Integration/default behavior | Main a485a151 composition: 580 passed, 12 skipped, 125 subtests, including #1084 and ordinary-trainer equivalence. Temporary #1006 stand-in contract checks: 18 passed, two skipped, ten subtests. Cross-team recheck: G10 route replay 41 passes, G9 model/scorer six, selected G7 eight, G8 36. Shared MoE.forward retains main’s source hash; growth runtime is explicit. CPU integration only; no fresh GPU qualification. |
++| Loader wiring | #991 merged; #1006 remains open. Borrowed adapter/trainer/progress wiring is excluded from our code commit. Packed preparation explicitly requires #1006; no replacement loader. |
+ | Precision and systems | FP32 T4 measurements only; EP8/BF16/offload arithmetic is conditional. Direct idle time remains unmeasured. |
+ | Publishing | Revised description and report remain local. Review targeted changes before commit/push; no unrelated team files. |
+ 

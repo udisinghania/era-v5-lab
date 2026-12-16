@@ -1,0 +1,26 @@
+{
+  "repo": "saitej123/G10-Local-Run-ERA-V5",
+  "path": "",
+  "url": "https://github.com/saitej123/G10-Local-Run-ERA-V5/tree/main",
+  "branch": "main",
+  "commit": "d0d05d7c55cd6e3ac98c50cc04b585bb3c4f17ba",
+  "items": [
+    {
+      "name": "g10-local",
+      "path": "g10-local",
+      "contentType": "directory"
+    },
+    {
+      "name": "pack-viewer",
+      "path": "pack-viewer",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

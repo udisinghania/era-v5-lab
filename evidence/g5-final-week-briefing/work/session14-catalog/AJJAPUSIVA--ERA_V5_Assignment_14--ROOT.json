@@ -1,0 +1,26 @@
+{
+  "repo": "AJJAPUSIVA/ERA_V5_Assignment_14",
+  "path": "",
+  "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_14/tree/main",
+  "branch": "main",
+  "commit": "db16d0ace6f57b7f5095f16701d312c48acb7c11",
+  "items": [
+    {
+      "name": "results",
+      "path": "results",
+      "contentType": "directory"
+    },
+    {
+      "name": "ERA_V5_Assignment_14.ipynb",
+      "path": "ERA_V5_Assignment_14.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

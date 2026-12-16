@@ -1,0 +1,36 @@
+{
+  "specification_errors": [],
+  "pending_nonexecutable_arms": [
+    "EXP1-LR1",
+    "EXP1-LR2",
+    "EXP1-LR3",
+    "EXP1-LR4",
+    "EXP1-LR5",
+    "T2-BASE",
+    "EXP2-MUON",
+    "EXP3-E8",
+    "EXP3-NOSHARED",
+    "ATTN-W512",
+    "ATTN-W1024",
+    "EXP5-KE2",
+    "T3-CONFIRM"
+  ],
+  "resolved_draft_config_hashes": {
+    "EXP1-LR1": "1d7ed1f0d5894a861c8a601d9dd7c8dde0623692aae24ef4a304ea23570e20b4",
+    "EXP1-LR2": "4531296dd0568bf49deb07aaa4c2ae4bd7a4ab01668f8f985bfeaa180897f53b",
+    "EXP1-LR3": "f2e906e752da95f3fe2e3a534d6c7dce18448bfe3ed30d828db8f60c9a4c1b29",
+    "EXP1-LR4": "0b9d0cfd916fd4fc59a43a15002fa8132bd8c6729d7fe93390738b6cc1fb5bda",
+    "EXP1-LR5": "6784dbd900d08e87b01849c38703d6bd8a52d8ee5778ce60690d4e39bb2d7fef",
+    "T2-BASE": "1f67a29f6608c04caf3c18cba157a0507b7f8f16444dafba9c3fdb789b5fa950",
+    "EXP2-MUON": "c47347ede5a32ba904fa1f68b07b7237f5fd73593ee5117993d41f49c86d0be1",
+    "EXP3-E8": "f9a74fe18a6f60cebf0acba0d9989f00cd2d959fdc46646d41480309bac68d8b",
+    "EXP3-NOSHARED": "0c8d436dfcc32659e5fc85c0d3592ea636117425e94bb24ead89e56615234778",
+    "ATTN-W512": "e5efc812b483717b16b32f477817fdafa935270857eb2b640701efe4af50bd7b",
+    "ATTN-W1024": "cbd35ccab2f7a830b430864c7c1e0aefd70bc66c85cdbc972d0171a0f41c8217",
+    "EXP5-KE2": "873f320475b48cbd03eabda6f6500a19662e424db450927c8d6380ba8f1b51e6",
+    "T3-CONFIRM": "1ca67a86e09601561142473feb38bd65221021cb5ae58fd9f57afa76dee0fd8b"
+  },
+  "scope": "Planning structure only; no training, G6 runtime, approvals or scientific results verified"
+}
+0 specification errors
+BLOCKED: shared contracts/harness not ready; this is not a training release

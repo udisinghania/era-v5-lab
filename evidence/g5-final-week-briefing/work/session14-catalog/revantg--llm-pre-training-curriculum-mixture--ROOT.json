@@ -1,0 +1,52 @@
+{
+  "repo": "revantg/llm-pre-training-curriculum-mixture",
+  "path": "",
+  "url": "https://github.com/revantg/llm-pre-training-curriculum-mixture/tree/master",
+  "branch": "master",
+  "commit": "12c154d1d0a0e54fbc6ef9f15cc8f699c2ab574d",
+  "items": [
+    {
+      "name": ".omp/agents",
+      "path": ".omp/agents",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "course",
+      "path": "course",
+      "contentType": "directory"
+    },
+    {
+      "name": "process",
+      "path": "process",
+      "contentType": "directory"
+    },
+    {
+      "name": "research",
+      "path": "research",
+      "contentType": "directory"
+    },
+    {
+      "name": "submission",
+      "path": "submission",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitattributes",
+      "path": ".gitattributes",
+      "contentType": "file"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

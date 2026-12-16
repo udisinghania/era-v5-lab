@@ -1,0 +1,46 @@
+{
+  "repo": "amukka/ERA_V5",
+  "path": "session14",
+  "url": "https://github.com/amukka/ERA_V5/tree/main/session14",
+  "branch": "main",
+  "commit": "494159532878703a7f5606645ae8763a029f21a4",
+  "items": [
+    {
+      "name": "data",
+      "path": "session14/data",
+      "contentType": "directory"
+    },
+    {
+      "name": "results",
+      "path": "session14/results",
+      "contentType": "directory"
+    },
+    {
+      "name": "src",
+      "path": "session14/src",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": "session14/.gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "session14/README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "session14/requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "run_all.sh",
+      "path": "session14/run_all.sh",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "Train a dense GPT, then convert it into a Mixture-of-Experts and keep training\n\n\nERA V5 \u00b7 Session 14 \u00b7 Mixture-of-Experts\n\n\nA 17.4M-parameter dense GPT is trained from scratch on FineWeb-Edu, then every feed-forward block is\n\nupcycled\n into 8 experts with a top-2 router, and training continues on new text. The converted model\nstarts at exactly the dense model's loss and keeps going down.\n\n\n\n\nRepo:\n \nhttps://github.com/amukka/ERA_V5/tree/main/session14\n\n\nTraining logs:\n \nresults/runs/*.jsonl\n (one line per 20 steps and per evaluation, with per-layer\nexpert load), \nresults/logs/*.log\n (console output of each stage), summaries in \nresults/runs/*.json\n\n\nMachine:\n Apple M4, MPS, fp32, torch 2.13. One seed per run.\n\n\n\n\nWhat was run\n\n\n\n\n\n\n\n\nstage\n\n\nwhat\n\n\ntokens\n\n\nlog\n\n\n\n\n\n\n\n\n\n\n1\n\n\ndense GPT from scratch (8 layers, d=384, 6 heads, seq 256, 17.4M params)\n\n\n20M\n\n\n1_dense\n\n\n\n\n\n\n2\n\n\nlossless check\n: dense vs. upcycled model on the same batch, before any training\n\n\n\u2013\n\n\n2_check_lossless\n\n\n\n\n\n\n3\n\n\ncontrol: keep training the dense model\n\n\n+6M\n\n\n3_dense_continued\n\n\n\n\n\n\n4\n\n\nMoE by copy upcycling\n: 8 experts = 8 copies of each MLP, top-2\n\n\n+6M\n\n\n4_moe_copy\n\n\n\n\n\n\n5\n\n\nMoE by drop-upcycling\n (r = 0.5): as 4, but half of each copy's neurons redrawn (expert 0 stays exact)\n\n\n+6M\n\n\n5_moe_drop\n\n\n\n\n\n\n\n\nStages 3, 4 and 5 start from the same checkpoint, read the same new rows in the same order, and use the same\nschedule (peak LR 5e-4, 50 warm-up steps, cosine to 10%), so they are directly comparable. The data is the\n50M-token FineWeb-Edu shard built in Session 13 (8,192-token vocabulary); stage 1 uses the first 20M tokens and\nstages 3-5 the next 6M, which the dense model never saw.\n\n\nHow the conversion works (\nsrc/model.py\n, \nupcycle\n)\n\n\n\n\nAttention, embeddings and norms are copied unchanged. Each MLP becomes \nMoE\n: a linear router (d_model \u2192 8) and\n8 experts, each a copy of the original MLP.\n\n\nThe router keeps the top-2 scores and \nsoftmax-normalises only those two\n, so the gates always sum to 1. If\nall experts are equal, the layer returns exactly the dense MLP whatever the router says, so the swap is lossless.\n\n\nRouter weights start at N(0, 0.02\u00b2). A Switch-style load-balancing loss (weight 0.01) is added during training.\n\n\n83.5M parameters in total, \n26.9M active per token\n (top-2 of 8 experts; the dense model has 17.4M).\n\n\n\n\nResults\n\n\n\n\n\n\n\n\nrun\n\n\ntotal params\n\n\nactive params / token\n\n\nval loss at start\n\n\nval loss at end\n\n\ntok/s\n\n\n\n\n\n\n\n\n\n\n1 \u00b7 dense from scratch\n\n\n17.4M\n\n\n17.4M\n\n\n9.083\n\n\n4.409\n\n\n13,346\n\n\n\n\n\n\n3 \u00b7 dense, continued (control)\n\n\n17.4M\n\n\n17.4M\n\n\n4.409\n\n\n4.279\n\n\n13,974\n\n\n\n\n\n\n4 \u00b7 MoE, copy upcycle\n\n\n83.5M\n\n\n26.9M\n\n\n4.409\n\n\n4.261\n\n\n5,899\n\n\n\n\n\n\n5 \u00b7 MoE, drop-upcycle r=0.5\n\n\n83.5M\n\n\n26.9M\n\n\n4.996\n\n\n4.280\n\n\n4,983\n\n\n\n\n\n\n\n\nValidation loss is the mean over 40 held-out batches of 16 \u00d7 256 tokens. Throughput is training tokens per second.\nThe runs in stages 4-5 were slowed by macOS background analysis jobs (the Mac was busy for part of stage 5), so\ntheir tok/s is a lower bound, and the dense/MoE speed gap should not be read precisely.\n\n\n\n\nLossless check\n (\nresults/lossless_check.json\n), same 16 validation sequences:\n\n\n\n\n\n\n\n\nconversion\n\n\ndense loss\n\n\nMoE loss at step 0\n\n\nmax abs logit difference\n\n\n\n\n\n\n\n\n\n\ncopy\n\n\n4.5379\n\n\n4.5379\n\n\n3e-5\n\n\n\n\n\n\ndrop-upcycle r=0.5\n\n\n4.5379\n\n\n5.0838\n\n\n10.5\n\n\n\n\n\n\n\n\nCopying preserves the function to float rounding. Drop-upcycling deliberately breaks it (its val loss at step 0\nis 4.996 vs 4.409) and the run recovers to the dense control's level within 6M tokens.\n\n\nWhat the results do and do not show\n\n\n\n\nThe assignment's requirement is met:\n the converted model continues to train and its loss keeps falling.\nCopy upcycling goes 4.409 \u2192 4.261 and drop-upcycling 4.996 \u2192 4.280.\n\n\nThe MoE advantage here is small.\n Copy upcycling ends 0.018 below the dense control (4.261 vs 4.279) and\ndrop-upcycling ends level with it (4.280). These are single-seed runs on a short 6M-token continuation, so a\n0.02 gap is suggestive, not established. At this scale and budget I cannot claim MoE beats continued dense training.\n\n\nExpert load is not healthy\n (\nresults/expert_load.png\n). With top-2 routing, the\nbusiest expert's share of routed slots cannot exceed 0.5 (every token picks it); an even split is 0.125.\nAt the end of stage 4, layers 0 and 2 sit at 0.498. At the end of stage 5, \n7 of 8 layers sit at 0.5\n and one\nlayer has 2 experts under 1% of the load. So by the end the router sends almost every token to one favourite\nexpert per layer, and the second slot is shared among the rest. This is the clone-collapse the lecture warns\nabout: experts that start identical cannot be told apart by the router. The 0.01 balancing loss was not enough\nto prevent it, and I did not tune it, add router noise, or use probabilistic routing.\n\n\nBecause of that collapse, the gain from 8\u00d7 the parameters is likely mostly the second expert acting as an extra\nsmall MLP, not 8 specialised experts. A stronger balancing coefficient, or training longer, would be the next experiments.\n\n\n\n\n\n\nReproduce\n\n\npip install -r requirements.txt\n\n#\n data/ needs train.bin, val.bin, meta.json from Session 13 (symlinked here); see ../session13_Distributed_Training\n\n./run_all.sh          \n#\n ~1-2 h on an Apple M4; writes results/runs and results/logs\n\npython -m src.report  \n#\n figures and summary.md\n\n\nFiles: \nsrc/model.py\n (dense/MoE GPT and \nupcycle\n), \nsrc/train.py\n (training and\nlogging), \nsrc/check_lossless.py\n, \nsrc/report.py\n, \nrun_all.sh\n.\nThe 66 MB dense checkpoint is not committed; \nrun_all.sh\n regenerates it.\n\n",
+  "error": null
+}

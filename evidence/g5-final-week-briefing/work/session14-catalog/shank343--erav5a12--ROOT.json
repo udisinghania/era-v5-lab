@@ -1,0 +1,36 @@
+{
+  "repo": "shank343/erav5a12",
+  "path": "",
+  "url": "https://github.com/shank343/erav5a12",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "assets",
+      "path": "assets",
+      "contentType": "directory"
+    },
+    {
+      "name": "notebook",
+      "path": "notebook",
+      "contentType": "directory"
+    },
+    {
+      "name": "torch_zero",
+      "path": "torch_zero",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

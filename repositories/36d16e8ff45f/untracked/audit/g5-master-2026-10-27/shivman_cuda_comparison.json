@@ -1,0 +1,7 @@
+{
+  "owner": "shivman",
+  "device": "cuda",
+  "byte_identical": true,
+  "trace_lines": 40,
+  "controlled_fixture": false
+}

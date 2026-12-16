@@ -1,0 +1,42 @@
+{
+  "repo": "smitasasindran/era5",
+  "path": "",
+  "url": "https://github.com/smitasasindran/era5/tree/master",
+  "branch": "master",
+  "commit": "d56f6c2731179562665826a508328034390e79d2",
+  "items": [
+    {
+      "name": "Session1/neural-networks-visualized",
+      "path": "Session1/neural-networks-visualized",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session2",
+      "path": "Session2",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session4",
+      "path": "Session4",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session6",
+      "path": "Session6",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session9",
+      "path": "Session9",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

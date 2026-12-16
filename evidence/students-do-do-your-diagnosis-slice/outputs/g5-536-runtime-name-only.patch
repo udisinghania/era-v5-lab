@@ -1,0 +1,28 @@
+diff --git a/teams/05-architecture/jobs/2026-11-18-gate2-speedup-ab.md b/teams/05-architecture/jobs/2026-11-18-gate2-speedup-ab.md
+index 426b1e9..1aed310 100644
+--- a/teams/05-architecture/jobs/2026-11-18-gate2-speedup-ab.md
++++ b/teams/05-architecture/jobs/2026-11-18-gate2-speedup-ab.md
+@@ -8,8 +8,8 @@ Owner:           Udit Singhania (udisinghania)
+ Lead approval:   pending review by shivman
+ Question:        What is the median training step-time ratio of each #536 switch against the merged #521 trainer path on the official Gate 2 T2 setup?
+ Script:          teams/05-architecture/jobs/run_gate2_speedup_ab.py, invoking teams/05-architecture/harness/train_week2.py at #536 head 338852b on top of #521 (6614178)
+-Command:         python teams/05-architecture/jobs/run_gate2_speedup_ab.py --trainer teams/05-architecture/harness/train_week2.py --output ./out/gate2-speedup-ab --warmup 5 --attention both -- --config teams/05-architecture/configs/arms/exp2_muon.yaml --runtime teams/05-architecture/configs/runtime_fast.yaml --resolution ./inputs/resolution.yaml --tokenizer ./inputs/tokenizer_v0.json --byte-table ./inputs/raw_table_P32.npz --train-data ./inputs/train.jsonl --heldout-data ./inputs/heldout_v1.jsonl --heldout-sources ./inputs/heldout_v1_sources.jsonl --heldout-sha256 ./inputs/heldout_v1.sha256 --heldout-report ./inputs/heldout_report.json --device cuda --seed 1234 --stop-after 20
+-Config:          T2 exp2_muon.yaml with staged Gate 2 runtime_fast.yaml and the official T2 resolution. Use the official context, batch, microbatch, and optimizer settings from the run manifest.
++Command:         python teams/05-architecture/jobs/run_gate2_speedup_ab.py --trainer teams/05-architecture/harness/train_week2.py --output ./out/gate2-speedup-ab --warmup 5 --attention both -- --config teams/05-architecture/configs/arms/exp2_muon.yaml --runtime teams/05-architecture/configs/runtime.yaml --resolution ./inputs/resolution.yaml --tokenizer ./inputs/tokenizer_v0.json --byte-table ./inputs/raw_table_P32.npz --train-data ./inputs/train.jsonl --heldout-data ./inputs/heldout_v1.jsonl --heldout-sources ./inputs/heldout_v1_sources.jsonl --heldout-sha256 ./inputs/heldout_v1.sha256 --heldout-report ./inputs/heldout_report.json --device cuda --seed 1234 --stop-after 20
++Config:          T2 exp2_muon.yaml with staged Gate 2 runtime.yaml and the official T2 resolution. Use the official context, batch, microbatch, and optimizer settings from the run manifest.
+ Inputs:          The original staged Gate 2 train and heldout_v1 splits, tokenizer v0, matching raw P32 byte table, source map, checksum, and decontamination report. TSAI to confirm paths and hashes.
+ Hardware:        1 GPU of the same type as the official Gate 2 T2 job, with native BF16
+ Max time:        90 minutes proposed for the complete matrix; TSAI to confirm
+diff --git a/teams/05-architecture/results/gate2_speedup_ab.md b/teams/05-architecture/results/gate2_speedup_ab.md
+index b4e4f5b..f96a01f 100644
+--- a/teams/05-architecture/results/gate2_speedup_ab.md
++++ b/teams/05-architecture/results/gate2_speedup_ab.md
+@@ -43,7 +43,7 @@ All 138 G5 tests passed. A separate two-step CUDA smoke with all four optimizati
+ 
+ ## Matched official A/B procedure
+ 
+-1. Use #536 on top of merged #521 (`6614178`). The baseline runs the #536 trainer with all switches off, using the #521 execution path. Use the official Gate 2 `runtime_fast.yaml`, resolution, arm, tokenizer, byte table, training and holdout files, and provenance staged by TSAI.
++1. Use #536 on top of merged #521 (`6614178`). The baseline runs the #536 trainer with all switches off, using the #521 execution path. Use the official Gate 2 `runtime.yaml`, resolution, arm, tokenizer, byte table, training and holdout files, and provenance staged by TSAI.
+ 2. Compare consolidated checks, sparse experts, automatic global SDPA, and forced FlashAttention separately against the baseline. Keep the GPU, seed, optimizer, precision, context, and batch settings fixed. Use fresh output directories and the same `--stop-after` value for every run. Record the attention backend that ran or the diagnostic if it is unavailable.
+ 3. Compare median `perf/step_ms` over the same post-warmup step IDs. Report both medians and **baseline ÷ variant**. Record commands, source and input hashes, scored tokens/sec, peak allocated memory, and loss-trace and model-hash parity. Repeat close comparisons in a different order to check timing stability.
+ 

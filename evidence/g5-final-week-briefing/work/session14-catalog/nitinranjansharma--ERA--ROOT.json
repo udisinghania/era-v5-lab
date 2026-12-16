@@ -1,0 +1,81 @@
+{
+  "repo": "nitinranjansharma/ERA",
+  "path": "",
+  "url": "https://github.com/nitinranjansharma/ERA/tree/main",
+  "branch": "main",
+  "commit": "1d66b06ba48d6bb23be008d74c1ddc8fa689a148",
+  "items": [
+    {
+      "name": "Assignment10",
+      "path": "Assignment10",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment11",
+      "path": "Assignment11",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment12",
+      "path": "Assignment12",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment13",
+      "path": "Assignment13",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment14",
+      "path": "Assignment14",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment2",
+      "path": "Assignment2",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment3",
+      "path": "Assignment3",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment4",
+      "path": "Assignment4",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment5",
+      "path": "Assignment5",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment6",
+      "path": "Assignment6",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment8",
+      "path": "Assignment8",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment9",
+      "path": "Assignment9",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,217 @@
+meta.schema_version|Identifies version 1 of the field schema so consumers can detect incompatible future formats.
+meta.profile|Marks the base as an open production contract; the tiny override selects the executable reference profile.
+meta.target|Records general-purpose intent without imposing language or domain names. Descriptive metadata, not a model switch.
+tokenizer.identifier|Names the required Brahmic tokenizer for people; the file hash provides the authoritative runtime identity.
+tokenizer.sha256|Pins the exact tokenizer artifact, preventing silent vocabulary changes. This fingerprint is public-safe and is not a credential.
+tokenizer.vocab_size|Defines the 131072 real token IDs; affects head size, prediction cost, and byte-accounting compatibility.
+tokenizer.pad_multiple|Requires vocabulary allocation alignment to 128. This is a shape constraint, not the sequence padding token.
+tokenizer.padded_vocab_size|Allocates the output vocabulary dimension. It equals the real vocabulary because 131072 already divides by 128.
+tokenizer.bos_id|Identifies beginning-of-sequence. The loader uses this ID at a document start; it must match the pinned tokenizer.
+tokenizer.eos_id|Identifies the document end marker for boundary handling. Structural EOS is excluded from the current scored-text objective.
+tokenizer.pad_id|Fills unused sequence slots. Padding and ignored targets must not contribute to loss or expert-load statistics.
+embedding.type|Keeps Kronecker embeddings as the agreed production direction; the checker rejects an unsupported embedding type.
+embedding.ke2_variance_norm|Centers and variance-normalizes lookup vectors before the optional projection. This controls output scale, not hypothetical G4 factor variance.
+embedding.ke2_embed_scale|Scales the adapted lookup output. One preserves the reference magnitude and provides a controlled future scale ablation.
+embedding.ke2_projection_adapter|Allows a learned linear adapter when provider width differs from model width, avoiding changes to transformer block shapes.
+embedding.output_scale|Scales embeddings entering the residual stream and the tied-head reference. One preserves the tested control.
+embedding.implementation|Identifies the executable reference_v1 backend; it must not be mistaken for a delivered G4 KE2 module.
+embedding.codec_mode|Computes byte-position codec features on demand. Dynamic mode avoids storing the full expanded vocabulary codec table.
+embedding.char_dim|Represents the 256 possible byte values. This is the byte alphabet, not the 131072-token vocabulary.
+embedding.length_normalize|Applies inverse-square-root byte-length scaling in the codec, limiting direct dependence on token byte count.
+embedding.z_normalize|Centers and standardizes deterministic codec features before their learned projection. Distinct from normalization after lookup.
+embedding.projection_init|Uses the existing normal initializer with standard deviation equal to inverse square root of codec width.
+embedding.pos_dim|Represents up to 32 byte positions within a token. It is not the training context length or RoPE dimension.
+embedding.output_dim|Declares the model-facing embedding width. It must equal hidden_size; production remains open and tiny uses 96.
+embedding.ke2.status|Separates pending G4 integration from deliberate reference-only execution. Delivered status requires an actual supplied embedding provider.
+embedding.ke2.layout|Defines the provider output contract as batch by sequence by hidden channels, enabling explicit shape validation.
+embedding.ke2.output_dim|Declares raw provider width before adaptation. G4 supplies the real value; tiny uses the 96-wide reference.
+embedding.ke2.adapter|Legacy interface field fixed to none. Actual width adaptation is controlled by embedding.ke2_projection_adapter; do not edit this independently.
+model.init_std|Exposes the existing 0.02 normal-initialization scale for model matrices, allowing reproducible activation-scale ablations; embedding initialization is separate.
+model.d_ff|Sets intermediate width for dense FFN layers, independently of expert widths. Open in production and 192 in tiny.
+model.ffn_multiple_of|Validates FFN-width alignment to 32. It constrains chosen widths but does not automatically round or resize layers.
+model.residual_init_scale_mode|Leaves residual-output initialization unscaled. The depth_scaled alternative applies inverse square root of twice the layer count.
+model.hidden_size|Sets residual-stream width and strongly affects parameters, compute and memory. Production is open; tiny is 96 channels.
+model.num_layers|Sets transformer depth. More layers increase compute and saved activations; tiny uses two for a fast engineering gate.
+model.norm_eps|Stabilizes RMSNorm division near zero. The 1e-6 value is a reference numerical control, not an optimized production finding.
+model.norm_type|Selects the implemented RMSNorm family. Arbitrary normalization alternatives are rejected until implemented and verified.
+model.norm_placement|Normalizes before attention and FFN updates. The peri_norm alternative adds normalization after residual updates in this implementation.
+model.norm_gain|Retains trainable normalization gains as requested by the instructor. These gains belong to AdamW with no weight decay.
+model.residual|Executes ordinary residual additions. Midpoint reconstruction is represented separately and is not implemented by this setting.
+reversibility.enabled|Keeps unfinished reversible execution disabled; runtime and executable validation reject enabling it prematurely.
+reversibility.method|Records midpoint as the intended future method. Tiny overrides this to none and executes standard residual layers.
+reversibility.contract_status|Makes missing equations explicit rather than claiming a reversible implementation exists.
+reversibility.equations_ref|Reserves a reference to approved equations and state-reconstruction semantics. It currently names an unresolved G6 contract.
+reversibility.segment_layers|Proposes one layer per reversible segment for future memory/recompute experiments. It currently changes no execution.
+reversibility.preserve_rng_state|Requires future backward recomputation to replay stochastic state correctly so reconstruction and repeatability remain meaningful.
+reversibility.count_router_updates_once|Requires recomputation not to duplicate expert counts or router-bias updates, which otherwise alter the training trajectory.
+reversibility.reconstruction_dtype|Specifies FP32 for an initial reconstruction reference. Lower precision needs separately measured error bounds.
+reversibility.reconstruction_rtol|Proposes a 1e-5 relative reconstruction tolerance against an independent reference; it is not a measured result.
+reversibility.reconstruction_atol|Proposes a 1e-6 absolute reconstruction tolerance for values near zero; requires agreement with G6.
+reversibility.gradient_rtol|Proposes 1e-5 relative agreement between future reversible-backward gradients and ordinary autograd.
+reversibility.gradient_atol|Proposes 1e-6 absolute gradient agreement near zero. All reversible tolerances remain provisional acceptance contracts.
+attention.diff_lambda_init_base|Sets the base term in differential attention's depth-dependent initial subtraction coefficient. Inactive in the default GQA run.
+attention.diff_lambda_decay_scale|Sets the size of the exponential depth correction in differential attention. Exposed from the existing reference initializer.
+attention.diff_lambda_decay_rate|Sets how rapidly the differential initialization correction changes with layer depth. Inactive under GQA.
+attention.diff_lambda_param_std|Sets initialization spread for learned differential lambda vectors, making a previously hidden experimental control explicit.
+attention.v_head_dim|Sets value channels per head independently of query/key width. Tiny uses 32; asymmetric value widths have reference tests.
+attention.kv_lora_rank|Sets MLA compressed KV latent width. Active only in MLA; a smaller latent reduces cache payload while constraining capacity.
+attention.q_lora_rank|Sets the MLA query-projection bottleneck width. This is internal attention compression, not instruction-tuning LoRA.
+attention.qk_nope_head_dim|Sets MLA content channels without rotary positions. Tiny allocates 24 of its 32 query/key channels here.
+attention.qk_rope_head_dim|Sets MLA rotary channels. Tiny uses eight, with content24 plus rotary8 matching QK width32.
+attention.sliding_window_size|Sets the local attention lookback window in hybrid attention. Tiny uses 16; inactive for ordinary GQA.
+attention.global_attn_every_n_layers|Makes every second hybrid-attention layer global. Intervening layers use the local window; this does not affect GQA.
+attention.num_sink_tokens|Disables learned attention sink slots. Positive values add static learned per-head vectors, not tokenizer vocabulary tokens.
+attention.kv_sharing_group_size|One gives every layer its own KV owner. Larger supported groups reuse owner KV; hybrid local/global sharing is currently rejected.
+attention.partial_rotary_factor|Uses all ordinary QK channels for RoPE. MLA instead uses its explicit rotary-channel geometry.
+attention.rope_scaling.type|Disables extra positional interpolation. The implemented alternative is linear; YaRN is not silently accepted.
+attention.rope_scaling.factor|One leaves positions unchanged. In linear mode, positions are divided by the factor before rotation.
+attention.rope_scaling.original_max_position_embeddings|Records original context size for extension reporting. Tiny uses 64; the value alone does not enforce a context limit.
+attention.mechanism|Selects GQA, where query heads share KV heads. Reference alternatives include MHA, MQA, MLA, hybrid-window and differential attention.
+attention.query_heads|Sets query-head count. Tiny uses three; head relationships and the current residual-width divisibility contract are validated.
+attention.kv_heads|Sets GQA key/value-head count. Tiny uses one KV head shared by three query heads, reducing KV representation size.
+attention.qk_head_dim|Sets query/key matching width per head. Tiny uses 32; rotary subdimensions must satisfy even-dimension constraints.
+attention.rope_theta|Sets the RoPE frequency base, not maximum context length. Curriculum stage theta overrides it during scheduled training.
+attention.use_qk_norm|Normalizes queries and keys before RoPE to control score magnitude. This is the runtime normalization switch.
+attention.attn_logit_softcapping|Zero disables capping. A positive C applies C times tanh(logits divided by C) before softmax.
+attention.qk_norm|Validated alias of use_qk_norm. Both values must agree; it is not an independent second normalization.
+attention.dropout|Zero means no attention dropout. The reference rejects nonzero values instead of pretending stochastic attention is implemented.
+attention.bias|Disables additive attention-projection biases. This is an enforced capability boundary in the current backbone.
+moe.dispatch_impl|Uses fixed-order dense expert execution followed by routing weights. Deterministic, but it computes all experts rather than optimized sparse compute.
+moe.aux_loss_scope|Computes balancing statistics over the batch. Sequence scope is available as a controlled alternative with padding excluded.
+moe.moe_layer_freq|One places MoE at every eligible layer after the dense prefix. Larger values insert dense layers between routed layers.
+moe.n_group|One keeps routed experts in a single selection group. Multiple groups enable restricted group-first expert selection.
+moe.topk_group|Allows selection from the single default group. Must be compatible with group count and requested expert top-k.
+moe.activation|Uses SwiGLU expert FFNs: a SiLU-gated branch multiplied by an up-projection, followed by a down-projection.
+moe.scoring_func|Uses softmax router scores. Sigmoid is a tested alternative; score entropy and top-k normalization need careful interpretation.
+moe.type|Keeps experts in the standard hidden space. Latent mode adds compression/expansion around routed expert execution.
+moe.num_shared_experts|Alias of shared_experts. Both remain open for production and both must equal one in the tiny benchmark.
+moe.first_k_dense_replace|Zero keeps no forced dense prefix. Positive values replace early routed layers with dense FFNs; full depth expresses the dense control.
+moe.router_balance_mode|Uses Switch-style balancing loss. Other modes use detached selection bias or a hybrid of bias and auxiliary loss.
+moe.bias_update_rate|Controls detached expert-selection bias updates in aux_loss_free_bias or hybrid mode. Inactive in the default pure auxiliary-loss mode.
+moe.train_capacity_factor|Sets finite training slot capacity relative to ideal expert load. Inactive while dropless_moe is true.
+moe.eval_capacity_factor|Sets finite evaluation capacity. Its larger default allows more assignments when dropping is enabled; inactive in dropless mode.
+moe.dropless_moe|Keeps all requested routed assignments instead of discarding overflow slots. This is the actual capacity-policy switch.
+moe.num_experts|Sets total routed expert count. Production is open; tiny uses eight, increasing total capacity beyond the two selected experts.
+moe.num_experts_per_tok|Sets routed experts selected per valid token. Tiny uses two; shared experts are additional contributions.
+moe.shared_experts|Sets experts always contributing to valid tokens. Tiny uses one, independent of top-two routed selection.
+moe.moe_intermediate_size|Sets each routed expert's FFN width. Tiny uses 192; it is independent of the dense FFN width field.
+moe.shared_intermediate_size|Sets each shared expert's intermediate width. Tiny uses 192; shared compute must be included in performance comparisons.
+moe.latent_size|Sets compressed routed-expert width only in latent MoE. Tiny defines 48 but standard mode does not use it.
+moe.norm_topk_prob|Renormalizes kept expert weights to sum to one per token, stabilizing routed contribution scale as selected mass changes.
+moe.routed_scaling_factor|One preserves the routed contribution scale before adding shared-expert outputs; it supports isolated scale ablations.
+moe.aux_coefficient|Sets default balancing-loss weight when curriculum is disabled. Enabled curriculum supplies its scheduled coefficient instead.
+moe.router_z_coefficient|Weights the router log-partition penalty independently of balancing loss, helping constrain excessively large router logits.
+moe.dropless|Validated alias of dropless_moe. Keep them synchronized; it does not add a second capacity mechanism.
+output.factorized_chunk_vocab|Sets vocabulary construction chunks for the lookup-based factorized head. Inactive under the default untied dense head.
+output.final_logit_softcapping|Zero leaves output logits uncapped. Positive values apply a smooth bound before cross-entropy and z-loss calculation.
+output.loss_chunk_tokens|Projects and scores 16 valid token positions at a time to bound temporary vocabulary-logit memory; sequence length is unchanged.
+output.logit_z_coefficient|Weights output-logit z-loss. This stabilizer is separate from the MoE router z-loss and excluded from validation PPL/BPB.
+optimizer.router_lr_mult|One keeps router LR at its AdamW base. Separate tuning can address routing changes without moving other groups' rates.
+optimizer.ke2_lr_mult|One keeps embedding-group LR unchanged. Allows separate embedding-projection or adapter adaptation experiments.
+optimizer.ke2_wd|Disables decay for embedding-group parameters. This group includes reference embedding projections and applicable adapters, not guaranteed G4 factors.
+optimizer.mup_enabled|Disables experimental width-transfer hooks until coordinate and multi-scale transfer experiments justify them.
+optimizer.mup_base_width|Uses the tiny hidden width96 as the transfer anchor. This is not a production-width claim or a complete muP base-shape specification.
+optimizer.mup_attention_scaling|Declares inverse-head-dimension attention scaling when muP hooks are enabled, replacing ordinary inverse-square-root scaling.
+optimizer.mup_output_mult|Provides a multiplier within the width-scaled readout rule. Inactive while muP hooks are disabled.
+optimizer.optimizer_type|Uses Muon on eligible internal matrices and AdamW on embeddings, head, router, norms and remaining parameters; retains instructor-required gains.
+optimizer.adamw.learning_rate|Peak/base AdamW rate before scheduler and role multipliers. The 0.0003 value is a tested engineering control, not a production optimum.
+optimizer.adamw.beta1|Smooths the gradient first moment with coefficient0.9, balancing responsiveness and update history.
+optimizer.adamw.beta2|Smooths squared-gradient estimates with coefficient0.999. Changing it alters how quickly adaptive scaling responds.
+optimizer.adamw.eps|Adds a 1e-8 numerical stabilizer in AdamW's adaptive denominator. Distinct from normalization epsilon.
+optimizer.adamw.weight_decay|Applies 0.01 decay only to eligible AdamW groups; norm, router and embedding exclusions retain their separate policies.
+optimizer.muon.learning_rate|Peak/base Muon rate before schedule and width multipliers. Its scale should not be compared directly with AdamW's rate.
+optimizer.muon.momentum|Uses0.95 momentum to smooth matrix update directions across optimizer steps.
+optimizer.muon.nesterov|Enables the reference Nesterov-style momentum update before the matrix transformation.
+optimizer.muon.ns_steps|Uses five Newton-Schulz iterations in the FP32 matrix update transformation, trading optimizer cost against approximation effort.
+optimizer.muon.eps|Stabilizes normalization of the Muon update with1e-7. The reference is not a fused or sharded optimizer.
+optimizer.muon.weight_decay|Disables decay for Muon-assigned matrices in this baseline; changes should be evaluated separately from AdamW decay.
+optimizer.embedding_weight_decay|Validated alias of ke2_wd. Both values must agree so embedding decay cannot silently differ between naming conventions.
+training.seed|Sets the required1234 initialization/sampling seed. Exact repeats also require matching inputs, code, hardware/software and deterministic operations.
+training.steps|Runs30 optimizer updates for the engineering gate. This is not an adequate budget for complete model pretraining.
+training.sequence_length|Sets the maximum/reference evaluation window length; active training lengths come from curriculum. Tiny resolves this to64.
+training.batch_size|Requests two document windows per microbatch. Accumulation and final-target trimming determine the actual valid-token update budget.
+training.gradient_clip|Clips the global gradient norm to1 when needed, limiting unusually large optimizer updates without adding a loss term.
+training.warmup_steps|Warms learning rates over the first three updates. It must fit inside the first WSD curriculum stage.
+training.flush_every|Flushes buffered metric/loss files every ten updates. Records are still generated at every update.
+data.dataset_path|Uses a built-in deterministic fixture without external downloads. Real training selects a local dataset path or --data-path.
+data.validation_dataset_path|Uses deterministic document-hash splitting for real data unless an explicit holdout path is provided. Fixture assignment is explicit.
+data.slice_documents|Limits ingestion to64 documents in deterministic-slice mode, enabling quick repeatable checks; full mode removes that document cap.
+data.mode|Selects bounded deterministic-slice ingestion. Full mode loads all supported documents and is a separate real-data execution choice.
+data.bpb_denominator|Uses exact bytes represented by scored text tokens, keeping BPB grounded in text rather than token count or display-string guesses.
+data.document_attention|Requires isolated document windows, avoiding unintended attention across unrelated documents.
+data.loss_normalization|Normalizes summed CE by valid scored targets, not padded array size, making variable document lengths comparable.
+distributed.dp_size|Declares data-parallel degree; tiny uses one. The current trainer rejects nontrivial parallel sizes rather than spawning workers.
+distributed.ep_size|Declares expert-parallel degree; tiny uses one. The expert count must divide by EP when both values are known.
+distributed.tp_size|Declares tensor-parallel degree for future split-matrix execution. The current single-process runtime requires one.
+distributed.cp_size|Declares context-parallel degree for future sequence partitioning. The current runtime requires one.
+distributed.activation_checkpointing|Disables selective expert-FFN recomputation by default. Supported checkpointing trades backward compute for fewer saved activations; not midpoint reversibility.
+distributed.zero_stage|Selects no ZeRO sharding. Stage3 is only a future validated contract and is rejected by this trainer.
+distributed.moe_sharding_strategy|Records the intended expert/data-parallel ownership strategy. A string does not implement collectives or process groups.
+distributed.zero3_shard_dense_params|Requires future stage3 integration to shard dense parameters. Inactive in the stage0 tiny run.
+distributed.keep_router_in_fp32_under_zero|Requires FP32 router handling under a future ZeRO3 backend; enforced for the declared contract.
+distributed.stage3_param_persistence_threshold|Sets a future persistence threshold in parameter elements. Tiny uses zero and no stage3 runtime is active.
+distributed.reduce_bucket_size_elements|Sizes future reduction buckets in elements, not bytes. Tiny defines100000 but stage0 does not use it.
+distributed.stage3_prefetch_bucket_size_elements|Sizes future parameter-prefetch buckets in elements. Tiny defines100000; inactive without stage3 integration.
+distributed.overlap_comm|Disables communication/compute overlap for the reference. No overlapping collectives are implemented in this single-process trainer.
+data_curriculum.packing_mode|Uses isolated document windows with exact byte accounting. General multi-document bin packing is not implemented.
+data_curriculum.fim_rate|Disables fill-in-the-middle transforms. Positive rates are rejected until marker IDs and transformation rules are implemented.
+data_curriculum.stage_rng_seed_stride|Offsets the private sampler seed by1000 per stage, allowing deterministic stage-specific permutations without consuming model RNG.
+data_curriculum.global_tokens_per_step|Sets exact valid targets per optimizer update. Production is open; tiny uses18, irrespective of padded batch slots.
+data_curriculum.enforce_token_batch_invariance|Requires the valid-target budget to stay constant when context/window lengths change; accumulation and final masking enforce it.
+data_curriculum.transition_ramp_steps|Interpolates selected data/router controls over two boundary steps, rather than applying an immediate coefficient/temperature shock.
+data_curriculum.transition_curve|Uses cosine interpolation for mixture weights, router temperature and auxiliary coefficient. Sequence lengths are not continuously interpolated.
+data_curriculum.reset_position_ids_on_eos|Requires document-boundary position resets so independent texts do not inherit an arbitrary continuous RoPE position offset.
+data_curriculum.intra_document_causal_mask|Requires causal attention within the same document; prevents earlier unrelated documents from becoming unintended context.
+data_curriculum.weighting_mode|Uses static configured sampling weights. Online excess-loss mode is an optional feedback hook, not a full DoReMi reproduction.
+data_curriculum.min_domain_weight|Applies a0.05 sampling-probability floor per configured slice. Labels are arbitrary; probabilities are not exact token fractions.
+data_curriculum.online_weight_lr|Controls exponentiated excess-loss feedback strength. Inactive in static mode and requires calibrated validation references when enabled.
+data_curriculum.domain_labels|Names the single arbitrary slice_0 source. Replaceable labels avoid hardcoding code, Indic or any required semantic domain.
+data_curriculum.reference_losses|Defines per-slice feedback baselines. Zero is only a static-mode placeholder; online mixing requires calibrated positive reference losses.
+data_curriculum.enabled|Activates the three-stage curriculum. Disabling it uses static training sequence length, attention theta and MoE auxiliary defaults.
+explainability.enabled|Enables native detached telemetry with isolated RNGs. Diagnostics are tested not to perturb the main training loss trajectory.
+explainability.track_perplexity_and_bpb|Requires first-class PPL/BPB reporting. These are mandatory metric policies, not optional decorative visualization switches.
+explainability.track_residual_cosine_sim|Measures how much each block changes residual direction using input/output cosine similarity; a diagnostic rather than causal proof.
+explainability.track_attention_entropy|Reports per-head concentration of attention probabilities. Low entropy alone does not establish collapse or an error.
+explainability.track_moe_router_metrics|Keeps expert load, entropy, dropped-assignment, dead-expert and router stability diagnostics needed for routing analysis and monitoring.
+explainability.enable_logit_lens|Reads intermediate states through final norm/head to measure CE and drift toward final predictions without adding a training objective.
+explainability.sae_tap_points|Captures residual-after-attention, FFN/MoE output and raw router logits through detached native hooks, without external XAI packages.
+explainability.logit_lens_every_steps|Runs the lens at step1 and every tenth update, bounding expensive intermediate vocabulary readout overhead.
+explainability.tap_every_steps|Runs configured telemetry/taps at step1 and every tenth update; observations are cadence-limited rather than continuous monitoring.
+explainability.sae_probe.enabled|Disables sparse-autoencoder probing by default. Other XAI measurements and activation taps remain available.
+explainability.sae_probe.kind|Selects an untrained random Top-K plumbing baseline if enabled. Trained mode needs a compatible checkpoint; random features are not interpreted concepts.
+explainability.sae_probe.weights_path|Supplies no trained SAE artifact. Trained mode requires an explicit valid file and compatible tap dimensions.
+explainability.sae_probe.seed|Uses a private1729 seed plus tap width for random probe initialization, isolated from the main training seed.
+explainability.sae_probe.feature_count|Creates64 optional probe features, keeping the untrained diagnostic inexpensive relative to full trained SAE work.
+explainability.sae_probe.top_k|Retains up to eight nonzero sparse features per token; ReLU can leave fewer than eight active.
+explainability.sae_probe.dead_feature_window|Tracks inactivity across100 per-tap observations. This is not necessarily100 optimizer updates, especially with sparse cadence or microbatches.
+explainability.sae_probe.dead_feature_fraction_threshold|Sets a provisional warning when at least95 percent of features are inactive after a populated observation window; requires probe-specific calibration.
+embeddings_ke2.lm_head_mode|Uses a separate dense vocabulary matrix. Tied and chunked lookup-based alternatives exist; the latter is not a fused G4 factorized decoder.
+embeddings_ke2.mtp_num_heads|Disables direct future-token prediction transforms. Extra heads are an auxiliary experiment rather than the default objective.
+embeddings_ke2.mtp_loss_weight|Weights optional MTP loss by0.1. It contributes nothing with zero MTP heads and is excluded from validation perplexity.
+scheduler.type|Uses warmup-stable-decay learning rates, coupled to curriculum stage fractions; a constant schedule is also supported.
+scheduler.min_lr_ratio|Sets final LR to ten percent of each group's peak after decay. Role multipliers still apply.
+scheduler.decay_style|Uses cosine annealing in the last stage. The sqrt_1_minus_t curve is a controlled reference alternative.
+precision.param_dtype|Keeps trainable parameters in FP32 as the numerical reference. Arbitrary lower-precision settings are rejected.
+precision.compute_dtype|Uses FP32 model arithmetic. BF16/FP8 require implementation and independent numerical/repeatability validation.
+precision.grad_reduce_dtype|Records FP32 reduction precision for a future distributed backend. No gradient collective runs in the current trainer.
+precision.router_dtype|Requires FP32 router parameters/scores to retain a stable routing reference.
+precision.loss_dtype|Requires FP32 logits and loss calculation for accurate CE and stable training measurements.
+precision.allow_tf32|Disables TF32 paths for the controlled same-environment reference. It is not a guarantee of cross-device floating-point identity.
+checkpointing.save_every_steps|Zero disables periodic checkpoint saves. A stop-after run still saves; a default completed run is not guaranteed a final checkpoint.
+checkpointing.keep_last_n|Retains one numbered checkpoint version plus the latest alias, bounding checkpoint storage from periodic saves.
+checkpointing.save_optimizer_state|Saves moment/adaptive-update state needed to reproduce uninterrupted optimization, not merely restart from model weights.
+checkpointing.save_rng_and_dataloader_state|Saves RNGs and sampler/cursor state so resumed runs receive the same future batches and random sequence.
+evaluation.eval_every_steps|Runs heldout evaluation every five updates; tiny overrides this to every update for detailed gate evidence.
+evaluation.eval_batches|Caps fixed evaluation/probe windows using a32-batch budget. A tiny corpus can contain fewer windows than this cap.
+evaluation.exclude_aux_loss_from_val|Keeps heldout metrics CE-only; balancing, router/output z-loss and MTP must not contaminate PPL/BPB interpretation.
+evaluation.compute_token_ppl|Emits token perplexity as exp of heldout CE. Tokenizer differences affect its comparability.
+evaluation.compute_bpb|Emits heldout NLL per exact scored UTF-8 byte in bits, alongside token-normalized perplexity.
+monitoring.enabled|Enables native deterministic warning diagnostics. External G8 sink integration and operational threshold calibration remain separate work.
+monitoring.history_window|Retains100 prior loss observations for rolling diagnostics. It is a provisional baseline, not a statistical calibration result.
+monitoring.warmup_steps|Waits for ten prior observations before interpreting deviation scores. Distinct from the three-step learning-rate warmup.
+monitoring.spike_sigma|Warns on large upward prior-history standardized loss deviations above7. This does not imply a guaranteed seven-sigma false-alarm probability.
+monitoring.ema_alpha|Gives97 percent weight to the prior EMA estimate and3 percent to the new observation, smoothing monitoring history.
+monitoring.ema_z_threshold|Sets a provisional2.5 EMA-deviation warning bar after warmup; requires G8 calibration on realistic/synthetic streams.
+monitoring.max_attn_logit|Warns when sampled scaled attention logits exceed absolute magnitude100 before softcapping. Unsampled transients may be missed.
+monitoring.max_load_violation|Sets the imbalance bar at1, meaning maximum expert load is about twice ideal load; sustained patience is applied.
+monitoring.imbalance_patience|Requires100 consecutive populated above-threshold updates for a sustained imbalance warning; a30-step run cannot naturally fill it.

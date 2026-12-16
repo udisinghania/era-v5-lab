@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "Step 3: bounded real-data tied T1 execution; no official experiment or G9 clearance",
+  "runs": {
+    "tied_real_short": {
+      "checks": {
+        "tied_embeddings": true,
+        "tied_head": true,
+        "full_vocabulary": true,
+        "no_nonfinite_numeric_metrics": true,
+        "validation_byte_count_stable": true,
+        "bpb_formula_matches": true,
+        "ppl_formula_matches": true,
+        "not_claimed_as_quality_result": true
+      },
+      "parameters": 24526080,
+      "context": 64,
+      "micro_batch_size": 1,
+      "compute_dtype": "bf16",
+      "steps": 2,
+      "first_ce": 207.43629455566406,
+      "last_ce": 155.2115936279297,
+      "initial_bpb": 45.90259400312387,
+      "final_bpb": 28.484464696681716,
+      "validation_scored_tokens": 583,
+      "validation_utf8_bytes": 3553,
+      "wall_seconds": 10.590725699992618
+    },
+    "tied_real_full_context": {
+      "checks": {
+        "tied_embeddings": true,
+        "tied_head": true,
+        "full_vocabulary": true,
+        "no_nonfinite_numeric_metrics": true,
+        "validation_byte_count_stable": true,
+        "bpb_formula_matches": true,
+        "ppl_formula_matches": true,
+        "not_claimed_as_quality_result": true
+      },
+      "parameters": 24526080,
+      "context": 1024,
+      "micro_batch_size": 1,
+      "compute_dtype": "bf16",
+      "steps": 1,
+      "first_ce": 222.7101287841797,
+      "last_ce": 222.7101287841797,
+      "initial_bpb": 66.67095821658783,
+      "final_bpb": 40.06833036726289,
+      "validation_scored_tokens": 333,
+      "validation_utf8_bytes": 1484,
+      "wall_seconds": 5.546738600009121
+    }
+  }
+}

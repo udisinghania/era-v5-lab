@@ -1,0 +1,97 @@
+{
+  "repo": "nikshrimali/TSAI_EVA",
+  "path": "",
+  "url": "https://github.com/nikshrimali/TSAI_EVA",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "11_SuperConvergence",
+      "path": "11_SuperConvergence",
+      "contentType": "directory"
+    },
+    {
+      "name": "12_TinyImagenet & YoLo",
+      "path": "12_TinyImagenet & YoLo",
+      "contentType": "directory"
+    },
+    {
+      "name": "13_AdvYoLo",
+      "path": "13_AdvYoLo",
+      "contentType": "directory"
+    },
+    {
+      "name": "14_MiDaS_PlaneRCNN",
+      "path": "14_MiDaS_PlaneRCNN",
+      "contentType": "directory"
+    },
+    {
+      "name": "15_TheCapStone",
+      "path": "15_TheCapStone",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-4",
+      "path": "Assignment-4",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-5",
+      "path": "Assignment-5",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-6",
+      "path": "Assignment-6",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-7",
+      "path": "Assignment-7",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-8",
+      "path": "Assignment-8",
+      "contentType": "directory"
+    },
+    {
+      "name": "Augmentations & Gradcam",
+      "path": "Augmentations & Gradcam",
+      "contentType": "directory"
+    },
+    {
+      "name": "Classroom-Notebooks/Session-5 Code Drilldown",
+      "path": "Classroom-Notebooks/Session-5 Code Drilldown",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "CyclicLearningRates",
+      "path": "CyclicLearningRates",
+      "contentType": "directory"
+    },
+    {
+      "name": "OtherPapers",
+      "path": "OtherPapers",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "steps": 30,
+  "all_non_timing_metrics_identical": true,
+  "includes": [
+    "CE",
+    "total_loss",
+    "aux_loss",
+    "router_z_loss",
+    "logit_z_loss",
+    "BPB",
+    "perplexity",
+    "routing",
+    "probe",
+    "validation"
+  ]
+}

@@ -1,0 +1,6 @@
+numpy
+PyYAML
+tokenizers==0.23.3
+pytest
+# torch: use the installed CUDA build; local checks used 2.5.1
+# pyarrow: only needed to rebuild fixtures

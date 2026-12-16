@@ -1,0 +1,66 @@
+{
+  "repo": "arunnayan/dense-to-moe-upcycling",
+  "path": "results",
+  "url": "https://github.com/arunnayan/dense-to-moe-upcycling/tree/main/results",
+  "branch": "main",
+  "commit": "9067609e717179d3473043d4a723996762a9d182",
+  "items": [
+    {
+      "name": "equivalence.json",
+      "path": "results/equivalence.json",
+      "contentType": "file"
+    },
+    {
+      "name": "hist_dense_A.json",
+      "path": "results/hist_dense_A.json",
+      "contentType": "file"
+    },
+    {
+      "name": "hist_dense_cont.json",
+      "path": "results/hist_dense_cont.json",
+      "contentType": "file"
+    },
+    {
+      "name": "hist_moe_clean.json",
+      "path": "results/hist_moe_clean.json",
+      "contentType": "file"
+    },
+    {
+      "name": "hist_moe_noise.json",
+      "path": "results/hist_moe_noise.json",
+      "contentType": "file"
+    },
+    {
+      "name": "log.txt",
+      "path": "results/log.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "plot1_main_result.png",
+      "path": "results/plot1_main_result.png",
+      "contentType": "file"
+    },
+    {
+      "name": "plot2_moe_objective.png",
+      "path": "results/plot2_moe_objective.png",
+      "contentType": "file"
+    },
+    {
+      "name": "plot3_moe_diagnostics.png",
+      "path": "results/plot3_moe_diagnostics.png",
+      "contentType": "file"
+    },
+    {
+      "name": "settings.json",
+      "path": "results/settings.json",
+      "contentType": "file"
+    },
+    {
+      "name": "summary.json",
+      "path": "results/summary.json",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

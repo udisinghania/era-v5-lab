@@ -1,0 +1,21 @@
+{
+  "login": "LokeshJatangi",
+  "contributions": 3,
+  "candidate_repositories": 2,
+  "repositories_screened": [
+    {
+      "repo": "LokeshJatangi/clarification_question_generation_pytorch",
+      "error": null,
+      "url": "https://github.com/LokeshJatangi/clarification_question_generation_pytorch"
+    },
+    {
+      "repo": "LokeshJatangi/MoE_Training",
+      "error": null,
+      "url": "https://github.com/LokeshJatangi/MoE_Training"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

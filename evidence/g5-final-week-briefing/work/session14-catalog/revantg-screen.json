@@ -1,0 +1,36 @@
+{
+  "login": "revantg",
+  "contributions": 10,
+  "candidate_repositories": 5,
+  "repositories_screened": [
+    {
+      "repo": "revantg/tsai-skills",
+      "error": null,
+      "url": "https://github.com/revantg/tsai-skills/tree/main"
+    },
+    {
+      "repo": "revantg/gpt2-training-loop",
+      "error": null,
+      "url": "https://github.com/revantg/gpt2-training-loop/tree/main"
+    },
+    {
+      "repo": "revantg/india-first-40b-model-design",
+      "error": null,
+      "url": "https://github.com/revantg/india-first-40b-model-design/tree/main"
+    },
+    {
+      "repo": "revantg/llm-pre-training-curriculum-mixture",
+      "error": null,
+      "url": "https://github.com/revantg/llm-pre-training-curriculum-mixture/tree/master"
+    },
+    {
+      "repo": "revantg/kronecker-output-comparison",
+      "error": null,
+      "url": "https://github.com/revantg/kronecker-output-comparison/tree/main"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

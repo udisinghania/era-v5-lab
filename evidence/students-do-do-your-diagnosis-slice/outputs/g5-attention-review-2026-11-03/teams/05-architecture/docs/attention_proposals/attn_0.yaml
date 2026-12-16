@@ -1,0 +1,16 @@
+# Design specification only; not accepted by the current training loader.
+status: proposal # source: G5 attention owner/lead review pending
+arm: attn-0 # source: experiments/plan_v1.md attention slots
+baseline_profile: T2 # source: instructor Week-2 fixed test sizes
+attention: # source: G5 bounded attention visibility experiment
+  mechanism: gqa # source: instructor Week-2 baseline
+  layer_pattern: ["global", "global", "global", "global", "global", "global", "global", "global"] # source: plan_v1 attn-0 baseline
+  local_window_positions: 0 # source: G5 convention, 0 means no local layers
+  global_context_positions: 2048 # source: instructor T2 context
+  position_method: rope # source: instructor Week-2 baseline
+  rope_theta: null # source: shared baseline agreement pending; deliberately unset
+run: # source: experiments/plan_v1.md T2 budget
+  seeds: [1234, 1235, 1236] # source: experiments/plan_v1.md seed rule
+  batch_size: 8 # source: experiments/plan_v1.md T2 budget
+  steps: 1221 # source: experiments/plan_v1.md T2 budget
+  max_minutes_per_seed: 90 # source: experiments/plan_v1.md attention cap

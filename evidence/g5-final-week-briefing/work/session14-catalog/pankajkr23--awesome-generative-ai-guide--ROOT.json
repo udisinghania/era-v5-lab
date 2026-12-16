@@ -1,0 +1,41 @@
+{
+  "repo": "pankajkr23/awesome-generative-ai-guide",
+  "path": "",
+  "url": "https://github.com/pankajkr23/awesome-generative-ai-guide",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "free_courses",
+      "path": "free_courses",
+      "contentType": "directory"
+    },
+    {
+      "name": "interview_prep",
+      "path": "interview_prep",
+      "contentType": "directory"
+    },
+    {
+      "name": "research_updates",
+      "path": "research_updates",
+      "contentType": "directory"
+    },
+    {
+      "name": "resources",
+      "path": "resources",
+      "contentType": "directory"
+    },
+    {
+      "name": "LICENSE.md",
+      "path": "LICENSE.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,44 @@
+{
+  "files": {
+    "document_hashes.bin": {
+      "bytes": 32,
+      "sha256": "832d18b3bf65c8358d39319392be79cbea8ce19e0e8a9ea2f5c0d7982b07bc9b"
+    },
+    "tokens.bin": {
+      "bytes": 20,
+      "sha256": "6530d80770d478b3f88e0a07f39b89d764a502b69a324de7d99aeb3d517b9b36"
+    },
+    "windows.bin": {
+      "bytes": 17,
+      "sha256": "fef23e4b295c4ddcb07eff649bece242e855d26f2ab0f808c325eee0b45f777b"
+    }
+  },
+  "identity": {
+    "artifacts": {
+      "bos_id": 130725,
+      "pad_id": 130726,
+      "pos_dim": 32,
+      "table_content_sha256": "47d411a9c6cae6fa2075935567243e51f4efbc377ccef3eef42c32fce66f869f",
+      "table_file_sha256": "0b2b499e58ae644362c6ef7f6413aef833cf4707d41433931f47bc4990ad72b0",
+      "tokenizer_sha256": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5",
+      "vocab_size": 131072
+    },
+    "data_implementation_sha256": "e9975943e197d65b9595b28b1305f7bd73de717b7905c59d9bc252cd70ccd536",
+    "encoder_implementation_sha256": "e28fcca21107dddd544671c2e69b1fd08f4db2f1f7437dd92533cfb799e456c3",
+    "format": 1,
+    "input_sha256": "e33f2d828f6046542115c5246584fa14fa4b4561203ca1ddcb8cfac422aa22f3",
+    "require_ids": false,
+    "seq_len": 8,
+    "sources_sha256": null
+  },
+  "slice_names": [
+    null
+  ],
+  "summary": {
+    "document_count": 1,
+    "raw_bytes": 24,
+    "slice_raw_bytes": {},
+    "tokens": 5,
+    "windows": 1
+  }
+}

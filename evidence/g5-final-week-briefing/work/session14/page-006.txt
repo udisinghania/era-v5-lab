@@ -1,0 +1,21 @@
+A STANDARD 0.2B
+MODEL
+OUR 0.5B MIXTURE-OF-
+EXPERTS MODEL
+work per token, 
+active 181 GFLOP 20.1 GFLOP
+Crry this forwrd: Our reference model stores 0.5B prmeters nd
+uses .5B for ech token, so it needs the memory of  0B model nd
+bout one ninth of its compute.
+Each term below is used throughout the session.
+A feed-forward network is the block after attention in each layer. In Our
+reference model it has three weight matrices: a gate matrix and an up matrix
+that widen each token from 2,048 to an inner width, and a down matrix that
+brings it back to 2,048.
+An expert is one of the small feed-forward networks inside a mixture-of-
+experts layer. Our reference model has 128 experts per layer, each with an inner
+width of 768.
+6×
+2. Terminology
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 6/53

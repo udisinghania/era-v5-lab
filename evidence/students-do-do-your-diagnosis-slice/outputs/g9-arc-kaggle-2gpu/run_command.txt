@@ -1,0 +1,1 @@
+CUDA_VISIBLE_DEVICES=0,1 python -m accelerate.commands.launch --multi_gpu --num_processes 2 --num_machines 1 --mixed_precision no --main_process_port 29571 run_arc_2gpu.py --tag rotation_udit_qwen25_arc_challenge_2gpu

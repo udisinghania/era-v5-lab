@@ -1,0 +1,596 @@
+{
+  "status": "READ_ONLY_AUDIT_NO_TRAINING_NO_DATASET_BUILD",
+  "tokenizer_sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+  "raw_files": [
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\agentic\\anneal.jsonl.gz",
+      "documents": 40,
+      "characters": 223760,
+      "permissions": {
+        "anneal": 40
+      },
+      "licenses": {
+        "apache-2.0": 40
+      },
+      "languages": {
+        "en": 40
+      },
+      "sample_documents": 40,
+      "sample_characters": 223760,
+      "sample_brahmic_tokens": 53201,
+      "estimated_brahmic_tokens": 53201,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 53201
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\agentic\\train.jsonl.gz",
+      "documents": 1779,
+      "characters": 10101993,
+      "permissions": {
+        "train": 1779
+      },
+      "licenses": {
+        "apache-2.0": 1779
+      },
+      "languages": {
+        "en": 1779
+      },
+      "sample_documents": 200,
+      "sample_characters": 1077737,
+      "sample_brahmic_tokens": 254261,
+      "estimated_brahmic_tokens": 2383274,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 2396172
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\agentic\\validation.jsonl.gz",
+      "documents": 202,
+      "characters": 1201089,
+      "permissions": {
+        "validation": 202
+      },
+      "licenses": {
+        "apache-2.0": 202
+      },
+      "languages": {
+        "en": 202
+      },
+      "sample_documents": 200,
+      "sample_characters": 1195350,
+      "sample_brahmic_tokens": 286776,
+      "estimated_brahmic_tokens": 288153,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 288257
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\code\\anneal.jsonl.gz",
+      "documents": 53,
+      "characters": 321396,
+      "permissions": {
+        "anneal": 53
+      },
+      "licenses": {
+        "mit": 25,
+        "apache-2.0": 19,
+        "bsd-3-clause": 9
+      },
+      "languages": {
+        "python": 53
+      },
+      "sample_documents": 53,
+      "sample_characters": 321396,
+      "sample_brahmic_tokens": 81057,
+      "estimated_brahmic_tokens": 81057,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 81057
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\code\\train.jsonl.gz",
+      "documents": 3592,
+      "characters": 21898133,
+      "permissions": {
+        "train": 3592
+      },
+      "licenses": {
+        "bsd-3-clause": 850,
+        "apache-2.0": 1479,
+        "mit": 1100,
+        "unlicense": 46,
+        "bsd-2-clause": 108,
+        "isc": 9
+      },
+      "languages": {
+        "python": 3592
+      },
+      "sample_documents": 200,
+      "sample_characters": 1270796,
+      "sample_brahmic_tokens": 335030,
+      "estimated_brahmic_tokens": 5773178,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 5859142
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\code\\validation.jsonl.gz",
+      "documents": 454,
+      "characters": 2965866,
+      "permissions": {
+        "validation": 454
+      },
+      "licenses": {
+        "mit": 117,
+        "apache-2.0": 196,
+        "bsd-3-clause": 119,
+        "bsd-2-clause": 14,
+        "isc": 5,
+        "unlicense": 3
+      },
+      "languages": {
+        "python": 454
+      },
+      "sample_documents": 200,
+      "sample_characters": 1347839,
+      "sample_brahmic_tokens": 370630,
+      "estimated_brahmic_tokens": 815557,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 813333
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\general\\anneal.jsonl.gz",
+      "documents": 87,
+      "characters": 255144,
+      "permissions": {
+        "anneal": 87
+      },
+      "licenses": {
+        "cc-by-sa-3.0-and-gfdl": 87
+      },
+      "languages": {
+        "en": 87
+      },
+      "sample_documents": 87,
+      "sample_characters": 255144,
+      "sample_brahmic_tokens": 59161,
+      "estimated_brahmic_tokens": 59161,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 59161
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\general\\train.jsonl.gz",
+      "documents": 4557,
+      "characters": 14090017,
+      "permissions": {
+        "train": 4557
+      },
+      "licenses": {
+        "cc-by-sa-3.0-and-gfdl": 4557
+      },
+      "languages": {
+        "en": 4557
+      },
+      "sample_documents": 200,
+      "sample_characters": 569131,
+      "sample_brahmic_tokens": 129968,
+      "estimated_brahmic_tokens": 3217627,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 3262103
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\general\\validation.jsonl.gz",
+      "documents": 539,
+      "characters": 1655180,
+      "permissions": {
+        "validation": 539
+      },
+      "licenses": {
+        "cc-by-sa-3.0-and-gfdl": 539
+      },
+      "languages": {
+        "en": 539
+      },
+      "sample_documents": 200,
+      "sample_characters": 630606,
+      "sample_brahmic_tokens": 143467,
+      "estimated_brahmic_tokens": 376564,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 380164
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\indic\\anneal.jsonl.gz",
+      "documents": 104,
+      "characters": 173348,
+      "permissions": {
+        "anneal": 104
+      },
+      "licenses": {
+        "cc-by-4.0": 78,
+        "cc-by-nc-4.0": 26
+      },
+      "languages": {
+        "hi": 78,
+        "multilingual-indic": 26
+      },
+      "sample_documents": 104,
+      "sample_characters": 173348,
+      "sample_brahmic_tokens": 55015,
+      "estimated_brahmic_tokens": 55015,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 55015
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\indic\\train.jsonl.gz",
+      "documents": 4637,
+      "characters": 9223928,
+      "permissions": {
+        "train": 4637
+      },
+      "licenses": {
+        "cc-by-4.0": 3760,
+        "cc-by-nc-4.0": 877
+      },
+      "languages": {
+        "hi": 3760,
+        "multilingual-indic": 877
+      },
+      "sample_documents": 200,
+      "sample_characters": 401240,
+      "sample_brahmic_tokens": 126341,
+      "estimated_brahmic_tokens": 2904397,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 2962124
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\indic\\validation.jsonl.gz",
+      "documents": 563,
+      "characters": 1217428,
+      "permissions": {
+        "validation": 563
+      },
+      "licenses": {
+        "cc-by-4.0": 466,
+        "cc-by-nc-4.0": 97
+      },
+      "languages": {
+        "hi": 466,
+        "multilingual-indic": 97
+      },
+      "sample_documents": 200,
+      "sample_characters": 408682,
+      "sample_brahmic_tokens": 133654,
+      "estimated_brahmic_tokens": 398144,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 396936
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\long_context\\anneal.jsonl.gz",
+      "documents": 26,
+      "characters": 293405,
+      "permissions": {
+        "anneal": 26
+      },
+      "licenses": {
+        "cc-by-sa-3.0-and-gfdl": 26
+      },
+      "languages": {
+        "en": 26
+      },
+      "sample_documents": 26,
+      "sample_characters": 293405,
+      "sample_brahmic_tokens": 67938,
+      "estimated_brahmic_tokens": 67938,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 67938
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\long_context\\train.jsonl.gz",
+      "documents": 1184,
+      "characters": 12249597,
+      "permissions": {
+        "train": 1184
+      },
+      "licenses": {
+        "cc-by-sa-3.0-and-gfdl": 1184
+      },
+      "languages": {
+        "en": 1184
+      },
+      "sample_documents": 200,
+      "sample_characters": 2008457,
+      "sample_brahmic_tokens": 467816,
+      "estimated_brahmic_tokens": 2853214,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 2846227
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\long_context\\validation.jsonl.gz",
+      "documents": 131,
+      "characters": 1328635,
+      "permissions": {
+        "validation": 131
+      },
+      "licenses": {
+        "cc-by-sa-3.0-and-gfdl": 131
+      },
+      "languages": {
+        "en": 131
+      },
+      "sample_documents": 131,
+      "sample_characters": 1328635,
+      "sample_brahmic_tokens": 301104,
+      "estimated_brahmic_tokens": 301104,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 301104
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\reasoning\\anneal.jsonl.gz",
+      "documents": 58,
+      "characters": 30424,
+      "permissions": {
+        "anneal": 58
+      },
+      "licenses": {
+        "mit": 58
+      },
+      "languages": {
+        "en": 58
+      },
+      "sample_documents": 58,
+      "sample_characters": 30424,
+      "sample_brahmic_tokens": 9071,
+      "estimated_brahmic_tokens": 9071,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 9071
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\reasoning\\never_train.jsonl.gz",
+      "documents": 1000,
+      "characters": 549701,
+      "permissions": {
+        "never_train": 1000
+      },
+      "licenses": {
+        "mit": 1000
+      },
+      "languages": {
+        "en": 1000
+      },
+      "sample_documents": 200,
+      "sample_characters": 111542,
+      "sample_brahmic_tokens": 34054,
+      "estimated_brahmic_tokens": 167825,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 166373
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\reasoning\\train.jsonl.gz",
+      "documents": 2641,
+      "characters": 1429793,
+      "permissions": {
+        "train": 2641
+      },
+      "licenses": {
+        "mit": 2641
+      },
+      "languages": {
+        "en": 2641
+      },
+      "sample_documents": 200,
+      "sample_characters": 104771,
+      "sample_brahmic_tokens": 31441,
+      "estimated_brahmic_tokens": 429070,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 429899
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\reasoning\\validation.jsonl.gz",
+      "documents": 297,
+      "characters": 165444,
+      "permissions": {
+        "validation": 297
+      },
+      "licenses": {
+        "mit": 297
+      },
+      "languages": {
+        "en": 297
+      },
+      "sample_documents": 200,
+      "sample_characters": 112157,
+      "sample_brahmic_tokens": 33436,
+      "estimated_brahmic_tokens": 49322,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 49705
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\science_math\\anneal.jsonl.gz",
+      "documents": 43,
+      "characters": 260139,
+      "permissions": {
+        "anneal": 43
+      },
+      "licenses": {
+        "odc-by-1.0": 43
+      },
+      "languages": {
+        "en": 43
+      },
+      "sample_documents": 43,
+      "sample_characters": 260139,
+      "sample_brahmic_tokens": 67452,
+      "estimated_brahmic_tokens": 67452,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 67452
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\science_math\\train.jsonl.gz",
+      "documents": 2625,
+      "characters": 16466668,
+      "permissions": {
+        "train": 2625
+      },
+      "licenses": {
+        "odc-by-1.0": 2625
+      },
+      "languages": {
+        "en": 2625
+      },
+      "sample_documents": 200,
+      "sample_characters": 1207735,
+      "sample_brahmic_tokens": 319680,
+      "estimated_brahmic_tokens": 4358625,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 4324514
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\baseline\\data\\frozen_corpus_v1\\science_math\\validation.jsonl.gz",
+      "documents": 230,
+      "characters": 1260932,
+      "permissions": {
+        "validation": 230
+      },
+      "licenses": {
+        "odc-by-1.0": 230
+      },
+      "languages": {
+        "en": 230
+      },
+      "sample_documents": 200,
+      "sample_characters": 1110892,
+      "sample_brahmic_tokens": 293950,
+      "estimated_brahmic_tokens": 333652,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 333801
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\additions\\cosmopedia_v2\\train\\documents.jsonl.gz",
+      "documents": 1365,
+      "characters": 5078990,
+      "permissions": {
+        "train": 1365
+      },
+      "licenses": {
+        "odc-by (repository metadata)": 1365
+      },
+      "languages": {
+        "en": 1365
+      },
+      "sample_documents": 200,
+      "sample_characters": 745633,
+      "sample_brahmic_tokens": 139160,
+      "estimated_brahmic_tokens": 947909,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 945110
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\additions\\cosmopedia_v2\\validation\\documents.jsonl.gz",
+      "documents": 67,
+      "characters": 250438,
+      "permissions": {
+        "validation": 67
+      },
+      "licenses": {
+        "odc-by (repository metadata)": 67
+      },
+      "languages": {
+        "en": 67
+      },
+      "sample_documents": 67,
+      "sample_characters": 250438,
+      "sample_brahmic_tokens": 47848,
+      "estimated_brahmic_tokens": 47848,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 47848
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\additions\\fineweb_edu\\train\\documents.jsonl.gz",
+      "documents": 4986,
+      "characters": 23652926,
+      "permissions": {
+        "train": 4986
+      },
+      "licenses": {
+        "odc-by": 4986
+      },
+      "languages": {
+        "en": 4986
+      },
+      "sample_documents": 200,
+      "sample_characters": 833914,
+      "sample_brahmic_tokens": 172306,
+      "estimated_brahmic_tokens": 4887244,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 4956092
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\additions\\fineweb_edu\\validation\\documents.jsonl.gz",
+      "documents": 246,
+      "characters": 1179665,
+      "permissions": {
+        "validation": 246
+      },
+      "licenses": {
+        "odc-by": 246
+      },
+      "languages": {
+        "en": 246
+      },
+      "sample_documents": 200,
+      "sample_characters": 993014,
+      "sample_brahmic_tokens": 210720,
+      "estimated_brahmic_tokens": 250328,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 249127
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\additions\\wikipedia_en\\train\\documents.jsonl.gz",
+      "documents": 1888,
+      "characters": 6917193,
+      "permissions": {
+        "train": 1888
+      },
+      "licenses": {
+        "cc-by-sa-3.0 AND gfdl": 1888
+      },
+      "languages": {
+        "en": 1888
+      },
+      "sample_documents": 200,
+      "sample_characters": 746400,
+      "sample_brahmic_tokens": 168348,
+      "estimated_brahmic_tokens": 1560150,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 1585381
+    },
+    {
+      "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-09-19\\wat\\outputs\\Corpus_20M_v1\\additions\\wikipedia_en\\validation\\documents.jsonl.gz",
+      "documents": 88,
+      "characters": 349177,
+      "permissions": {
+        "validation": 88
+      },
+      "licenses": {
+        "cc-by-sa-3.0 AND gfdl": 88
+      },
+      "languages": {
+        "en": 88
+      },
+      "sample_documents": 88,
+      "sample_characters": 349177,
+      "sample_brahmic_tokens": 80123,
+      "estimated_brahmic_tokens": 80123,
+      "estimate_note": "First 200 documents per file, not random; rough sizing only, not a completed retokenization",
+      "exact_brahmic_content_tokens": 80123
+    }
+  ],
+  "byte_mapping_check": {
+    "normal_tokens": 130716,
+    "raw_byte_tokens_over32": 0,
+    "raw_bytes_differ_from_single_token_decode_utf8": 1306,
+    "unmapped_tokens": 0,
+    "special_tokens_over32": 0
+  },
+  "total_raw_documents": 33482,
+  "estimated_all_split_brahmic_tokens": 32816203,
+  "exact_brahmic_train_content_tokens": 29566764,
+  "exact_brahmic_validation_content_tokens": 2940398,
+  "exact_count_note": "All raw text fields retokenized in memory; no token shards written. Counts exclude newly added boundaries/padding and do not reconstruct prior assistant-only loss masks."
+}

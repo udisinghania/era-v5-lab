@@ -1,0 +1,6 @@
+Ran 36 tests in 2.584s
+
+OK
+
+36 passed; 0 failures; 0 errors; 0 skipped.
+Scope: Week2 artifact, BPB, model and configuration unit tests.

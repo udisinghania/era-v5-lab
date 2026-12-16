@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "parameters": 99122560,
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "torch": "2.5.1",
+  "sequence_length": 128,
+  "valid_tokens": 128,
+  "loss": 11.90965461730957,
+  "forward_backward_seconds": 1.6974890999990748,
+  "peak_allocated_bytes": 1216889344,
+  "all_parameter_gradients_present_and_finite": true,
+  "optimizer_steps": 0,
+  "scope": "Actual 99.1M model, one CUDA GPU, real-data forward/backward only; no optimizer update or DDP/NCCL claim"
+}

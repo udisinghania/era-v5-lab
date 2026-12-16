@@ -1,0 +1,21 @@
+MiMo-V2.6, 2026. During reinforcement learning with a trainable router, one
+layer of the Pro model changed within 20 steps. The busiest expert went
+from 6 to 16 times the average load, and the share of nearly unused experts
+went from 0.5% to 22%. Restoring only the router weights from before
+reinforcement learning brought the balance back, so the team froze the
+router for all of it.
+Imbalance also slows training down. Each GPU holds some of the experts, and
+every GPU waits for the one whose experts received the most tokens. In MiMo-
+V2.6, one GPU received more than 30 times the average number of tokens
+within one micro-batch and ran out of memory.
+The standard measure of imbalance is the maximum violation.
+A value of 0 means perfectly even, and a value of 1 means the busiest expert
+has twice the average.
+Crry this forwrd: routing collpses becuse success feeds on itself,
+nd blncing is the set of methods tht stop it.
+MaxVio=  
+load
+max load −i i load
+11. Cpcity nd Token Dropping
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 25/53

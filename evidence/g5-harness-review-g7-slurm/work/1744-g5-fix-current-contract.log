@@ -1,0 +1,79 @@
+....F.FFF                                                            [100%]
+================================== FAILURES ===================================
+_ RollbackRecoveryTests.test_corrupt_rollback_target_falls_back_to_zero_on_destination_branch _
+teams\05-architecture\harness\train_week2.py:1050: in main
+    rollback_events = restored_rollback_events(
+teams\05-architecture\harness\week2\team7_checkpoints.py:30: in restored_rollback_events
+    raise ValueError("Rollback recovery requires the active rollback record in G7's public restore result")
+E   ValueError: Rollback recovery requires the active rollback record in G7's public restore result
+
+During handling of the above exception, another exception occurred:
+teams\05-architecture\tests\test_week2_rollback_recovery.py:86: in test_corrupt_rollback_target_falls_back_to_zero_on_destination_branch
+    resumed, _, state = run('fallback', *committed, '--resume-committed')
+teams\05-architecture\tests\test_week2_attempt.py:97: in run
+    train_week2.main()
+teams\05-architecture\harness\train_week2.py:1054: in main
+    checkpoint_exit(EXIT_FATAL, "CheckpointError", str(error))
+teams\05-architecture\harness\train_week2.py:952: in checkpoint_exit
+    raise SystemExit(code)
+E   SystemExit: 78
+_ RollbackRecoveryTests.test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage _
+teams\05-architecture\harness\train_week2.py:1050: in main
+    rollback_events = restored_rollback_events(
+teams\05-architecture\harness\week2\team7_checkpoints.py:30: in restored_rollback_events
+    raise ValueError("Rollback recovery requires the active rollback record in G7's public restore result")
+E   ValueError: Rollback recovery requires the active rollback record in G7's public restore result
+
+During handling of the above exception, another exception occurred:
+teams\05-architecture\tests\test_week2_rollback_recovery.py:72: in test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage
+    resumed, rows, state = run('resume', *committed, '--resume-committed')
+teams\05-architecture\tests\test_week2_attempt.py:97: in run
+    train_week2.main()
+teams\05-architecture\harness\train_week2.py:1054: in main
+    checkpoint_exit(EXIT_FATAL, "CheckpointError", str(error))
+teams\05-architecture\harness\train_week2.py:952: in checkpoint_exit
+    raise SystemExit(code)
+E   SystemExit: 78
+_ RollbackRecoveryTests.test_precommit_crash_resume_keeps_logger_hold_before_writer_open _
+teams\05-architecture\tests\test_week2_rollback_recovery.py:119: in test_precommit_crash_resume_keeps_logger_hold_before_writer_open
+    self.prepare_crash(root, run, committed)
+E   AssertionError: 78 != 2
+_ RollbackRecoveryTests.test_precommit_crash_resume_retains_rollback_quality_exclusion _
+teams\05-architecture\harness\train_week2.py:1050: in main
+    rollback_events = restored_rollback_events(
+teams\05-architecture\harness\week2\team7_checkpoints.py:30: in restored_rollback_events
+    raise ValueError("Rollback recovery requires the active rollback record in G7's public restore result")
+E   ValueError: Rollback recovery requires the active rollback record in G7's public restore result
+
+During handling of the above exception, another exception occurred:
+teams\05-architecture\tests\test_week2_rollback_recovery.py:99: in test_precommit_crash_resume_retains_rollback_quality_exclusion
+    resumed, _, state = run('resume-quality', *committed, '--resume-committed')
+teams\05-architecture\tests\test_week2_attempt.py:97: in run
+    train_week2.main()
+teams\05-architecture\harness\train_week2.py:1054: in main
+    checkpoint_exit(EXIT_FATAL, "CheckpointError", str(error))
+teams\05-architecture\harness\train_week2.py:952: in checkpoint_exit
+    raise SystemExit(code)
+E   SystemExit: 78
+============================== warnings summary ===============================
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_no_usable_allowed_checkpoint_holds_instead_of_restoring_abandoned_head
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_keeps_logger_hold_before_writer_open
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_retains_rollback_quality_exclusion
+  C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\torch\distributed\checkpoint\utils.py:488: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to save in a single process.
+    return func(*args, **kwargs)
+
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_no_usable_allowed_checkpoint_holds_instead_of_restoring_abandoned_head
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_keeps_logger_hold_before_writer_open
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_retains_rollback_quality_exclusion
+  C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\torch\distributed\checkpoint\utils.py:488: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+    return func(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_corrupt_rollback_target_falls_back_to_zero_on_destination_branch
+FAILED teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage
+FAILED teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_keeps_logger_hold_before_writer_open
+FAILED teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_retains_rollback_quality_exclusion
+4 failed, 5 passed, 8 warnings, 4 subtests passed in 92.94s (0:01:32)

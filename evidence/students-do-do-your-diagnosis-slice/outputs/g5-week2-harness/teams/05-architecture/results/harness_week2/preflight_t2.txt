@@ -1,0 +1,22 @@
+0 errors
+{
+  "profile": "T2",
+  "width": 512,
+  "layers": 8,
+  "heads": 8,
+  "kv_heads": 2,
+  "expert_ffn": 768,
+  "context": 2048,
+  "head_mode": "untied_dense",
+  "baseline_approval": "smoke_only"
+}
+{
+  "tokenizer_sha256": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5",
+  "table_file_sha256": "0b2b499e58ae644362c6ef7f6413aef833cf4707d41433931f47bc4990ad72b0",
+  "table_content_sha256": "47d411a9c6cae6fa2075935567243e51f4efbc377ccef3eef42c32fce66f869f",
+  "vocab_size": 131072,
+  "pos_dim": 32,
+  "bos_id": 130725,
+  "pad_id": 130726
+}
+Runtime specification valid; smoke-only status is not experimental approval

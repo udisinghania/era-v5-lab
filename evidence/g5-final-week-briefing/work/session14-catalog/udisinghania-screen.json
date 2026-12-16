@@ -1,0 +1,143 @@
+{
+  "login": "udisinghania",
+  "contributions": 29,
+  "candidate_repositories": 2,
+  "repositories_screened": [
+    {
+      "repo": "udisinghania/ERA_V5_Architecture",
+      "error": null,
+      "url": "https://github.com/udisinghania/ERA_V5_Architecture/tree/main"
+    },
+    {
+      "repo": "udisinghania/ERAv5",
+      "error": null,
+      "url": "https://github.com/udisinghania/ERAv5/tree/main"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "udisinghania/ERAv5",
+      "path": "Week 14",
+      "url": "https://github.com/udisinghania/ERAv5/tree/main/Week%2014",
+      "branch": "main",
+      "commit": "2fbf965a23f94b6494ed4fe7e3a4ec015cdde334",
+      "items": [
+        {
+          "name": "Small_Linear_MoE",
+          "path": "Week 14/Small_Linear_MoE",
+          "contentType": "directory"
+        },
+        {
+          "name": "checkpoints",
+          "path": "Week 14/checkpoints",
+          "contentType": "directory"
+        },
+        {
+          "name": "data",
+          "path": "Week 14/data",
+          "contentType": "directory"
+        },
+        {
+          "name": "evidence",
+          "path": "Week 14/evidence",
+          "contentType": "directory"
+        },
+        {
+          "name": "figures",
+          "path": "Week 14/figures",
+          "contentType": "directory"
+        },
+        {
+          "name": "src",
+          "path": "Week 14/src",
+          "contentType": "directory"
+        },
+        {
+          "name": "study",
+          "path": "Week 14/study",
+          "contentType": "directory"
+        },
+        {
+          "name": "validation",
+          "path": "Week 14/validation",
+          "contentType": "directory"
+        },
+        {
+          "name": ".gitattributes",
+          "path": "Week 14/.gitattributes",
+          "contentType": "file"
+        },
+        {
+          "name": ".gitignore",
+          "path": "Week 14/.gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "Copy-ToWeek14.ps1",
+          "path": "Week 14/Copy-ToWeek14.ps1",
+          "contentType": "file"
+        },
+        {
+          "name": "DATA.md",
+          "path": "Week 14/DATA.md",
+          "contentType": "file"
+        },
+        {
+          "name": "MANIFEST.json",
+          "path": "Week 14/MANIFEST.json",
+          "contentType": "file"
+        },
+        {
+          "name": "PACKAGING_VALIDATION.json",
+          "path": "Week 14/PACKAGING_VALIDATION.json",
+          "contentType": "file"
+        },
+        {
+          "name": "PUBLISH.md",
+          "path": "Week 14/PUBLISH.md",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "Week 14/README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "REPORT.pdf",
+          "path": "Week 14/REPORT.pdf",
+          "contentType": "file"
+        },
+        {
+          "name": "SETUP.md",
+          "path": "Week 14/SETUP.md",
+          "contentType": "file"
+        },
+        {
+          "name": "Session_14_MoE.ipynb",
+          "path": "Week 14/Session_14_MoE.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "requirements.txt",
+          "path": "Week 14/requirements.txt",
+          "contentType": "file"
+        },
+        {
+          "name": "run.py",
+          "path": "Week 14/run.py",
+          "contentType": "file"
+        },
+        {
+          "name": "source_adaptations.json",
+          "path": "Week 14/source_adaptations.json",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "Assignment 14: Dense-to-MoE Upcycling\n\n\n\n\nA \n20,166,912-parameter dense language model\n was trained for 50 million supervised targets, converted to a sparse mixture of experts, and trained for another 50 million targets. Its held-out loss fell from \n3.514192 to 3.017127 nats\n after conversion and continued training. A dense control trained on the same continuation targets reached \n3.077944\n.\n\n\nThe assignment asks to train a \u201cLinear model,\u201d convert it to an MoE, and demonstrate continued training with reduced loss (Session 14, p. 52). This submission interprets \u201cLinear\u201d as the dense Transformer discussed in the upcycling lesson. The model includes nonlinear GELU feed-forward networks; it is not a literal linear regression model.\n\n\nMain results\n\n\n\n\n\n\n\n\nStage\n\n\nSupervised training targets in this stage\n\n\nDense loss\n\n\nMoE loss\n\n\nMoE perplexity\n\n\n\n\n\n\n\n\n\n\nDense initialization\n\n\n0\n\n\n9.118244\n\n\n\u2014\n\n\n\u2014\n\n\n\n\n\n\nDense pretraining\n\n\n50,000,000\n\n\n3.514192\n\n\n\u2014\n\n\n\u2014\n\n\n\n\n\n\nImmediately after conversion\n\n\n0\n\n\n3.514191\n\n\n3.514189\n\n\n33.59\n\n\n\n\n\n\nFirst continuation\n\n\n10,000,000 per arm\n\n\n3.427297\n\n\n3.417105\n\n\n30.48\n\n\n\n\n\n\nRemaining continuation\n\n\n40,000,000 per arm\n\n\n3.077944\n\n\n3.017127\n\n\n20.43\n\n\n\n\n\n\n\n\nLoss is task cross-entropy on the same \n5,049,456 held-out targets\n, excluding the balancing penalty. The tiny pretraining/conversion difference comes from numerical evaluation, not learning. FP32 conversion logits matched within \n0.000020981\n (tolerance 0.0002).\n\n\n\n\nThe 10M and 40M stages together consume one complete second pass over the original 50M-target corpus. That is \n100M training exposures per arm including shared pretraining\n, not 100M unique targets. The paired continuation uses identical targets in identical order. A split sequence at the stage boundary contributes 437 targets in stage 1 and its remaining 74 in stage 2, with no repeated targets.\n\n\nArchitecture: all the important numbers\n\n\n\n\n\n\n\n\nComponent\n\n\nDense\n\n\nMoE\n\n\n\n\n\n\n\n\n\n\nTransformer layers\n\n\n9\n\n\n9, all containing MoE\n\n\n\n\n\n\nVocabulary / maximum context\n\n\n8,192 / 512\n\n\n8,192 / 512\n\n\n\n\n\n\nHidden width\n\n\n384\n\n\n384\n\n\n\n\n\n\nQuery / key-value heads\n\n\n6 / 6\n\n\n6 / 6\n\n\n\n\n\n\nHead dimension\n\n\n64\n\n\n64\n\n\n\n\n\n\nFFN / expert dimensions\n\n\n384 \u2192 1,664 \u2192 384\n\n\n384 \u2192 1,664 \u2192 384\n\n\n\n\n\n\nRouted experts per layer\n\n\n\u2014\n\n\n4\n\n\n\n\n\n\nRouted experts across model\n\n\n\u2014\n\n\n36\n\n\n\n\n\n\nSelected per token per layer\n\n\n1 dense FFN\n\n\n2 of 4 (top-2)\n\n\n\n\n\n\nSelected expert applications across 9 layers\n\n\n\u2014\n\n\n18\n\n\n\n\n\n\nShared experts\n\n\n\u2014\n\n\n0\n\n\n\n\n\n\nParameters per expert\n\n\n1,277,952 per FFN\n\n\n1,277,952\n\n\n\n\n\n\nRouter shape / parameters per layer\n\n\n\u2014\n\n\n384 \u2192 4 / 1,536\n\n\n\n\n\n\nRouter parameters across model\n\n\n\u2014\n\n\n13,824\n\n\n\n\n\n\nTotal parameters\n\n\n20,166,912\n\n\n54,685,440\n\n\n\n\n\n\nActive parameters per token\n\n\n20,166,912\n\n\n31,682,304\n\n\n\n\n\n\nInactive parameters per token\n\n\n0\n\n\n23,003,136\n\n\n\n\n\n\nTotal expert-bank parameters\n\n\n\u2014\n\n\n46,006,272\n\n\n\n\n\n\nCommon parameters including routers\n\n\n\u2014\n\n\n8,679,168\n\n\n\n\n\n\nExpert parallelism\n\n\nNo\n\n\nNo; all experts on one GPU\n\n\n\n\n\n\n\n\nAll nine layers have the same four-expert/top-two design. Each expert contains two bias-free matrices and a GELU nonlinearity: \ndown(GELU(up(x)))\n. The model uses pre-LayerNorm, segmented causal multi-head attention, learned position embeddings, and tied token/output embeddings. It has no shared experts, grouped-query attention, RoPE, dropout, token dropping, capacity cap, or KV-cache implementation.\n\n\n\u201cActive\u201d is a theoretical weight count including the whole tied embedding table; it is not a measured FLOP count. Unselected experts are skipped \nfor that token\n, but remain in GPU memory. Other tokens may select them in the same batch. Selected experts receive task gradients; routers learn selection/weighting through differentiable scores and the balancing objective. Experts have no assigned \u201cmath\u201d or \u201ccode\u201d jobs. Routing differences do not by themselves prove semantic expertise.\n\n\n\n  \n\n    \n\n      \nflowchart TD\n    A[Token and position embeddings: width 384] --> B[LayerNorm and causal attention: 6 heads]\n    B --> C[Residual addition and LayerNorm]\n    C --> R[Router: 384 to 4 scores]\n    R --> S[Softmax, select top 2, normalize selected weights]\n    C --> E[4 available GELU experts: 384 to 1664 to 384]\n    S --> M[Execute selected experts and weighted sum]\n    E --> M\n    M --> N[Residual addition]\n    N --> L[Repeat block for 9 layers total]\n    L --> O[Final LayerNorm and tied vocabulary projection]\n\n\n    \n\n  \n\n  \n\n    \n\n  \n\n    \n\n    \n\n\n    \nLoading\n\n\n\n  \n\n\n\n\n\nThe dense FFN in each layer is copied four times. Initially all copies calculate the same function, so any two outputs averaged with weights summing to one reproduce the dense FFN. Routing then sends different tokens to different copies during training, allowing the experts to diverge. All 36 expert weight sets changed during continuation.\n\n\nWhat we learned by challenging the design\n\n\n\n\n\n\n\n\nQuestion\n\n\nEvidence and answer\n\n\n\n\n\n\n\n\n\n\nDoes conversion alone improve loss?\n\n\nNo. Initial logits are almost identical; improvement follows training.\n\n\n\n\n\n\nIs the gain just more training?\n\n\nMore training helps both models. The token-matched dense control reaches 3.077944 versus MoE 3.017127.\n\n\n\n\n\n\nIs MoE better at the same compute?\n\n\nUntested. MoE has more active parameters and takes longer.\n\n\n\n\n\n\nDoes the learned router matter?\n\n\nWith final weights fixed, random top-2 routing raises mean loss to 3.465751.\n\n\n\n\n\n\nDo learned mixture weights matter?\n\n\nKeeping learned expert choices but using equal weights raises loss to 3.103750.\n\n\n\n\n\n\nDid the auxiliary loss balance the experts?\n\n\nNot fully. Layer 1's two busiest experts take 98.49% of assignments.\n\n\n\n\n\n\nAre experts proven semantic specialists?\n\n\nNo. Weight changes and source-dependent routing are insufficient to establish that.\n\n\n\n\n\n\nDid lower loss produce fluent language?\n\n\nNo. All six fixed greedy prompts remained repetitive or incoherent.\n\n\n\n\n\n\n\n\nThe random-routing mean uses three \ninference\n seeds (17, 29, 43), not three independently trained models. These ablations test sensitivity of the trained checkpoint, not the quality of separately trained alternative routers.\n\n\n\n\nAll 36 experts receive at least one assignment across full validation. This does not imply balanced training: layer 1's top-two assignment share increases from 79.83% to 98.49%.\n\n\nTraining, hardware and cost\n\n\n\n\n\n\n\n\nSetting\n\n\nValue\n\n\n\n\n\n\n\n\n\n\nGPU\n\n\nNVIDIA RTX 3070 Laptop, 8 GiB\n\n\n\n\n\n\nReference environment\n\n\nPython 3.12.5, PyTorch 2.5.1+cu121, NumPy 1.26.4, tokenizers 0.20.3\n\n\n\n\n\n\nBatch\n\n\n32 sequences; continuation microbatch 16, accumulation 2\n\n\n\n\n\n\nPrecision\n\n\nBF16 matrix operations; FP32 parameters, AdamW state and router\n\n\n\n\n\n\nOptimizer\n\n\nAdamW, betas (0.9, 0.95), epsilon 1e-8\n\n\n\n\n\n\nWeight decay / gradient clipping\n\n\n0.1 on matrices, 0 on norms / norm limit 1.0\n\n\n\n\n\n\nDense pretraining\n\n\n3,277 updates; peak LR 6e-4, minimum 6e-5, 2% warmup\n\n\n\n\n\n\nFirst 10M continuation\n\n\n656 updates; fresh optimizer, 30-update warmup to 1e-4, cosine to 1e-5\n\n\n\n\n\n\nRemaining 40M continuation\n\n\n2,622 updates; preserve each arm's optimizer; 50-update warmup toward 2e-4, cosine to 2e-5\n\n\n\n\n\n\nBalance objective\n\n\nPer-layer \n4 \u00d7 sum(assignment_fraction \u00d7 mean_router_probability)\n, averaged across layers; coefficient 0.001\n\n\n\n\n\n\nBalance scope\n\n\nValid non-padding tokens within each microbatch\n\n\n\n\n\n\nSeeds\n\n\nDense pretraining 20260919; continuation order/model seed 20260926\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFinal 40M extension\n\n\nRecorded time\n\n\nAverage target tokens/s\n\n\nPeak allocated GPU memory\n\n\n\n\n\n\n\n\n\n\nDense\n\n\n11.59 min\n\n\n57,520\n\n\n2.19 GiB\n\n\n\n\n\n\nMoE\n\n\n18.77 min\n\n\n35,522\n\n\n3.99 GiB\n\n\n\n\n\n\n\n\nThroughput here is 40M divided by recorded elapsed time, including periodic evaluation and saving. It excludes setup, separate router diagnostics, interruption downtime and discarded uncommitted work. Memory is PyTorch allocated memory, not total device use. The MoE resumed from its verified update-1,500 checkpoint; recovery records are retained with the evidence.\n\n\nReproduce or inspect\n\n\nThe exact dataset, tokenizer, pretrained dense checkpoint and two final checkpoints are included via Git LFS. There is no dependency on a sibling Week 13 checkout. Use the notebook above or \nSETUP.md\n.\n\n\ngit lfs install\ngit clone https:\n//\ngithub.com\n/\nudisinghania\n/\nERAv5.git\n\nSet-Location\n \n'\nERAv5/Week 14\n'\n\ngit lfs pull \n--\ninclude\n=\n'\nWeek 14/**/*.bin,Week 14/**/*.pt\n'\n\npython \n-\nm venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython \n-\nm pip install torch\n==\n2.5\n.\n1\n \n--\nindex\n-\nurl https:\n//\ndownload.pytorch.org\n/\nwhl\n/\ncu121\npython \n-\nm pip install \n-\nr requirements.txt\npython run.py verify\npython run.py summary\npython run.py tests\npython run.py check\n\n\nFull held-out reevaluation requires a CUDA GPU supporting BF16:\n\n\npython run.py evaluate \n--\nkind moe\npython run.py evaluate \n--\nkind dense\npython run.py evaluate \n--\nkind pretrained\n\n\nCPU checkpoint loading, tokenizer parity and forward checks are also supported. Full training starts with \npython run.py train --phase stage1 --action prepare\n; see the complete commands in \nSETUP.md\n. Fresh outputs go to \nruns/\n, which Git ignores. The historical results are read-only. A new training run is not guaranteed bitwise identical across devices or library versions.\n\n\nSubmission contents\n\n\n\n\nNotebook\n: fresh-clone setup, saved local review outputs, model checks, full evaluation and optional retraining.\n\n\nPrintable report\n: results, architecture, controls, limitations and reproduction.\n\n\nDetailed measured report\n and \nall generated examples\n.\n\n\nFull architecture inventory\n, \nlesson study guide\n, and \n33 challenges with answers\n.\n\n\nDense pretraining result\n, \nconversion test\n, and \nrouting ablations\n.\n\n\nData provenance\n, \nsource adaptation record\n, \npackaging validation\n, and \nfile hashes\n.\n\n\n\n\nThe study guides reference the supplied lesson; the course PDF itself is not needed to execute this repository. Historical code/configuration snapshots preserve their original machine paths as provenance. The supported portable entry point is \nrun.py\n; direct execution of historical evidence scripts is not the reproduction workflow.\n\n\nLimits of the conclusion\n\n\nThis is one training seed per architecture, using validation already inspected during development. It establishes successful dense-to-MoE upcycling and continued learning on this dataset. It does not establish equal-compute superiority, statistical significance across training seeds, semantic expert roles, fluent generation, or benefits of expert parallelism. Optimizer-resume checkpoints from the original runs are retained locally; only the three final weight checkpoints are published. Retraining regenerates optimizer state and intermediate checkpoints.\n\n",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

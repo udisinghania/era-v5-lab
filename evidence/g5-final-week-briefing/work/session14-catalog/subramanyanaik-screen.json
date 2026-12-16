@@ -1,0 +1,16 @@
+{
+  "login": "subramanyanaik",
+  "contributions": 4,
+  "candidate_repositories": 1,
+  "repositories_screened": [
+    {
+      "repo": "subramanyanaik/Cricket-score-card-generartion-from-commentry",
+      "error": null,
+      "url": "https://github.com/subramanyanaik/Cricket-score-card-generartion-from-commentry"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

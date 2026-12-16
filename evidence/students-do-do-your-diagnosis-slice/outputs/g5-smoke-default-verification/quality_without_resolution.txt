@@ -1,0 +1,15 @@
+usage: train_week2.py [-h] --config CONFIG --tokenizer TOKENIZER --byte-table
+                      BYTE_TABLE --train-data TRAIN_DATA --heldout-data
+                      HELDOUT_DATA --out OUT [--runtime RUNTIME]
+                      [--resolution RESOLUTION]
+                      [--heldout-sources HELDOUT_SOURCES]
+                      [--heldout-sha256 HELDOUT_SHA256]
+                      [--heldout-report HELDOUT_REPORT] [--lr LR]
+                      [--seed SEED] [--device {cpu,cuda}] [--smoke]
+                      [--smoke-steps SMOKE_STEPS]
+                      [--smoke-seq-len SMOKE_SEQ_LEN]
+                      [--smoke-batch-size SMOKE_BATCH_SIZE]
+                      [--logger-factory LOGGER_FACTORY]
+                      [--stop-after STOP_AFTER] [--no-checkpoint]
+                      [--resume RESUME]
+train_week2.py: error: Baseline choices pending: supply an agreed resolution file

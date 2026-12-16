@@ -1,0 +1,1557 @@
+{
+ "async_save": true,
+ "branch": "main",
+ "committed_at": 1795883417.663588,
+ "env": {
+  "code_sha256": "42d702c53bf5a9efc70fe45c0abef03667a66301a94cc107bac03beff77307fa",
+  "config_sha256": "b59bbf135d9b5df2b7b82a49d40202a3c286fed0294d96630f4629a6381f70b0",
+  "cuda": "12.1",
+  "embedding_policy_id": "none",
+  "git_dirty": true,
+  "git_sha": "128e79fd0dbed48f15a0f1a833e7fef1e3c656a0",
+  "git_sha_source": "git",
+  "image_digest": "unknown",
+  "nccl": "none",
+  "numpy": "2.2.5",
+  "omp_num_threads": "1",
+  "python": "3.10.14",
+  "tokenizer_sha": "unknown",
+  "torch": "2.5.1"
+ },
+ "files": {
+  ".metadata": {
+   "bytes": 58327,
+   "sha256": "d233413d01fcfa53f8a908b6321256116171beed741a7f56530c4073b1dcf689"
+  },
+  "__0_0.distcp": {
+   "bytes": 427234240,
+   "sha256": "12cc3e4334d14175c604460441292dbe2d7e39277323c06e166d3dea3c5b41dc"
+  },
+  "extra_rank0.json": {
+   "bytes": 1364242,
+   "sha256": "d5e6dbf8ef045408f5f61003318b6d2b5248b294a75dacd172d13b139278c8d8"
+  }
+ },
+ "frozen": {
+  "codec.G": "10181fe0-05d67795",
+  "codec.Phi": "19782862-1fec8cdc",
+  "embedding.lengths": "43e9239b-06790ac2",
+  "embedding.rows": "63e75972-523b504f"
+ },
+ "keys": {
+  "model.blocks.0.attn.k.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.attn.o.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.attn.q.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.attn.v.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.0.down.weight": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.0.gate.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.0.up.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.router.weight": [
+   [
+    1,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.router_bias": [
+   [
+    1
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.n1.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.n2.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.k.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.o.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.q.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.v.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.0.down.weight": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.0.gate.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.0.up.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.router.weight": [
+   [
+    1,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.router_bias": [
+   [
+    1
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.n1.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.n2.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.attn.k.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.attn.o.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.attn.q.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.attn.v.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.0.down.weight": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.0.gate.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.experts.0.up.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.router.weight": [
+   [
+    1,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.moe.router_bias": [
+   [
+    1
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.n1.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.2.n2.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.attn.k.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.attn.o.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.attn.q.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.attn.v.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.0.down.weight": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.0.gate.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.experts.0.up.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.router.weight": [
+   [
+    1,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.moe.router_bias": [
+   [
+    1
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.n1.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.3.n2.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.attn.k.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.attn.o.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.attn.q.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.attn.v.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.0.down.weight": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.0.gate.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.experts.0.up.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.router.weight": [
+   [
+    1,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.moe.router_bias": [
+   [
+    1
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.n1.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.4.n2.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.attn.k.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.attn.o.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.attn.q.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.attn.v.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.0.down.weight": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.0.gate.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.experts.0.up.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.router.weight": [
+   [
+    1,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.moe.router_bias": [
+   [
+    1
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.n1.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.5.n2.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.attn.k.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.attn.o.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.attn.q.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.attn.v.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.0.down.weight": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.0.gate.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.experts.0.up.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.router.weight": [
+   [
+    1,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.moe.router_bias": [
+   [
+    1
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.n1.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.6.n2.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.attn.k.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.attn.o.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.attn.q.weight": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.attn.v.weight": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.0.down.weight": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.0.gate.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.experts.0.up.weight": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.router.weight": [
+   [
+    1,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.moe.router_bias": [
+   [
+    1
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.n1.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.7.n2.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.codec.G": [
+   [
+    256,
+    64
+   ],
+   "torch.float64"
+  ],
+  "model.codec.Phi": [
+   [
+    32,
+    32
+   ],
+   "torch.float64"
+  ],
+  "model.embedding.lengths": [
+   [
+    131072
+   ],
+   "torch.int64"
+  ],
+  "model.embedding.projection.weight": [
+   [
+    768,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "model.embedding.rows": [
+   [
+    131072,
+    32
+   ],
+   "torch.uint8"
+  ],
+  "model.head.W_out": [
+   [
+    768,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "model.head.beta": [
+   [
+    33
+   ],
+   "torch.float32"
+  ],
+  "model.head.tok_c": [
+   [
+    64,
+    768
+   ],
+   "torch.float32"
+  ],
+  "model.head.tok_u": [
+   [
+    131072,
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.head.unigram": [
+   [
+    131072
+   ],
+   "torch.float32"
+  ],
+  "model.norm.weight": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.k.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.o.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.q.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.v.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.0.down.weight.buf": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.0.gate.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.0.up.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n1.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n1.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n2.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n2.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.k.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.o.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.q.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.v.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.0.down.weight.buf": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.0.gate.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.0.up.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n1.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n1.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n2.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n2.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.attn.k.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.attn.o.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.attn.q.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.attn.v.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.0.down.weight.buf": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.0.gate.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.moe.experts.0.up.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n1.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n1.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n2.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n2.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.2.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.attn.k.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.attn.o.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.attn.q.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.attn.v.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.0.down.weight.buf": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.0.gate.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.moe.experts.0.up.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n1.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n1.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n2.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n2.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.3.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.attn.k.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.attn.o.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.attn.q.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.attn.v.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.0.down.weight.buf": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.0.gate.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.moe.experts.0.up.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n1.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n1.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n2.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n2.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.4.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.attn.k.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.attn.o.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.attn.q.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.attn.v.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.0.down.weight.buf": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.0.gate.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.moe.experts.0.up.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n1.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n1.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n2.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n2.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.5.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.attn.k.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.attn.o.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.attn.q.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.attn.v.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.0.down.weight.buf": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.0.gate.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.moe.experts.0.up.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n1.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n1.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n2.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n2.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.6.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.attn.k.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.attn.o.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.attn.q.weight.buf": [
+   [
+    768,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.attn.v.weight.buf": [
+   [
+    256,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.0.down.weight.buf": [
+   [
+    768,
+    1536
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.0.gate.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.moe.experts.0.up.weight.buf": [
+   [
+    1536,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n1.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n1.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n2.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n2.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.7.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.embedding.projection.weight.buf": [
+   [
+    768,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.W_out.buf": [
+   [
+    768,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.beta.exp_avg": [
+   [
+    33
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.beta.exp_avg_sq": [
+   [
+    33
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.beta.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_c.buf": [
+   [
+    64,
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_u.buf": [
+   [
+    131072,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.unigram.exp_avg": [
+   [
+    131072
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.unigram.exp_avg_sq": [
+   [
+    131072
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.unigram.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.exp_avg": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.exp_avg_sq": [
+   [
+    768
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.step": [
+   [],
+   "torch.float32"
+  ]
+ },
+ "loader_global": true,
+ "next_batch": {
+  "position": 8,
+  "sha256": "fc2ecd2f41a2b3ce7212e2da12597ca1469b46b28ff2c5976f96f7bf2d95d6ec"
+ },
+ "probe_loss": {
+  "cuda:NVIDIA GeForce RTX 3070 Laptop GPU": "402d905b40000000"
+ },
+ "reason": "final",
+ "run_id": "g5-source-ready-final-dense-s1235",
+ "scalars": {
+  "optim.param_groups.0.base_lr": 0.006,
+  "optim.param_groups.0.lr": 6.851270339708822e-06,
+  "optim.param_groups.0.momentum": 0.95,
+  "optim.param_groups.0.nesterov": true,
+  "optim.param_groups.0.ns_steps": 5,
+  "optim.param_groups.0.params.0": "embedding.projection.weight",
+  "optim.param_groups.0.params.1": "blocks.0.attn.q.weight",
+  "optim.param_groups.0.params.10": "blocks.1.attn.k.weight",
+  "optim.param_groups.0.params.11": "blocks.1.attn.v.weight",
+  "optim.param_groups.0.params.12": "blocks.1.attn.o.weight",
+  "optim.param_groups.0.params.13": "blocks.1.moe.router.weight",
+  "optim.param_groups.0.params.14": "blocks.1.moe.experts.0.gate.weight",
+  "optim.param_groups.0.params.15": "blocks.1.moe.experts.0.up.weight",
+  "optim.param_groups.0.params.16": "blocks.1.moe.experts.0.down.weight",
+  "optim.param_groups.0.params.17": "blocks.2.attn.q.weight",
+  "optim.param_groups.0.params.18": "blocks.2.attn.k.weight",
+  "optim.param_groups.0.params.19": "blocks.2.attn.v.weight",
+  "optim.param_groups.0.params.2": "blocks.0.attn.k.weight",
+  "optim.param_groups.0.params.20": "blocks.2.attn.o.weight",
+  "optim.param_groups.0.params.21": "blocks.2.moe.router.weight",
+  "optim.param_groups.0.params.22": "blocks.2.moe.experts.0.gate.weight",
+  "optim.param_groups.0.params.23": "blocks.2.moe.experts.0.up.weight",
+  "optim.param_groups.0.params.24": "blocks.2.moe.experts.0.down.weight",
+  "optim.param_groups.0.params.25": "blocks.3.attn.q.weight",
+  "optim.param_groups.0.params.26": "blocks.3.attn.k.weight",
+  "optim.param_groups.0.params.27": "blocks.3.attn.v.weight",
+  "optim.param_groups.0.params.28": "blocks.3.attn.o.weight",
+  "optim.param_groups.0.params.29": "blocks.3.moe.router.weight",
+  "optim.param_groups.0.params.3": "blocks.0.attn.v.weight",
+  "optim.param_groups.0.params.30": "blocks.3.moe.experts.0.gate.weight",
+  "optim.param_groups.0.params.31": "blocks.3.moe.experts.0.up.weight",
+  "optim.param_groups.0.params.32": "blocks.3.moe.experts.0.down.weight",
+  "optim.param_groups.0.params.33": "blocks.4.attn.q.weight",
+  "optim.param_groups.0.params.34": "blocks.4.attn.k.weight",
+  "optim.param_groups.0.params.35": "blocks.4.attn.v.weight",
+  "optim.param_groups.0.params.36": "blocks.4.attn.o.weight",
+  "optim.param_groups.0.params.37": "blocks.4.moe.router.weight",
+  "optim.param_groups.0.params.38": "blocks.4.moe.experts.0.gate.weight",
+  "optim.param_groups.0.params.39": "blocks.4.moe.experts.0.up.weight",
+  "optim.param_groups.0.params.4": "blocks.0.attn.o.weight",
+  "optim.param_groups.0.params.40": "blocks.4.moe.experts.0.down.weight",
+  "optim.param_groups.0.params.41": "blocks.5.attn.q.weight",
+  "optim.param_groups.0.params.42": "blocks.5.attn.k.weight",
+  "optim.param_groups.0.params.43": "blocks.5.attn.v.weight",
+  "optim.param_groups.0.params.44": "blocks.5.attn.o.weight",
+  "optim.param_groups.0.params.45": "blocks.5.moe.router.weight",
+  "optim.param_groups.0.params.46": "blocks.5.moe.experts.0.gate.weight",
+  "optim.param_groups.0.params.47": "blocks.5.moe.experts.0.up.weight",
+  "optim.param_groups.0.params.48": "blocks.5.moe.experts.0.down.weight",
+  "optim.param_groups.0.params.49": "blocks.6.attn.q.weight",
+  "optim.param_groups.0.params.5": "blocks.0.moe.router.weight",
+  "optim.param_groups.0.params.50": "blocks.6.attn.k.weight",
+  "optim.param_groups.0.params.51": "blocks.6.attn.v.weight",
+  "optim.param_groups.0.params.52": "blocks.6.attn.o.weight",
+  "optim.param_groups.0.params.53": "blocks.6.moe.router.weight",
+  "optim.param_groups.0.params.54": "blocks.6.moe.experts.0.gate.weight",
+  "optim.param_groups.0.params.55": "blocks.6.moe.experts.0.up.weight",
+  "optim.param_groups.0.params.56": "blocks.6.moe.experts.0.down.weight",
+  "optim.param_groups.0.params.57": "blocks.7.attn.q.weight",
+  "optim.param_groups.0.params.58": "blocks.7.attn.k.weight",
+  "optim.param_groups.0.params.59": "blocks.7.attn.v.weight",
+  "optim.param_groups.0.params.6": "blocks.0.moe.experts.0.gate.weight",
+  "optim.param_groups.0.params.60": "blocks.7.attn.o.weight",
+  "optim.param_groups.0.params.61": "blocks.7.moe.router.weight",
+  "optim.param_groups.0.params.62": "blocks.7.moe.experts.0.gate.weight",
+  "optim.param_groups.0.params.63": "blocks.7.moe.experts.0.up.weight",
+  "optim.param_groups.0.params.64": "blocks.7.moe.experts.0.down.weight",
+  "optim.param_groups.0.params.65": "head.W_out",
+  "optim.param_groups.0.params.66": "head.tok_u",
+  "optim.param_groups.0.params.67": "head.tok_c",
+  "optim.param_groups.0.params.7": "blocks.0.moe.experts.0.up.weight",
+  "optim.param_groups.0.params.8": "blocks.0.moe.experts.0.down.weight",
+  "optim.param_groups.0.params.9": "blocks.1.attn.q.weight",
+  "optim.param_groups.0.weight_decay": 0.0,
+  "optim.param_groups.1.amsgrad": false,
+  "optim.param_groups.1.base_lr": 0.001,
+  "optim.param_groups.1.betas.0": 0.9,
+  "optim.param_groups.1.betas.1": 0.999,
+  "optim.param_groups.1.capturable": false,
+  "optim.param_groups.1.differentiable": false,
+  "optim.param_groups.1.eps": 1e-08,
+  "optim.param_groups.1.foreach": null,
+  "optim.param_groups.1.fused": null,
+  "optim.param_groups.1.lr": 1.1418783899514703e-06,
+  "optim.param_groups.1.maximize": false,
+  "optim.param_groups.1.params.0": "blocks.0.n1.weight",
+  "optim.param_groups.1.params.1": "blocks.0.n2.weight",
+  "optim.param_groups.1.params.10": "blocks.5.n1.weight",
+  "optim.param_groups.1.params.11": "blocks.5.n2.weight",
+  "optim.param_groups.1.params.12": "blocks.6.n1.weight",
+  "optim.param_groups.1.params.13": "blocks.6.n2.weight",
+  "optim.param_groups.1.params.14": "blocks.7.n1.weight",
+  "optim.param_groups.1.params.15": "blocks.7.n2.weight",
+  "optim.param_groups.1.params.16": "norm.weight",
+  "optim.param_groups.1.params.17": "head.beta",
+  "optim.param_groups.1.params.18": "head.unigram",
+  "optim.param_groups.1.params.2": "blocks.1.n1.weight",
+  "optim.param_groups.1.params.3": "blocks.1.n2.weight",
+  "optim.param_groups.1.params.4": "blocks.2.n1.weight",
+  "optim.param_groups.1.params.5": "blocks.2.n2.weight",
+  "optim.param_groups.1.params.6": "blocks.3.n1.weight",
+  "optim.param_groups.1.params.7": "blocks.3.n2.weight",
+  "optim.param_groups.1.params.8": "blocks.4.n1.weight",
+  "optim.param_groups.1.params.9": "blocks.4.n2.weight",
+  "optim.param_groups.1.weight_decay": 0.0
+ },
+ "schema": "v5-ckpt/2",
+ "stall_s": 0.641,
+ "state_digest": "f0c1f8ca4296f6a2746a2df799da3ec76ba9442adcdd5152942691a7a825dc0f",
+ "step": 4,
+ "store": "local",
+ "tokens": 7830,
+ "total_bytes": 428656809,
+ "world_size": 1
+}

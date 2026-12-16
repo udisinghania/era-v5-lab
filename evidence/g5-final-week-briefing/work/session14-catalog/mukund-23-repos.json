@@ -1,0 +1,82 @@
+{
+  "login": "mukund-23",
+  "contributions": 6,
+  "repositories_checked": 38,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "mukund-23/ERA-V5-Assignment8-attention-timeline-with-visualization",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/mukund-23/ERA-V5-Assignment8-attention-timeline-with-visualization"
+    },
+    {
+      "repo": "mukund-23/ERA-V5-Assignment12-DeepSpeedZeRO",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/mukund-23/ERA-V5-Assignment12-DeepSpeedZeRO"
+    },
+    {
+      "repo": "mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model",
+      "branch": "main",
+      "score": 9,
+      "description": "Compare a linear model vs a MoE Model",
+      "fork": false,
+      "url": "https://github.com/mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model"
+    },
+    {
+      "repo": "mukund-23/ERA-V5-Assignment5-mixture-curriculum",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/mukund-23/ERA-V5-Assignment5-mixture-curriculum"
+    },
+    {
+      "repo": "mukund-23/ERA-V5-Assignment6-training-data-execution",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/mukund-23/ERA-V5-Assignment6-training-data-execution"
+    },
+    {
+      "repo": "mukund-23/ERA-V5-Assignment7-kronecker-v2",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/mukund-23/ERA-V5-Assignment7-kronecker-v2"
+    },
+    {
+      "repo": "mukund-23/ERA-V5-assignment9",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/mukund-23/ERA-V5-assignment9"
+    },
+    {
+      "repo": "mukund-23/ERA-V5-Assignment10",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/mukund-23/ERA-V5-Assignment10"
+    },
+    {
+      "repo": "mukund-23/ERA-V5-assignment11-adam-experiment",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/mukund-23/ERA-V5-assignment11-adam-experiment"
+    }
+  ],
+  "known": []
+}

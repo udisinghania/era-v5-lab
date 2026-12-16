@@ -1,0 +1,116 @@
+{
+  "repo": "jssunil/mixture-of-experts-impl",
+  "path": "",
+  "url": "https://github.com/jssunil/mixture-of-experts-impl/tree/main",
+  "branch": "main",
+  "commit": "59df83f7e058e1ae701195c95d10d9dde12132c9",
+  "items": [
+    {
+      "name": "docs",
+      "path": "docs",
+      "contentType": "directory"
+    },
+    {
+      "name": "results",
+      "path": "results",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "REPORT.md",
+      "path": "REPORT.md",
+      "contentType": "file"
+    },
+    {
+      "name": "REPORT_results.md",
+      "path": "REPORT_results.md",
+      "contentType": "file"
+    },
+    {
+      "name": "analyze_experts.py",
+      "path": "analyze_experts.py",
+      "contentType": "file"
+    },
+    {
+      "name": "check_conversion.py",
+      "path": "check_conversion.py",
+      "contentType": "file"
+    },
+    {
+      "name": "convert.py",
+      "path": "convert.py",
+      "contentType": "file"
+    },
+    {
+      "name": "diagnose_jump.py",
+      "path": "diagnose_jump.py",
+      "contentType": "file"
+    },
+    {
+      "name": "explainer.md",
+      "path": "explainer.md",
+      "contentType": "file"
+    },
+    {
+      "name": "make_report.py",
+      "path": "make_report.py",
+      "contentType": "file"
+    },
+    {
+      "name": "model.py",
+      "path": "model.py",
+      "contentType": "file"
+    },
+    {
+      "name": "moe.py",
+      "path": "moe.py",
+      "contentType": "file"
+    },
+    {
+      "name": "prepare_data.py",
+      "path": "prepare_data.py",
+      "contentType": "file"
+    },
+    {
+      "name": "prepare_mix.py",
+      "path": "prepare_mix.py",
+      "contentType": "file"
+    },
+    {
+      "name": "pytest.ini",
+      "path": "pytest.ini",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "run_all.sh",
+      "path": "run_all.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "train.py",
+      "path": "train.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

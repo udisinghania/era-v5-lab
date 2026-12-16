@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": [
+    "train: all offsets, EOS, unique hashes, vocabulary bounds and counts verified; 256 seeded reservoir records retokenized",
+    "validation: all offsets, EOS, unique hashes, vocabulary bounds and counts verified; 256 seeded reservoir records retokenized",
+    "Train/validation exact-text hashes and group IDs disjoint",
+    "All generated data file SHA256 values match manifest"
+  ],
+  "limitations": "Structural tests and sampled retokenization; not fluent-language or model-quality evaluation."
+}

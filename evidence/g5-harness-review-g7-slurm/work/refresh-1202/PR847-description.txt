@@ -1,0 +1,71 @@
+## Contributor Details
+Name: Udit Singhania
+Github handle: udisinghania
+Team: G5 Architecture
+
+## Problem and proposed behavior
+D4 exposes --from-step N with --resume-committed through G7's existing
+restore(from_step=...) interface. It does not add --skip, --branch or
+--allow-env-change. This remains a draft proposal, not operational rollback
+approval.
+
+N must be nonnegative, including zero. G7 selects the newest journal entry at
+exactly that step across branches. Missing/corrupt/incompatible explicit selection
+fails without falling back. Saves continue on the restored branch under the new
+epoch. Source selection/continuation still needs G7/G5 agreement.
+
+Checkpoint integrity, model/optimizer, RNG, sampler and exact G5 identity checks
+remain active. Restored history must match the selected step. Source path, step,
+tokens and branch are retained in rollback_events across committed/native resumes.
+No duplicate save is made when restoring without further updates.
+
+## Refresh against current main
+Merged main d8b31175 and resolved trainer conflicts while preserving growth metadata,
+protected routing windows, router optimizer checks and main's ordinary smoke resume
+controls. The loader, checkpoint adapter and G7 implementation remain unchanged.
+
+Main now exposes --resume-allow-change for ordinary smoke committed resumes. This
+refresh explicitly rejects combining it with --from-step and rejects it on inherited
+rollback lineage before training/external logging. Tests cover changed and unchanged
+identities. Ordinary non-rollback override behavior is retained and tested.
+
+## Quality and monitoring
+TSAI ruled rollback lineage is excluded from quality comparisons. The stamp
+DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT and replay_guaranteed=false remain.
+
+G9's watcher fixes in #896 have merged; its review says this scope needs no further
+trainer metadata. G8 attempt-history ingestion and rollback lag handling remain open.
+Therefore explicit rollback still refuses --logger-factory before input loading,
+and later rollback-lineage resumes stop before opening that writer. Local metrics
+remain available. This hold is not removed by #896 alone.
+
+## Validation
+PyTorch 2.14.1+cpu:
+- Standalone D4 rollback plus current checkpoint regressions: 8 passed, 3 skipped,
+  22 subtests passed. The joint-D3 and CUDA-only cases skip on standalone CPU D4.
+- Combined refreshed D3+D4 focused integration, G8 adapter and G7 T33 cases:
+  36 passed, 2 skipped, 36 subtests passed. Includes D3 initialization followed
+  by explicit-step restore with AdamW/Muon, strict identity, provenance and
+  the new override-rejection cases.
+- Current Linux launcher/queue tests: 58 passed with mocked SLURM.
+- Fixture launcher/supervisor confirmed the production --from-step rejection
+  remains in place. Scoped git diff --check against pinned main passed.
+
+These are local fixture checks, not CUDA 2.14, S3 or target-cluster acceptance.
+Historical tests against the old four-flag scope or older main are not relabeled
+as evidence for this refresh.
+
+## Remaining decisions â€” keep draft
+- G5 lead agreement on --from-step-only scope and the continuation/provenance policy.
+- G7 checkpoint-contract review, explicit launcher allowlist/routing, previous-job
+  authorization and operations/pin/retention guidance. #956's claim-only check does
+  not by itself authorize rollback of committed progress.
+- G8 monitoring agreement, confirmed store and target-environment acceptance.
+
+Main still rejects --from-step. No automatic rollback, destination branch or
+production activation is introduced. D3 remains a separate PR. This does not close
+D4/C13 or authorize a main run.
+
+## Full combined validation
+With both refreshed PRs on main d8b31175, the full G5/G8 suite and both G7 T33 cases
+passed on PyTorch 2.14.1+cpu: **646 passed, 20 skipped, 160 subtests passed**.

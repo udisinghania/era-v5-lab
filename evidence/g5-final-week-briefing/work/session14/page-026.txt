@@ -1,0 +1,26 @@
+ 
+The first methods limited how many tokens each expert could take in one
+batch. Every expert got a fixed number of slots, and any token beyond that was
+dropped.
+expert 12, capacity 640 slots
+[ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ] full
+token 641 arrives  ──►  dropped: it skips expert 12 and continues through the res
+The detail. Capacity is the average number of tokens per expert multiplied by a
+capacity factor.
+For one sequence of 8,192 tokens in Our reference model, the average is
+ tokens per expert. A capacity factor of 1.25 gives each
+expert 640 slots.
+Switch Transformer used capacity factors of 1.0 and 1.25 and dropped fewer
+than 1% of tokens. The fixed size made the computation simple, because every
+expert processed a tensor of the same shape.
+Dropping has a cost. MegaBlocks, published in 2022, rewrote the expert
+computation as block-sparse matrix multiplication so that experts of any load
+run in one pass and no token is dropped. Its dropless model reduced validation
+loss by 0.26 where a model with capacity factor 1.0 reduced it by 0.15.
+DeepSeek-V3, OLMoE and Our reference model drop no tokens, and a 2026
+study of over 2,000 training runs found that dropless routing gives a consistent
+gain.
+capacity=  ×expertstokens×k capacity factor
+8192×8/128=512
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 26/53

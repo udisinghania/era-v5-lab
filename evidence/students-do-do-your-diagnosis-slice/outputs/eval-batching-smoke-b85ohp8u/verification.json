@@ -1,0 +1,9 @@
+{
+  "base": "8e243a5",
+  "scope": "CPU T1 two-step smoke, synthetic data, context 64",
+  "loss_trace_identical": true,
+  "model_sha256": "f6d78e8e2551e2d5eddaad5674035f9fdc8b6f55ed6e572739164ec03dacc70e",
+  "max_bpb_delta": 1.4734792497250737e-08,
+  "baseline_wall_seconds": 6.084075800026767,
+  "batched_wall_seconds": 5.389812200097367
+}

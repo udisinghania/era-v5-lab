@@ -1,0 +1,690 @@
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  
+  
+  09-evaluation: Lab 5 benchmark list, safety scoring and go/hold proposal (lead additions 8 and 9) by rahulni · Pull Request #931 · theschoolofai/era-v5-lab · GitHub
+  
+  
+    
+  
+    
+  
+  
+    
+  
+  
+    
+  
+    
+    
+      
+      
+    
+    
+      
+  
+      
+        
+  
+  
+  
+        
+  
+    
+  
+  
+    
+    
+  
+  
+  
+  
+  
+  
+  
+  
+      
+      
+    
+      Skip to content
+      
+      
+  
+  
+      
+        
+  
+  
+            
+                
+  
+  
+Navigation Menu
+Sign in
+Products
+Platform
+GitHubRepository hosting, code review, and collaboration
+CopilotAI coding agent for tasks, projects, and automated work
+Build & Ship
+ActionsCI/CD and automation
+Code QualityQuality analysis, fixes, and enforcement
+CodespacesCloud development environments
+Secure
+Code SecurityVulnerability detection and remediation
+Secret ProtectionSecret scanning and leak prevention
+All Features
+Developers
+Learn
+Documentation
+Training
+Certifications
+Build
+Build with Copilot
+Customize Copilot
+Integrations
+Explore
+Trending repos
+GitHub Sponsors
+Developer articles
+Changelog
+ChangelogYour source for the latest features, improvements, and fixes across GitHub products, all in one place.
+Businesses
+By Stage
+Enterprises
+Team
+Startups
+Nonprofits
+By Industry
+Healthcare
+Financial services
+Manufacturing
+Government
+See all industries
+Evaluate GitHub
+Why GitHub
+Customer Stories
+Business insights
+Trust Center
+Add-ons
+GitHub Advanced SecurityEnterprise-grade code security
+Copilot for businessEnterprise-grade AI features
+Premium SupportEnterprise-grade 24/7 support
+Resources
+Learn & Connect
+Documentation
+Resource center
+Blog
+Events & webinars
+Community Forum
+Customer Stories
+Integrations
+Support
+Customer support
+Training
+GitHub Status
+Company
+About
+Partners
+Changelog
+GitHub Universe
+GitHub UniverseThe event for developers, by developers — talks, workshops, and what’s next for GitHub.
+Pricing
+Search/
+Sign inSign up
+Appearance settings
+      
+  
+    
+          You signed in with another tab or window. Reload to refresh your session.
+          You signed out in another tab or window. Reload to refresh your session.
+          You switched accounts on another tab or window. Reload to refresh your session.
+      
+Dismiss alert
+  
+    
+  
+    
+  
+  
+    
+    
+    
+      
+{{ message }}
+    
+  
+    
+  
+        
+    
+      
+    
+  
+  
+theschoolofai
+era-v5-lab
+Repository navigation
+Code
+Issues10 (10)
+Pull requests53 (53)
+Actions
+Projects
+Security and quality
+Insights
+More items
+  
+    
+    
+    
+    
+  
+  
+09-evaluation: Lab 5 benchmark list, safety scoring and go/hold proposal (lead additions 8 and 9) - #931#931
+Open
+rahulni wants to merge 1 commit into
+theschoolofai:maintheschoolofai/era-v5-lab:mainfrom 
+rahulni:g9-lab5-benchmark-planrahulni/era-v5-lab:g9-lab5-benchmark-planCopy head branch name to clipboard
+ConversationCommits1 (1)ChecksFiles changed
+Open
+09-evaluation: Lab 5 benchmark list, safety scoring and go/hold proposal (lead additions 8 and 9)#931
+rahulni wants to merge 1 commit into
+theschoolofai:maintheschoolofai/era-v5-lab:mainfrom 
+rahulni:g9-lab5-benchmark-planrahulni/era-v5-lab:g9-lab5-benchmark-planCopy head branch name to clipboard
+Conversation
+  
+  
+          
+  
+    
+      
+      
+      
+            rahulni
+      
+      
+      commented
+        Nov 28, 2026
+      
+  •
+  
+      
+        
+          edited
+        
+    
+      
+    
+  
+  
+    
+    Loading
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+    
+    
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+  
+    Collaborator
+        
+    
+          
+        
+  
+    
+      
+Name: Rahul Uniyal
+GitHub: rahulni
+Team: 09 Evaluation
+Lab 5 lead additions 8 and 9: the benchmark list we report, how safety is scored, and a first go/hold proposal for the main run with Team 5. One new file, teams/09-evaluation/results/lab5_benchmark_plan.md. It is a draft for Teams 5, 10 and 11 and for the F2 owner (Tanmay, #909).
+What is in it
+Benchmarks to report: English knowledge and reasoning, math, code, long context, tool calling, Indic, safety and refusal. Each row says which benchmarks have F2 coverage, which need it and which are generated privately.
+Long contexts for Architecture: counts of long documents in Team 5's pinned held-out set, for G5 Lab 5: sequence-length plan and speed-up review, TST first (approach, then note) #891.
+Go or hold for the main run: the evaluation checks we propose for G5 Lab 5: training recipe and go/no-go gates, lead additions 10 and 12 (approach note, open to collaborators) #893. The bpb limits wait for a matched baseline and its seed spread.
+Rollout checkpoints and prompt sets: scope for design 10 with Team 10.
+Notes
+It links to the mini-benchmark card in 09-evaluation: mini-benchmark minibench_v1 (Lab 5 design 1) #929. That link works once 09-evaluation: mini-benchmark minibench_v1 (Lab 5 design 1) #929 merges.
+Safety results wait for post-training, as agreed with Release on G11: release checklist, delivery table and model card owners (Capstone Lab 5) #878.
+Only teams/09-evaluation/ changes.
+    
+  
+      
+          
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+                    
+          
+  
+    
+      
+        
+    All reactions
+          
+        
+    
+        
+  
+    
+      
+  
+  
+      
+  
+    
+  
+  
+    
+      
+  
+        
+  
+      
+        
+          09-evaluation: Lab 5 benchmark list, safety scoring and evaluation ga…
+          
+                  …
+      
+      
+        
+    
+    
+    
+  
+      
+      
+        
+          
+    
+    
+  
+  
+    
+        
+      
+        
+          13dc95b
+      
+  
+      …te proposal (lead additions 8 and 9)
+  
+      
+  
+  
+    
+  
+        
+              
+        
+        
+              rahulni
+                requested a review
+  from theschoolofai
+    as a code owner
+          November 28, 2026 14:10          
+      
+      
+  
+  
+  
+  
+    
+      
+  
+    
+      
+      
+      
+            github-actions
+    Bot
+      
+      
+      commented
+        Nov 28, 2026
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+        
+    
+      
+        
+  
+      
+pr-guard: all checks pass.
+      
+  
+        
+            
+            
+              
+  
+      
+      
+        
+    All reactions
+          
+        
+    
+            
+      
+      
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+    
+      
+  
+  
+    
+  
+    
+  tanmays369 
+      added a commit
+        to tanmays369/era-v5-lab
+      that referenced
+      this pull request
+    
+      Nov 28, 2026
+    
+      
+  
+    
+      
+  
+        
+  
+      
+        
+          G9 v3: add MATH, the one real gap in the lead-8 list (theschoolofai#931)
+          
+            …
+      
+      
+          
+    
+    
+  
+      
+      
+      
+      
+        
+          baa55c1
+      
+  
+      Checked theschoolofai#931's list against v3: 13 of 14 fixed-item benchmarks are covered.
+The three apparent gaps were not all real:
+- ruler and oneruler are already status=skip with the reason that they are
+  synthetic (needles inserted at eval time, no fixed item); nothing to add.
+- indicgenbench is planned because it is GitHub-only and its Flores-IN part is
+  already covered by flores200; needs a reader, not a decision.
+- MATH was the one genuine gap and is now active, so aoPS/DeepMath-derived pools
+  can be checked.
+MATH: EleutherAI/hendrycks_math @21a56338 (public mirror of the gated
+hendrycks/competition_math), 7 subject files, 5,000 items, 638,110 n-grams,
+opaque row ids.
+Immediate payoff: DeepMath-103K's shard 9 now measures 302/3000 rows flagged by
+the MATH fingerprint against 2/3000 in shard 0, independently confirming the
+2,118 exact copies counted earlier. That is why theschoolofai#183 moves it to needs TSAI
+decision.
+v3: 32 benchmarks, 159,594 items, 12,364,348 hashes, 205 MB, largest file <4 MB.
+New set_sha256 876f3b86...91061a. 144 passed, 2 skipped.
+    
+  
+    
+  
+  
+  
+  
+    
+      This file contains hidden or bidirectional Unicode text that may be interpreted or compiled differently than what appears below. To review, open the file in an editor that reveals hidden Unicode characters.
+      Learn more about bidirectional Unicode characters
+  
+            Show hidden characters
+  
+    
+  
+  
+    Sign up for free
+    to join this conversation on GitHub.
+    Already have an account?
+    Sign in to comment
+  
+    
+  
+    
+    
+  
+    Reviewers
+    
+      
+          
+  
+  
+    theschoolofai
+          
+    
+  
+Awaiting requested review from theschoolofai
+          
+              
+            
+          theschoolofai is a code owner
+        
+      At least 1 approving review is required to merge this pull request.
+    
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+  
+  
+      
+    Assignees
+        
+    No one assigned
+  
+  
+  
+    Labels
+    
+    None yet
+  
+  
+    
+    Projects
+        
+    None yet
+  
+  
+  
+  
+    Milestone
+      No milestone
+    
+          
+  
+    
+      
+          
+    Development
+            
+Successfully merging this pull request may close these issues.
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+      
+  
+      
+  
+        
+  
+    
+      1 participant
+    
+        
+    
+  
+  
+  
+Add this suggestion to a batch that can be applied as a single commit.This suggestion is invalid because no changes were made to the code.Suggestions cannot be applied while the pull request is closed.Suggestions cannot be applied while viewing a subset of changes.Only one suggestion per line can be applied in a batch.Add this suggestion to a batch that can be applied as a single commit.Applying suggestions on deleted lines is not supported.You must change the existing code in this line in order to create a valid suggestion.Outdated suggestions cannot be applied.This suggestion has been applied or marked resolved.Suggestions cannot be applied from pending reviews.Suggestions cannot be applied on multi-line comments.Suggestions cannot be applied while the pull request is queued to merge.Suggestion cannot be applied right now. Please check back later.
+  
+    
+  
+  
+  
+Footer
+  
+  
+    
+      
+    
+      
+        © 2026 GitHub, Inc.
+    
+    
+Footer navigation
+      
+          
+            Terms
+          
+            Privacy
+            
+              Security
+            
+              Status
+          
+            Community
+          
+            Docs
+          
+            Contact
+          
+  
+      Manage cookies
+  
+  
+    
+        Do not share my personal information
+    
+      
+  
+    
+  
+    
+    
+    
+    
+    You can’t perform that action at this time.
+    
+    
+      
+    
+      
+    
+    
+  
+  
+    
+    
+    
+      
+    
+  
+    
+    
+      
+    
+    
+    
+  

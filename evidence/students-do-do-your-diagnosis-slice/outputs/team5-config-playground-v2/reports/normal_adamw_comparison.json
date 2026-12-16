@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "results": {
+    "loss_trace": "byte-identical",
+    "validation_trace": "byte-identical"
+  }
+}

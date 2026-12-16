@@ -1,0 +1,120 @@
+{
+  "tool": "apply_dedup.py",
+  "code_sha256": "d51bd7ca74fc277f6c5b253bccdbe0ac03a437bfe5163fc6e0b1cc23648e92be",
+  "code_files": {
+    "apply_dedup.py": "41119f5b61a56d103afca7a04436c85a467864a545f658e8896dbefa9e68e2ee",
+    "arrowtools.py": "374ca686d195a8d58d826741b3f83a521ab50ff81a8fdd62d15c87233f1dba24",
+    "hashing.py": "c21f51ff471ef63032d4954f6fd1e83cae7ccbd2a2c2888bb645074236af7f05",
+    "runlock.py": "82c9132457b1ffc7f26a2d73f5196ed1c5b095d265c51dbf1b9607375e85b191"
+  },
+  "cleaned": "C:/Users/udisi/Documents/Codex/2026-11-28/g5-final-week-briefing/tmp/audit-g1-data-complete/test_a_written_part_without_it0/cleaned",
+  "remove_list": {
+    "path": "C:/Users/udisi/Documents/Codex/2026-11-28/g5-final-week-briefing/tmp/audit-g1-data-complete/test_a_written_part_without_it0/dedup/remove_list.csv",
+    "sha256": "26be21efd4a2e940f9800b45c5e558e9ef8a4d969becd4f11848bc77b7ff96b3",
+    "rows": 2
+  },
+  "splits": [
+    "train",
+    "heldout"
+  ],
+  "parts": [
+    {
+      "split": "train",
+      "part": "code-go/part-00000.parquet",
+      "rows": 5,
+      "removed": 0,
+      "kept": 5,
+      "input_sha256": "4d20751f65a289778b92431327b6a9871583c2291f10942319227d1ef732d7ae",
+      "output_sha256": "4d20751f65a289778b92431327b6a9871583c2291f10942319227d1ef732d7ae",
+      "copied": true,
+      "linked": false,
+      "skipped": false,
+      "packs": {
+        "code-go": {
+          "rows": 5,
+          "removed": 0
+        }
+      }
+    },
+    {
+      "split": "train",
+      "part": "code-go/part-00001.parquet",
+      "rows": 3,
+      "removed": 1,
+      "kept": 2,
+      "input_sha256": "8a5ea223262847114748a3ab07c684eeb6d44ae1c904e2422394cf4810e88b60",
+      "output_sha256": "a420db636a90694cb2935c67d8c80232b4fc6e6c95c41a0b0ec4e79ec02f5e53",
+      "copied": false,
+      "linked": false,
+      "skipped": false,
+      "packs": {
+        "code-go": {
+          "rows": 3,
+          "removed": 1
+        }
+      }
+    },
+    {
+      "split": "train",
+      "part": "en-dclm/part-00000.parquet",
+      "rows": 3,
+      "removed": 1,
+      "kept": 2,
+      "input_sha256": "0fa66c4de99abe0fa1ebe29f558fc299fd06a520c1bd1d68dc6ccbf227913654",
+      "output_sha256": "a251f3f4ed0dc6d4002a61c51467454f742e09f71c18322e2bb77d51bc9d89f5",
+      "copied": false,
+      "linked": false,
+      "skipped": false,
+      "packs": {
+        "en-dclm": {
+          "rows": 3,
+          "removed": 1
+        }
+      }
+    },
+    {
+      "split": "heldout",
+      "part": "code-go/part-00000.parquet",
+      "rows": 2,
+      "removed": 0,
+      "kept": 2,
+      "input_sha256": "623d9955d08f311153d0bd4318206b024fb2bdcb23f6d3c7ea247ca6e689fc2e",
+      "output_sha256": "623d9955d08f311153d0bd4318206b024fb2bdcb23f6d3c7ea247ca6e689fc2e",
+      "copied": true,
+      "linked": false,
+      "skipped": false,
+      "packs": {
+        "code-go": {
+          "rows": 2,
+          "removed": 0
+        }
+      }
+    }
+  ],
+  "by_pack": {
+    "code-go": {
+      "heldout": {
+        "rows": 2,
+        "removed": 0,
+        "kept": 2
+      },
+      "train": {
+        "rows": 8,
+        "removed": 1,
+        "kept": 7
+      }
+    },
+    "en-dclm": {
+      "train": {
+        "rows": 3,
+        "removed": 1,
+        "kept": 2
+      }
+    }
+  },
+  "totals": {
+    "rows": 13,
+    "removed": 2,
+    "kept": 11
+  }
+}

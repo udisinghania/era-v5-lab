@@ -1,0 +1,3 @@
+TSAI revision: dense untied output only; six arm-owned settings removed from runtime; whole-plan hash gate removed (provenance retained); one runtime header comment; legacy metric keys including gradient_norm; exact tested dependency pins. Obsolete tying options/tests removed and replaced by dense-head, arm-ownership and prose-edit regression tests. Existing tokenizer/byte/BPB and gradient tests retained. EXP1_PLAN_NOTE.md is a proposal requiring lead selection, not an applied plan change.
+
+Copy only the 16 additive files under teams/05-architecture. Context configs/arms and plan_v1.md used for testing are excluded from the ZIP. No old files need deletion when replacing the previous 16-file overlay. Verification outputs are separate from this code ZIP.

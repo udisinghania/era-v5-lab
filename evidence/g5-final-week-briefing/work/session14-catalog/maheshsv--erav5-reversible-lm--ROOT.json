@@ -1,0 +1,81 @@
+{
+  "repo": "maheshsv/erav5-reversible-lm",
+  "path": "",
+  "url": "https://github.com/maheshsv/erav5-reversible-lm",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "runs",
+      "path": "runs",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "01_baseline.ipynb",
+      "path": "01_baseline.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "02_reversible.ipynb",
+      "path": "02_reversible.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "03_reversible_maxbatch.ipynb",
+      "path": "03_reversible_maxbatch.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "ASSIGNMENT.md",
+      "path": "ASSIGNMENT.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "build_notebooks.py",
+      "path": "build_notebooks.py",
+      "contentType": "file"
+    },
+    {
+      "name": "comparison.png",
+      "path": "comparison.png",
+      "contentType": "file"
+    },
+    {
+      "name": "probe_memory.json",
+      "path": "probe_memory.json",
+      "contentType": "file"
+    },
+    {
+      "name": "probe_memory.py",
+      "path": "probe_memory.py",
+      "contentType": "file"
+    },
+    {
+      "name": "probe_race.json",
+      "path": "probe_race.json",
+      "contentType": "file"
+    },
+    {
+      "name": "revlm.py",
+      "path": "revlm.py",
+      "contentType": "file"
+    },
+    {
+      "name": "summary.json",
+      "path": "summary.json",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

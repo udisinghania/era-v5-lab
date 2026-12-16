@@ -1,0 +1,21 @@
+{
+  "login": "thinkTinkerGreen",
+  "contributions": 4,
+  "candidate_repositories": 3,
+  "repositories_screened": [
+    {
+      "repo": "thinkTinkerGreen/9-BrowserAgentAutonomousWeb",
+      "error": null,
+      "url": "https://github.com/thinkTinkerGreen/9-BrowserAgentAutonomousWeb"
+    },
+    {
+      "repo": "thinkTinkerGreen/linear_MoE_upcycling",
+      "error": null,
+      "url": "https://github.com/thinkTinkerGreen/linear_MoE_upcycling"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

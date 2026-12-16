@@ -1,0 +1,226 @@
+{
+  "login": "saitej123",
+  "contributions": 44,
+  "repositories_checked": 167,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "saitej123/ERA-V5-Week-14",
+      "branch": "master",
+      "score": 18,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-14"
+    },
+    {
+      "repo": "saitej123/S14Code",
+      "branch": "main",
+      "score": 13,
+      "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+      "fork": true,
+      "url": "https://github.com/saitej123/S14Code"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-12",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-12"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-13",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-13"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-11",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-11"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-10",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-10"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-9",
+      "branch": "main",
+      "score": 9,
+      "description": "Loss harness: output heads, chunked CE, and a t+2 head. A hidden state is not a prediction.",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-9"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-8",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-8"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-7",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-7"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-5",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-5"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-6",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-6"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-3",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-3"
+    },
+    {
+      "repo": "saitej123/ERA-V5-Week-2",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V5-Week-2"
+    },
+    {
+      "repo": "saitej123/session-14-assignment-saitej123",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/session-14-assignment-saitej123"
+    },
+    {
+      "repo": "saitej123/G10-Local-Run-ERA-V5",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/G10-Local-Run-ERA-V5"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_24",
+      "branch": "master",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_24"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_12",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_12"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_13",
+      "branch": "master",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_13"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_11",
+      "branch": "master",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_11"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_8",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_8"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_6",
+      "branch": "master",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_6"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_4",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_4"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_5",
+      "branch": "master",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_5"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_3",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_3"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_2",
+      "branch": "master",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_2"
+    },
+    {
+      "repo": "saitej123/ERA_V3_Session_1",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA_V3_Session_1"
+    },
+    {
+      "repo": "saitej123/ERA-V1--PyTorch",
+      "branch": "master",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/saitej123/ERA-V1--PyTorch"
+    }
+  ],
+  "known": []
+}

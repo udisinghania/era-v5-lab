@@ -1,0 +1,26 @@
+{
+  "repo": "smitasasindran/EVA5-1",
+  "path": "Session14",
+  "url": "https://github.com/smitasasindran/EVA5-1/tree/master/Session14",
+  "branch": "master",
+  "commit": "69cd475e3b6dd44cad911c5ed73c189f6a94d7af",
+  "items": [
+    {
+      "name": "EVA5_Assignment15A_From_script_Planercnn.ipynb",
+      "path": "Session14/EVA5_Assignment15A_From_script_Planercnn.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "EVA5_Assignment15A_MiDaS_output.ipynb",
+      "path": "Session14/EVA5_Assignment15A_MiDaS_output.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "Session14/README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "Dataset:\n\n\nThis dataset consists of around 3500 images containing four main classes:\n\n\n\n\nHard hats\n\n\nVests\n\n\nMasks\n\n\nBoots\n\n\n\n\nCommon settings include construction areas/construction workers, military personnel, traffic policemen etc.\n\nNot all classes are present in an image. Also one image may have many repitions of the same class.\n\nFor example, a group of construction workers without helmets, but with vests and boots.\n\n\nThe dataset is available under:   \nhttps://drive.google.com/drive/u/1/folders/1nD1cdLk5y-rpmtiXH-JeU5vLvLLYVVyp\n\n\nExplanation:\n\n\nThere are four folders provided:\n\n\n\n\nimages\n\n\nlabels\n\n\ndepth\n\n\nplanes\n\n\n\n\n1. Raw images\n\n\nThe raw images are present under the images folder. The images were collected by crowdsourcing and do not follow any particular naming convention.\n\nThey are also of varied sizes. There are 3591 images.\n\nThese are mostly .jpg files (< 0.5% might be otherwise)\n\n\n2. Bounding Boxes\n\n\nA Yolo compatible annotation tool was used to annotate the classes within these images.\n\nThese are present under the labels folder as text files. However please note that not all raw images have a corresponding label.\nThere are 3527 labelled text files.\nA few things to note:\n\n\n\n\nEach image can contain 0 or more annotated regions.\n\n\nEach annotated region is defined by four main parameters: x, y, width, height\n\n\nFor the rectangular region, (x, y) coordinates refers to top left corner of the bounding box\n\n\nwidth and height refer to the width and height of the bounding region. The centroid of the bounding box can be calculated from this if required.\n\n\nA label file corresponding to an image is a space separated set of numbers. Each line corresponds to one annotated region in the image.\n\n\nThe first column maps to the class of the annotated region (order of the classes is as described above). The other four numbers represent the bounding boxes (ie annotated region), and stand for the x, y, width and height parameters explained earlier. These four numbers should be between 0 and 1.\n\n\n\n\n3. Depth images\n\n\nDepth images were created using this repo:\n\n\nhttps://github.com/intel-isl/MiDaS\n\nThere are 3588 depth images, they are present under the 'depth' folder, and are greyscale images\n\nThese are .png files, make sure to handle accordingly since the raw images are .jpg\n\nThe names are same as that of the corresponding raw images.\n\n\n4. Planar images\n\n\nPlanes were created using this repo:\n\n\nhttps://github.com/NVlabs/planercnn\n\nThese are .png files, make sure to handle accordingly since the raw images are .jpg\n\nThere are 3545 planar images. The names are same as that of the corresponding raw images.\n\n\nNote:\n\n\nThis dataset needs to be cleaned up further.\n\n\n\n\nThere are a few (<0.5%) png files among the raw images, which need to be removed (These do not have labels ie bounding boxes, nor do they have planar images).\n\n\nThere are a few (<0.5%) label files which are of invalid syntax (the x,y coordinates, or the width/height are > 1). These need to be discarded.\n\n\nFinal cleaned up dataset should only include data where all these three files are present for a raw image:   labels text file, depth image and planar image\n\n\n\n\nTeam members:\n\n\nAvneesh Nolkha\n\nAyushee Mittal\n\nSmita Sasindran\n\nVishesh Sethi\n\n",
+  "error": null
+}

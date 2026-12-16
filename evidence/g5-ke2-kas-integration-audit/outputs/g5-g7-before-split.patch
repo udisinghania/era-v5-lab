@@ -1,0 +1,597 @@
+diff --git a/teams/05-architecture/configs/arms/kas_v2_cuda_validation.yaml b/teams/05-architecture/configs/arms/kas_v2_cuda_validation.yaml
+new file mode 100644
+index 00000000..c58ba0a0
+--- /dev/null
++++ b/teams/05-architecture/configs/arms/kas_v2_cuda_validation.yaml
+@@ -0,0 +1,14 @@
++# Bounded CUDA/bf16 mechanics validation. Synthetic data, never a quality result.
++# Retain dryrun2's T2 model dimensions, full p1536 vocabulary and optimizer/recipe.
++# Shorten context and batch for an 8 GiB validation GPU; keep microbatch 1.
++inherit: dryrun2.yaml
++intended:
++  arm: kas-t2-cuda-validation
++  comparison_final: false
++model:
++  block_size: 32
++run:
++  batch_size: 2
++  dtype: bf16
++  steps: 3
++  max_time_min: 15
+diff --git a/teams/05-architecture/harness/save_hidden_vectors.py b/teams/05-architecture/harness/save_hidden_vectors.py
+index 81ea27b3..24673952 100644
+--- a/teams/05-architecture/harness/save_hidden_vectors.py
++++ b/teams/05-architecture/harness/save_hidden_vectors.py
+@@ -4,9 +4,8 @@ Team 4 asked for this to re-run its tau sweep on vectors from a real run (KE2 op
+ TSAI supports it.
+ 
+ The vectors are what ``LanguageModel.hidden`` returns at scored positions: the output of the
+-last norm, which is the input of the dense untied head. Their width is the model width
+-(``n_embd``), not the KE2 code width (256 * P). No projection into code space is applied here,
+-because the output head is dense and TSAI has not chosen a KE2 output head.
++last norm, which is the input of the selected dense or KAS head. Their width is the model width
++(``n_embd``), not the input codec width. No projection into code space is applied here.
+ 
+ Output, one ``.npz``:
+     vectors   (N, n_embd) float32
+@@ -68,7 +67,7 @@ def collect(
+     autocast_context=nullcontext,
+     max_batch_tokens=BATCH_TOKENS,
+ ):
+-    """Return (vectors, true_ids, dense head top-1 hits) for ``rows`` scored positions.
++    """Return (vectors, true_ids, selected-head top-1 hits) for ``rows`` scored positions.
+ 
+     Windows are visited in an order fixed by ``seed``. Every scored position of a visited window
+     is taken, in row order, until ``rows`` positions are held. Nothing is taken from padding.
+@@ -132,7 +131,11 @@ def main():
+         p.error("Output file exists; name a new file")
+     manifest = json.loads((args.run / "manifest.json").read_text(encoding="utf8"))
+     cfg = manifest["config"]
+-    artifacts = Artifacts(args.tokenizer, args.byte_table)
++    artifacts = Artifacts(
++        args.tokenizer, args.byte_table,
++        expected_tokenizer_sha=manifest["artifacts"]["tokenizer_sha256"],
++        expected_vocab=cfg["model"]["vocab_size"],
++    )
+     if artifacts.identity() != manifest["artifacts"]:
+         p.error("Tokenizer or byte table differs from the ones the run used")
+     device = torch.device(args.device)
+@@ -172,9 +175,10 @@ def main():
+         args.out,
+         vectors=vectors,
+         true_ids=true_ids,
+-        kind="hidden_before_dense_head",
++        kind="hidden_before_kas_head" if cfg["model"].get("head_mode") == "kas_v2" else "hidden_before_dense_head",
++        head_mode=cfg["model"].get("head_mode", "dense_untied"),
+         n_embd=cfg["model"]["n_embd"],
+-        ke2_code_dim=256 * artifacts.pos_dim,
++        ke2_code_dim=model.embedding.projection.in_features,
+         step=checkpoint["step"],
+         run_status=manifest["status"],
+         run_identity_sha256=manifest["identity_sha256"],
+@@ -183,7 +187,8 @@ def main():
+         table_content_sha256=artifacts.table_content_sha,
+         text_sha256=heldout_hash,
+         text_is_the_run_heldout=heldout_hash == manifest["heldout_sha256"],
+-        dense_head_top1=float(hits.mean()),
++        head_top1=float(hits.mean()),
++        dense_head_top1=float(hits.mean()),  # Legacy field retained for existing readers.
+         autocast="bf16" if bf16 else "none",
+         seed=args.seed,
+     )
+diff --git a/teams/05-architecture/jobs/evidence/2026-11-24-kas-cuda/validation.json b/teams/05-architecture/jobs/evidence/2026-11-24-kas-cuda/validation.json
+new file mode 100644
+index 00000000..05d1c560
+--- /dev/null
++++ b/teams/05-architecture/jobs/evidence/2026-11-24-kas-cuda/validation.json
+@@ -0,0 +1,155 @@
++{
++  "date_ist": "2026-11-24",
++  "base_commit": "eef1834d0c9f85ef53e8a541e0e9b6f12600f539",
++  "scope": "Local bounded integration validation; not a quality result or full Dry Run 2",
++  "environment": {
++    "torch": "2.5.1+cu124",
++    "cuda": "12.4",
++    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
++    "capability": [
++      8,
++      6
++    ],
++    "bf16_supported": true
++  },
++  "validation_arm": "teams/05-architecture/configs/arms/kas_v2_cuda_validation.yaml",
++  "shape": {
++    "parameters": 176398881,
++    "vocab_size": 131072,
++    "n_layer": 8,
++    "n_embd": 512,
++    "routed_experts": 16,
++    "shared_experts": 1,
++    "expert_ffn": 768,
++    "context": 32,
++    "batch_size": 2,
++    "micro_batch_size": 1,
++    "steps": 3,
++    "tst": false,
++    "head_sgd": false
++  },
++  "optimizer_parameters": {
++    "muon": 165740544,
++    "adamw": 10658337
++  },
++  "fixes": [
++    "Hidden-vector CLI selects tokenizer identity from the saved manifest, reports the actual 2048 codec width and identifies KAS head inputs; retains the legacy top1 field.",
++    "Checkpoint environment metadata queries NCCL only when its backend is available. Single-process Windows CUDA no longer crashes; existing NCCL version reporting is retained."
++  ],
++  "tests": {
++    "g5_full_cuda": {
++      "passed": 282,
++      "failed": 0
++    },
++    "g7_provenance": {
++      "passed": 12,
++      "legacy_restore_case": "Initial missing kronecker-embeddings dependency was installed; direct recheck then confirmed the legacy job requires torch >=2.14.1. Not qualified on the G5 2.5.1 runtime."
++    },
++    "cuda_focused": {
++      "passed": 4,
++      "scope": "Three GPU tests and one configuration test"
++    },
++    "g8_g9_subset": {
++      "passed": 115,
++      "skipped": 3,
++      "excluded_module": "test_lm_eval_lab.py requires absent lm_eval; two scorer modules require torch >=2.14.1; one watcher case needs POSIX process groups."
++    },
++    "g10_core_subset": {
++      "passed": 19,
++      "skipped": 1,
++      "deselected": 3,
++      "scope": "Input/head adapters, including actual KAS model; SFT cases requiring the Windows-unavailable resource module excluded."
++    },
++    "additional_environment_limits": "Initial G10/G12 broader run had three Windows resource import failures and eighteen transformers/huggingface_hub dependency failures; these are not a qualified full export/SFT run."
++  },
++  "cuda_cli": {
++    "passed": true,
++    "runs": [
++      {
++        "name": "cuda-baseline",
++        "exit_code": 0
++      },
++      {
++        "name": "cuda-stopped",
++        "exit_code": 0
++      },
++      {
++        "name": "cuda-resumed",
++        "exit_code": 0
++      }
++    ],
++    "checks": {
++      "model": true,
++      "optimizer": true,
++      "stream": true,
++      "torch_rng": true,
++      "cuda_rng": true,
++      "python_rng": true,
++      "numpy_rng": true,
++      "loss_trace": true,
++      "step_zero_preserves_first_loss": true,
++      "bf16_recorded": true,
++      "gradient_accumulation": true,
++      "full_p1536": true,
++      "t2_weights": true,
++      "head_sgd_off": true,
++      "tst_off": true,
++      "committed_step_zero": true
++    }
++  },
++  "safetensors_exchange": {
++    "step": 3,
++    "strict_load": true,
++    "native_model_hash": "759addd5a9eb1d4343c60d9e701b4ca305a340937737f8ff7b82433b5487e215",
++    "exported_model_hash": "759addd5a9eb1d4343c60d9e701b4ca305a340937737f8ff7b82433b5487e215",
++    "weights_match": true,
++    "saved_probe_devices": [
++      "cuda:NVIDIA GeForce RTX 3070 Laptop GPU"
++    ],
++    "export_probe_device": "cpu",
++    "same_device_probe_available": false,
++    "scope": "Team 7 safetensors weight exchange, not a G12 folded HF export"
++  },
++  "hidden_vector_cli": {
++    "passed": true,
++    "shape": [
++      8,
++      512
++    ],
++    "device": "cuda",
++    "autocast": "bf16",
++    "head_mode": "kas_v2",
++    "ke2_code_dim": 2048
++  },
++  "g12_existing_exporter": {
++    "g12_current_export_accepts_kas": false,
++    "message": "not a G5 LanguageModel checkpoint: unknown tensors ['codec.G', 'codec.Phi', 'head.W_out', 'head.beta', 'head.tok_c']"
++  },
++  "remaining": [
++    "Full production-context/batch, staged-data, long-running Dry Run 2 evidence on the job host.",
++    "Team 9 full watcher/benchmark scoring with its supported runtime and lm_eval dependencies.",
++    "Team 12 KAS-aware folded HF export, including unigram output bias and router-bias compatibility.",
++    "Team 7 review of the narrow Windows CUDA/NCCL metadata change; legacy restore-job validation on its supported runtime."
++  ],
++  "cache_boundary": "p1536 is a normalizing tokenizer: retain the existing G5_DOCUMENT_CACHE_DIR refusal; numeric cache support is not extended here.",
++  "reproduce_tests": [
++    "python -m pytest -q teams/05-architecture",
++    "python -m pytest -q teams/07-infrastructure/ckpt/test_provenance.py -k \"not restore_test_entry_point\"",
++    "python -m pytest -q teams/05-architecture/tests/test_week2_kas_cuda.py"
++  ],
++  "reproduction_notes": "Use the pinned CUDA build, set ERA_P1536_TOKENIZER to the verified release, PYTHONDONTWRITEBYTECODE=1, OMP_NUM_THREADS=1, and CUBLAS_WORKSPACE_CONFIG=:4096:8. Run the CUDA validation arm with synthetic disjoint JSONL train/heldout files in --smoke mode. Compare an uninterrupted three-step run against --checkpoint-at-start --stop-after 1 followed by --resume-committed, using the same run ID/store for the interrupted pair.",
++  "synthetic_inputs_sha256": {
++    "train.jsonl": "01d7ee05b8f68046a0b67da4150b7d7f72342d964b11ca3579886d1c1d8ee277",
++    "heldout.jsonl": "18584b07de14ef8d6a1cb9f5ba46cfcaeaab5dc91a8ae129157c7b74af6cc53f"
++  },
++  "tested_worktree_file_sha256": {
++    "teams/05-architecture/configs/arms/kas_v2_cuda_validation.yaml": "873ff5fc122c9c1899e5769bd9ed052afcea90d005add33ce37506f8e95ec267",
++    "teams/05-architecture/harness/save_hidden_vectors.py": "f470b5b18bb0a075e9aa7752a83de5d99e08951e4a9ff87740bc23c3df722d1b",
++    "teams/05-architecture/tests/test_week2_kas_cuda.py": "703d023a24cab3c4fd3e40632cb493d627f982fcec35feedc6eff5810490cace",
++    "teams/05-architecture/tests/test_week2_kas_consumers.py": "cea7e0612d9c2c2c02691923c9944f855668a18fb3647aa904e00460ab6736fb",
++    "teams/05-architecture/tests/test_week2_save_hidden_vectors.py": "eb0bb4dc5a86353e459ac4352d3d819ea5058952e49122452508284a545fa9e5",
++    "teams/07-infrastructure/ckpt/ckpt.py": "b2f44d7404e506e0f76c5095a5b90c30b548136b8a06f09287d1e993a8f65d51",
++    "teams/07-infrastructure/ckpt/test_provenance.py": "f12a8a6b19882b7b55db4ff1804133e02a418510d7e00d371cd7c42968e2b769"
++  },
++  "hash_note": "File hashes identify tested worktree bytes before commit; platform checkout newline conversion may alter byte hashes."
++}
+diff --git a/teams/05-architecture/tests/test_week2_kas_consumers.py b/teams/05-architecture/tests/test_week2_kas_consumers.py
+new file mode 100644
+index 00000000..c7bc1365
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_kas_consumers.py
+@@ -0,0 +1,52 @@
++"""Check downstream adapter contracts with the actual KAS model."""
++
++import importlib.util
++from pathlib import Path
++import sys
++import unittest
++
++import torch
++import test_week2_kas_v2 as kas_fixture
++
++
++class KASConsumerTests(unittest.TestCase):
++    def test_affine_export_identity_matches_public_fixture_head(self):
++        helper = kas_fixture.FixtureParity()
++        helper.setUp()
++        self.addCleanup(helper.doCleanups)
++        head = helper.head()
++        position = helper.codec.positions(helper.rows, helper.lengths).reshape(-1, 2048)
++        folded_weight = head.beta[helper.lengths, None] * (position @ head.W_out.t())
++        folded_weight = folded_weight + head.tok_u @ head.tok_c
++        hidden = torch.from_numpy(helper.z["h"].copy())
++        folded = torch.nn.functional.linear(hidden, folded_weight, head.unigram)
++        torch.testing.assert_close(folded, head(hidden), rtol=0, atol=1e-10)
++
++    def test_team10_recognises_real_input_and_head_and_preserves_logits(self):
++        helper = kas_fixture.ModelIntegration()
++        self.addCleanup(helper.doCleanups)
++        _, _, _, model = helper.model()
++        path = Path(__file__).resolve().parents[2] / "10-post-training/rl-loop/team5_adapter.py"
++        name = "kas_validation_team10_adapter"
++        spec = importlib.util.spec_from_file_location(name, path)
++        adapter = importlib.util.module_from_spec(spec)
++        sys.modules[name] = adapter
++        self.addCleanup(sys.modules.pop, name, None)
++        spec.loader.exec_module(adapter)
++        head = adapter.head_access(model)
++        self.assertEqual(head["kind"], "kas")
++        self.assertEqual(head["vocab_size"], model.head.out_features)
++        self.assertIs(head["per_token"], model.head.tok_u)
++        self.assertFalse(head["tied"])
++        embedding = adapter.input_access(model, 32)
++        self.assertEqual(embedding["kind"], "ke2_code_2048")
++        self.assertEqual(embedding["width"], 2048)
++        model.eval()
++        ids = torch.arange(8).reshape(1, 8)
++        with torch.no_grad():
++            h = model.hidden(ids, torch.ones_like(ids, dtype=torch.bool))
++            torch.testing.assert_close(adapter.head_logits(model, h), model.head(h), rtol=0, atol=0)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_kas_cuda.py b/teams/05-architecture/tests/test_week2_kas_cuda.py
+new file mode 100644
+index 00000000..a2143fc2
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_kas_cuda.py
+@@ -0,0 +1,159 @@
++"""KAS CUDA parity and the trainer's bf16/float32-parameter execution path."""
++
++import copy
++import unittest
++
++import numpy as np
++import torch
++from torch.nn import functional as F
++
++import test_week2_kas_v2 as kas_fixture
++from week2.kas_v2 import FIXTURE, KASCodec, KASHead, KASInput
++from week2.optim import build_optimizer
++from week2.config import load_runtime, validate
++
++
++class KASValidationConfigTests(unittest.TestCase):
++    def test_cuda_arm_keeps_dryrun_model_and_recipe_with_bounded_context_and_batch(self):
++        arms = kas_fixture.TEAM / "configs/arms"
++        reference = load_runtime(arms / "dryrun2.yaml")
++        actual = load_runtime(arms / "kas_v2_cuda_validation.yaml")
++        expected_model = copy.deepcopy(reference["model"])
++        expected_model["block_size"] = 32
++        self.assertEqual(actual["model"], expected_model)
++        self.assertEqual(actual["optim"], reference["optim"])
++        self.assertEqual(actual["run"]["batch_size"], 2)
++        self.assertEqual(actual["run"]["micro_batch_size"], 1)
++        self.assertEqual(actual["run"]["dtype"], "bf16")
++        self.assertFalse(actual["intended"]["comparison_final"])
++        self.assertEqual(validate(actual), [])
++
++
++@unittest.skipUnless(torch.cuda.is_available(), "CUDA GPU required")
++class KASCudaTests(unittest.TestCase):
++    def setUp(self):
++        previous = torch.are_deterministic_algorithms_enabled()
++        tf32 = torch.backends.cuda.matmul.allow_tf32
++        torch.use_deterministic_algorithms(True)
++        torch.backends.cuda.matmul.allow_tf32 = False
++        self.addCleanup(torch.use_deterministic_algorithms, previous)
++        self.addCleanup(setattr, torch.backends.cuda.matmul, "allow_tf32", tf32)
++        rng = torch.random.fork_rng(devices=[0])
++        rng.__enter__()
++        self.addCleanup(rng.__exit__, None, None, None)
++        torch.manual_seed(1234)
++
++    def require_bf16(self):
++        if torch.cuda.get_device_capability()[0] < 8:
++            self.skipTest("Native bf16 hardware required by the trainer")
++
++    def model(self):
++        helper = kas_fixture.ModelIntegration()
++        self.addCleanup(helper.doCleanups)
++        cfg, rows, lengths, model = helper.model()
++        return cfg, model.cuda()
++
++    def test_public_fixture_cuda_float64_and_fp32(self):
++        with np.load(FIXTURE, allow_pickle=False) as z:
++            codec = KASCodec().cuda()
++            rows = torch.from_numpy(z["bytes"].copy())
++            lengths = torch.from_numpy(z["lengths"].copy()).long()
++            head = KASHead(rows, lengths, 32, codec).double().cuda().eval()
++            embedding = KASInput(rows, lengths, 32, codec).double().cuda()
++            with torch.no_grad():
++                for name in ("W_out", "beta", "unigram", "tok_u", "tok_c"):
++                    getattr(head, name).copy_(torch.from_numpy(z[name]))
++                embedding.projection.weight.copy_(torch.from_numpy(z["W_proj"]).t())
++            h = torch.from_numpy(z["h"].copy()).cuda()
++            expected = torch.from_numpy(z["logits"].copy()).cuda()
++            torch.testing.assert_close(head(h), expected, rtol=0, atol=1e-10)
++            output = embedding(torch.arange(len(rows), device="cuda"))
++            torch.testing.assert_close(output.cpu(), torch.from_numpy(z["E"]), rtol=0, atol=1e-10)
++            output.sum().backward()
++            expected_gradient = torch.from_numpy(z["K"].sum(axis=0)).expand(32, -1)
++            torch.testing.assert_close(embedding.projection.weight.grad.cpu(), expected_gradient,
++                                       rtol=1e-10, atol=1e-10)
++            head.float()
++            relative = (head(h.float()).double() - expected).abs() / expected.abs().amax(1, keepdim=True)
++            self.assertLess(relative.max().item(), 1e-5)
++
++    def test_bf16_autocast_keeps_codec_and_head_precision(self):
++        self.require_bf16()
++        _, model = self.model()
++        observed = []
++        handle = model.blocks[0].attn.q.register_forward_hook(lambda _m, _i, out: observed.append(out.dtype))
++        self.addCleanup(handle.remove)
++        ids = torch.arange(16, device="cuda").reshape(2, 8)
++        with torch.autocast("cuda", dtype=torch.bfloat16):
++            logits = model(ids, torch.ones_like(ids, dtype=torch.bool))
++            loss = F.cross_entropy(logits.reshape(-1, 31), ((ids + 1) % 31).reshape(-1))
++        self.assertEqual(observed, [torch.bfloat16])
++        self.assertEqual(logits.dtype, torch.float32)
++        self.assertEqual(model.codec.G.dtype, torch.float64)
++        self.assertEqual(model.codec.Phi.dtype, torch.float64)
++        self.assertTrue(torch.isfinite(loss))
++        loss.backward()
++        for name, param in model.head.named_parameters():
++            self.assertEqual(param.dtype, torch.float32, name)
++            self.assertIsNotNone(param.grad, name)
++            self.assertTrue(torch.isfinite(param.grad).all(), name)
++        self.assertTrue(torch.isfinite(model.embedding.projection.weight.grad).all())
++
++    def test_bf16_accumulated_optimizer_and_rng_resume(self):
++        self.require_bf16()
++        cfg, model = self.model()
++        optimizer = build_optimizer(model, cfg["optim"])
++        ids = torch.arange(32, device="cuda").reshape(4, 8) % 31
++
++        def step(m, opt):
++            m.train()
++            opt.zero_grad(set_to_none=True)
++            losses = []
++            m.clear_router_bias_load()
++            for micro in ids.split(2):
++                with torch.autocast("cuda", dtype=torch.bfloat16):
++                    logits = m(micro, torch.ones_like(micro, dtype=torch.bool))
++                    loss = F.cross_entropy(logits.reshape(-1, 31), ((micro + 1) % 31).reshape(-1)) / 2
++                loss.backward()
++                losses.append(loss.detach())
++            m.update_router_bias()
++            torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0, error_if_nonfinite=True)
++            opt.step()
++            return torch.stack(losses)
++
++        step(model, optimizer)
++        state = copy.deepcopy(model.state_dict())
++        optim_state = copy.deepcopy(optimizer.state_dict())
++        cpu_rng, cuda_rng = torch.get_rng_state(), torch.cuda.get_rng_state_all()
++        expected_loss = step(model, optimizer)
++        expected_model = copy.deepcopy(model.state_dict())
++        expected_optim = copy.deepcopy(optimizer.state_dict())
++        _, restored = self.model()
++        restored.load_state_dict(state, strict=True)
++        resumed_optim = build_optimizer(restored, cfg["optim"])
++        resumed_optim.load_state_dict(optim_state)
++        torch.set_rng_state(cpu_rng)
++        torch.cuda.set_rng_state_all(cuda_rng)
++        actual_loss = step(restored, resumed_optim)
++        torch.testing.assert_close(actual_loss, expected_loss, rtol=0, atol=0)
++        for name, value in restored.state_dict().items():
++            torch.testing.assert_close(value, expected_model[name], rtol=0, atol=0, msg=name)
++
++        def same(actual, expected):
++            if isinstance(actual, torch.Tensor):
++                torch.testing.assert_close(actual, expected, rtol=0, atol=0)
++            elif isinstance(actual, dict):
++                self.assertEqual(actual.keys(), expected.keys())
++                for key in actual:
++                    same(actual[key], expected[key])
++            elif isinstance(actual, (tuple, list)):
++                self.assertEqual(len(actual), len(expected))
++                for a, b in zip(actual, expected):
++                    same(a, b)
++            else:
++                self.assertEqual(actual, expected)
++        same(resumed_optim.state_dict(), expected_optim)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_save_hidden_vectors.py b/teams/05-architecture/tests/test_week2_save_hidden_vectors.py
+index fd51cdd2..cc152ed3 100644
+--- a/teams/05-architecture/tests/test_week2_save_hidden_vectors.py
++++ b/teams/05-architecture/tests/test_week2_save_hidden_vectors.py
+@@ -1,8 +1,12 @@
+ """``harness/save_hidden_vectors.py``: the saved rows are the head inputs at scored positions."""
+ 
+ from pathlib import Path
++import json
+ import sys
++import tempfile
++from types import SimpleNamespace
+ import unittest
++from unittest.mock import patch
+ 
+ import numpy as np
+ import torch
+@@ -12,6 +16,8 @@ sys.path.insert(0, str(TEAM / "harness"))
+ from save_hidden_vectors import _batches, collect
+ from week2.config import load, load_runtime, merge
+ from week2.model import LanguageModel
++import save_hidden_vectors as exporter
++import test_week2_kas_v2 as kas_fixture
+ 
+ VOCAB = 31
+ WIDTH = 16
+@@ -129,6 +135,41 @@ class SaveHiddenVectorsTests(unittest.TestCase):
+         with self.assertRaisesRegex(ValueError, "budget"):
+             list(_batches(self.data.windows, order, 1))
+ 
++    def test_cli_uses_saved_tokenizer_identity_and_kas_metadata(self):
++        helper = kas_fixture.ModelIntegration()
++        self.addCleanup(helper.doCleanups)
++        cfg, byte_rows, lengths, model = helper.model()
++        recorded = {"tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b"}
++        artifacts = SimpleNamespace(bytes=byte_rows, lengths=lengths, pos_dim=32,
++                                    tokenizer_sha=recorded["tokenizer_sha256"], table_content_sha="b" * 64,
++                                    identity=lambda: recorded)
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp)
++            (root / "manifest.json").write_text(json.dumps({
++                "config": cfg, "artifacts": recorded,
++                "identity_sha256": "test-run-identity", "status": "SMOKE_NOT_A_QUALITY_RESULT",
++                "heldout_sha256": "c" * 64,
++            }), encoding="utf8")
++            torch.save({"model": model.state_dict(), "identity_sha256": "test-run-identity", "step": 1},
++                       root / "checkpoint.pt")
++            heldout = root / "heldout.jsonl"
++            heldout.write_text('{"text":"heldout"}\n', encoding="utf8")
++            output = root / "hidden.npz"
++            args = ["save_hidden_vectors", "--run", str(root), "--tokenizer", "p1536.json",
++                    "--byte-table", "raw.npz", "--heldout-data", str(heldout), "--out", str(output),
++                    "--rows", "7"]
++            with patch.object(sys, "argv", args), patch.object(exporter, "Artifacts", return_value=artifacts) as loader, \
++                    patch.object(exporter, "DocumentWindows", return_value=Windows()):
++                exporter.main()
++            loader.assert_called_once_with(Path("p1536.json"), Path("raw.npz"),
++                                           expected_tokenizer_sha=recorded["tokenizer_sha256"], expected_vocab=31)
++            with np.load(output, allow_pickle=False) as z:
++                self.assertEqual(str(z["kind"]), "hidden_before_kas_head")
++                self.assertEqual(str(z["head_mode"]), "kas_v2")
++                self.assertEqual(int(z["ke2_code_dim"]), 2048)
++                self.assertEqual(z["vectors"].shape, (7, 16))
++                self.assertEqual(float(z["head_top1"]), float(z["dense_head_top1"]))
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/teams/07-infrastructure/ckpt/ckpt.py b/teams/07-infrastructure/ckpt/ckpt.py
+index 9fad00ef..0d1f7607 100644
+--- a/teams/07-infrastructure/ckpt/ckpt.py
++++ b/teams/07-infrastructure/ckpt/ckpt.py
+@@ -382,7 +382,9 @@ def env_manifest(config_path: str = None, code_paths=()) -> dict:
+         "torch": torch.__version__,
+         "numpy": np.__version__,
+         "cuda": torch.version.cuda or "none",
+-        "nccl": ".".join(map(str, torch.cuda.nccl.version())) if torch.cuda.is_available() else "none",
++        "nccl": ".".join(map(str, torch.cuda.nccl.version()))
++        if torch.cuda.is_available() and torch.distributed.is_available() and torch.distributed.is_nccl_available()
++        else "none",  # CUDA also exists on single-process Windows builds without NCCL.
+         "tokenizer_sha": os.environ.get("TOKENIZER_SHA", "unknown"),
+         "config_sha256": sha256_file(config_path) if config_path and os.path.exists(config_path) else "none",
+         # Found in the Docker test: OMP_NUM_THREADS changes the last bits of the loss on CPU even with
+diff --git a/teams/07-infrastructure/ckpt/test_provenance.py b/teams/07-infrastructure/ckpt/test_provenance.py
+index e69d5c5a..389b40ee 100644
+--- a/teams/07-infrastructure/ckpt/test_provenance.py
++++ b/teams/07-infrastructure/ckpt/test_provenance.py
+@@ -13,6 +13,7 @@ import sys
+ from pathlib import Path
+ 
+ import pytest
++import torch
+ 
+ TEAM = Path(__file__).resolve().parents[1]
+ REPO = TEAM.parents[1]
+@@ -28,6 +29,36 @@ PRINT_ENV = f"import sys, json; sys.path.insert(0, {str(TEAM)!r}); from ckpt.ckp
+             "print(json.dumps(env_manifest()))"
+ 
+ 
++def test_cuda_without_nccl_can_record_checkpoint_environment(monkeypatch):
++    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
++    monkeypatch.setattr(torch.distributed, "is_available", lambda: True)
++    monkeypatch.setattr(torch.distributed, "is_nccl_available", lambda: False)
++
++    def unavailable():
++        raise AssertionError("CUDA-only builds must not query an absent NCCL backend")
++
++    monkeypatch.setattr(torch.cuda.nccl, "version", unavailable)
++    assert env_manifest()["nccl"] == "none"
++
++
++def test_available_nccl_version_is_preserved(monkeypatch):
++    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
++    monkeypatch.setattr(torch.distributed, "is_available", lambda: True)
++    monkeypatch.setattr(torch.distributed, "is_nccl_available", lambda: True)
++    monkeypatch.setattr(torch.cuda.nccl, "version", lambda: (2, 21, 5))
++    assert env_manifest()["nccl"] == "2.21.5"
++
++
++def test_cpu_environment_does_not_query_nccl(monkeypatch):
++    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
++
++    def unavailable():
++        raise AssertionError("CPU environment must not query NCCL")
++
++    monkeypatch.setattr(torch.cuda.nccl, "version", unavailable)
++    assert env_manifest()["nccl"] == "none"
++
++
+ def env_in_subprocess(tmp_path, **extra):
+     env = {k: v for k, v in os.environ.items() if k not in ("GIT_SHA", "GIT_DIR")}
+     env.update(V5_EVENTS_DIR=str(tmp_path / "events"), **extra)

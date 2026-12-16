@@ -1,0 +1,50 @@
+{
+  "login": "sourav-dhar",
+  "contributions": 15,
+  "repositories_checked": 89,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "sourav-dhar/era-v5-s14-moe",
+      "branch": "main",
+      "score": 18,
+      "description": "ERA V5 Session 14: a dense GPT converted into a mixture-of-experts eight ways, balanced sixteen ways, grown 16 to 64 experts nine ways, and dissected. 51 H100 runs on FineWeb-Edu, with per-step training logs.",
+      "fork": false,
+      "url": "https://github.com/sourav-dhar/era-v5-s14-moe"
+    },
+    {
+      "repo": "sourav-dhar/era-v5-s10-training-loop",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 10: a small GPT and a real training loop, made to tell the truth about itself \u2014 shapes, gradient checks, the accumulation bug, grad norms, MFU and floating point.",
+      "fork": false,
+      "url": "https://github.com/sourav-dhar/era-v5-s10-training-loop"
+    },
+    {
+      "repo": "sourav-dhar/era-v5-s12-zero",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 12: 32 virtual GPUs built from threads; DDP, ZeRO-1/2/3 and offload measured byte by byte, checked against PyTorch DDP, ZeroRedundancyOptimizer and FSDP2 on 32 real processes.",
+      "fork": false,
+      "url": "https://github.com/sourav-dhar/era-v5-s12-zero"
+    },
+    {
+      "repo": "sourav-dhar/era-v5-s13-reversibility",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/sourav-dhar/era-v5-s13-reversibility"
+    },
+    {
+      "repo": "sourav-dhar/era-v5-s11-optimizers",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 11: optimizer claims re-measured on a char-level GPT. Adam by hand, bias correction, per-layer update ratios under warmup, cosine vs WSD, LR transfer across width under SP and muP, and a tuned AdamW vs Muon comparison.",
+      "fork": false,
+      "url": "https://github.com/sourav-dhar/era-v5-s11-optimizers"
+    }
+  ],
+  "known": []
+}

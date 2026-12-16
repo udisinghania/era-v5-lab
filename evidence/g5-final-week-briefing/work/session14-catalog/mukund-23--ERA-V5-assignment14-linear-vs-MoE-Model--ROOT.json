@@ -1,0 +1,51 @@
+{
+  "repo": "mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model",
+  "path": "",
+  "url": "https://github.com/mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model/tree/main",
+  "branch": "main",
+  "commit": "615428cbefed140323811c27741c41b55440b61a",
+  "items": [
+    {
+      "name": "logs",
+      "path": "logs",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "assignment-14-linear-vs-moe-stage1-4.ipynb",
+      "path": "assignment-14-linear-vs-moe-stage1-4.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "assignment-14-linear-vs-moe.ipynb",
+      "path": "assignment-14-linear-vs-moe.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "expert_load.png",
+      "path": "expert_load.png",
+      "contentType": "file"
+    },
+    {
+      "name": "load_heatmap.png",
+      "path": "load_heatmap.png",
+      "contentType": "file"
+    },
+    {
+      "name": "loss_curves.png",
+      "path": "loss_curves.png",
+      "contentType": "file"
+    },
+    {
+      "name": "spread_aux.png",
+      "path": "spread_aux.png",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

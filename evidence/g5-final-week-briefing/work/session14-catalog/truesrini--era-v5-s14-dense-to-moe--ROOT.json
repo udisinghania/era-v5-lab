@@ -1,0 +1,76 @@
+{
+  "repo": "truesrini/era-v5-s14-dense-to-moe",
+  "path": "",
+  "url": "https://github.com/truesrini/era-v5-s14-dense-to-moe/tree/main",
+  "branch": "main",
+  "commit": "984a9f9299894c03c27c1cca07ec420e2994ddcb",
+  "items": [
+    {
+      "name": "logs",
+      "path": "logs",
+      "contentType": "directory"
+    },
+    {
+      "name": "plots",
+      "path": "plots",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "analyze_experts.py",
+      "path": "analyze_experts.py",
+      "contentType": "file"
+    },
+    {
+      "name": "compare_upcycling.py",
+      "path": "compare_upcycling.py",
+      "contentType": "file"
+    },
+    {
+      "name": "model.py",
+      "path": "model.py",
+      "contentType": "file"
+    },
+    {
+      "name": "plot.py",
+      "path": "plot.py",
+      "contentType": "file"
+    },
+    {
+      "name": "prepare_data.py",
+      "path": "prepare_data.py",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "run_all.sh",
+      "path": "run_all.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "train.py",
+      "path": "train.py",
+      "contentType": "file"
+    },
+    {
+      "name": "upcycle.py",
+      "path": "upcycle.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

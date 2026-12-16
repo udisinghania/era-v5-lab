@@ -1,0 +1,20 @@
+ 
+Early mixture-of-experts models used a few large experts. Current models use
+many small ones, and the number of ways to choose them grows enormously.
+MIXTRAL, 2023                          Our reference model, 2025
+8 experts, choose 2                    128 experts, choose 8
+28 possible pairs                      1,429,702,652,400 possible groups of 8
+Smller experts give the router fr more combintions to build ech
+token's network from.
+The detail. DeepSeekMoE, published in January 2024, named two problems
+with a few large experts. With only 8 or 16 experts, each expert must hold very
+different kinds of knowledge. Several experts also end up learning the same
+common knowledge. It proposed two fixes.
+Fine-grained experts. Each expert is split into  smaller ones, and  times as
+many are chosen, which keeps the compute the same. With 16 experts and a
+choice of 2 there are 120 combinations. Splitting each into 4 gives 64 experts
+and a choice of 8, which gives 4,426,165,368 combinations.
+8. Expert Size nd Shred Experts
+m m
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 20/53

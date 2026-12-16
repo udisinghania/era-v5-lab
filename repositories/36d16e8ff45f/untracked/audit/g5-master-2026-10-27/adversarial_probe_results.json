@@ -1,0 +1,30 @@
+[
+  {
+    "name": "duplicate_logical_setting",
+    "owner": "shivman",
+    "exit_code": 0,
+    "stdout": "0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "invalid_head_geometry",
+    "owner": "deepjyotisaha",
+    "exit_code": 0,
+    "stdout": "Checking invalid_head_geometry.yaml (+ lr_tiny.yaml, data_mix.yaml)\n  WAITING output_head.ke2_output_shape             config_v0.yaml:79        G4, KE2 output shape, 27 Oct\n  WAITING production.mix                           data_mix.yaml:5          TSAI sets the data mix of the first training weeks (plan sheet, Data A week 3)\nResult: 107 ok, 2 waiting (open, with a source), 0 errors\n",
+    "stderr": ""
+  },
+  {
+    "name": "quoted_fake_source_tag",
+    "owner": "revantg",
+    "exit_code": 0,
+    "stdout": "open: embedding.ke2_output_shape (G4 Tue 27 Oct)\nopen: model.n_layers (TSAI 31 Oct)\nopen: model.d_model (TSAI 31 Oct)\nopen: model.n_heads (TSAI 31 Oct)\nopen: model.n_kv_heads (TSAI 31 Oct)\nopen: model.d_ff (TSAI 31 Oct)\nopen: moe.num_experts (TSAI 31 Oct)\nopen: moe.top_k (TSAI 31 Oct)\nopen: tokens.seq_len (TSAI 31 Oct)\nopen: tokens.global_batch_seqs (TSAI 31 Oct)\nopen: tokens.micro_batch_seqs (TSAI 31 Oct)\nopen: tokens.train_steps (TSAI 31 Oct)\nopen: data.docs_per_source (TSAI 31 Oct)\nopen: data.heldout_docs_per_source (TSAI 31 Oct)\nopen: logging.eval_every (TSAI 31 Oct)\n0 errors, 15 open\n",
+    "stderr": ""
+  },
+  {
+    "name": "pending_mode_invalid_vocab_padding",
+    "owner": "Udit",
+    "exit_code": 0,
+    "stdout": "G7 schema/source handoff: 35 pending size fields; dimension checks deferred, NOT a runnable config\n0 errors\n",
+    "stderr": ""
+  }
+]

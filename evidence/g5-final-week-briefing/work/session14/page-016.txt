@@ -1,0 +1,9 @@
+ 
+Active nd totl. Our reference model's lyer with its 128 experts.
+Chnge the number of experts nd the number ech token uses, nd
+red the totl, the ctive size, the compute per token nd the trining
+memory.
+Crry this forwrd: the totl decides how mny GPUs re needed to
+hold the model, nd the ctive size decides how long ech token tkes.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 16/53

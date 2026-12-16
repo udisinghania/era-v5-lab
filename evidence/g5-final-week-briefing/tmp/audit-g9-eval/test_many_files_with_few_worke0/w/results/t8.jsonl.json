@@ -1,0 +1,16 @@
+{
+ "file": "t8.jsonl",
+ "sha256": "3c4d543f8f0cd79e6c013f322a7286ba9e9a6f15ca360c910e00f2b81146fbba",
+ "bytes": 303,
+ "docs": 3,
+ "fingerprints_version": "v32",
+ "set_sha256": "3c181379d971bfeb9e48d902d544e74a547ece4147fdabcf3fa81405f517ba20",
+ "scope": "full set",
+ "flagged": 0,
+ "flagged_doc_ids": [],
+ "canaries_checked": 1,
+ "canary_hits": 0,
+ "canary_hit_list": [],
+ "parts": 1,
+ "seconds": 1.4
+}

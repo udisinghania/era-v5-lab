@@ -1,0 +1,18 @@
+{
+  "scope": "Step 2: explicit tied configuration and guards; no training",
+  "tests": {
+    "passed": 39,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_sha256": {
+    "configs/week2/t1.yaml": "39dad53b9acffe538943a68153dfb10f598d07f0d969925aeea299d96fafb852",
+    "configs/week2/t2.yaml": "dc7233e0c84dde8baeec629f79b92c731ef2f4b7da0d95d8085ea042e6e0709f",
+    "configs/week2/t3.yaml": "2c3ede76f92be6e64db3d6931839d6d2845c8c39c645f36e9644d05dd5d32d1b",
+    "configs/week2/smoke_resolution.yaml": "089380b79af1e64c06aa539b720bea448a61f0ed6d848cb6ec4a6d2539c970e6",
+    "harness/week2/config.py": "be9cbc95c0a000e095d6191a7be76481d9c5fe3b2f4c3c52a9a07f6aa97c347c",
+    "tests/test_week2_model.py": "a05bce55dcff4ef9ef36e55e4da4b79b9c588cd9b38c50f5ee25b57e6f872836"
+  },
+  "full_vocabulary_tied_real_data_runtime": "pending step 3"
+}

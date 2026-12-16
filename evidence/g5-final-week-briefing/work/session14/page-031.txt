@@ -1,0 +1,10 @@
+updates them separately at 0.001 each. Its report explains that balancing the
+combined load can hide an imbalance inside one of the two kinds of tokens.
+The Lightning LM models, a family trained by The School of AI in 2026 on single
+nodes of eight GPUs, used this method at 5B, 9B and 120B. The 5B and 9B
+models used the sign rule above. The 120B model, with 460 experts per layer,
+used a three-tier controller that adds a stronger correction when an expert's
+load leaves a target band. Its update speed was halved from 0.0001 to 0.00005
+at step 732, after the controller was seen to over-correct.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 31/53

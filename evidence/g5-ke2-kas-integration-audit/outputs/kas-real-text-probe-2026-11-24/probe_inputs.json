@@ -1,0 +1,189 @@
+{
+  "scope": "Authored English/code/Hindi text; parity only, not official held-out data or a quality evaluation.",
+  "tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+  "bos_id": 130725,
+  "vocab_size": 131072,
+  "boundary_policy": "Document-isolated, BOS predicts first text token; score every text token. No EOS, padding or truncation. Use IDs verbatim.",
+  "cases": [
+    {
+      "case_id": "english",
+      "text": "The train arrived on time. We walked home together.",
+      "normalized_text": "The train arrived on time. We walked home together.",
+      "input_ids": [
+        [
+          130725,
+          977,
+          8510,
+          18145,
+          403,
+          1059,
+          13,
+          1417,
+          23254,
+          2238,
+          4717
+        ]
+      ],
+      "target_ids": [
+        [
+          977,
+          8510,
+          18145,
+          403,
+          1059,
+          13,
+          1417,
+          23254,
+          2238,
+          4717,
+          13
+        ]
+      ],
+      "valid": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "target_count": 11,
+      "raw_utf8_bytes": 51,
+      "normalized_utf8_bytes": 51,
+      "logits_shape": [
+        1,
+        11,
+        131072
+      ],
+      "native_nll_sum": 82.21495819091797,
+      "native_mean_nll": 7.47408710826527
+    },
+    {
+      "case_id": "python",
+      "text": "def add(a, b):\n    return a + b\n",
+      "normalized_text": "def add(a, b):\n    return a + b\n",
+      "input_ids": [
+        [
+          130725,
+          1315,
+          1148,
+          6270,
+          11,
+          288,
+          1884,
+          272,
+          623,
+          262,
+          660,
+          288
+        ]
+      ],
+      "target_ids": [
+        [
+          1315,
+          1148,
+          6270,
+          11,
+          288,
+          1884,
+          272,
+          623,
+          262,
+          660,
+          288,
+          199
+        ]
+      ],
+      "valid": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "target_count": 12,
+      "raw_utf8_bytes": 32,
+      "normalized_utf8_bytes": 32,
+      "logits_shape": [
+        1,
+        12,
+        131072
+      ],
+      "native_nll_sum": 91.59056091308594,
+      "native_mean_nll": 7.632546742757161
+    },
+    {
+      "case_id": "hindi",
+      "text": "नमस्ते। आज मौसम अच्छा है।",
+      "normalized_text": "नमस्ते। आज मौसम अच्छा है।",
+      "input_ids": [
+        [
+          130725,
+          999,
+          1638,
+          14672,
+          629,
+          1671,
+          24218,
+          117113,
+          68826,
+          2488
+        ]
+      ],
+      "target_ids": [
+        [
+          999,
+          1638,
+          14672,
+          629,
+          1671,
+          24218,
+          117113,
+          68826,
+          2488,
+          1671
+        ]
+      ],
+      "valid": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "target_count": 10,
+      "raw_utf8_bytes": 67,
+      "normalized_utf8_bytes": 67,
+      "logits_shape": [
+        1,
+        10,
+        131072
+      ],
+      "native_nll_sum": 83.72198486328125,
+      "native_mean_nll": 8.372198486328125
+    }
+  ]
+}

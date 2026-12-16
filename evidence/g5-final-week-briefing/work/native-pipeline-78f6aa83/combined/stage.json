@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "stage_id": "combined",
+  "kind": "experts",
+  "parent": {
+    "checkpoint_sha256": "f6f8f5ee8af7fda51a307fc24865b1381a22f3f5f928627bc403c72a1435bcd2",
+    "manifest_sha256": "18466d4dcd8a741ace45971dff7cc161115d4cd104874b3f1631a675170807ba"
+  },
+  "conversion": {
+    "seed": 201234
+  }
+}

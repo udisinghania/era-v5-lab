@@ -1,0 +1,66 @@
+{
+  "repo": "arunnayan/dense-to-moe-upcycling",
+  "path": "",
+  "url": "https://github.com/arunnayan/dense-to-moe-upcycling",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "data",
+      "path": "data",
+      "contentType": "directory"
+    },
+    {
+      "name": "results",
+      "path": "results",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "convert_to_moe.py",
+      "path": "convert_to_moe.py",
+      "contentType": "file"
+    },
+    {
+      "name": "data.py",
+      "path": "data.py",
+      "contentType": "file"
+    },
+    {
+      "name": "evaluate.py",
+      "path": "evaluate.py",
+      "contentType": "file"
+    },
+    {
+      "name": "model.py",
+      "path": "model.py",
+      "contentType": "file"
+    },
+    {
+      "name": "plot_results.py",
+      "path": "plot_results.py",
+      "contentType": "file"
+    },
+    {
+      "name": "run_all.py",
+      "path": "run_all.py",
+      "contentType": "file"
+    },
+    {
+      "name": "train.py",
+      "path": "train.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

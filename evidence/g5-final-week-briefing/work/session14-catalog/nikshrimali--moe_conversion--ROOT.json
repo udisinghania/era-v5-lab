@@ -1,0 +1,86 @@
+{
+  "repo": "nikshrimali/moe_conversion",
+  "path": "",
+  "url": "https://github.com/nikshrimali/moe_conversion",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": ".python-version",
+      "path": ".python-version",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "convert.py",
+      "path": "convert.py",
+      "contentType": "file"
+    },
+    {
+      "name": "data.py",
+      "path": "data.py",
+      "contentType": "file"
+    },
+    {
+      "name": "eval.py",
+      "path": "eval.py",
+      "contentType": "file"
+    },
+    {
+      "name": "guide.md",
+      "path": "guide.md",
+      "contentType": "file"
+    },
+    {
+      "name": "logs_data_qwen.txt",
+      "path": "logs_data_qwen.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "moe.py",
+      "path": "moe.py",
+      "contentType": "file"
+    },
+    {
+      "name": "notebook78d55c6c9b.ipynb",
+      "path": "notebook78d55c6c9b.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "plot.py",
+      "path": "plot.py",
+      "contentType": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "path": "pyproject.toml",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "train.py",
+      "path": "train.py",
+      "contentType": "file"
+    },
+    {
+      "name": "uv.lock",
+      "path": "uv.lock",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

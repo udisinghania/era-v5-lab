@@ -1,0 +1,22 @@
+{
+ "schema_version": "shard-v1",
+ "dataset_version": "test",
+ "shard_id": "sci-pdf-train-000000",
+ "format": "brahmic_u32_v2+doc_index",
+ "token_dtype": "uint32",
+ "payload_uri": "sci-pdf-train-000000.bin",
+ "payload_sha256": "41a4aa71c03ba059ddf572846d4433f46b64fc0b5719cb25da5a8946aa9d640b",
+ "payload_bytes": 7056,
+ "index_uri": "sci-pdf-train-000000.idx.npy",
+ "index_sha256": "93ea2d861d5df715ec94455b5e992c4c0ec4ec419d25c69b3421a62ee532bbe2",
+ "doc_count": 50,
+ "token_count": 1508,
+ "eos_token_id": 130822,
+ "tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+ "pack_id": "sci-pdf",
+ "language": "en",
+ "script": "Latn",
+ "domain": "science",
+ "capability_lane": "science",
+ "split": "train"
+}

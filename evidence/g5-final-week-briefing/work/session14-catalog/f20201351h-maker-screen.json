@@ -1,0 +1,68 @@
+{
+  "login": "f20201351h-maker",
+  "contributions": 20,
+  "candidate_repositories": 1,
+  "repositories_screened": [
+    {
+      "repo": "f20201351h-maker/assignment-14-dense-to-moe-upcycling",
+      "error": null,
+      "url": "https://github.com/f20201351h-maker/assignment-14-dense-to-moe-upcycling/tree/main"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "f20201351h-maker/assignment-14-dense-to-moe-upcycling",
+      "path": "",
+      "url": "https://github.com/f20201351h-maker/assignment-14-dense-to-moe-upcycling/tree/main",
+      "branch": "main",
+      "commit": "0bb0835b5235fedab46c587c16bb81a959268a00",
+      "items": [
+        {
+          "name": "figures",
+          "path": "figures",
+          "contentType": "directory"
+        },
+        {
+          "name": "logs",
+          "path": "logs",
+          "contentType": "directory"
+        },
+        {
+          "name": "results",
+          "path": "results",
+          "contentType": "directory"
+        },
+        {
+          "name": "src",
+          "path": "src",
+          "contentType": "directory"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "modal_app.py",
+          "path": "modal_app.py",
+          "contentType": "file"
+        },
+        {
+          "name": "run_all.sh",
+          "path": "run_all.sh",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

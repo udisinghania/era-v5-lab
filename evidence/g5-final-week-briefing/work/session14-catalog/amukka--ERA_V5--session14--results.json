@@ -1,0 +1,46 @@
+{
+  "repo": "amukka/ERA_V5",
+  "path": "session14/results",
+  "url": "https://github.com/amukka/ERA_V5/tree/main/session14/results",
+  "branch": "main",
+  "commit": "494159532878703a7f5606645ae8763a029f21a4",
+  "items": [
+    {
+      "name": "logs",
+      "path": "session14/results/logs",
+      "contentType": "directory"
+    },
+    {
+      "name": "runs",
+      "path": "session14/results/runs",
+      "contentType": "directory"
+    },
+    {
+      "name": "expert_load.png",
+      "path": "session14/results/expert_load.png",
+      "contentType": "file"
+    },
+    {
+      "name": "loss_curves.png",
+      "path": "session14/results/loss_curves.png",
+      "contentType": "file"
+    },
+    {
+      "name": "lossless_check.json",
+      "path": "session14/results/lossless_check.json",
+      "contentType": "file"
+    },
+    {
+      "name": "pipeline.log",
+      "path": "session14/results/pipeline.log",
+      "contentType": "file"
+    },
+    {
+      "name": "summary.md",
+      "path": "session14/results/summary.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

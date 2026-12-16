@@ -1,0 +1,5 @@
+torch>=2.5
+numpy>=1.26
+PyYAML>=6
+# Used by tokenizer/reference correctness tests:
+tokenizers>=0.19

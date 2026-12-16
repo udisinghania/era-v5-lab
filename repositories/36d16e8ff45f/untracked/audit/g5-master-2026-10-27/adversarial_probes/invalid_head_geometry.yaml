@@ -1,0 +1,3 @@
+inherits: C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\team5-master-review\deepjyotisaha\configs\tiny\tiny_moe.yaml
+model:
+  num_attention_heads: 3 # source: deliberately invalid GQA head geometry

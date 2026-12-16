@@ -1,0 +1,8 @@
+deep_probe.yaml: 5,407,744 parameters (3,343,360 active per token), 6 steps of 2,048 tokens, device cpu, seed 1234
+  step    0  loss 11.6788  ntp 8.9764  mtp 8.9800  bpb 10.031 val_bpb 7.098  lr 3.00e-03 load 0.45-1.53  4,129 tok/s
+  step    1  loss 10.7593  ntp 8.1974  mtp 8.5119  bpb 9.185  lr 3.00e-03 load 0.29-3.18  4,949 tok/s
+  step    2  loss 9.8467  ntp 7.4454  mtp 7.9780  bpb 8.374  lr 3.00e-03 load 0.19-1.82  5,207 tok/s
+  step    3  loss 9.0537  ntp 6.7903  mtp 7.5187  bpb 7.675  lr 3.00e-03 load 0.14-2.11  5,194 tok/s
+  step    4  loss 8.2977  ntp 6.1631  mtp 7.0902  bpb 6.958  lr 3.00e-03 load 0.31-1.92  4,542 tok/s
+  step    5  loss 7.5747  ntp 5.5889  mtp 6.5957  bpb 6.272 val_bpb 5.386  lr 1.65e-03 load 0.18-3.02  4,638 tok/s
+Wrote C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\team5-master-review\audit\g5-master-2026-10-27\reruns\deepjyotisaha\cpu\b

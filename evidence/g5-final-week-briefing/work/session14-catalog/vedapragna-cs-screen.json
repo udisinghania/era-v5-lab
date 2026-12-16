@@ -1,0 +1,43 @@
+{
+  "login": "vedapragna-cs",
+  "contributions": 1,
+  "candidate_repositories": 6,
+  "repositories_screened": [
+    {
+      "repo": "vedapragna-cs/era5-assignments",
+      "error": null,
+      "url": "https://github.com/vedapragna-cs/era5-assignments"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "vedapragna-cs/era5-assignments",
+      "path": "S14",
+      "url": "https://github.com/vedapragna-cs/era5-assignments/tree/HEAD/S14",
+      "branch": "ce95d4a8f27b33252e360112590345f471f15f38",
+      "commit": "ce95d4a8f27b33252e360112590345f471f15f38",
+      "items": [
+        {
+          "name": "images",
+          "path": "S14/images",
+          "contentType": "directory"
+        },
+        {
+          "name": "README.md",
+          "path": "S14/README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "dense_to_moe.ipynb",
+          "path": "S14/dense_to_moe.ipynb",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "Dense \u2192 Mixture of Experts\n\n\nERA V5, Session 14.\n Train a linear (dense) model, convert it into an MoE, and show that it continues to train and that the loss drops.\n\n\nEverything is in \ndense_to_moe.ipynb\n, run end to end on a Colab \nTesla T4\n (14.6 GB, float16).\n\n\n\n\nExperiment\n\n\n\n\n\n\n\n\n\n\nRun\n\n\nParams (total / active)\n\n\nTokens\n\n\n\n\n\n\n\n\n\n\nA\n\n\nDense\n\n\n14.4M / 14.4M\n\n\n15M\n\n\n\n\n\n\nB\n\n\nA upcycled into an MoE, training continued\n\n\n64.7M / 27.0M\n\n\n15M more\n\n\n\n\n\n\nC\n\n\nThe same MoE from random init \u2014 control\n\n\n64.7M / 27.0M\n\n\n15M\n\n\n\n\n\n\n\n\nRun C is the reason this is an experiment rather than a demonstration. \"The loss dropped after converting\" proves nothing by itself, because more training always drops the loss. The claim only holds if the upcycled model beats the \nsame architecture\n trained from scratch on the \nsame tokens with the same schedule\n.\n\n\nModel.\n 8 layers, \nd_model\n 384, 6 heads, \nff\n 1024, context 512. MoE: 8 routed experts, top-2, one shared expert always on, sigmoid router, \u03b3 = 0.001.\n\n\nData.\n AI4Bharat Sangraha (\nverified\n), six languages \u2014 Hindi 30%, Telugu 25%, Tamil 15%, Marathi 10%, Bengali 10%, English 10%. 35M tokens pooled, 1M held out, documents shuffled whole so the languages interleave. Tokenizer: my own 8192-piece byte-level BPE trained on the same mix.\n\n\n\n\n\n\n\n\n\n\nhin\n\n\ntel\n\n\ntam\n\n\nmar\n\n\nben\n\n\neng\n\n\n\n\n\n\n\n\n\n\ntokens\n\n\n13.87M\n\n\n12.60M\n\n\n7.43M\n\n\n4.84M\n\n\n4.82M\n\n\n5.34M\n\n\n\n\n\n\nbytes/token\n\n\n3.88\n\n\n3.56\n\n\n3.63\n\n\n3.71\n\n\n3.73\n\n\n3.36\n\n\n\n\n\n\n\n\n\n\nResults\n\n\n\n\n\n\n\n\nrun\n\n\ntotal\n\n\nactive\n\n\nval loss\n\n\nppl\n\n\ntok/s\n\n\npeak MB\n\n\nmin\n\n\n\n\n\n\n\n\n\n\nA dense\n\n\n14.4M\n\n\n14.4M\n\n\n3.7051\n\n\n40.7\n\n\n91,908\n\n\n3,516\n\n\n2.7\n\n\n\n\n\n\nB upcycled MoE\n\n\n64.7M\n\n\n27.0M\n\n\n3.4114\n\n\n30.3\n\n\n44,792\n\n\n6,557\n\n\n5.6\n\n\n\n\n\n\nC MoE from scratch\n\n\n64.7M\n\n\n27.0M\n\n\n3.7272\n\n\n41.6\n\n\n45,049\n\n\n7,089\n\n\n5.5\n\n\n\n\n\n\n\n\n\n\n\n\n1. Does it continue to train?\n\n\nYes, and it is guaranteed rather than observed.\n\n\nEvery expert is initialised as a copy of the dense model's FFN. Since the gates are normalised to sum to 1:\n\n\n\u03a3 gate\u1d62 \u00b7 F(x) = F(x) \u00b7 \u03a3 gate\u1d62 = F(x) \u00b7 1 = F(x)\n\n\n\nThe converted MoE \nis\n the dense model, as a function. Verified in float64 before any GPU time:\n\n\n 4 experts, top-1, shared=False   logit error 0.0e+00   loss 6.249866 -> 6.249866   random router 6.249866   PASS\n 8 experts, top-2, shared=False   logit error 7.7e-16   loss 6.249866 -> 6.249866   random router 6.249866   PASS\n 8 experts, top-2, shared=True    logit error 7.2e-16   loss 6.249866 -> 6.249866   random router 6.249866   PASS\n16 experts, top-4, shared=True    logit error 7.2e-16   loss 6.249866 -> 6.249866   random router 6.249866   PASS\n\n\n\nThe third column is the stronger check: scrambling the router leaves the loss unchanged. Since every expert is an identical copy, \nwhich\n two are selected cannot matter \u2014 and if the gates were not summing to 1, this is where it would show.\n\n\nOn real tokens in float16 the two models' losses differ by \n7.15e-06\n, which is 16-bit rounding rather than a change in behaviour.\n\n\nPlot 1 shows the consequence: one unbroken curve across the conversion at 15M tokens, no spike and no restart.\n\n\n2. Does the loss drop?\n\n\n3.7051 \u2192 3.4114\n, a fall of 0.294 (7.9%). Perplexity \n40.7 \u2192 30.3\n.\n\n\nTaken alone this is not evidence of anything, which is what run C is for.\n\n\n3. Was upcycling worth it?\n\n\n\n\n\n\n\n\n\n\nval loss\n\n\n\n\n\n\n\n\n\n\nB \u2014 upcycled\n\n\n3.4114\n\n\n\n\n\n\nC \u2014 from scratch\n\n\n3.7272\n\n\n\n\n\n\ngap\n\n\n0.3158\n\n\n\n\n\n\n\n\nSame architecture, same 15M tokens, same learning rate and schedule. The only difference is where the weights started.\n\n\nThe sharper observation is that \nrun C never even caught the dense model it was meant to replace\n \u2014 3.7272 against the dense model's 3.7051, despite holding 4.5\u00d7 the parameters. A 64.7M-parameter MoE given 15M tokens from scratch is worse than a 14.4M-parameter dense model given the same 15M tokens. Capacity is not free; it has to be paid for in tokens. Upcycling is how you avoid paying twice.\n\n\n4. Did any expert die?\n\n\nNo, and the balance is close to exact:\n\n\nbusiest 12.6%   quietest 12.4%   perfectly even would be 12.5%\ndead experts (under 1% of even): 0 of 8\n\n\n\nA spread of 0.2 percentage points across 8 experts, achieved with \nno auxiliary loss\n \u2014 only the \u00b1\u03b3 bias nudge applied after each step. Plot 3 shows eight bars sitting on the 12.5% line.\n\n\nThat bias never touches the loss and never scales an output; it only reorders the top-k selection. The loss stayed pure next-token prediction throughout.\n\n\n5. What the MoE bought, and what it cost\n\n\nBought:\n 64.7M parameters held, 27.0M used per token \u2014 \n2.4\u00d7 more knowledge than compute\n \u2014 and 0.294 lower loss than the dense model it came from.\n\n\nCost:\n throughput fell from 91,908 to 44,792 tokens/s, i.e. \n2.05\u00d7 slower\n, and peak memory rose from 3,516 MB to 6,557 MB.\n\n\nThe slowdown is expected and is not a defect of the implementation. Top-2 plus a shared expert means three FFNs run per token instead of one, and each expert is dispatched as its own small matmul, so the GPU spends much of its time on kernel launches rather than arithmetic. A single-GPU MoE of this size is a correctness and dynamics experiment, not a speed win \u2014 MoEs pay off when the experts are spread across devices and each one receives a batch large enough to saturate its matmul.\n\n\n\n\nReproducing\n\n\nPart 5  conversion proof      seconds\nPart 6  download + tokenise   ~10 min\nPart 8  three runs            13.8 min   (2.7 + 5.6 + 5.5)\n\n\n\nFixed for comparability: model size, batch 32, seed 1337, and the same learning-rate schedule for both MoE runs.\n\n\nOne T4-specific trap worth recording.\n \ntorch.cuda.is_bf16_supported()\n returns \nTrue\n on a T4, but Turing has no bfloat16 tensor cores \u2014 bf16 there is emulated and runs about 10\u00d7 slower. The 16-bit type is selected by compute capability instead: bfloat16 only on Ampere or newer, float16 on Turing.\n\n",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

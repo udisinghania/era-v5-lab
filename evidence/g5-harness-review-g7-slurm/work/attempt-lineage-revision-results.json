@@ -1,0 +1,19 @@
+{
+  "g5_head": "4f283d57 plus local initializer correction",
+  "g8_head": "d852a3c7",
+  "g5_attempt_rollback": {
+    "passed": 11,
+    "skipped": 2,
+    "subtests": 14
+  },
+  "joint_attempt_adapter": {
+    "passed": 39
+  },
+  "growth_puzzle": {
+    "passed": 17
+  },
+  "runtime": "2.14.1+cpu",
+  "production_hold_changed": false,
+  "joint_store": "filesystem plus fake ClickHouse",
+  "pushed": false
+}

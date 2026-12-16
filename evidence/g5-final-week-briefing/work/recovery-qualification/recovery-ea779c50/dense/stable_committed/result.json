@@ -1,0 +1,137 @@
+{
+  "model_sha256": "cf9a5763ba13977d17908b8695cd9ddacfea2e5b53bbd87c13696cc0fef95102",
+  "optimizer_sha256": "f2952dceb096571df500ddd5882a51b3b1908aa36032b6a558cc799d8f0bd083",
+  "sampler_sha256": "398362c9195d4bc3b420ec7d826dbe947673d018311dcdbeab278a59261f5f90",
+  "rng_sha256": "ebd891526ec4235c26ebd298aa9fb5add2bcf2f0953841adf5bb27dfcaec3530",
+  "progress": {
+    "step": 8,
+    "scored_tokens": 83,
+    "cumulative_scored_tokens": 83,
+    "trace": [
+      {
+        "step": 1,
+        "loss_hex": "0x1.b8fec20000000p+1",
+        "batch_sha256": "72d7bc4351276fa6a22efdfc20428fcf9abdede6f3e00c4cfda314381dba9901",
+        "lrs": {
+          "muon": 0.0015,
+          "adamw": 0.00025
+        }
+      },
+      {
+        "step": 2,
+        "loss_hex": "0x1.b8a8bc0000000p+1",
+        "batch_sha256": "2a17d168d15ea16bf220ac4b28282afe0981c7ab679c086f37bd875e0107e51b",
+        "lrs": {
+          "muon": 0.003,
+          "adamw": 0.0005
+        }
+      },
+      {
+        "step": 3,
+        "loss_hex": "0x1.b5d9c00000000p+1",
+        "batch_sha256": "d2442a6084c3a1cc1aaec784dc85eea3f3ca362073445ab0a088e9fd7355d342",
+        "lrs": {
+          "muon": 0.0045000000000000005,
+          "adamw": 0.00075
+        }
+      },
+      {
+        "step": 4,
+        "loss_hex": "0x1.b817bc0000000p+1",
+        "batch_sha256": "fd565b979655d529fd58cc2a12f2942f7b0097d2b70acd281713208be08f23e5",
+        "lrs": {
+          "muon": 0.006,
+          "adamw": 0.001
+        }
+      },
+      {
+        "step": 5,
+        "loss_hex": "0x1.b37ff60000000p+1",
+        "batch_sha256": "7d4592b9625f646e1ba25e371f04618a293bf117dc360ac10a4cd78ce3903328",
+        "lrs": {
+          "muon": 0.006,
+          "adamw": 0.001
+        }
+      },
+      {
+        "step": 6,
+        "loss_hex": "0x1.b3020a0000000p+1",
+        "batch_sha256": "a18f14d7ead27bd0fb36c2eb21f1d826867b6854f2be01aef77aeb9d707df38a",
+        "lrs": {
+          "muon": 0.006,
+          "adamw": 0.001
+        }
+      },
+      {
+        "step": 7,
+        "loss_hex": "0x1.ac34500000000p+1",
+        "batch_sha256": "96267056612b320b9f8b4c37f1ce5815a9081db52b11acbb75e361ac14f0ef29",
+        "lrs": {
+          "muon": 0.003,
+          "adamw": 0.0005
+        }
+      },
+      {
+        "step": 8,
+        "loss_hex": "0x1.a378680000000p+1",
+        "batch_sha256": "4b68258dcf7c450c1979c7316d40fe8ab1276a9acc9117df7c4e4795bc2f1f68",
+        "lrs": {
+          "muon": 0.0,
+          "adamw": 0.0
+        }
+      }
+    ]
+  },
+  "next_batch": {
+    "position": 5,
+    "sha256": "f8e1452a0c5d1f45a4039d6ded0f8883ef24b26b57e2593f8e6b5235860a6522"
+  },
+  "identity_sha256": "205d1c02f6289532f832b940bd1d4ceaab73f4be47dfb6a26b9e718b5bcc457d",
+  "optimizer_audit": {
+    "policy": "all_2D_Muon_all_1D_AdamW",
+    "layout": {
+      "muon": [
+        [
+          "embedding.projection.weight",
+          "blocks.0.attn.q.weight",
+          "blocks.0.attn.k.weight",
+          "blocks.0.attn.v.weight",
+          "blocks.0.attn.o.weight",
+          "blocks.0.moe.router.weight",
+          "blocks.0.moe.experts.0.gate.weight",
+          "blocks.0.moe.experts.0.up.weight",
+          "blocks.0.moe.experts.0.down.weight",
+          "blocks.1.attn.q.weight",
+          "blocks.1.attn.k.weight",
+          "blocks.1.attn.v.weight",
+          "blocks.1.attn.o.weight",
+          "blocks.1.moe.router.weight",
+          "blocks.1.moe.experts.0.gate.weight",
+          "blocks.1.moe.experts.0.up.weight",
+          "blocks.1.moe.experts.0.down.weight",
+          "head.W_out",
+          "head.tok_u",
+          "head.tok_c"
+        ]
+      ],
+      "adamw": [
+        [
+          "blocks.0.n1.weight",
+          "blocks.0.n2.weight",
+          "blocks.1.n1.weight",
+          "blocks.1.n2.weight",
+          "norm.weight",
+          "head.beta",
+          "head.unigram"
+        ]
+      ]
+    },
+    "populated_muon_buffers": 20,
+    "nonzero_muon_buffers": 18
+  },
+  "resume": true,
+  "restored_step": 5,
+  "conversion_executed": false,
+  "stage_bootstrap_executed": false,
+  "reused_payloads": 0
+}

@@ -1,0 +1,175 @@
+{
+  "config": {
+    "intended": {
+      "arm": "exp2-muon",
+      "official_step_time": false,
+      "instructor_expert_ffn": 768,
+      "loaded_expert_ffn": null,
+      "mlp_ratio": null,
+      "activation_intended": "SwiGLU",
+      "position_intended": "RoPE",
+      "tied_embeddings_intended": true,
+      "comparison_final": false,
+      "profile": "T2",
+      "lead_intent": {
+        "arm": "exp2-muon",
+        "official_step_time": false,
+        "instructor_expert_ffn": 768,
+        "loaded_expert_ffn": null,
+        "mlp_ratio": null,
+        "activation_intended": "SwiGLU",
+        "position_intended": "RoPE",
+        "tied_embeddings_intended": true,
+        "comparison_final": false
+      }
+    },
+    "model": {
+      "activation": "swiglu",
+      "position": "rope",
+      "rope_theta": 10000.0,
+      "rotary_fraction": 1.0,
+      "norm_eps": 1e-05,
+      "mtp_weight": 0.0,
+      "moe": {
+        "bias": false,
+        "bias_gamma": 0.0,
+        "num_experts": 16,
+        "top_k": 2,
+        "num_shared": 1,
+        "dispatch": "loop",
+        "ffn_hidden": 768
+      },
+      "embedding": "ke1",
+      "attn_impl": "eager",
+      "mtp": false,
+      "reversible": false,
+      "ce_impl": "torch",
+      "vocab_size": 131072,
+      "block_size": 512,
+      "n_layer": 8,
+      "n_head": 8,
+      "n_kv_head": 2,
+      "n_embd": 512,
+      "ke_max_pos": 32
+    },
+    "optim": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "schedule": "constant",
+      "name": "muon",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "muon_lr": 0.01
+    },
+    "run": {
+      "micro_batch_size": 2,
+      "eval_every_steps": 50,
+      "compile": false,
+      "flush_every_steps": 10,
+      "steps": 20,
+      "max_time_min": 90,
+      "seed": 1234,
+      "batch_size": 8,
+      "grad_clip": 1.0,
+      "dtype": "bf16"
+    },
+    "approval": {
+      "status": "pending",
+      "reference": null
+    },
+    "evaluation": {
+      "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+      "approved": false
+    },
+    "provenance": {
+      "arm_sources": [
+        {
+          "path": "configs/arms/exp2_muon.yaml",
+          "sha256": "41486f6429b464061c25304874fe0eb22ad6dd9b40ef912c4a2d22cfb2c8b19d"
+        },
+        {
+          "path": "configs/arms/t2.yaml",
+          "sha256": "5d9ca321e606cc07abcb02c96381a2e368715c1ff25df3ffc955f0ce6beea8ef"
+        }
+      ],
+      "runtime_sha256": "05b7c635c2fa3e08e269631eacca10568d1fd2843f66a02b0b7e7be85751ffd4",
+      "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+      "plan_hash_normalization": "UTF-8 with LF newlines",
+      "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+      "expert_width_source": "model.moe.ffn_hidden",
+      "lead_explicit_choices": {
+        "model.reversible": false,
+        "model.mtp": false
+      },
+      "g6_inheritance": "not loaded; explicit G5 declarations only",
+      "paper_guided_research": {
+        "scope": "LOCAL_EXPERIMENT_NOT_AN_OFFICIAL_RESULT",
+        "path": "dense",
+        "sources": {
+          "run_trial.py": "362881bafb86ef7e2f08e7f2199e65bd12ae17f84b4c840044b8f02e2ab1a7db",
+          "explicit_experts.py": "21b895013d83b8b689a9654b98cecdcff33b36f1a9c855984a06fdcb7ec858ad",
+          "bench_sparse_moe.py": "e6c7648fe61638e1af09be256dfae7a458fb606957976015edef9a36b14b6668"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "tokenizer_sha256": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5",
+    "table_file_sha256": "0b2b499e58ae644362c6ef7f6413aef833cf4707d41433931f47bc4990ad72b0",
+    "table_content_sha256": "47d411a9c6cae6fa2075935567243e51f4efbc377ccef3eef42c32fce66f869f",
+    "vocab_size": 131072,
+    "pos_dim": 32,
+    "bos_id": 130725,
+    "pad_id": 130726
+  },
+  "train_sha256": "b6f013d3e964247b0dfe24f64c571059a7f3335778739de3a051153f8a5a92af",
+  "heldout_sha256": "2582761e494463f9410a3fd9b8f7ead5cc6e235fdd442058bc2785df75c0c497",
+  "heldout_sources_sha256": null,
+  "heldout_checksum_sha256": null,
+  "sources": {
+    "train_week2.py": "d62b6dd78bd507891a4fe7f8ce8339fb33a63663ee920f3f2d0161d4f25baedd",
+    "artifacts.py": "c5ad5198d01a48018f94033bd19745bfc94ee66dffa7ba01bb770ea7640ab781",
+    "config.py": "928485575e096f13f5bb656e40d79f3031caf4ac3d0530326f57776d16116097",
+    "data.py": "6e6795daf2f4b9fbd559a5857d02bf4d4751bd16edcbae13b21e132f0f8879b9",
+    "evaluation.py": "145613d4da0ee0d2679678575f99e0f58207754851d8255feb362c17d232e52d",
+    "model.py": "4ed5f77137a135b72f5f9b0403fefc8c1d367b08ea6e325f002756ab6dfe9b06",
+    "optim.py": "820d551c2418c6bf3420ba9a2998326780a0623e0042b4d28b582215d4881c10",
+    "scoring.py": "36c2e2478140deedd915affa905530d34f43fb7f8f57944509a1d9f042ade113",
+    "watchdog.py": "48166592815d16c9a3c240d5ac6a3a734eed985f5b2a5a853c5dced9446646cd",
+    "__init__.py": "7df6cb65c461da9498d38962670e74f923d01d718a36f244d7e7711a4f34ea26"
+  },
+  "device": "cuda",
+  "torch": "2.5.1",
+  "smoke": true,
+  "consolidate_step_checks": true,
+  "run_id": "2e9c413b26224c0fbc6088e6287dc6c9",
+  "identity_sha256": "22bc4b47f7f1b3ab959953463e0935a9c8f9f69ec52f1b8e9a2a2fa02cafb086",
+  "baseline_commit": "3a2f898b990d253d8422419f31e147ae65ec1747",
+  "parameters": 237052416,
+  "optimizer": {
+    "name": "muon",
+    "source": "teams/06-performance/models/optim.py@0968eb8 (loop path)",
+    "muon_lr": 0.01,
+    "adamw_lr": 0.001,
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "ns_coefficients": [
+      3.4445,
+      -4.775,
+      2.0315
+    ],
+    "muon_parameters": 165740544,
+    "adamw_parameters": 71311872
+  },
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "status": "SMOKE_NOT_A_QUALITY_RESULT",
+  "heldout_provenance": null,
+  "g8_external_writer": false,
+  "token_budget_note": "Input positions include right padding; scored tokens/bytes reported separately",
+  "train_documents": 128,
+  "heldout_documents": 8
+}

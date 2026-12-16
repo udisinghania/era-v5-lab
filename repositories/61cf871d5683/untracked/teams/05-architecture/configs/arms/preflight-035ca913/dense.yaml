@@ -1,0 +1,33 @@
+inherit: ../dryrun2.yaml
+intended:
+  arm: growth-dense-preflight
+  instructor_expert_ffn: 1536
+  comparison_final: false
+model:
+  n_embd: 768
+  n_layer: 8
+  n_head: 12
+  n_kv_head: 4
+  block_size: 128
+  attn_pattern:
+  - G
+  - G
+  - G
+  - G
+  - G
+  - G
+  - G
+  - G
+  moe:
+    num_experts: 1
+    top_k: 1
+    num_shared: 0
+    ffn_hidden: 1536
+optim:
+  warmup_frac: 0.25
+  decay_frac: 0.25
+run:
+  batch_size: 1
+  micro_batch_size: 1
+  max_time_min: 5
+  tst: false

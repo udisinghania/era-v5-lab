@@ -1,0 +1,5619 @@
+[
+  {
+    "login": "patilvijay23",
+    "contributions": 89,
+    "candidate_repositories": 4,
+    "repositories_screened": [
+      {
+        "repo": "patilvijay23/llm-erav5",
+        "error": null,
+        "url": "https://github.com/patilvijay23/llm-erav5/tree/main"
+      },
+      {
+        "repo": "patilvijay23/llm-erav5-attention-evolution-timeline",
+        "error": null,
+        "url": "https://github.com/patilvijay23/llm-erav5-attention-evolution-timeline/tree/main"
+      },
+      {
+        "repo": "patilvijay23/llm-erav5-training-data-pipeline",
+        "error": null,
+        "url": "https://github.com/patilvijay23/llm-erav5-training-data-pipeline/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "patilvijay23/llm-erav5",
+        "path": "s14",
+        "url": "https://github.com/patilvijay23/llm-erav5/tree/main/s14",
+        "branch": "main",
+        "commit": "5b6a97dc81151c931216a662ec068a89a2565932",
+        "items": [
+          {
+            "name": "s14_moe",
+            "path": "s14/s14_moe",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "s14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_dense_to_moe_pes2o_colab.ipynb",
+            "path": "s14/session14_dense_to_moe_pes2o_colab.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "sandeepkunkunuru",
+    "contributions": 74,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "sandeepkunkunuru/era-v5",
+        "error": null,
+        "url": "https://github.com/sandeepkunkunuru/era-v5/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "sandeepkunkunuru/era-v5",
+        "path": "session-14-moe",
+        "url": "https://github.com/sandeepkunkunuru/era-v5/tree/main/session-14-moe",
+        "branch": "main",
+        "commit": "382e83f5506e89310c857c3368cc7e391d269340",
+        "items": [
+          {
+            "name": "README.md",
+            "path": "session-14-moe/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "data.py",
+            "path": "session-14-moe/data.py",
+            "contentType": "file"
+          },
+          {
+            "name": "make_notebook.py",
+            "path": "session-14-moe/make_notebook.py",
+            "contentType": "file"
+          },
+          {
+            "name": "make_readme.py",
+            "path": "session-14-moe/make_readme.py",
+            "contentType": "file"
+          },
+          {
+            "name": "model.py",
+            "path": "session-14-moe/model.py",
+            "contentType": "file"
+          },
+          {
+            "name": "moe.ipynb",
+            "path": "session-14-moe/moe.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "results.json",
+            "path": "session-14-moe/results.json",
+            "contentType": "file"
+          },
+          {
+            "name": "run.log",
+            "path": "session-14-moe/run.log",
+            "contentType": "file"
+          },
+          {
+            "name": "train.py",
+            "path": "session-14-moe/train.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": true,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "theschoolofai",
+    "contributions": 71,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "theschoolofai/S14Code",
+        "error": null,
+        "url": "https://github.com/theschoolofai/S14Code/tree/main"
+      },
+      {
+        "repo": "theschoolofai/S14Proof",
+        "error": null,
+        "url": "https://github.com/theschoolofai/S14Proof/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "theschoolofai/S14Code",
+        "path": "",
+        "url": "https://github.com/theschoolofai/S14Code/tree/main",
+        "branch": "main",
+        "commit": "a34a222784aa9e854f98f496ab03aaa89916c8e0",
+        "items": [
+          {
+            "name": ".github",
+            "path": ".github",
+            "contentType": "directory"
+          },
+          {
+            "name": "proofs",
+            "path": "proofs",
+            "contentType": "directory"
+          },
+          {
+            "name": "s13code",
+            "path": "s13code",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".env.example",
+            "path": ".env.example",
+            "contentType": "file"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "LICENSE",
+            "path": "LICENSE",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "modal_app.py",
+            "path": "modal_app.py",
+            "contentType": "file"
+          },
+          {
+            "name": "pyproject.toml",
+            "path": "pyproject.toml",
+            "contentType": "file"
+          },
+          {
+            "name": "uv.lock",
+            "path": "uv.lock",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "theschoolofai/S14Proof",
+        "path": "",
+        "url": "https://github.com/theschoolofai/S14Proof/tree/main",
+        "branch": "main",
+        "commit": "d2f0f6ae92261364a73fadb62f51fe964d734b58",
+        "items": [
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "pyproject.toml",
+            "path": "pyproject.toml",
+            "contentType": "file"
+          },
+          {
+            "name": "run_benchmark.py",
+            "path": "run_benchmark.py",
+            "contentType": "file"
+          },
+          {
+            "name": "uv.lock",
+            "path": "uv.lock",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "pradeep-kumar-gs",
+    "contributions": 66,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "pradeep-kumar-gs/ERAv5-public",
+        "error": null,
+        "url": "https://github.com/pradeep-kumar-gs/ERAv5-public/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "pradeep-kumar-gs/ERAv5-public",
+        "path": "s14",
+        "url": "https://github.com/pradeep-kumar-gs/ERAv5-public/tree/main/s14",
+        "branch": "main",
+        "commit": "fb713607cb4e6ac384d95c634b4abecba30b7395",
+        "items": [
+          {
+            "name": "data",
+            "path": "s14/data",
+            "contentType": "directory"
+          },
+          {
+            "name": "moe",
+            "path": "s14/moe",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "s14/results",
+            "contentType": "directory"
+          },
+          {
+            "name": "submission_artifacts",
+            "path": "s14/submission_artifacts",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "s14/tests",
+            "contentType": "directory"
+          },
+          {
+            "name": "tools",
+            "path": "s14/tools",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": "s14/.gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "s14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "assignment.md",
+            "path": "s14/assignment.md",
+            "contentType": "file"
+          },
+          {
+            "name": "pytest.ini",
+            "path": "s14/pytest.ini",
+            "contentType": "file"
+          },
+          {
+            "name": "s14_dense_to_moe.ipynb",
+            "path": "s14/s14_dense_to_moe.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": true,
+          "control_mentioned": true,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "rahulni",
+    "contributions": 66,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "rahulni/Synthetic-Data-Self-Distillation",
+        "error": null,
+        "url": "https://github.com/rahulni/Synthetic-Data-Self-Distillation/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "smitasasindran",
+    "contributions": 63,
+    "candidate_repositories": 4,
+    "repositories_screened": [
+      {
+        "repo": "smitasasindran/era5",
+        "error": null,
+        "url": "https://github.com/smitasasindran/era5/tree/master"
+      },
+      {
+        "repo": "smitasasindran/era4",
+        "error": null,
+        "url": "https://github.com/smitasasindran/era4/tree/master"
+      },
+      {
+        "repo": "smitasasindran/EVA5-1",
+        "error": null,
+        "url": "https://github.com/smitasasindran/EVA5-1/tree/master"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "smitasasindran/EVA5-1",
+        "path": "Session14",
+        "url": "https://github.com/smitasasindran/EVA5-1/tree/master/Session14",
+        "branch": "master",
+        "commit": "69cd475e3b6dd44cad911c5ed73c189f6a94d7af",
+        "items": [
+          {
+            "name": "EVA5_Assignment15A_From_script_Planercnn.ipynb",
+            "path": "Session14/EVA5_Assignment15A_From_script_Planercnn.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "EVA5_Assignment15A_MiDaS_output.ipynb",
+            "path": "Session14/EVA5_Assignment15A_MiDaS_output.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "Session14/README.md",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "vaibh27",
+    "contributions": 60,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "vaibh27/era-v5",
+        "error": null,
+        "url": "https://github.com/vaibh27/era-v5/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "vaibh27/era-v5",
+        "path": "week_14",
+        "url": "https://github.com/vaibh27/era-v5/tree/main/week_14",
+        "branch": "main",
+        "commit": "4dbba1c9f8534df810b76aa654bcf8dd9cfbb86b",
+        "items": [
+          {
+            "name": "assets",
+            "path": "week_14/assets",
+            "contentType": "directory"
+          },
+          {
+            "name": "01_base.ipynb",
+            "path": "week_14/01_base.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "02_moe.ipynb",
+            "path": "week_14/02_moe.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "03_moe_reversible.ipynb",
+            "path": "week_14/03_moe_reversible.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "04_moe_shared.ipynb",
+            "path": "week_14/04_moe_shared.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "05_moe_shared_reversible.ipynb",
+            "path": "week_14/05_moe_shared_reversible.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "week_14/README.md",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "kunal2016",
+    "contributions": 57,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "kunal2016/mixture-of-experts",
+        "error": null,
+        "url": "https://github.com/kunal2016/mixture-of-experts/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "kunal2016/mixture-of-experts",
+        "path": "",
+        "url": "https://github.com/kunal2016/mixture-of-experts/tree/main",
+        "branch": "main",
+        "commit": "c3457b2a6559620bd50616acc5264f236c44291d",
+        "items": [
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "dense.pt",
+            "path": "dense.pt",
+            "contentType": "file"
+          },
+          {
+            "name": "experiments.csv",
+            "path": "experiments.csv",
+            "contentType": "file"
+          },
+          {
+            "name": "experiments.png",
+            "path": "experiments.png",
+            "contentType": "file"
+          },
+          {
+            "name": "main_expert_load.png",
+            "path": "main_expert_load.png",
+            "contentType": "file"
+          },
+          {
+            "name": "main_loss.png",
+            "path": "main_loss.png",
+            "contentType": "file"
+          },
+          {
+            "name": "main_maxvio.png",
+            "path": "main_maxvio.png",
+            "contentType": "file"
+          },
+          {
+            "name": "moe.pt",
+            "path": "moe.pt",
+            "contentType": "file"
+          },
+          {
+            "name": "moe_seeds.ipynb",
+            "path": "moe_seeds.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "moe_upcycling.ipynb",
+            "path": "moe_upcycling.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "moe_upcycling_run.ipynb",
+            "path": "moe_upcycling_run.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "seeds_results.png",
+            "path": "seeds_results.png",
+            "contentType": "file"
+          },
+          {
+            "name": "seeds_runs.csv",
+            "path": "seeds_runs.csv",
+            "contentType": "file"
+          },
+          {
+            "name": "seeds_summary.csv",
+            "path": "seeds_summary.csv",
+            "contentType": "file"
+          },
+          {
+            "name": "seeds_verdicts.csv",
+            "path": "seeds_verdicts.csv",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": true,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": true,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": [
+          "dense.pt",
+          "moe.pt"
+        ]
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "SreekanthZipsy",
+    "contributions": 45,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "SreekanthZipsy/ERAV5",
+        "error": null,
+        "url": "https://github.com/SreekanthZipsy/ERAV5/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "saitej123",
+    "contributions": 44,
+    "candidate_repositories": 27,
+    "repositories_screened": [
+      {
+        "repo": "saitej123/S14Code",
+        "error": null,
+        "url": "https://github.com/saitej123/S14Code/tree/main"
+      },
+      {
+        "repo": "saitej123/session-14-assignment-saitej123",
+        "error": null,
+        "url": "https://github.com/saitej123/session-14-assignment-saitej123/tree/master"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-14",
+        "error": null,
+        "url": "https://github.com/saitej123/ERA-V5-Week-14/tree/master"
+      },
+      {
+        "repo": "saitej123/G10-Local-Run-ERA-V5",
+        "error": null,
+        "url": "https://github.com/saitej123/G10-Local-Run-ERA-V5/tree/main"
+      },
+      {
+        "repo": "saitej123/ERA-V1--PyTorch",
+        "error": null,
+        "url": "https://github.com/saitej123/ERA-V1--PyTorch/tree/master"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "saitej123/S14Code",
+        "path": "",
+        "url": "https://github.com/saitej123/S14Code/tree/main",
+        "branch": "main",
+        "commit": "18b42262bc8940631971e7dd4e842690131fc0ad",
+        "items": [
+          {
+            "name": ".github",
+            "path": ".github",
+            "contentType": "directory"
+          },
+          {
+            "name": "proofs",
+            "path": "proofs",
+            "contentType": "directory"
+          },
+          {
+            "name": "s13code",
+            "path": "s13code",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".env.example",
+            "path": ".env.example",
+            "contentType": "file"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "LICENSE",
+            "path": "LICENSE",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "pyproject.toml",
+            "path": "pyproject.toml",
+            "contentType": "file"
+          },
+          {
+            "name": "uv.lock",
+            "path": "uv.lock",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "saitej123/session-14-assignment-saitej123",
+        "path": "",
+        "url": "https://github.com/saitej123/session-14-assignment-saitej123/tree/master",
+        "branch": "master",
+        "commit": "c8934c16369583841d681b41b609d538580db71a",
+        "items": [
+          {
+            "name": "Project - Description.ipynb",
+            "path": "Project - Description.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "employment.csv",
+            "path": "employment.csv",
+            "contentType": "file"
+          },
+          {
+            "name": "personal_info.csv",
+            "path": "personal_info.csv",
+            "contentType": "file"
+          },
+          {
+            "name": "session14.py",
+            "path": "session14.py",
+            "contentType": "file"
+          },
+          {
+            "name": "test_notebook.ipynb",
+            "path": "test_notebook.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "update_status.csv",
+            "path": "update_status.csv",
+            "contentType": "file"
+          },
+          {
+            "name": "vehicles.csv",
+            "path": "vehicles.csv",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "pyru",
+    "contributions": 40,
+    "candidate_repositories": 11,
+    "repositories_screened": [
+      {
+        "repo": "pyru/S14_ERAv5",
+        "error": null,
+        "url": "https://github.com/pyru/S14_ERAv5/tree/main"
+      },
+      {
+        "repo": "pyru/S14Code",
+        "error": null,
+        "url": "https://github.com/pyru/S14Code/tree/main"
+      },
+      {
+        "repo": "pyru/glassbox-gpt",
+        "error": null,
+        "url": "https://github.com/pyru/glassbox-gpt/tree/main"
+      },
+      {
+        "repo": "pyru/TSAI",
+        "error": null,
+        "url": "https://github.com/pyru/TSAI/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "pyru/S14_ERAv5",
+        "path": "",
+        "url": "https://github.com/pyru/S14_ERAv5/tree/main",
+        "branch": "main",
+        "commit": "941fb70bebcd5b402ee8e3dacada60cf184ef41b",
+        "items": [
+          {
+            "name": "outputs",
+            "path": "outputs",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "moe_upcycle.py",
+            "path": "moe_upcycle.py",
+            "contentType": "file"
+          },
+          {
+            "name": "plot_results.py",
+            "path": "plot_results.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "pyru/S14Code",
+        "path": "",
+        "url": "https://github.com/pyru/S14Code/tree/main",
+        "branch": "main",
+        "commit": "18b42262bc8940631971e7dd4e842690131fc0ad",
+        "items": [
+          {
+            "name": ".github",
+            "path": ".github",
+            "contentType": "directory"
+          },
+          {
+            "name": "proofs",
+            "path": "proofs",
+            "contentType": "directory"
+          },
+          {
+            "name": "s13code",
+            "path": "s13code",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".env.example",
+            "path": ".env.example",
+            "contentType": "file"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "LICENSE",
+            "path": "LICENSE",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "pyproject.toml",
+            "path": "pyproject.toml",
+            "contentType": "file"
+          },
+          {
+            "name": "uv.lock",
+            "path": "uv.lock",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "s9k96",
+    "contributions": 38,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "TharunSivamani",
+    "contributions": 38,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "TharunSivamani/Dense-to-MoE",
+        "error": null,
+        "url": "https://github.com/TharunSivamani/Dense-to-MoE/tree/main"
+      },
+      {
+        "repo": "TharunSivamani/ERA-V1",
+        "error": null,
+        "url": "https://github.com/TharunSivamani/ERA-V1/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "TharunSivamani/Dense-to-MoE",
+        "path": "",
+        "url": "https://github.com/TharunSivamani/Dense-to-MoE/tree/main",
+        "branch": "main",
+        "commit": "14aec6f5ba3c0821aea9c1610130d34555d74ba8",
+        "items": [
+          {
+            "name": "kernels",
+            "path": "kernels",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "index.html",
+            "path": "index.html",
+            "contentType": "file"
+          },
+          {
+            "name": "moe.loss.jsonl",
+            "path": "moe.loss.jsonl",
+            "contentType": "file"
+          },
+          {
+            "name": "prepare_data.py",
+            "path": "prepare_data.py",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "requirements.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "sample.py",
+            "path": "sample.py",
+            "contentType": "file"
+          },
+          {
+            "name": "train.py",
+            "path": "train.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": true,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "shankarpandala",
+    "contributions": 37,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "shankarpandala/era-v5",
+        "error": null,
+        "url": "https://github.com/shankarpandala/era-v5/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "shivman",
+    "contributions": 31,
+    "candidate_repositories": 13,
+    "repositories_screened": [
+      {
+        "repo": "shivman/linear-to-moe-A14ERAV5",
+        "error": null,
+        "url": "https://github.com/shivman/linear-to-moe-A14ERAV5/tree/main"
+      },
+      {
+        "repo": "shivman/reversible-20m-A13ERAV5",
+        "error": null,
+        "url": "https://github.com/shivman/reversible-20m-A13ERAV5/tree/main"
+      },
+      {
+        "repo": "shivman/zero-32-virtual-gpus-A12ERAV5",
+        "error": null,
+        "url": "https://github.com/shivman/zero-32-virtual-gpus-A12ERAV5/tree/main"
+      },
+      {
+        "repo": "shivman/adam-by-hand-A11ERAV5",
+        "error": null,
+        "url": "https://github.com/shivman/adam-by-hand-A11ERAV5/tree/main"
+      },
+      {
+        "repo": "shivman/truth-telling-loop-A10ERAV5",
+        "error": null,
+        "url": "https://github.com/shivman/truth-telling-loop-A10ERAV5/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "shivman/linear-to-moe-A14ERAV5",
+        "path": "",
+        "url": "https://github.com/shivman/linear-to-moe-A14ERAV5/tree/main",
+        "branch": "main",
+        "commit": "fd60f43535e030cb7622ef4dc4e20837cb180278",
+        "items": [
+          {
+            "name": "data",
+            "path": "data",
+            "contentType": "directory"
+          },
+          {
+            "name": "figures",
+            "path": "figures",
+            "contentType": "directory"
+          },
+          {
+            "name": "logs",
+            "path": "logs",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "extras.py",
+            "path": "extras.py",
+            "contentType": "file"
+          },
+          {
+            "name": "moe_loop.py",
+            "path": "moe_loop.py",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "requirements.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "results.json",
+            "path": "results.json",
+            "contentType": "file"
+          },
+          {
+            "name": "results_extras.json",
+            "path": "results_extras.json",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_linear_to_moe.ipynb",
+            "path": "session14_linear_to_moe.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "Nisarg189",
+    "contributions": 31,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "Nisarg189/era_v5",
+        "error": null,
+        "url": "https://github.com/Nisarg189/era_v5/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "udisinghania",
+    "contributions": 29,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "udisinghania/ERA_V5_Architecture",
+        "error": null,
+        "url": "https://github.com/udisinghania/ERA_V5_Architecture/tree/main"
+      },
+      {
+        "repo": "udisinghania/ERAv5",
+        "error": null,
+        "url": "https://github.com/udisinghania/ERAv5/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "udisinghania/ERAv5",
+        "path": "Week 14",
+        "url": "https://github.com/udisinghania/ERAv5/tree/main/Week%2014",
+        "branch": "main",
+        "commit": "2fbf965a23f94b6494ed4fe7e3a4ec015cdde334",
+        "items": [
+          {
+            "name": "Small_Linear_MoE",
+            "path": "Week 14/Small_Linear_MoE",
+            "contentType": "directory"
+          },
+          {
+            "name": "checkpoints",
+            "path": "Week 14/checkpoints",
+            "contentType": "directory"
+          },
+          {
+            "name": "data",
+            "path": "Week 14/data",
+            "contentType": "directory"
+          },
+          {
+            "name": "evidence",
+            "path": "Week 14/evidence",
+            "contentType": "directory"
+          },
+          {
+            "name": "figures",
+            "path": "Week 14/figures",
+            "contentType": "directory"
+          },
+          {
+            "name": "src",
+            "path": "Week 14/src",
+            "contentType": "directory"
+          },
+          {
+            "name": "study",
+            "path": "Week 14/study",
+            "contentType": "directory"
+          },
+          {
+            "name": "validation",
+            "path": "Week 14/validation",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitattributes",
+            "path": "Week 14/.gitattributes",
+            "contentType": "file"
+          },
+          {
+            "name": ".gitignore",
+            "path": "Week 14/.gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "Copy-ToWeek14.ps1",
+            "path": "Week 14/Copy-ToWeek14.ps1",
+            "contentType": "file"
+          },
+          {
+            "name": "DATA.md",
+            "path": "Week 14/DATA.md",
+            "contentType": "file"
+          },
+          {
+            "name": "MANIFEST.json",
+            "path": "Week 14/MANIFEST.json",
+            "contentType": "file"
+          },
+          {
+            "name": "PACKAGING_VALIDATION.json",
+            "path": "Week 14/PACKAGING_VALIDATION.json",
+            "contentType": "file"
+          },
+          {
+            "name": "PUBLISH.md",
+            "path": "Week 14/PUBLISH.md",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "Week 14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "REPORT.pdf",
+            "path": "Week 14/REPORT.pdf",
+            "contentType": "file"
+          },
+          {
+            "name": "SETUP.md",
+            "path": "Week 14/SETUP.md",
+            "contentType": "file"
+          },
+          {
+            "name": "Session_14_MoE.ipynb",
+            "path": "Week 14/Session_14_MoE.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "Week 14/requirements.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "run.py",
+            "path": "Week 14/run.py",
+            "contentType": "file"
+          },
+          {
+            "name": "source_adaptations.json",
+            "path": "Week 14/source_adaptations.json",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": [
+          "Week 14/checkpoints/dense_final.pt",
+          "Week 14/checkpoints/moe_final.pt"
+        ]
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "TEJASKUMAR-REDDY-J",
+    "contributions": 28,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "TEJASKUMAR-REDDY-J/ERA-V5",
+        "error": null,
+        "url": "https://github.com/TEJASKUMAR-REDDY-J/ERA-V5/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "RaviNaik",
+    "contributions": 28,
+    "candidate_repositories": 11,
+    "repositories_screened": [
+      {
+        "repo": "RaviNaik/ERA",
+        "error": null,
+        "url": "https://github.com/RaviNaik/ERA/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "RaviNaik/ERA",
+        "path": "v5/session14",
+        "url": "https://github.com/RaviNaik/ERA/tree/main/v5/session14",
+        "branch": "main",
+        "commit": "09e2e235be983191727325a490d270bf28aca6de",
+        "items": [
+          {
+            "name": "moe_experiments",
+            "path": "v5/session14/moe_experiments",
+            "contentType": "directory"
+          },
+          {
+            "name": "webapp",
+            "path": "v5/session14/webapp",
+            "contentType": "directory"
+          }
+        ],
+        "error": null,
+        "readme_available": false,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "RaviNaik/ERA",
+        "path": "v5/session14/moe_experiments",
+        "url": "https://github.com/RaviNaik/ERA/tree/main/v5/session14/moe_experiments",
+        "branch": "main",
+        "commit": "09e2e235be983191727325a490d270bf28aca6de",
+        "items": [
+          {
+            "name": "assets",
+            "path": "v5/session14/moe_experiments/assets",
+            "contentType": "directory"
+          },
+          {
+            "name": "notebooks",
+            "path": "v5/session14/moe_experiments/notebooks",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "v5/session14/moe_experiments/results",
+            "contentType": "directory"
+          },
+          {
+            "name": "src/moe",
+            "path": "v5/session14/moe_experiments/src/moe",
+            "contentType": "directory",
+            "hasSimplifiedPath": true
+          },
+          {
+            "name": ".gitignore",
+            "path": "v5/session14/moe_experiments/.gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": ".python-version",
+            "path": "v5/session14/moe_experiments/.python-version",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "v5/session14/moe_experiments/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "pyproject.toml",
+            "path": "v5/session14/moe_experiments/pyproject.toml",
+            "contentType": "file"
+          },
+          {
+            "name": "uv.lock",
+            "path": "v5/session14/moe_experiments/uv.lock",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": true,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "sureshmantha",
+    "contributions": 23,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "sureshmantha/era-v5-lab-tracker",
+        "error": null,
+        "url": "https://github.com/sureshmantha/era-v5-lab-tracker/tree/main"
+      },
+      {
+        "repo": "sureshmantha/erav5",
+        "error": null,
+        "url": "https://github.com/sureshmantha/erav5/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "swatibansal",
+    "contributions": 22,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "swatibansal/moe-llm-learnings",
+        "error": null,
+        "url": "https://github.com/swatibansal/moe-llm-learnings/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "raj-harit-v2",
+    "contributions": 21,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "raj-harit-v2/ERAv5_Main",
+        "error": null,
+        "url": "https://github.com/raj-harit-v2/ERAv5_Main/tree/All_ERAV5"
+      },
+      {
+        "repo": "raj-harit-v2/Assign_007",
+        "error": null,
+        "url": "https://github.com/raj-harit-v2/Assign_007/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "sohamniyogi",
+    "contributions": 21,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "f20201351h-maker",
+    "contributions": 20,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "f20201351h-maker/assignment-14-dense-to-moe-upcycling",
+        "error": null,
+        "url": "https://github.com/f20201351h-maker/assignment-14-dense-to-moe-upcycling/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "f20201351h-maker/assignment-14-dense-to-moe-upcycling",
+        "path": "",
+        "url": "https://github.com/f20201351h-maker/assignment-14-dense-to-moe-upcycling/tree/main",
+        "branch": "main",
+        "commit": "0bb0835b5235fedab46c587c16bb81a959268a00",
+        "items": [
+          {
+            "name": "figures",
+            "path": "figures",
+            "contentType": "directory"
+          },
+          {
+            "name": "logs",
+            "path": "logs",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "results",
+            "contentType": "directory"
+          },
+          {
+            "name": "src",
+            "path": "src",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "modal_app.py",
+            "path": "modal_app.py",
+            "contentType": "file"
+          },
+          {
+            "name": "run_all.sh",
+            "path": "run_all.sh",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": true,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "raghavTayal",
+    "contributions": 19,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "raghavTayal/School-of-ai-projects",
+        "error": null,
+        "url": "https://github.com/raghavTayal/School-of-ai-projects/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "aneeshads",
+    "contributions": 19,
+    "candidate_repositories": 11,
+    "repositories_screened": [
+      {
+        "repo": "aneeshads/ERA5-session-14-assignment",
+        "error": null,
+        "url": "https://github.com/aneeshads/ERA5-session-14-assignment/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "aneeshads/ERA5-session-14-assignment",
+        "path": "",
+        "url": "https://github.com/aneeshads/ERA5-session-14-assignment/tree/main",
+        "branch": "main",
+        "commit": "cc989747d11a5addfeda7c94c6114e921f4f1899",
+        "items": [
+          {
+            "name": "figures",
+            "path": "figures",
+            "contentType": "directory"
+          },
+          {
+            "name": "run-output",
+            "path": "run-output",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "Session-14-assignment.ipynb",
+            "path": "Session-14-assignment.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "build_notebook.py",
+            "path": "build_notebook.py",
+            "contentType": "file"
+          },
+          {
+            "name": "notebook_src.py",
+            "path": "notebook_src.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "pratik-2025",
+    "contributions": 17,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "pratik-2025/Assignment14_Dense_to_MoE_Upcycling",
+        "error": null,
+        "url": "https://github.com/pratik-2025/Assignment14_Dense_to_MoE_Upcycling/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "pratik-2025/Assignment14_Dense_to_MoE_Upcycling",
+        "path": "",
+        "url": "https://github.com/pratik-2025/Assignment14_Dense_to_MoE_Upcycling/tree/main",
+        "branch": "main",
+        "commit": "62d229e08837edc90d66c07596092f9ba20b2dee",
+        "items": [
+          {
+            "name": "figures",
+            "path": "figures",
+            "contentType": "directory"
+          },
+          {
+            "name": "pilot",
+            "path": "pilot",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "results",
+            "contentType": "directory"
+          },
+          {
+            "name": "src",
+            "path": "src",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "README.template.md",
+            "path": "README.template.md",
+            "contentType": "file"
+          },
+          {
+            "name": "build_notebook.py",
+            "path": "build_notebook.py",
+            "contentType": "file"
+          },
+          {
+            "name": "fill_readme.py",
+            "path": "fill_readme.py",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "requirements.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "run_all.py",
+            "path": "run_all.py",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_dense_to_moe.ipynb",
+            "path": "session14_dense_to_moe.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "AJJAPUSIVA",
+    "contributions": 16,
+    "candidate_repositories": 5,
+    "repositories_screened": [
+      {
+        "repo": "AJJAPUSIVA/ERA_V5_Assignment_14",
+        "error": null,
+        "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_14/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "sourav-dhar",
+    "contributions": 15,
+    "candidate_repositories": 5,
+    "repositories_screened": [
+      {
+        "repo": "sourav-dhar/era-v5-s14-moe",
+        "error": null,
+        "url": "https://github.com/sourav-dhar/era-v5-s14-moe/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "sourav-dhar/era-v5-s14-moe",
+        "path": "",
+        "url": "https://github.com/sourav-dhar/era-v5-s14-moe/tree/main",
+        "branch": "main",
+        "commit": "53ed645b690f3cfa32e251a6c588738dd01891b2",
+        "items": [
+          {
+            "name": "docs",
+            "path": "docs",
+            "contentType": "directory"
+          },
+          {
+            "name": "figures",
+            "path": "figures",
+            "contentType": "directory"
+          },
+          {
+            "name": "logs/full",
+            "path": "logs/full",
+            "contentType": "directory",
+            "hasSimplifiedPath": true
+          },
+          {
+            "name": "notebooks",
+            "path": "notebooks",
+            "contentType": "directory"
+          },
+          {
+            "name": "results/full",
+            "path": "results/full",
+            "contentType": "directory",
+            "hasSimplifiedPath": true
+          },
+          {
+            "name": "s14",
+            "path": "s14",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": "tools",
+            "path": "tools",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "requirements.txt",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": true,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": true,
+          "control_mentioned": true,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "sourav-dhar/era-v5-s14-moe",
+        "path": "s14",
+        "url": "https://github.com/sourav-dhar/era-v5-s14-moe/tree/main/s14",
+        "branch": "main",
+        "commit": "53ed645b690f3cfa32e251a6c588738dd01891b2",
+        "items": [
+          {
+            "name": "__init__.py",
+            "path": "s14/__init__.py",
+            "contentType": "file"
+          },
+          {
+            "name": "analysis.py",
+            "path": "s14/analysis.py",
+            "contentType": "file"
+          },
+          {
+            "name": "data.py",
+            "path": "s14/data.py",
+            "contentType": "file"
+          },
+          {
+            "name": "experiments.py",
+            "path": "s14/experiments.py",
+            "contentType": "file"
+          },
+          {
+            "name": "gif.py",
+            "path": "s14/gif.py",
+            "contentType": "file"
+          },
+          {
+            "name": "model.py",
+            "path": "s14/model.py",
+            "contentType": "file"
+          },
+          {
+            "name": "moe.py",
+            "path": "s14/moe.py",
+            "contentType": "file"
+          },
+          {
+            "name": "probe.py",
+            "path": "s14/probe.py",
+            "contentType": "file"
+          },
+          {
+            "name": "profiles.py",
+            "path": "s14/profiles.py",
+            "contentType": "file"
+          },
+          {
+            "name": "store.py",
+            "path": "s14/store.py",
+            "contentType": "file"
+          },
+          {
+            "name": "theory.py",
+            "path": "s14/theory.py",
+            "contentType": "file"
+          },
+          {
+            "name": "train.py",
+            "path": "s14/train.py",
+            "contentType": "file"
+          },
+          {
+            "name": "upcycle.py",
+            "path": "s14/upcycle.py",
+            "contentType": "file"
+          },
+          {
+            "name": "viz.py",
+            "path": "s14/viz.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_available": false,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "vpw",
+    "contributions": 15,
+    "candidate_repositories": 13,
+    "repositories_screened": [
+      {
+        "repo": "vpw/era-v5-s14",
+        "error": null,
+        "url": "https://github.com/vpw/era-v5-s14/tree/main"
+      },
+      {
+        "repo": "vpw/TSAI",
+        "error": null,
+        "url": "https://github.com/vpw/TSAI/tree/master"
+      },
+      {
+        "repo": "vpw/TSAI-ERAv2-base",
+        "error": null,
+        "url": "https://github.com/vpw/TSAI-ERAv2-base/tree/master"
+      },
+      {
+        "repo": "vpw/TSAI-ERAv2",
+        "error": null,
+        "url": "https://github.com/vpw/TSAI-ERAv2/tree/main"
+      },
+      {
+        "repo": "vpw/TSAI-END3",
+        "error": null,
+        "url": "https://github.com/vpw/TSAI-END3/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "vpw/era-v5-s14",
+        "path": "",
+        "url": "https://github.com/vpw/era-v5-s14/tree/main",
+        "branch": "main",
+        "commit": "80dfcd811c48e1be29d83cbdf6892724db979df0",
+        "items": [
+          {
+            "name": "assets",
+            "path": "assets",
+            "contentType": "directory"
+          },
+          {
+            "name": "logs",
+            "path": "logs",
+            "contentType": "directory"
+          },
+          {
+            "name": "resources",
+            "path": "resources",
+            "contentType": "directory"
+          },
+          {
+            "name": "tools",
+            "path": "tools",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "AGENTS.md",
+            "path": "AGENTS.md",
+            "contentType": "file"
+          },
+          {
+            "name": "CLAUDE.md",
+            "path": "CLAUDE.md",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "README.tmpl.md",
+            "path": "README.tmpl.md",
+            "contentType": "file"
+          },
+          {
+            "name": "S14-assignment.md",
+            "path": "S14-assignment.md",
+            "contentType": "file"
+          },
+          {
+            "name": "S14.ipynb",
+            "path": "S14.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "S14_r0.ipynb",
+            "path": "S14_r0.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "TODO.md",
+            "path": "TODO.md",
+            "contentType": "file"
+          },
+          {
+            "name": "notebook_r0_src.py",
+            "path": "notebook_r0_src.py",
+            "contentType": "file"
+          },
+          {
+            "name": "notebook_src.py",
+            "path": "notebook_src.py",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "requirements.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "results.json",
+            "path": "results.json",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "jssunil",
+    "contributions": 15,
+    "candidate_repositories": 8,
+    "repositories_screened": [
+      {
+        "repo": "jssunil/S14Code",
+        "error": null,
+        "url": "https://github.com/jssunil/S14Code/tree/main"
+      },
+      {
+        "repo": "jssunil/mixture-of-experts-impl",
+        "error": null,
+        "url": "https://github.com/jssunil/mixture-of-experts-impl/tree/main"
+      },
+      {
+        "repo": "jssunil/era-v5-g6-tracker",
+        "error": null,
+        "url": "https://github.com/jssunil/era-v5-g6-tracker/tree/main"
+      },
+      {
+        "repo": "jssunil/erav5-006session",
+        "error": null,
+        "url": "https://github.com/jssunil/erav5-006session/tree/main"
+      },
+      {
+        "repo": "jssunil/007_session",
+        "error": null,
+        "url": "https://github.com/jssunil/007_session/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "jssunil/S14Code",
+        "path": "",
+        "url": "https://github.com/jssunil/S14Code/tree/main",
+        "branch": "main",
+        "commit": "18b42262bc8940631971e7dd4e842690131fc0ad",
+        "items": [
+          {
+            "name": ".github",
+            "path": ".github",
+            "contentType": "directory"
+          },
+          {
+            "name": "proofs",
+            "path": "proofs",
+            "contentType": "directory"
+          },
+          {
+            "name": "s13code",
+            "path": "s13code",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".env.example",
+            "path": ".env.example",
+            "contentType": "file"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "LICENSE",
+            "path": "LICENSE",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "pyproject.toml",
+            "path": "pyproject.toml",
+            "contentType": "file"
+          },
+          {
+            "name": "uv.lock",
+            "path": "uv.lock",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "jssunil/mixture-of-experts-impl",
+        "path": "",
+        "url": "https://github.com/jssunil/mixture-of-experts-impl/tree/main",
+        "branch": "main",
+        "commit": "59df83f7e058e1ae701195c95d10d9dde12132c9",
+        "items": [
+          {
+            "name": "docs",
+            "path": "docs",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "results",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "REPORT.md",
+            "path": "REPORT.md",
+            "contentType": "file"
+          },
+          {
+            "name": "REPORT_results.md",
+            "path": "REPORT_results.md",
+            "contentType": "file"
+          },
+          {
+            "name": "analyze_experts.py",
+            "path": "analyze_experts.py",
+            "contentType": "file"
+          },
+          {
+            "name": "check_conversion.py",
+            "path": "check_conversion.py",
+            "contentType": "file"
+          },
+          {
+            "name": "convert.py",
+            "path": "convert.py",
+            "contentType": "file"
+          },
+          {
+            "name": "diagnose_jump.py",
+            "path": "diagnose_jump.py",
+            "contentType": "file"
+          },
+          {
+            "name": "explainer.md",
+            "path": "explainer.md",
+            "contentType": "file"
+          },
+          {
+            "name": "make_report.py",
+            "path": "make_report.py",
+            "contentType": "file"
+          },
+          {
+            "name": "model.py",
+            "path": "model.py",
+            "contentType": "file"
+          },
+          {
+            "name": "moe.py",
+            "path": "moe.py",
+            "contentType": "file"
+          },
+          {
+            "name": "prepare_data.py",
+            "path": "prepare_data.py",
+            "contentType": "file"
+          },
+          {
+            "name": "prepare_mix.py",
+            "path": "prepare_mix.py",
+            "contentType": "file"
+          },
+          {
+            "name": "pytest.ini",
+            "path": "pytest.ini",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "requirements.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "run_all.sh",
+            "path": "run_all.sh",
+            "contentType": "file"
+          },
+          {
+            "name": "train.py",
+            "path": "train.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "abinesh1",
+    "contributions": 15,
+    "candidate_repositories": 9,
+    "repositories_screened": [
+      {
+        "repo": "abinesh1/ERA",
+        "error": null,
+        "url": "https://github.com/abinesh1/ERA/tree/master"
+      },
+      {
+        "repo": "abinesh1/TSAI",
+        "error": null,
+        "url": "https://github.com/abinesh1/TSAI/tree/master"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "rjvim",
+    "contributions": 15,
+    "candidate_repositories": 10,
+    "repositories_screened": [
+      {
+        "repo": "rjvim/era-v5-session14-moe-upcycling",
+        "error": null,
+        "url": "https://github.com/rjvim/era-v5-session14-moe-upcycling/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "rjvim/era-v5-session14-moe-upcycling",
+        "path": "",
+        "url": "https://github.com/rjvim/era-v5-session14-moe-upcycling/tree/main",
+        "branch": "main",
+        "commit": "e2c00ebca7436b31949b9c8e5b88a782d49235ff",
+        "items": [
+          {
+            "name": "configs",
+            "path": "configs",
+            "contentType": "directory"
+          },
+          {
+            "name": "runs/cpu_tiny",
+            "path": "runs/cpu_tiny",
+            "contentType": "directory",
+            "hasSimplifiedPath": true
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "conversion_fidelity.py",
+            "path": "conversion_fidelity.py",
+            "contentType": "file"
+          },
+          {
+            "name": "data.py",
+            "path": "data.py",
+            "contentType": "file"
+          },
+          {
+            "name": "expert_load.png",
+            "path": "expert_load.png",
+            "contentType": "file"
+          },
+          {
+            "name": "loss_curves.png",
+            "path": "loss_curves.png",
+            "contentType": "file"
+          },
+          {
+            "name": "make_readme.py",
+            "path": "make_readme.py",
+            "contentType": "file"
+          },
+          {
+            "name": "model.py",
+            "path": "model.py",
+            "contentType": "file"
+          },
+          {
+            "name": "report.py",
+            "path": "report.py",
+            "contentType": "file"
+          },
+          {
+            "name": "run_all.py",
+            "path": "run_all.py",
+            "contentType": "file"
+          },
+          {
+            "name": "run_cpu_tiny.log",
+            "path": "run_cpu_tiny.log",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_moe_upcycling_colab.ipynb",
+            "path": "session14_moe_upcycling_colab.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "summary.json",
+            "path": "summary.json",
+            "contentType": "file"
+          },
+          {
+            "name": "test_invariants.py",
+            "path": "test_invariants.py",
+            "contentType": "file"
+          },
+          {
+            "name": "test_readme.py",
+            "path": "test_readme.py",
+            "contentType": "file"
+          },
+          {
+            "name": "train.py",
+            "path": "train.py",
+            "contentType": "file"
+          },
+          {
+            "name": "upcycle.py",
+            "path": "upcycle.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": true,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "SomaKorada07",
+    "contributions": 13,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "SomaKorada07/ERA_V5",
+        "error": null,
+        "url": "https://github.com/SomaKorada07/ERA_V5/tree/main"
+      },
+      {
+        "repo": "SomaKorada07/LMX",
+        "error": null,
+        "url": "https://github.com/SomaKorada07/LMX/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "avnishbm",
+    "contributions": 13,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "shishir13",
+    "contributions": 13,
+    "candidate_repositories": 1,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "keshavamurali",
+    "contributions": 13,
+    "candidate_repositories": 9,
+    "repositories_screened": [
+      {
+        "repo": "keshavamurali/erav5-attention-mechanisms",
+        "error": null,
+        "url": "https://github.com/keshavamurali/erav5-attention-mechanisms/tree/main"
+      },
+      {
+        "repo": "keshavamurali/wiki-indic-tokenizer",
+        "error": null,
+        "url": "https://github.com/keshavamurali/wiki-indic-tokenizer/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "rajiviyer",
+    "contributions": 12,
+    "candidate_repositories": 7,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "therahulbhati",
+    "contributions": 12,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "millermuttu",
+    "contributions": 12,
+    "candidate_repositories": 4,
+    "repositories_screened": [
+      {
+        "repo": "millermuttu/ERA-V5",
+        "error": null,
+        "url": "https://github.com/millermuttu/ERA-V5/tree/master"
+      },
+      {
+        "repo": "millermuttu/TSAI-EMLO2",
+        "error": null,
+        "url": "https://github.com/millermuttu/TSAI-EMLO2/tree/master"
+      },
+      {
+        "repo": "millermuttu/TSAI-EMLO",
+        "error": null,
+        "url": "https://github.com/millermuttu/TSAI-EMLO/tree/master"
+      },
+      {
+        "repo": "millermuttu/TSAI-EVA5",
+        "error": null,
+        "url": "https://github.com/millermuttu/TSAI-EVA5/tree/master"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "millermuttu/ERA-V5",
+        "path": "Session14",
+        "url": "https://github.com/millermuttu/ERA-V5/tree/master/Session14",
+        "branch": "master",
+        "commit": "10295e696c1e80e2e24f85657ef7d774b77ff04b",
+        "items": [
+          {
+            "name": "assignment",
+            "path": "Session14/assignment",
+            "contentType": "directory"
+          },
+          {
+            "name": "reference",
+            "path": "Session14/reference",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "Session14/README.md",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "millermuttu/TSAI-EVA5",
+        "path": "week14",
+        "url": "https://github.com/millermuttu/TSAI-EVA5/tree/master/week14",
+        "branch": "master",
+        "commit": "96136e531bc9a93a6f1cf32ebcc7e7cbbf02abec",
+        "items": [
+          {
+            "name": "1.png",
+            "path": "week14/1.png",
+            "contentType": "file"
+          },
+          {
+            "name": "2.png",
+            "path": "week14/2.png",
+            "contentType": "file"
+          },
+          {
+            "name": "EVA5_session_14.ipynb",
+            "path": "week14/EVA5_session_14.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "week14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "evaluate.py",
+            "path": "week14/evaluate.py",
+            "contentType": "file"
+          },
+          {
+            "name": "planercnn_cuda.sh",
+            "path": "week14/planercnn_cuda.sh",
+            "contentType": "file"
+          },
+          {
+            "name": "visualize_utils.py",
+            "path": "week14/visualize_utils.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "Anusha-raju",
+    "contributions": 11,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "Anusha-raju/ERA-V3",
+        "error": null,
+        "url": "https://github.com/Anusha-raju/ERA-V3/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "yasirreshi",
+    "contributions": 10,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "revantg",
+    "contributions": 10,
+    "candidate_repositories": 5,
+    "repositories_screened": [
+      {
+        "repo": "revantg/tsai-skills",
+        "error": null,
+        "url": "https://github.com/revantg/tsai-skills/tree/main"
+      },
+      {
+        "repo": "revantg/gpt2-training-loop",
+        "error": null,
+        "url": "https://github.com/revantg/gpt2-training-loop/tree/main"
+      },
+      {
+        "repo": "revantg/india-first-40b-model-design",
+        "error": null,
+        "url": "https://github.com/revantg/india-first-40b-model-design/tree/main"
+      },
+      {
+        "repo": "revantg/llm-pre-training-curriculum-mixture",
+        "error": null,
+        "url": "https://github.com/revantg/llm-pre-training-curriculum-mixture/tree/master"
+      },
+      {
+        "repo": "revantg/kronecker-output-comparison",
+        "error": null,
+        "url": "https://github.com/revantg/kronecker-output-comparison/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "deepjyotisaha",
+    "contributions": 10,
+    "candidate_repositories": 14,
+    "repositories_screened": [
+      {
+        "repo": "deepjyotisaha/era5s14",
+        "error": null,
+        "url": "https://github.com/deepjyotisaha/era5s14/tree/master"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "deepjyotisaha/era5s14",
+        "path": "",
+        "url": "https://github.com/deepjyotisaha/era5s14/tree/master",
+        "branch": "master",
+        "commit": "5b198624df394d66ec6f47944807efc145f054f3",
+        "items": [
+          {
+            "name": "diagnosis",
+            "path": "diagnosis",
+            "contentType": "directory"
+          },
+          {
+            "name": "docs",
+            "path": "docs",
+            "contentType": "directory"
+          },
+          {
+            "name": "notebooks",
+            "path": "notebooks",
+            "contentType": "directory"
+          },
+          {
+            "name": "outputs",
+            "path": "outputs",
+            "contentType": "directory"
+          },
+          {
+            "name": "tools",
+            "path": "tools",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "assignment_plan.html",
+            "path": "assignment_plan.html",
+            "contentType": "file"
+          },
+          {
+            "name": "notebook_src.py",
+            "path": "notebook_src.py",
+            "contentType": "file"
+          },
+          {
+            "name": "plan_src.html",
+            "path": "plan_src.html",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_results.html",
+            "path": "session14_results.html",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_walkthrough.html",
+            "path": "session14_walkthrough.html",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "Pritish52718",
+    "contributions": 10,
+    "candidate_repositories": 4,
+    "repositories_screened": [
+      {
+        "repo": "Pritish52718/era-v5-loss-harness",
+        "error": null,
+        "url": "https://github.com/Pritish52718/era-v5-loss-harness/tree/main"
+      },
+      {
+        "repo": "Pritish52718/era-v5-training-data-system",
+        "error": null,
+        "url": "https://github.com/Pritish52718/era-v5-training-data-system/tree/main"
+      },
+      {
+        "repo": "Pritish52718/era-v5-mixture-curriculum",
+        "error": null,
+        "url": "https://github.com/Pritish52718/era-v5-mixture-curriculum/tree/main"
+      },
+      {
+        "repo": "Pritish52718/attention-timeline",
+        "error": null,
+        "url": "https://github.com/Pritish52718/attention-timeline/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "Sagar063",
+    "contributions": 8,
+    "candidate_repositories": 5,
+    "repositories_screened": [
+      {
+        "repo": "Sagar063/Week14_ERAV4_DeepSeekStyle_SmolLM2",
+        "error": null,
+        "url": "https://github.com/Sagar063/Week14_ERAV4_DeepSeekStyle_SmolLM2/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "HariniJasti",
+    "contributions": 7,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "HariniJasti/MOE",
+        "error": null,
+        "url": "https://github.com/HariniJasti/MOE/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "amukka",
+    "contributions": 7,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "amukka/S14Code",
+        "error": null,
+        "url": "https://github.com/amukka/S14Code/tree/main"
+      },
+      {
+        "repo": "amukka/ERA_V5",
+        "error": null,
+        "url": "https://github.com/amukka/ERA_V5/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "amukka/S14Code",
+        "path": "",
+        "url": "https://github.com/amukka/S14Code/tree/main",
+        "branch": "main",
+        "commit": "18b42262bc8940631971e7dd4e842690131fc0ad",
+        "items": [
+          {
+            "name": ".github",
+            "path": ".github",
+            "contentType": "directory"
+          },
+          {
+            "name": "proofs",
+            "path": "proofs",
+            "contentType": "directory"
+          },
+          {
+            "name": "s13code",
+            "path": "s13code",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".env.example",
+            "path": ".env.example",
+            "contentType": "file"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "LICENSE",
+            "path": "LICENSE",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "pyproject.toml",
+            "path": "pyproject.toml",
+            "contentType": "file"
+          },
+          {
+            "name": "uv.lock",
+            "path": "uv.lock",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "amukka/ERA_V5",
+        "path": "session14",
+        "url": "https://github.com/amukka/ERA_V5/tree/main/session14",
+        "branch": "main",
+        "commit": "494159532878703a7f5606645ae8763a029f21a4",
+        "items": [
+          {
+            "name": "data",
+            "path": "session14/data",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "session14/results",
+            "contentType": "directory"
+          },
+          {
+            "name": "src",
+            "path": "session14/src",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": "session14/.gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "session14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "session14/requirements.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "run_all.sh",
+            "path": "session14/run_all.sh",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "mittalutkarsh",
+    "contributions": 7,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "mukund-23",
+    "contributions": 6,
+    "candidate_repositories": 9,
+    "repositories_screened": [
+      {
+        "repo": "mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model",
+        "error": null,
+        "url": "https://github.com/mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model",
+        "path": "",
+        "url": "https://github.com/mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model/tree/main",
+        "branch": "main",
+        "commit": "615428cbefed140323811c27741c41b55440b61a",
+        "items": [
+          {
+            "name": "logs",
+            "path": "logs",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "assignment-14-linear-vs-moe-stage1-4.ipynb",
+            "path": "assignment-14-linear-vs-moe-stage1-4.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "assignment-14-linear-vs-moe.ipynb",
+            "path": "assignment-14-linear-vs-moe.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "expert_load.png",
+            "path": "expert_load.png",
+            "contentType": "file"
+          },
+          {
+            "name": "load_heatmap.png",
+            "path": "load_heatmap.png",
+            "contentType": "file"
+          },
+          {
+            "name": "loss_curves.png",
+            "path": "loss_curves.png",
+            "contentType": "file"
+          },
+          {
+            "name": "spread_aux.png",
+            "path": "spread_aux.png",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "truesrini",
+    "contributions": 6,
+    "candidate_repositories": 11,
+    "repositories_screened": [
+      {
+        "repo": "truesrini/era-v5-s14-dense-to-moe",
+        "error": null,
+        "url": "https://github.com/truesrini/era-v5-s14-dense-to-moe/tree/main"
+      },
+      {
+        "repo": "truesrini/ERAV5",
+        "error": null,
+        "url": "https://github.com/truesrini/ERAV5/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "truesrini/era-v5-s14-dense-to-moe",
+        "path": "",
+        "url": "https://github.com/truesrini/era-v5-s14-dense-to-moe/tree/main",
+        "branch": "main",
+        "commit": "984a9f9299894c03c27c1cca07ec420e2994ddcb",
+        "items": [
+          {
+            "name": "logs",
+            "path": "logs",
+            "contentType": "directory"
+          },
+          {
+            "name": "plots",
+            "path": "plots",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "analyze_experts.py",
+            "path": "analyze_experts.py",
+            "contentType": "file"
+          },
+          {
+            "name": "compare_upcycling.py",
+            "path": "compare_upcycling.py",
+            "contentType": "file"
+          },
+          {
+            "name": "model.py",
+            "path": "model.py",
+            "contentType": "file"
+          },
+          {
+            "name": "plot.py",
+            "path": "plot.py",
+            "contentType": "file"
+          },
+          {
+            "name": "prepare_data.py",
+            "path": "prepare_data.py",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "requirements.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "run_all.sh",
+            "path": "run_all.sh",
+            "contentType": "file"
+          },
+          {
+            "name": "train.py",
+            "path": "train.py",
+            "contentType": "file"
+          },
+          {
+            "name": "upcycle.py",
+            "path": "upcycle.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "uz9ai",
+    "contributions": 6,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "varshith2000",
+    "contributions": 6,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "nitinranjansharma",
+    "contributions": 5,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "nitinranjansharma/ERA",
+        "error": null,
+        "url": "https://github.com/nitinranjansharma/ERA/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "nitinranjansharma/ERA",
+        "path": "Assignment14",
+        "url": "https://github.com/nitinranjansharma/ERA/tree/main/Assignment14",
+        "branch": "main",
+        "commit": "1d66b06ba48d6bb23be008d74c1ddc8fa689a148",
+        "items": [
+          {
+            "name": "images",
+            "path": "Assignment14/images",
+            "contentType": "directory"
+          },
+          {
+            "name": "outputs",
+            "path": "Assignment14/outputs",
+            "contentType": "directory"
+          },
+          {
+            "name": "src",
+            "path": "Assignment14/src",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "Assignment14/tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": "Assignment14/.gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "Assignment14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "moe_upcycling_assignment.ipynb",
+            "path": "Assignment14/moe_upcycling_assignment.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "pytest.ini",
+            "path": "Assignment14/pytest.ini",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "Assignment14/requirements.txt",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "chapanduk",
+    "contributions": 5,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "chapanduk/ERAV5",
+        "error": null,
+        "url": "https://github.com/chapanduk/ERAV5/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "tanmays369",
+    "contributions": 5,
+    "candidate_repositories": 6,
+    "repositories_screened": [
+      {
+        "repo": "tanmays369/S14Code",
+        "error": null,
+        "url": "https://github.com/tanmays369/S14Code/tree/main"
+      },
+      {
+        "repo": "tanmays369/dense-to-moe-upcycling",
+        "error": null,
+        "url": "https://github.com/tanmays369/dense-to-moe-upcycling/tree/main"
+      },
+      {
+        "repo": "tanmays369/ERA_V5_Architecture",
+        "error": null,
+        "url": "https://github.com/tanmays369/ERA_V5_Architecture/tree/main"
+      },
+      {
+        "repo": "tanmays369/era-v5-data-mixture-curriculum",
+        "error": null,
+        "url": "https://github.com/tanmays369/era-v5-data-mixture-curriculum/tree/main"
+      },
+      {
+        "repo": "tanmays369/erav5-dynamic-kronecker-embeddings",
+        "error": null,
+        "url": "https://github.com/tanmays369/erav5-dynamic-kronecker-embeddings/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "tanmays369/S14Code",
+        "path": "",
+        "url": "https://github.com/tanmays369/S14Code/tree/main",
+        "branch": "main",
+        "commit": "a34a222784aa9e854f98f496ab03aaa89916c8e0",
+        "items": [
+          {
+            "name": ".github",
+            "path": ".github",
+            "contentType": "directory"
+          },
+          {
+            "name": "proofs",
+            "path": "proofs",
+            "contentType": "directory"
+          },
+          {
+            "name": "s13code",
+            "path": "s13code",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".env.example",
+            "path": ".env.example",
+            "contentType": "file"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "LICENSE",
+            "path": "LICENSE",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "modal_app.py",
+            "path": "modal_app.py",
+            "contentType": "file"
+          },
+          {
+            "name": "pyproject.toml",
+            "path": "pyproject.toml",
+            "contentType": "file"
+          },
+          {
+            "name": "uv.lock",
+            "path": "uv.lock",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "tanmays369/dense-to-moe-upcycling",
+        "path": "",
+        "url": "https://github.com/tanmays369/dense-to-moe-upcycling/tree/main",
+        "branch": "main",
+        "commit": "c1f2d644c9271e77f39befa455bdf90ea971749c",
+        "items": [
+          {
+            "name": "runs",
+            "path": "runs",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "moe_upcycling.ipynb",
+            "path": "moe_upcycling.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "requirements.txt",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "vedang-patel-10",
+    "contributions": 5,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "vedang-patel-10/ERA-V5",
+        "error": null,
+        "url": "https://github.com/vedang-patel-10/ERA-V5/tree/main"
+      },
+      {
+        "repo": "vedang-patel-10/moe",
+        "error": null,
+        "url": "https://github.com/vedang-patel-10/moe/tree/main"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "ranjani-cse",
+    "contributions": 5,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "ranjani-cse/S14Code",
+        "error": null,
+        "url": "https://github.com/ranjani-cse/S14Code/tree/main"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "ranjani-cse/S14Code",
+        "path": "",
+        "url": "https://github.com/ranjani-cse/S14Code/tree/main",
+        "branch": "main",
+        "commit": "65f1e6b27e02f12b6ce292aea0556b8d2c0b2ed4",
+        "items": [
+          {
+            "name": ".github",
+            "path": ".github",
+            "contentType": "directory"
+          },
+          {
+            "name": "proofs",
+            "path": "proofs",
+            "contentType": "directory"
+          },
+          {
+            "name": "s13code",
+            "path": "s13code",
+            "contentType": "directory"
+          },
+          {
+            "name": "tests",
+            "path": "tests",
+            "contentType": "directory"
+          },
+          {
+            "name": ".env.example",
+            "path": ".env.example",
+            "contentType": "file"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "LICENSE",
+            "path": "LICENSE",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "pyproject.toml",
+            "path": "pyproject.toml",
+            "contentType": "file"
+          },
+          {
+            "name": "uv.lock",
+            "path": "uv.lock",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "oddjoker91",
+    "contributions": 5,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "oddjoker91/erav5",
+        "error": null,
+        "url": "https://github.com/oddjoker91/erav5"
+      },
+      {
+        "repo": "oddjoker91/era-v5-axiom-chat",
+        "error": null,
+        "url": "https://github.com/oddjoker91/era-v5-axiom-chat"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "oddjoker91/erav5",
+        "path": "session-14",
+        "url": "https://github.com/oddjoker91/erav5/tree/HEAD/session-14",
+        "branch": "57006aa1d0be9160194a46336990026b9a4af763",
+        "commit": "57006aa1d0be9160194a46336990026b9a4af763",
+        "items": [
+          {
+            "name": "docs",
+            "path": "session-14/docs",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "session-14/results",
+            "contentType": "directory"
+          },
+          {
+            "name": "scripts",
+            "path": "session-14/scripts",
+            "contentType": "directory"
+          },
+          {
+            "name": "assignment.txt",
+            "path": "session-14/assignment.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "dense-vs-moe.md",
+            "path": "session-14/dense-vs-moe.md",
+            "contentType": "file"
+          },
+          {
+            "name": "llm-moe-vs-dense.ipynb",
+            "path": "session-14/llm-moe-vs-dense.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_available": false,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "nikshrimali",
+    "contributions": 5,
+    "candidate_repositories": 7,
+    "repositories_screened": [
+      {
+        "repo": "nikshrimali/TSAI_END",
+        "error": null,
+        "url": "https://github.com/nikshrimali/TSAI_END"
+      },
+      {
+        "repo": "nikshrimali/TSAI_EVA",
+        "error": null,
+        "url": "https://github.com/nikshrimali/TSAI_EVA"
+      },
+      {
+        "repo": "nikshrimali/TSAI_EPA",
+        "error": null,
+        "url": "https://github.com/nikshrimali/TSAI_EPA"
+      },
+      {
+        "repo": "nikshrimali/fmnist_keras",
+        "error": null,
+        "url": "https://github.com/nikshrimali/fmnist_keras"
+      },
+      {
+        "repo": "nikshrimali/moe_conversion",
+        "error": null,
+        "url": "https://github.com/nikshrimali/moe_conversion"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "nikshrimali/TSAI_EVA",
+        "path": "14_MiDaS_PlaneRCNN",
+        "url": "https://github.com/nikshrimali/TSAI_EVA/tree/HEAD/14_MiDaS_PlaneRCNN",
+        "branch": "1724ea28764416c294f68fe8ef1e664935202ae0",
+        "commit": "1724ea28764416c294f68fe8ef1e664935202ae0",
+        "items": [
+          {
+            "name": "assets",
+            "path": "14_MiDaS_PlaneRCNN/assets",
+            "contentType": "directory"
+          },
+          {
+            "name": "MidasCNN.ipynb",
+            "path": "14_MiDaS_PlaneRCNN/MidasCNN.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "PlaneRCNN.ipynb",
+            "path": "14_MiDaS_PlaneRCNN/PlaneRCNN.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "14_MiDaS_PlaneRCNN/README.md",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      },
+      {
+        "repo": "nikshrimali/TSAI_EPA",
+        "path": "14_OneWithIterables&Iterators",
+        "url": "https://github.com/nikshrimali/TSAI_EPA/tree/HEAD/14_OneWithIterables%26Iterators",
+        "branch": "cee0b7f3351495b4cebfcc01458afe7f476fe3c5",
+        "commit": "cee0b7f3351495b4cebfcc01458afe7f476fe3c5",
+        "items": [
+          {
+            "name": "README.md",
+            "path": "14_OneWithIterables&Iterators/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "polygons.py",
+            "path": "14_OneWithIterables&Iterators/polygons.py",
+            "contentType": "file"
+          },
+          {
+            "name": "polyiter.py",
+            "path": "14_OneWithIterables&Iterators/polyiter.py",
+            "contentType": "file"
+          },
+          {
+            "name": "rough.ipynb",
+            "path": "14_OneWithIterables&Iterators/rough.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "curioustushar",
+    "contributions": 5,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "maheshsv",
+    "contributions": 5,
+    "candidate_repositories": 14,
+    "repositories_screened": [
+      {
+        "repo": "maheshsv/erav5-dense-to-moe",
+        "error": null,
+        "url": "https://github.com/maheshsv/erav5-dense-to-moe"
+      },
+      {
+        "repo": "maheshsv/erav5-tdes",
+        "error": null,
+        "url": "https://github.com/maheshsv/erav5-tdes"
+      },
+      {
+        "repo": "maheshsv/erav5-mixture-plan",
+        "error": null,
+        "url": "https://github.com/maheshsv/erav5-mixture-plan"
+      },
+      {
+        "repo": "maheshsv/erav5-reversible-lm",
+        "error": null,
+        "url": "https://github.com/maheshsv/erav5-reversible-lm"
+      },
+      {
+        "repo": "maheshsv/erav5-loss-harness",
+        "error": null,
+        "url": "https://github.com/maheshsv/erav5-loss-harness"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "maheshsv/erav5-dense-to-moe",
+        "path": "",
+        "url": "https://github.com/maheshsv/erav5-dense-to-moe",
+        "branch": null,
+        "commit": null,
+        "items": [
+          {
+            "name": "runs",
+            "path": "runs",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "ASSIGNMENT.md",
+            "path": "ASSIGNMENT.md",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "build_notebook.py",
+            "path": "build_notebook.py",
+            "contentType": "file"
+          },
+          {
+            "name": "dense_to_moe.ipynb",
+            "path": "dense_to_moe.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "dense_to_moe.png",
+            "path": "dense_to_moe.png",
+            "contentType": "file"
+          },
+          {
+            "name": "moe.py",
+            "path": "moe.py",
+            "contentType": "file"
+          },
+          {
+            "name": "summary.json",
+            "path": "summary.json",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": false,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "murthyap63-a11y",
+    "contributions": 4,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "murthyap63-a11y/Erav5",
+        "error": null,
+        "url": "https://github.com/murthyap63-a11y/Erav5"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "murthyap63-a11y/Erav5",
+        "path": "Session_14_MOE",
+        "url": "https://github.com/murthyap63-a11y/Erav5/tree/HEAD/Session_14_MOE",
+        "branch": "d918ef2bf66ff3e5d1a7c3be0885e6cfdf976cd7",
+        "commit": "d918ef2bf66ff3e5d1a7c3be0885e6cfdf976cd7",
+        "items": [
+          {
+            "name": "Mixture_of_experts.ipynb",
+            "path": "Session_14_MOE/Mixture_of_experts.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "Session_14_MOE/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "upcycling_loss_plot.png",
+            "path": "Session_14_MOE/upcycling_loss_plot.png",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "thinkTinkerGreen",
+    "contributions": 4,
+    "candidate_repositories": 3,
+    "repositories_screened": [
+      {
+        "repo": "thinkTinkerGreen/9-BrowserAgentAutonomousWeb",
+        "error": null,
+        "url": "https://github.com/thinkTinkerGreen/9-BrowserAgentAutonomousWeb"
+      },
+      {
+        "repo": "thinkTinkerGreen/linear_MoE_upcycling",
+        "error": null,
+        "url": "https://github.com/thinkTinkerGreen/linear_MoE_upcycling"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "subramanyanaik",
+    "contributions": 4,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "subramanyanaik/Cricket-score-card-generartion-from-commentry",
+        "error": null,
+        "url": "https://github.com/subramanyanaik/Cricket-score-card-generartion-from-commentry"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "umeshnmenon",
+    "contributions": 4,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "riyaagrahari",
+    "contributions": 4,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "riyaagrahari/datasciencecoursera",
+        "error": null,
+        "url": "https://github.com/riyaagrahari/datasciencecoursera"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "Hemaaaa04",
+    "contributions": 4,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "Dharshanthaigu",
+    "contributions": 4,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "AditeyaAItronics",
+    "contributions": 4,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "gmrammohan15",
+    "contributions": 3,
+    "candidate_repositories": 3,
+    "repositories_screened": [
+      {
+        "repo": "gmrammohan15/ERA5",
+        "error": null,
+        "url": "https://github.com/gmrammohan15/ERA5"
+      },
+      {
+        "repo": "gmrammohan15/ERA",
+        "error": null,
+        "url": "https://github.com/gmrammohan15/ERA"
+      },
+      {
+        "repo": "gmrammohan15/ERA-V1",
+        "error": null,
+        "url": "https://github.com/gmrammohan15/ERA-V1"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "brajeshpal466",
+    "contributions": 3,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "brajeshpal466/linear-moe-assignment-20231023",
+        "error": null,
+        "url": "https://github.com/brajeshpal466/linear-moe-assignment-20231023"
+      },
+      {
+        "repo": "brajeshpal466/linear-moe-assignment",
+        "error": "Directory payload not found",
+        "url": "https://github.com/brajeshpal466/linear-moe-assignment"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "shank343",
+    "contributions": 3,
+    "candidate_repositories": 10,
+    "repositories_screened": [
+      {
+        "repo": "shank343/ERAV5",
+        "error": null,
+        "url": "https://github.com/shank343/ERAV5"
+      },
+      {
+        "repo": "shank343/erav5a9",
+        "error": null,
+        "url": "https://github.com/shank343/erav5a9"
+      },
+      {
+        "repo": "shank343/erav5a11",
+        "error": null,
+        "url": "https://github.com/shank343/erav5a11"
+      },
+      {
+        "repo": "shank343/erav5a13",
+        "error": null,
+        "url": "https://github.com/shank343/erav5a13"
+      },
+      {
+        "repo": "shank343/erav5a12",
+        "error": null,
+        "url": "https://github.com/shank343/erav5a12"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "adinathauti",
+    "contributions": 3,
+    "candidate_repositories": 5,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "ut101295",
+    "contributions": 3,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "ut101295/era-v5",
+        "error": null,
+        "url": "https://github.com/ut101295/era-v5"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "ut101295/era-v5",
+        "path": "session-14",
+        "url": "https://github.com/ut101295/era-v5/tree/HEAD/session-14",
+        "branch": "3bd26c801b51e70d4949cb8b7504e8ee978343dd",
+        "commit": "3bd26c801b51e70d4949cb8b7504e8ee978343dd",
+        "items": [
+          {
+            "name": "moe-upcycle",
+            "path": "session-14/moe-upcycle",
+            "contentType": "directory"
+          },
+          {
+            "name": "plan",
+            "path": "session-14/plan",
+            "contentType": "directory"
+          },
+          {
+            "name": "research",
+            "path": "session-14/research",
+            "contentType": "directory"
+          },
+          {
+            "name": "WALKTHROUGH.md",
+            "path": "session-14/WALKTHROUGH.md",
+            "contentType": "file"
+          },
+          {
+            "name": "assignment.md",
+            "path": "session-14/assignment.md",
+            "contentType": "file"
+          },
+          {
+            "name": "session-notes.md",
+            "path": "session-14/session-notes.md",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_available": false,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "asraj",
+    "contributions": 3,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "asraj/ERA5",
+        "error": null,
+        "url": "https://github.com/asraj/ERA5"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "asraj/ERA5",
+        "path": "S14",
+        "url": "https://github.com/asraj/ERA5/tree/HEAD/S14",
+        "branch": "b56959f0c45ee63c13b7f15dfa1ee3f11911f936",
+        "commit": "b56959f0c45ee63c13b7f15dfa1ee3f11911f936",
+        "items": [
+          {
+            "name": ".gitignore",
+            "path": "S14/.gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "S14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "S14_upcycle.ipynb",
+            "path": "S14/S14_upcycle.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "build_notebook.py",
+            "path": "S14/build_notebook.py",
+            "contentType": "file"
+          },
+          {
+            "name": "s14_curves.png",
+            "path": "S14/s14_curves.png",
+            "contentType": "file"
+          },
+          {
+            "name": "s14_load.png",
+            "path": "S14/s14_load.png",
+            "contentType": "file"
+          },
+          {
+            "name": "verify_local.py",
+            "path": "S14/verify_local.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "sonuagarwal1008",
+    "contributions": 3,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "sonuagarwal1008/ERA-V5",
+        "error": null,
+        "url": "https://github.com/sonuagarwal1008/ERA-V5"
+      },
+      {
+        "repo": "sonuagarwal1008/Binary-Classification-by-Keras-Tensorflow-Backend",
+        "error": null,
+        "url": "https://github.com/sonuagarwal1008/Binary-Classification-by-Keras-Tensorflow-Backend"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "sonuagarwal1008/ERA-V5",
+        "path": "Session 14",
+        "url": "https://github.com/sonuagarwal1008/ERA-V5/tree/HEAD/Session%2014",
+        "branch": "88190e62de3b8e5a6a5b7577aba279a010653cbd",
+        "commit": "88190e62de3b8e5a6a5b7577aba279a010653cbd",
+        "items": [
+          {
+            "name": "Session 14.ipynb",
+            "path": "Session 14/Session 14.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_available": false,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "LokeshJatangi",
+    "contributions": 3,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "LokeshJatangi/clarification_question_generation_pytorch",
+        "error": null,
+        "url": "https://github.com/LokeshJatangi/clarification_question_generation_pytorch"
+      },
+      {
+        "repo": "LokeshJatangi/MoE_Training",
+        "error": null,
+        "url": "https://github.com/LokeshJatangi/MoE_Training"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "dhruv369",
+    "contributions": 3,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "dhruv369/ERA_Portfolio",
+        "error": null,
+        "url": "https://github.com/dhruv369/ERA_Portfolio"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "dhruv369/ERA_Portfolio",
+        "path": "Assignments/S14",
+        "url": "https://github.com/dhruv369/ERA_Portfolio/tree/HEAD/Assignments/S14",
+        "branch": "57a2143daa2e6018a3d5d5a06e44e2c98f269bf7",
+        "commit": "57a2143daa2e6018a3d5d5a06e44e2c98f269bf7",
+        "items": [
+          {
+            "name": "output",
+            "path": "Assignments/S14/output",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "Assignments/S14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "session14.ipynb",
+            "path": "Assignments/S14/session14.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_moe.py",
+            "path": "Assignments/S14/session14_moe.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "AjaySnl",
+    "contributions": 2,
+    "candidate_repositories": 10,
+    "repositories_screened": [
+      {
+        "repo": "AjaySnl/tsai-era-v5-s14",
+        "error": null,
+        "url": "https://github.com/AjaySnl/tsai-era-v5-s14"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "AjaySnl/tsai-era-v5-s14",
+        "path": "",
+        "url": "https://github.com/AjaySnl/tsai-era-v5-s14",
+        "branch": null,
+        "commit": null,
+        "items": [
+          {
+            "name": "results",
+            "path": "results",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "gen_notebook.py",
+            "path": "gen_notebook.py",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_assignment.ipynb",
+            "path": "session14_assignment.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "validate.py",
+            "path": "validate.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": [
+          "results/dense_checkpoint.pt"
+        ]
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "riteshverma",
+    "contributions": 2,
+    "candidate_repositories": 0,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "narasimhatejav",
+    "contributions": 2,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "narasimhatejav/smollm2-moe",
+        "error": null,
+        "url": "https://github.com/narasimhatejav/smollm2-moe"
+      },
+      {
+        "repo": "narasimhatejav/linear-to-moe",
+        "error": null,
+        "url": "https://github.com/narasimhatejav/linear-to-moe"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "narasimhatejav/linear-to-moe",
+        "path": "",
+        "url": "https://github.com/narasimhatejav/linear-to-moe",
+        "branch": null,
+        "commit": null,
+        "items": [
+          {
+            "name": "s14_dense_to_moe.ipynb",
+            "path": "s14_dense_to_moe.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_available": false,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "shekar-maker",
+    "contributions": 2,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "shekar-maker/-dense-to-moe-upcycling",
+        "error": null,
+        "url": "https://github.com/shekar-maker/-dense-to-moe-upcycling"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "shekar-maker/-dense-to-moe-upcycling",
+        "path": "",
+        "url": "https://github.com/shekar-maker/-dense-to-moe-upcycling",
+        "branch": null,
+        "commit": null,
+        "items": [
+          {
+            "name": "logs",
+            "path": "logs",
+            "contentType": "directory"
+          },
+          {
+            "name": "moe",
+            "path": "moe",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "results",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "LICENSE",
+            "path": "LICENSE",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "dense_to_moe.ipynb",
+            "path": "dense_to_moe.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "requirements.txt",
+            "path": "requirements.txt",
+            "contentType": "file"
+          },
+          {
+            "name": "run_experiments.py",
+            "path": "run_experiments.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "ranjanguddu",
+    "contributions": 1,
+    "candidate_repositories": 5,
+    "repositories_screened": [
+      {
+        "repo": "ranjanguddu/EVA4-Session-14",
+        "error": null,
+        "url": "https://github.com/ranjanguddu/EVA4-Session-14"
+      },
+      {
+        "repo": "ranjanguddu/ERA-v5",
+        "error": null,
+        "url": "https://github.com/ranjanguddu/ERA-v5"
+      },
+      {
+        "repo": "ranjanguddu/ERA-03",
+        "error": null,
+        "url": "https://github.com/ranjanguddu/ERA-03"
+      },
+      {
+        "repo": "ranjanguddu/ERA-04",
+        "error": null,
+        "url": "https://github.com/ranjanguddu/ERA-04"
+      },
+      {
+        "repo": "ranjanguddu/cutout-random-erasing",
+        "error": null,
+        "url": "https://github.com/ranjanguddu/cutout-random-erasing"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "ranjanguddu/EVA4-Session-14",
+        "path": "",
+        "url": "https://github.com/ranjanguddu/EVA4-Session-14",
+        "branch": null,
+        "commit": null,
+        "items": [
+          {
+            "name": "Depth maps",
+            "path": "Depth maps",
+            "contentType": "directory"
+          },
+          {
+            "name": "background",
+            "path": "background",
+            "contentType": "directory"
+          },
+          {
+            "name": "fg_bg",
+            "path": "fg_bg",
+            "contentType": "directory"
+          },
+          {
+            "name": "fg_bg_mask",
+            "path": "fg_bg_mask",
+            "contentType": "directory"
+          },
+          {
+            "name": "fg_mask",
+            "path": "fg_mask",
+            "contentType": "directory"
+          },
+          {
+            "name": "foreground",
+            "path": "foreground",
+            "contentType": "directory"
+          },
+          {
+            "name": "Find_Data_Stats.py",
+            "path": "Find_Data_Stats.py",
+            "contentType": "file"
+          },
+          {
+            "name": "Genearte_FG_BG_Image.ipynb",
+            "path": "Genearte_FG_BG_Image.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "ReadMe.md",
+            "path": "ReadMe.md",
+            "contentType": "file"
+          },
+          {
+            "name": "depth_generator.ipynb",
+            "path": "depth_generator.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "util_function.py",
+            "path": "util_function.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": "HTTP Error 404: Not Found",
+        "readme_available": false,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "rahulsharmaf81",
+    "contributions": 1,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "rahulsharmaf81/neural_networks_couseERAV5",
+        "error": null,
+        "url": "https://github.com/rahulsharmaf81/neural_networks_couseERAV5"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "rahulsharmaf81/neural_networks_couseERAV5",
+        "path": "session14_Assignment",
+        "url": "https://github.com/rahulsharmaf81/neural_networks_couseERAV5/tree/HEAD/session14_Assignment",
+        "branch": "bf077f415af5ec48cc1b77f0b44ed24b0aec4dac",
+        "commit": "bf077f415af5ec48cc1b77f0b44ed24b0aec4dac",
+        "items": [
+          {
+            "name": "plots",
+            "path": "session14_Assignment/plots",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "session14_Assignment/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "generate_notebook.py",
+            "path": "session14_Assignment/generate_notebook.py",
+            "contentType": "file"
+          },
+          {
+            "name": "model.py",
+            "path": "session14_Assignment/model.py",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_moe_upcycling.ipynb",
+            "path": "session14_Assignment/session14_moe_upcycling.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "test_moe.py",
+            "path": "session14_Assignment/test_moe.py",
+            "contentType": "file"
+          },
+          {
+            "name": "train.py",
+            "path": "session14_Assignment/train.py",
+            "contentType": "file"
+          },
+          {
+            "name": "training.log",
+            "path": "session14_Assignment/training.log",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": true
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "bedathurihari",
+    "contributions": 1,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "bedathurihari/ERA-V5_Hari",
+        "error": null,
+        "url": "https://github.com/bedathurihari/ERA-V5_Hari"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "bedathurihari/ERA-V5_Hari",
+        "path": "Session-14/Assignment-1",
+        "url": "https://github.com/bedathurihari/ERA-V5_Hari/tree/HEAD/Session-14/Assignment-1",
+        "branch": "eb7610c95f928d0668183c497df10e7c8bc04e3e",
+        "commit": "eb7610c95f928d0668183c497df10e7c8bc04e3e",
+        "items": [
+          {
+            "name": "README.md",
+            "path": "Session-14/Assignment-1/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_linear_to_moe.ipynb",
+            "path": "Session-14/Assignment-1/session14_linear_to_moe.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "train.py",
+            "path": "Session-14/Assignment-1/train.py",
+            "contentType": "file"
+          },
+          {
+            "name": "training_logs.csv",
+            "path": "Session-14/Assignment-1/training_logs.csv",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "vedapragna-cs",
+    "contributions": 1,
+    "candidate_repositories": 6,
+    "repositories_screened": [
+      {
+        "repo": "vedapragna-cs/era5-assignments",
+        "error": null,
+        "url": "https://github.com/vedapragna-cs/era5-assignments"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "vedapragna-cs/era5-assignments",
+        "path": "S14",
+        "url": "https://github.com/vedapragna-cs/era5-assignments/tree/HEAD/S14",
+        "branch": "ce95d4a8f27b33252e360112590345f471f15f38",
+        "commit": "ce95d4a8f27b33252e360112590345f471f15f38",
+        "items": [
+          {
+            "name": "images",
+            "path": "S14/images",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "S14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "dense_to_moe.ipynb",
+            "path": "S14/dense_to_moe.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": true,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "tejaswivinnakota",
+    "contributions": 1,
+    "candidate_repositories": 10,
+    "repositories_screened": [
+      {
+        "repo": "tejaswivinnakota/ERAv5_Assignment14",
+        "error": null,
+        "url": "https://github.com/tejaswivinnakota/ERAv5_Assignment14"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "tejaswivinnakota/ERAv5_Assignment14",
+        "path": "",
+        "url": "https://github.com/tejaswivinnakota/ERAv5_Assignment14",
+        "branch": null,
+        "commit": null,
+        "items": [
+          {
+            "name": "figures",
+            "path": "figures",
+            "contentType": "directory"
+          },
+          {
+            "name": "moelab",
+            "path": "moelab",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "results",
+            "contentType": "directory"
+          },
+          {
+            "name": "tools",
+            "path": "tools",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "assignment14_dense_to_moe.ipynb",
+            "path": "assignment14_dense_to_moe.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "SXD390",
+    "contributions": 1,
+    "candidate_repositories": 10,
+    "repositories_screened": [
+      {
+        "repo": "SXD390/ERA-v4-decoder-only-GPT2-T",
+        "error": null,
+        "url": "https://github.com/SXD390/ERA-v4-decoder-only-GPT2-T"
+      },
+      {
+        "repo": "SXD390/ERA_CIFAR_100_ResNET_18",
+        "error": null,
+        "url": "https://github.com/SXD390/ERA_CIFAR_100_ResNET_18"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "pankajkr23",
+    "contributions": 1,
+    "candidate_repositories": 1,
+    "repositories_screened": [
+      {
+        "repo": "pankajkr23/awesome-generative-ai-guide",
+        "error": null,
+        "url": "https://github.com/pankajkr23/awesome-generative-ai-guide"
+      }
+    ],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "naveen333nav",
+    "contributions": 1,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "naveen333nav/ERA-V5",
+        "error": null,
+        "url": "https://github.com/naveen333nav/ERA-V5"
+      },
+      {
+        "repo": "naveen333nav/datasciencecoursera",
+        "error": null,
+        "url": "https://github.com/naveen333nav/datasciencecoursera"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "naveen333nav/ERA-V5",
+        "path": "assignment-14",
+        "url": "https://github.com/naveen333nav/ERA-V5/tree/HEAD/assignment-14",
+        "branch": "21d694aaa949fc030cee9be329633b2eb5d54eb2",
+        "commit": "21d694aaa949fc030cee9be329633b2eb5d54eb2",
+        "items": [
+          {
+            "name": "doubts",
+            "path": "assignment-14/doubts",
+            "contentType": "directory"
+          },
+          {
+            "name": "plots",
+            "path": "assignment-14/plots",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "assignment-14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "moellm.py",
+            "path": "assignment-14/moellm.py",
+            "contentType": "file"
+          },
+          {
+            "name": "session14_moe_upcycling.ipynb",
+            "path": "assignment-14/session14_moe_upcycling.ipynb",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "dattatreyamanjunath",
+    "contributions": 1,
+    "candidate_repositories": 2,
+    "repositories_screened": [
+      {
+        "repo": "dattatreyamanjunath/ERA-V5",
+        "error": null,
+        "url": "https://github.com/dattatreyamanjunath/ERA-V5"
+      },
+      {
+        "repo": "dattatreyamanjunath/tsai_assignments",
+        "error": null,
+        "url": "https://github.com/dattatreyamanjunath/tsai_assignments"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "dattatreyamanjunath/ERA-V5",
+        "path": "assignment-14",
+        "url": "https://github.com/dattatreyamanjunath/ERA-V5/tree/HEAD/assignment-14",
+        "branch": "37314bd0f11c534eca52385bbd94e643560d07eb",
+        "commit": "37314bd0f11c534eca52385bbd94e643560d07eb",
+        "items": [
+          {
+            "name": "moe_upcycling",
+            "path": "assignment-14/moe_upcycling",
+            "contentType": "directory"
+          },
+          {
+            "name": "README.md",
+            "path": "assignment-14/README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "assignment14_zero_simulation.ipynb",
+            "path": "assignment-14/assignment14_zero_simulation.ipynb",
+            "contentType": "file"
+          },
+          {
+            "name": "zero_comm_buildup.png",
+            "path": "assignment-14/zero_comm_buildup.png",
+            "contentType": "file"
+          },
+          {
+            "name": "zero_comm_measured.png",
+            "path": "assignment-14/zero_comm_measured.png",
+            "contentType": "file"
+          },
+          {
+            "name": "zero_comm_pattern.png",
+            "path": "assignment-14/zero_comm_pattern.png",
+            "contentType": "file"
+          },
+          {
+            "name": "zero_comparison.png",
+            "path": "assignment-14/zero_comparison.png",
+            "contentType": "file"
+          },
+          {
+            "name": "zero_perf.png",
+            "path": "assignment-14/zero_perf.png",
+            "contentType": "file"
+          },
+          {
+            "name": "zero_timing.png",
+            "path": "assignment-14/zero_timing.png",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": false,
+        "signals": {
+          "checkpoint_mentioned": false,
+          "resume_mentioned": false,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": false,
+          "expert_growth_mentioned": false,
+          "control_mentioned": false,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "arunnayan",
+    "contributions": 1,
+    "candidate_repositories": 3,
+    "repositories_screened": [
+      {
+        "repo": "arunnayan/dense-to-moe-upcycling",
+        "error": null,
+        "url": "https://github.com/arunnayan/dense-to-moe-upcycling"
+      },
+      {
+        "repo": "arunnayan/ScalerAcademy",
+        "error": null,
+        "url": "https://github.com/arunnayan/ScalerAcademy"
+      },
+      {
+        "repo": "arunnayan/MovieRaterApi",
+        "error": null,
+        "url": "https://github.com/arunnayan/MovieRaterApi"
+      }
+    ],
+    "submissions": [
+      {
+        "repo": "arunnayan/dense-to-moe-upcycling",
+        "path": "",
+        "url": "https://github.com/arunnayan/dense-to-moe-upcycling",
+        "branch": null,
+        "commit": null,
+        "items": [
+          {
+            "name": "data",
+            "path": "data",
+            "contentType": "directory"
+          },
+          {
+            "name": "results",
+            "path": "results",
+            "contentType": "directory"
+          },
+          {
+            "name": ".gitignore",
+            "path": ".gitignore",
+            "contentType": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "README.md",
+            "contentType": "file"
+          },
+          {
+            "name": "convert_to_moe.py",
+            "path": "convert_to_moe.py",
+            "contentType": "file"
+          },
+          {
+            "name": "data.py",
+            "path": "data.py",
+            "contentType": "file"
+          },
+          {
+            "name": "evaluate.py",
+            "path": "evaluate.py",
+            "contentType": "file"
+          },
+          {
+            "name": "model.py",
+            "path": "model.py",
+            "contentType": "file"
+          },
+          {
+            "name": "plot_results.py",
+            "path": "plot_results.py",
+            "contentType": "file"
+          },
+          {
+            "name": "run_all.py",
+            "path": "run_all.py",
+            "contentType": "file"
+          },
+          {
+            "name": "train.py",
+            "path": "train.py",
+            "contentType": "file"
+          }
+        ],
+        "error": null,
+        "readme_error": null,
+        "readme_available": true,
+        "moe_context": true,
+        "signals": {
+          "checkpoint_mentioned": true,
+          "resume_mentioned": true,
+          "multiple_seeds_mentioned": false,
+          "muon_mentioned": false,
+          "swiglu_mentioned": true,
+          "expert_growth_mentioned": false,
+          "control_mentioned": true,
+          "tests_mentioned": false
+        },
+        "listed_checkpoints": []
+      }
+    ],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  },
+  {
+    "login": "ANkumar-ai",
+    "contributions": 1,
+    "candidate_repositories": 1,
+    "repositories_screened": [],
+    "submissions": [],
+    "discovery_complete": true,
+    "errors": [],
+    "candidate_limit": 5
+  }
+]

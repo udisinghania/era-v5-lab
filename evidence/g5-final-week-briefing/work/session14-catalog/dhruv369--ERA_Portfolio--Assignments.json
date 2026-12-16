@@ -1,0 +1,66 @@
+{
+  "repo": "dhruv369/ERA_Portfolio",
+  "path": "Assignments",
+  "url": "https://github.com/dhruv369/ERA_Portfolio/tree/HEAD/Assignments",
+  "branch": "57a2143daa2e6018a3d5d5a06e44e2c98f269bf7",
+  "commit": "57a2143daa2e6018a3d5d5a06e44e2c98f269bf7",
+  "items": [
+    {
+      "name": "S1",
+      "path": "Assignments/S1",
+      "contentType": "directory"
+    },
+    {
+      "name": "S10",
+      "path": "Assignments/S10",
+      "contentType": "directory"
+    },
+    {
+      "name": "S11",
+      "path": "Assignments/S11",
+      "contentType": "directory"
+    },
+    {
+      "name": "S12",
+      "path": "Assignments/S12",
+      "contentType": "directory"
+    },
+    {
+      "name": "S13",
+      "path": "Assignments/S13",
+      "contentType": "directory"
+    },
+    {
+      "name": "S14",
+      "path": "Assignments/S14",
+      "contentType": "directory"
+    },
+    {
+      "name": "S15",
+      "path": "Assignments/S15",
+      "contentType": "directory"
+    },
+    {
+      "name": "S2",
+      "path": "Assignments/S2",
+      "contentType": "directory"
+    },
+    {
+      "name": "S3",
+      "path": "Assignments/S3",
+      "contentType": "directory"
+    },
+    {
+      "name": "S4",
+      "path": "Assignments/S4",
+      "contentType": "directory"
+    },
+    {
+      "name": "S5",
+      "path": "Assignments/S5",
+      "contentType": "directory"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

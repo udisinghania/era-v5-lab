@@ -1,0 +1,42 @@
+{
+  "login": "Pritish52718",
+  "contributions": 10,
+  "repositories_checked": 8,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "Pritish52718/era-v5-loss-harness",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/Pritish52718/era-v5-loss-harness"
+    },
+    {
+      "repo": "Pritish52718/era-v5-training-data-system",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 6 - Training Data Execution System: documents to auditable training run, with crash/resume/replay/fork proofs",
+      "fork": false,
+      "url": "https://github.com/Pritish52718/era-v5-training-data-system"
+    },
+    {
+      "repo": "Pritish52718/era-v5-mixture-curriculum",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 5 - data mixture and curriculum plan for a 2T-token pretraining run",
+      "fork": false,
+      "url": "https://github.com/Pritish52718/era-v5-mixture-curriculum"
+    },
+    {
+      "repo": "Pritish52718/attention-timeline",
+      "branch": "main",
+      "score": 5,
+      "description": "How does attention work now? A chronological, visual guide to attention mechanisms, 2014-2026 (ERA V5 Session 8)",
+      "fork": false,
+      "url": "https://github.com/Pritish52718/attention-timeline"
+    }
+  ],
+  "known": []
+}

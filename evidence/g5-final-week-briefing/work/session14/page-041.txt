@@ -1,0 +1,33 @@
+ 
+9. unpermute: GPU 2 puts results back in the original token order and adds the 
+10. next layer: attention at home again, and the router decides afresh
+Expert prllelism moves tokens to experts, nd every mixture-of-
+experts lyer pys for two ll-to-lls in ech direction of trining.
+The detail. Each token sends  copies of its vector, one to each chosen expert.
+In 16-bit format that is  bytes for dispatch, and the
+same again for combine. With 8 GPUs,  of that leaves the GPU. For one
+sequence of 8,192 tokens on one GPU,
+where the last factor of 2 counts the backward pass, which sends gradients
+along the same paths.
+LINK TIME FOR 5.1 GB
+NVLink 5, inside a B200 node 0.050 s
+NVLink 4, inside an H100 node 0.100 s
+one network card, between nodes 0.90 s
+The compute for the same sequence is 
+TFLOP, which takes about 0.073 s at a B200's peak of about 2.25 PFLOPS in
+16-bit format. Inside a B200 node the communication is close to the compute,
+so the two must overlap. Between nodes the communication is 12 times the
+compute. DeepSeek's DeepEP library measured 726 GB/s for this traffic inside
+one B200 node and about 90 GB/s across two nodes. Megatron-LM's guideline
+is to keep expert parallelism inside one node and to add pipeline parallelism
+when more nodes are needed.
+The grouped multiplication in step 4 needs enough tokens per expert to use the
+GPU well. With 8 GPUs each sending one sequence, each expert receives on
+k
+8×2048×2=32,768
+7/8
+2×32768×8192×  ×8
+7 48 layers×2=45.1 GB
+6×3.35×10 ×9 8192=164.8
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 41/53

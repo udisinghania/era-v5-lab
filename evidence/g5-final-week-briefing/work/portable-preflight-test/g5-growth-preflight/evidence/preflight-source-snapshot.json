@@ -1,0 +1,168 @@
+{
+  "growth_checkout": "D:\\github_repos\\era-v5-lab",
+  "growth_head": "af1b4fdb69e1bb62e685577dd3bbeab78064e75e",
+  "growth_status_before": " M teams/05-architecture/harness/train_week2.py\n M teams/05-architecture/lab5/growth/README.md\n?? teams/05-architecture/harness/check_growth_artifacts.py\n?? teams/05-architecture/harness/check_growth_depth.py\n?? teams/05-architecture/harness/check_growth_experts.py\n?? teams/05-architecture/harness/check_growth_recovery.py\n?? teams/05-architecture/harness/check_growth_reference.py\n?? teams/05-architecture/harness/check_growth_sparse.py\n?? teams/05-architecture/harness/check_native_growth_pipeline.py\n?? teams/05-architecture/harness/prepare_growth_stage.py\n?? teams/05-architecture/harness/week2/growth_checkpoint.py\n?? teams/05-architecture/harness/week2/growth_depth.py\n?? teams/05-architecture/harness/week2/growth_experts.py\n?? teams/05-architecture/harness/week2/growth_native.py\n?? teams/05-architecture/harness/week2/growth_optimizer.py\n?? teams/05-architecture/harness/week2/growth_reference.py\n?? teams/05-architecture/harness/week2/growth_sparse.py\n?? teams/05-architecture/lab5/growth/COPY_REFERENCE.md\n?? teams/05-architecture/lab5/growth/DEPTH_GROWTH.md\n?? teams/05-architecture/lab5/growth/EXPERT_GROWTH.md\n?? teams/05-architecture/lab5/growth/NATIVE_INTEGRATION.md\n?? teams/05-architecture/lab5/growth/SOURCE_AUDIT.md\n?? teams/05-architecture/lab5/growth/SPARSE_UPCYCLE.md\n?? teams/05-architecture/lab5/growth/STAGE_STATE.md\n?? teams/05-architecture/tests/growth_recovery_fixture.py\n?? teams/05-architecture/tests/test_week2_growth_depth.py\n?? teams/05-architecture/tests/test_week2_growth_experts.py\n?? teams/05-architecture/tests/test_week2_growth_native.py\n?? teams/05-architecture/tests/test_week2_growth_reference.py\n?? teams/05-architecture/tests/test_week2_growth_sparse.py\n?? teams/05-architecture/tests/test_week2_growth_state.py\n",
+  "files": [
+    {
+      "path": "teams/05-architecture/harness/check_growth_artifacts.py",
+      "sha256": "a53a9f04e35c1753e1b53b4f30f216221431101ad0a00da2f66a3254733e1f4e",
+      "bytes": 1171
+    },
+    {
+      "path": "teams/05-architecture/harness/check_growth_depth.py",
+      "sha256": "84beb1fe2948ec4ac953b10b728f020f53f5ca15afa062492ae1964b4d835300",
+      "bytes": 8229
+    },
+    {
+      "path": "teams/05-architecture/harness/check_growth_experts.py",
+      "sha256": "d74e39d8602bd308e74074ddb19acb76fccfbbc88569a7868795c3c64d7ccf4e",
+      "bytes": 9525
+    },
+    {
+      "path": "teams/05-architecture/harness/check_growth_recovery.py",
+      "sha256": "057df784b4df32cea06b23d30d415fa1129e815087ae15bf906bb4682059c2fe",
+      "bytes": 12065
+    },
+    {
+      "path": "teams/05-architecture/harness/check_growth_reference.py",
+      "sha256": "99b07c51bddf1165418d544311e6a689b65a8ce2305666e8a1925c1f3e693152",
+      "bytes": 8055
+    },
+    {
+      "path": "teams/05-architecture/harness/check_growth_sparse.py",
+      "sha256": "b551dc5ce3c0f154f1db88464b33fbc6d292a002ab375081450f996abbd83f36",
+      "bytes": 8513
+    },
+    {
+      "path": "teams/05-architecture/harness/check_native_growth_pipeline.py",
+      "sha256": "c223cdf70b6296a7f8991b90ea5b4dac6e214d7ae182c28561bd2ccc722a0eba",
+      "bytes": 10437
+    },
+    {
+      "path": "teams/05-architecture/harness/prepare_growth_stage.py",
+      "sha256": "8ef2002a5d36e03929ca76f67efd76e59c6031b86fb17338abb77b9cd47de131",
+      "bytes": 767
+    },
+    {
+      "path": "teams/05-architecture/harness/train_week2.py",
+      "sha256": "1b5a52cd232d1fb4c863781df65c2786c0a642b47762be25e0faa5628876a0b2",
+      "bytes": 44770
+    },
+    {
+      "path": "teams/05-architecture/harness/week2/growth_checkpoint.py",
+      "sha256": "1f887b91ba594ebbdd49fe7deeaed9a73f38f38849458c80f464f616d1d0a72d",
+      "bytes": 12007
+    },
+    {
+      "path": "teams/05-architecture/harness/week2/growth_depth.py",
+      "sha256": "5935e490434c390e4f02ef952afdda526f1314e7e25d89926c7cd3596a366c0b",
+      "bytes": 9013
+    },
+    {
+      "path": "teams/05-architecture/harness/week2/growth_experts.py",
+      "sha256": "795d1a6f208aa8f17510013c9589ca598c93748fa73bafe820b73907b1c82871",
+      "bytes": 7587
+    },
+    {
+      "path": "teams/05-architecture/harness/week2/growth_native.py",
+      "sha256": "63ce703a5f2bb7a9a06699a2482f79718385291130fb8e9b39b77de3695e9439",
+      "bytes": 10244
+    },
+    {
+      "path": "teams/05-architecture/harness/week2/growth_optimizer.py",
+      "sha256": "4003f923d04eb0497ee8c5d290f05a354aa71199df79e5afc3c5e90ef9a43020",
+      "bytes": 9306
+    },
+    {
+      "path": "teams/05-architecture/harness/week2/growth_reference.py",
+      "sha256": "e3e016af1e24a5c6a95bc6871b8fdd74bf55ed535483303677f1c19d60593508",
+      "bytes": 8489
+    },
+    {
+      "path": "teams/05-architecture/harness/week2/growth_sparse.py",
+      "sha256": "f8eedf82f9b12c4510032efee7560d5321c8470dbf22016c0f88144a77180ddf",
+      "bytes": 6316
+    },
+    {
+      "path": "teams/05-architecture/lab5/growth/COPY_REFERENCE.md",
+      "sha256": "8f0a96110594366aa33f188932fbde4f8247db1cfe65cf012572765735ad98f7",
+      "bytes": 3794
+    },
+    {
+      "path": "teams/05-architecture/lab5/growth/DEPTH_GROWTH.md",
+      "sha256": "ab95c08e080dc27bd7b1acb29ccfe69b790abef1dda3450c6447e5c835ea88a4",
+      "bytes": 5240
+    },
+    {
+      "path": "teams/05-architecture/lab5/growth/EXPERT_GROWTH.md",
+      "sha256": "0bb6be58a1d25d07709387593789df4a151444da829ab229f9e485a6ffe4ce1f",
+      "bytes": 4471
+    },
+    {
+      "path": "teams/05-architecture/lab5/growth/NATIVE_INTEGRATION.md",
+      "sha256": "e6360e741adf535e1c86f817a6c84d5569a1903f5479f90e185ddef069b7d3c4",
+      "bytes": 4158
+    },
+    {
+      "path": "teams/05-architecture/lab5/growth/README.md",
+      "sha256": "1a2a7f3a6aaee9d4aab9af297a247ca468feb891f5b01bab191025f362558085",
+      "bytes": 15588
+    },
+    {
+      "path": "teams/05-architecture/lab5/growth/SOURCE_AUDIT.md",
+      "sha256": "a2452b562d87ad7d89ed3e7a5d13455a37a229731a84d47a975e1b236a45fb0f",
+      "bytes": 5668
+    },
+    {
+      "path": "teams/05-architecture/lab5/growth/SPARSE_UPCYCLE.md",
+      "sha256": "6d6dc70bd85f6e20ec5ddd47b29c1f55020ba48c8662a3818e10d12d8a00d313",
+      "bytes": 4453
+    },
+    {
+      "path": "teams/05-architecture/lab5/growth/STAGE_STATE.md",
+      "sha256": "14daf9a1cfb3bd5449e2ee84d9e9ba23d0b4ec9625d99a37e9089080d0f5e717",
+      "bytes": 5008
+    },
+    {
+      "path": "teams/05-architecture/tests/growth_recovery_fixture.py",
+      "sha256": "aeaa6d270d89c77fd5288fcd188e93817623919e2512039433081ca4ba1b37ed",
+      "bytes": 8186
+    },
+    {
+      "path": "teams/05-architecture/tests/test_week2_growth_depth.py",
+      "sha256": "20ace7393ab03b29331a0bdc2eb5bab9e67b5d0ca42193610bfea6f23ce2dec9",
+      "bytes": 8574
+    },
+    {
+      "path": "teams/05-architecture/tests/test_week2_growth_experts.py",
+      "sha256": "2aa36b4b48422fb982f119dec4e9e5b4bed4e9ae2c5dae2208cde73925d6908a",
+      "bytes": 5511
+    },
+    {
+      "path": "teams/05-architecture/tests/test_week2_growth_native.py",
+      "sha256": "7731a65f81db072f544a242caa82c971a8d16fec84008aaca60f1b2065396872",
+      "bytes": 6592
+    },
+    {
+      "path": "teams/05-architecture/tests/test_week2_growth_reference.py",
+      "sha256": "544deba24eb454ac439b45cc1713754a00ee6d462a60ab4aba923342cc89590a",
+      "bytes": 8797
+    },
+    {
+      "path": "teams/05-architecture/tests/test_week2_growth_sparse.py",
+      "sha256": "0e0d45318c4e857a57a7836d3293517ede696e067071a262fdc5ee8a242d84cf",
+      "bytes": 7397
+    },
+    {
+      "path": "teams/05-architecture/tests/test_week2_growth_state.py",
+      "sha256": "51fd9bd28ff05ee5e36e316d00447f4c5e921f3ba18035766228c0fed2695aa5",
+      "bytes": 7851
+    }
+  ],
+  "experiment_checkout": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-experiment-preflight",
+  "optimizer_pins": {
+    "913": "80989a6ed5a691fd9946822c59b146f8a6638f43",
+    "899": "67dc1f46566635520bfd694188f65e5e0bb27644",
+    "919": "271a4bfc4d2519a6571f89855ecbc49cf881b00b"
+  }
+}

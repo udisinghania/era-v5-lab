@@ -1,0 +1,26 @@
+{
+  "login": "sureshmantha",
+  "contributions": 23,
+  "repositories_checked": 12,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "sureshmantha/era-v5-lab-tracker",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/sureshmantha/era-v5-lab-tracker"
+    },
+    {
+      "repo": "sureshmantha/erav5",
+      "branch": "main",
+      "score": 5,
+      "description": "understanding LLM's",
+      "fork": false,
+      "url": "https://github.com/sureshmantha/erav5"
+    }
+  ],
+  "known": []
+}

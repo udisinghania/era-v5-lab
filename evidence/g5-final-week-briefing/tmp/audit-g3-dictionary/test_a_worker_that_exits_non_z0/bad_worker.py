@@ -1,0 +1,7 @@
+import sys
+for line in sys.stdin.buffer:
+    if not line.strip():
+        break
+sys.stdout.buffer.write(b'1KTS\x01\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x06\xff\x01\x00')
+sys.stdout.buffer.flush()
+sys.exit(3)

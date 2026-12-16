@@ -1,0 +1,44 @@
+[
+  {
+    "id": 6096787430,
+    "node_id": "PRR_kwDOVUobY88AAAABa2WX5g",
+    "user": {
+      "login": "theschoolofai",
+      "id": 49971681,
+      "node_id": "MDQ6VXNlcjQ5OTcxNjgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/49971681?u=7e1ec314539c5449dfc8d213c025992d52d91906&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/theschoolofai",
+      "html_url": "https://github.com/theschoolofai",
+      "followers_url": "https://api.github.com/users/theschoolofai/followers",
+      "following_url": "https://api.github.com/users/theschoolofai/following{/other_user}",
+      "gists_url": "https://api.github.com/users/theschoolofai/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/theschoolofai/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/theschoolofai/subscriptions",
+      "organizations_url": "https://api.github.com/users/theschoolofai/orgs",
+      "repos_url": "https://api.github.com/users/theschoolofai/repos",
+      "events_url": "https://api.github.com/users/theschoolofai/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/theschoolofai/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "TSAI review.\n\nDraft approach note for Team 5's Lab 5 lead additions 10 and 12: a training recipe (WSD schedule, batch size and critical value, LR reset after growth, loss-spike guards, last-checkpoint averaging) and two go/no-go gates (router evenness, tokens per second) run by `run_report.py --gates`.\n\nSuggestions:\n- The note says two of the recipe items will be tested \"at about 100M parameters, 2 seeds each\" but not which two, nor the machine; it will read stronger once the two tests are named.\n- \"The recipe's behaviour at the main-run size\" is the one place the note touches the main run; keep it as a limit of the evidence rather than a claim about the run.\n- The dates row (30 Nov, 1 Dec, 2 Dec 07:00) are team commitments; make sure they do not read as dates TSAI gave.\n\nThis stays a draft until the code and evidence are in. I review it again when you mark it ready.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/theschoolofai/era-v5-lab/pull/893#pullrequestreview-6096787430",
+    "pull_request_url": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/893",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/theschoolofai/era-v5-lab/pull/893#pullrequestreview-6096787430"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/893"
+      }
+    },
+    "submitted_at": "2026-11-28T08:36:58Z",
+    "commit_id": "dbdb28505e3281d3ff5d77dcaa3b52ce392c2e36"
+  }
+]

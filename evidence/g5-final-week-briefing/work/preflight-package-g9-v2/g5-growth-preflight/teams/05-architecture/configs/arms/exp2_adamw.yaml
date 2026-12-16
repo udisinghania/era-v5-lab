@@ -1,0 +1,9 @@
+# EXP-2 AdamW arm. 0.001 is EXP-1's current best candidate (PR #310, mean val/bpb 1.9686), not yet called final.
+inherit: t2.yaml
+intended:
+  arm: exp2-adamw
+  official_step_time: false
+  comparison_final: false
+optim:
+  name: adamw
+  lr: 0.001

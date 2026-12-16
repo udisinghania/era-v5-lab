@@ -1,0 +1,8 @@
+{
+  "pytest": "76 passed",
+  "unittest": "76 passed",
+  "legacy_default": "exact losses and final weights",
+  "real_cli_repeat_resume": "byte-identical losses and final model",
+  "scope": "T1 full vocabulary, local window 3 + sink; two CPU steps, sequence 8, batch 1; integration smoke only",
+  "gate": "explicit test fixture choices; official attn4 configuration intentionally pending"
+}

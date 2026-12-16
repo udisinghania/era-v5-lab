@@ -1,0 +1,57 @@
+diff --git a/teams/05-architecture/jobs/2026-11-18-gate2-speedup-ab.md b/teams/05-architecture/jobs/2026-11-18-gate2-speedup-ab.md
+index 426b1e9..49322d4 100644
+--- a/teams/05-architecture/jobs/2026-11-18-gate2-speedup-ab.md
++++ b/teams/05-architecture/jobs/2026-11-18-gate2-speedup-ab.md
+@@ -7,9 +7,9 @@ Team:            05-architecture
+ Owner:           Udit Singhania (udisinghania)
+ Lead approval:   pending review by shivman
+ Question:        What is the median training step-time ratio of each #536 switch against the merged #521 trainer path on the official Gate 2 T2 setup?
+-Script:          teams/05-architecture/jobs/run_gate2_speedup_ab.py, invoking teams/05-architecture/harness/train_week2.py at #536 head 338852b on top of #521 (6614178)
+-Command:         python teams/05-architecture/jobs/run_gate2_speedup_ab.py --trainer teams/05-architecture/harness/train_week2.py --output ./out/gate2-speedup-ab --warmup 5 --attention both -- --config teams/05-architecture/configs/arms/exp2_muon.yaml --runtime teams/05-architecture/configs/runtime_fast.yaml --resolution ./inputs/resolution.yaml --tokenizer ./inputs/tokenizer_v0.json --byte-table ./inputs/raw_table_P32.npz --train-data ./inputs/train.jsonl --heldout-data ./inputs/heldout_v1.jsonl --heldout-sources ./inputs/heldout_v1_sources.jsonl --heldout-sha256 ./inputs/heldout_v1.sha256 --heldout-report ./inputs/heldout_report.json --device cuda --seed 1234 --stop-after 20
+-Config:          T2 exp2_muon.yaml with staged Gate 2 runtime_fast.yaml and the official T2 resolution. Use the official context, batch, microbatch, and optimizer settings from the run manifest.
++Script:          teams/05-architecture/jobs/run_gate2_speedup_ab.py, invoking teams/05-architecture/harness/train_week2.py from the submitted #536 revision after merging current main
++Command:         python teams/05-architecture/jobs/run_gate2_speedup_ab.py --trainer teams/05-architecture/harness/train_week2.py --output ./out/gate2-speedup-ab --warmup 5 --attention both -- --config teams/05-architecture/configs/arms/exp2_muon.yaml --runtime teams/05-architecture/configs/runtime.yaml --resolution ./inputs/resolution.yaml --tokenizer ./inputs/tokenizer_v0.json --byte-table ./inputs/raw_table_P32.npz --train-data ./inputs/train.jsonl --heldout-data ./inputs/heldout_v1.jsonl --heldout-sources ./inputs/heldout_v1_sources.jsonl --heldout-sha256 ./inputs/heldout_v1.sha256 --heldout-report ./inputs/heldout_report.json --device cuda --seed 1234 --stop-after 20
++Config:          T2 exp2_muon.yaml with configs/runtime.yaml and the official T2 resolution. TSAI chooses the same arm, seed and precision as the local comparison and confirms the resolved context, batch, microbatch, and optimizer settings in every manifest.
+ Inputs:          The original staged Gate 2 train and heldout_v1 splits, tokenizer v0, matching raw P32 byte table, source map, checksum, and decontamination report. TSAI to confirm paths and hashes.
+ Hardware:        1 GPU of the same type as the official Gate 2 T2 job, with native BF16
+ Max time:        90 minutes proposed for the complete matrix; TSAI to confirm
+@@ -22,6 +22,8 @@ Test log:        teams/05-architecture/results/gate2_speedup_ab.md, section "Run
+ 
+ The baseline uses the #536 trainer with all candidates off, which runs the merged #521 execution path. Run consolidated checks, sparse experts, automatic global SDPA, and forced FlashAttention one at a time against that baseline. Verify the kernel selected by automatic SDPA with a separate diagnostic outside the timed window. If forced FlashAttention reports an unsupported backend, record it as unavailable with the error and retain the completed results.
+ 
++TSAI confirmed it will run the official five-config A/B this week with enough repeats to assess the ratios. The command now uses `configs/runtime.yaml`, the current name TSAI specified. Use the agreed resolution for the run approvals and settings. Record the actual submitted commit and config hashes with the returned evidence.
++
+ Use the same resolved runtime, input hashes, GPU, seed, and measured step IDs across variants. If any measured ratio is close to noise, repeat that pair on the same GPU with fresh outputs and the order reversed if scheduling permits. Post the actual medians and ratios to [#536](https://github.com/theschoolofai/era-v5-lab/pull/536) and `teams/05-architecture/results/gate2_speedup_ab.md`. The lead and TSAI determine which changes proceed.
+ 
+ Use this draft if TSAI requests a job PR. If TSAI runs the staged bundle directly, use the same command with the staged paths and attach the returned evidence on #536.
+diff --git a/teams/05-architecture/results/gate2_speedup_ab.md b/teams/05-architecture/results/gate2_speedup_ab.md
+index b4e4f5b..60753a8 100644
+--- a/teams/05-architecture/results/gate2_speedup_ab.md
++++ b/teams/05-architecture/results/gate2_speedup_ab.md
+@@ -43,7 +43,7 @@ All 138 G5 tests passed. A separate two-step CUDA smoke with all four optimizati
+ 
+ ## Matched official A/B procedure
+ 
+-1. Use #536 on top of merged #521 (`6614178`). The baseline runs the #536 trainer with all switches off, using the #521 execution path. Use the official Gate 2 `runtime_fast.yaml`, resolution, arm, tokenizer, byte table, training and holdout files, and provenance staged by TSAI.
++1. Merge current main into #536. The baseline runs the resulting #536 trainer with all switches off, using the merged #521 execution path. Use `configs/runtime.yaml`, the current runtime filename specified by TSAI, with the agreed resolution, arm, tokenizer, byte table, training and holdout files, and provenance. Record the submitted commit and resolved configuration hashes.
+ 2. Compare consolidated checks, sparse experts, automatic global SDPA, and forced FlashAttention separately against the baseline. Keep the GPU, seed, optimizer, precision, context, and batch settings fixed. Use fresh output directories and the same `--stop-after` value for every run. Record the attention backend that ran or the diagnostic if it is unavailable.
+ 3. Compare median `perf/step_ms` over the same post-warmup step IDs. Report both medians and **baseline ÷ variant**. Record commands, source and input hashes, scored tokens/sec, peak allocated memory, and loss-trace and model-hash parity. Repeat close comparisons in a different order to check timing stability.
+ 
+@@ -60,4 +60,4 @@ The runner exited successfully for baseline, consolidated checks, sparse experts
+ | Sparse experts | 4.672 s | 1.023× | No |
+ | Automatic SDPA | 4.616 s | 1.035× | No |
+ 
+-**Status:** the official A/B is pending TSAI's decision on execution and access to the staged runtime, inputs, and target GPU. The local runs are smoke and screening evidence.
++**Status:** TSAI confirmed it will run the five-config official A/B this week with sufficient repeats and matched arm, seed, and precision. The job command uses the current `runtime.yaml` filename. Official timings and ratios are pending the returned logs.
+diff --git a/teams/05-architecture/tests/test_week2_g8_logger.py b/teams/05-architecture/tests/test_week2_g8_logger.py
+index b034ec2..4c3087a 100644
+--- a/teams/05-architecture/tests/test_week2_g8_logger.py
++++ b/teams/05-architecture/tests/test_week2_g8_logger.py
+@@ -29,6 +29,7 @@ class G8LoggerTests(unittest.TestCase):
+             pos_dim=byte_rows.shape[1],
+             bos_id=0,
+             pad_id=1,
++            normalize_input=False,
+             encode=lambda text: [ord(char) - ord("a") + 2 for char in text],
+             identity=lambda: {},
+         )

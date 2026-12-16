@@ -1,0 +1,788 @@
+=== PDF PAGE 1 ===
+The feed-forward network in each transformer layer holds most of the model's
+parameters. In a standard layer, every token passes through all of those
+parameters.
+STANDARD LAYER                          MIXTURE-OF-EXPERTS LAYER
+token                                   token
+  │                                        │
+  ▼                                        ▼
+┌──────────────────────────┐             router  ──  scores 128 small networks
+│   one feed-forward block  │               │
+│   6,144 wide              │               ▼
+│   every weight is used    │             picks 8 of them, each 768 wide
+└──────────────────────────┘               │
+                                          ▼
+Session 1: Mixture-of-Experts
+0. Why this session exists
+C o u r s e s E R A  V 5 S e s s i o n  1   -  Mi xt u r e - o f - E xp e r t s
+Tble of Contents
+Mrk Complete
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 1/53
+
+=== PDF PAGE 3 ===
+This session uses one model throughout. It has 48 layers, a hidden size of
+2,048, and a mixture-of-experts feed-forward block in every layer. The block
+holds 128 small feed-forward networks, and each token uses 8 of them.
+PART VALUE
+layers 48
+hidden size 2,048
+attention 32 query heads and 4 key-value heads, 128
+dimensions each
+small feed-forward networks
+per layer 128
+used per token 8
+width of each small network 768
+vocabulary 151,936
+This is the published shape of Qwen3-30B-A3B, an open model from 2025.
+Using a real shape means every number below can be checked against the
+released model.
+GQA
+The ratio of 32 to 4 is grouped-query attention (GQA). Every query head still
+asks its own question, but the key and value heads are shared: 32 ÷ 4 = 8, so
+each group of 8 query heads reads from one shared key/value head.
+query heads:  Q0..Q7   Q8..Q15   Q16..Q23   Q24..Q31
+                 │          │           │           │
+KV heads:       KV0       KV1        KV2        KV3
+Why share them: the KV cache. During generation the model keeps every past
+token's keys and values in memory. That cache grows with the number of KV
+heads, and it is what limits long context and batch size when serving.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 3/53
+
+=== PDF PAGE 4 ===
+For Our reference model, per token, in 16-bit:
+KV
+HEADS
+CACHE PER
+TOKEN
+ONE 2,78-TOKEN
+SEQUENCE
+full multi-head attention 32 768 KiB 24 GiB
+Our reference model
+(GQA) 4 96 KiB 3 GiB
+multi-query attention 1 24 KiB 0.75 GiB
+So 4 KV heads cut the cache by 8×. The same card can serve 8× more
+sequences, or 8× longer ones.
+Why 4 and not 1. Multi-query attention, with one KV head for everyone, saves
+the most memory but costs quality. The GQA paper (Ainslie et al., 2023)
+showed that a small number of KV groups recovers almost all of full attention's
+quality while keeping almost all of the memory saving. Four to eight groups is
+the common choice now: Llama 3 uses 8, Qwen3-30B-A3B uses 4.
+It also saves parameters. The K and V projections are 2 × 2,048 × 512 = 2.1M
+per layer. With 32 KV heads they would be 16.8M.
+One detail that looks odd. 32 query heads × 128 dimensions = 4,096, which is
+wider than the hidden size of 2,048. Qwen3 does this on purpose: the query
+projection widens 2,048 to 4,096, and the output projection brings it back. So
+the heads are not a slice of the hidden size here, which is why the attention
+parameters come to 18.87M per layer rather than a figure you would get from
+2,048 alone.
+One practical constraint. The KV-head count also limits tensor parallelism. With
+4 KV heads, splitting attention across 4 GPUs puts one KV head on each, and
+splitting across 8 forces copies. Our layout uses expert parallelism and no
+tensor parallelism, so this doesn't bite here.
+2 (K and V)×4 heads×128×2 bytes×48 layers=96 KiB
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 4/53
+
+=== PDF PAGE 5 ===
+The lesson only lists these numbers in the model table. I can add a two-
+sentence note under the table, with the 96 KiB against 768 KiB figure, if you
+want the reason on the page too. I'd do that as a guarded edit, since the lesson
+is now on Axiom.
+The model has two sizes. The total parameters are every weight stored in the
+model. The active parameters are the weights one token actually uses on its
+way through.
+PER
+LAYER
+ACROSS 8
+LAYERS
+attention 18.87M 0.91B
+one small feed-forward network, 4.72M
+all 128 of them 604.0M 28.99B
+the router, 0.26M 0.01B
+embeddings, input and output 0.62B
+total 30.53B
+active, attention + 8 small networks + router +
+embeddings 56.9M 3.35B
+Qwen reports 30.5B total and 3.3B active, which matches.
+Training a model costs about 6 floating-point operations per active parameter
+per token. Memory is set by the total, because every weight has to be stored
+along with its gradient and optimizer state, which is 16 bytes per weight in
+standard mixed-precision training.
+A STANDARD 0.2B
+MODEL
+OUR 0.5B MIXTURE-OF-
+EXPERTS MODEL
+training state, 16 bytes
+per weight 450 GiB 455 GiB
+3×2048×768
+2048×128
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 5/53
+
+=== PDF PAGE 6 ===
+A STANDARD 0.2B
+MODEL
+OUR 0.5B MIXTURE-OF-
+EXPERTS MODEL
+work per token, 
+active 181 GFLOP 20.1 GFLOP
+Crry this forwrd: Our reference model stores 0.5B prmeters nd
+uses .5B for ech token, so it needs the memory of  0B model nd
+bout one ninth of its compute.
+Each term below is used throughout the session.
+A feed-forward network is the block after attention in each layer. In Our
+reference model it has three weight matrices: a gate matrix and an up matrix
+that widen each token from 2,048 to an inner width, and a down matrix that
+brings it back to 2,048.
+An expert is one of the small feed-forward networks inside a mixture-of-
+experts layer. Our reference model has 128 experts per layer, each with an inner
+width of 768.
+6×
+2. Terminology
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 6/53
+
+=== PDF PAGE 10 ===
+whose chosen outputs re summed with the router's weights.
+An expert is a small feed-forward network with the same shape as all the others
+in its layer. It has no attention and no embeddings of its own, so it cannot
+produce text by itself. A sentence passes through many different experts,
+because the router chooses again for every token and in every layer.
+Our reference model's own configuration shows what an expert is in numbers.
+The configuration file lists a standard feed-forward width of 6,144, and each
+token uses 8 experts of width 768.
+ONE STANDARD FEED-FORWARD NETWORK, 6,144 WIDE
+[ 768 | 768 | 768 | 768 | 768 | 768 | 768 | 768 ]
+WHAT ONE TOKEN USES IN Our reference model
+8 slices of 768, chosen from 128 slices that the layer stores
+. Wht n Expert Is
+8×768=6144
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 10/53
+
+=== PDF PAGE 14 ===
+COST SET BY OUR REFERENCE
+MODEL
+weights stored total parameters 30.53B
+gradients and optimizer
+state total parameters 30.53B
+activations kept for the
+backward pass
+active width, which is top-k
+times expert width
+Compute follows the ctive prmeters, nd memory follows the totl.
+The detail. The ratio of total to active parameters has grown quickly.
+MODEL TOTAL ACTIVE TOTAL ÷
+ACTIVE
+Mixtral 8x7B, 2023 47B 13B 3.6
+Our reference model (Qwen3-30B-A3B
+shape), 2025 30.5B 3.3B 9.1
+DeepSeek-V3, 2024 671B 37B 18.1
+MiMo-V2.6-Flash, 2026 310B 15B 20.7
+gpt-oss-120b, 2025 116.8B 5.1B 22.8
+MiMo-V2.6-Pro, 2026 1.02T 42B 24.3
+Kimi K2, 2025 1.04T 32.6B 31.9
+DeepSeek-V4-Pro, 2026 1.6T 49B 32.7
+DeepSeek-V4.1-Flash, 2026 552B 16B 34.5
+DeepSeek-V4.1-Flash also carries 196B parameters of Engram, a separate
+lookup memory addressed by short sequences of tokens. Engram is added into
+the model at two layers and never passes through the router, so it is counted
+8×768
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 14/53
+
+=== PDF PAGE 18 ===
+Softmax divides  by the sum over all experts, so the scores compete and add
+up to one. Experts 0 and 5 win with 0.320 and 0.262, and rescaling gives
+weights of 0.55 and 0.45.
+Sigmoid computes  for each expert on its own, so each score lies
+between 0 and 1 without competing. The same two experts win with 0.881 and
+0.858, and rescaling gives 0.507 and 0.493.
+Our reference model uses softmax over all 128 experts, keeps the top 8, and
+rescales them. DeepSeek-V3, Kimi K2, GLM-4.5 and MiMo-V2.6 use sigmoid.
+DeepSeek-V4 changed the score function to . A study of
+balancing methods found sigmoid less sensitive to uneven load than softmax.
+Some models multiply the rescaled weights by a constant called the routed
+scaling factor, which is 2.5 in DeepSeek-V3 and 1.5 in DeepSeek-V4.1-Flash.
+When each expert is small, each weight is also small, and the factor restores
+the size of the layer's output. The LongCat-Flash report derives this effect, and
+the DeepSeek reports give the values without an explanation.
+Two practical details keep the router stable.
+It runs in 32-bit format. Switch Transformer's base model diverged in 16-bit
+format. Casting only the router to 32-bit fixed it, and the model ran faster
+than full 32-bit training, at 1,390 examples per second against 1,160.
+It starts small. Switch initialized its weights, the router included, at one tenth
+of the usual scale. At the usual scale the quality varied widely between runs,
+and at one tenth it was stable.
+ez 
+i
+1/(1+e )−z 
+i
+ softplus(z)
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 18/53
+
+=== PDF PAGE 21 ===
+The trend in expert width, measured as a fraction of the hidden size, shows the
+shift.
+MODEL EXPERT WIDTH ÷ HIDDEN SIZE
+Mixtral 8x7B 3.5
+Llama 4 1.6
+Our reference model 0.375
+DeepSeek-V3 and Kimi K2 0.286
+Qwen3-Next and Qwen3.5 0.25
+Krajewski and colleagues fitted a scaling law with granularity as a variable, and
+they found that experts the size of a full feed-forward network are "not optimal
+at almost any computational budget".
+Shared experts. A shared expert is used by every token, which gives common
+knowledge one place to live. In DeepSeekMoE's 2B model, removing the shared
+expert and adding one more routed expert at the same compute raised the loss
+on the Pile from 1.808 to 2.414. DeepSeek-V3, Kimi K2, GLM and DeepSeek-
+V4.1-Flash use one shared expert. Our reference model, gpt-oss, MiniMax-M2
+and MiMo-V2.6 use none, and the OLMoE study found shared experts gave no
+benefit in its setting.
+Crry this forwrd: current models use mny smll experts becuse
+they give the router more combintions, nd some dd one shred
+expert for knowledge tht every token needs.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 21/53
+
+=== PDF PAGE 23 ===
+STUDY MODEL FINDING
+OLMoE,
+2024
+64 experts
+per layer
+Routing is 60% settled after 1% of training. One
+first-layer expert takes nearly all arXiv tokens.
+Later layers route by the token the model is
+about to predict.
+Super
+Experts,
+2025
+Our reference
+model's
+shape
+3 experts out of 6,144 create the model's
+extreme activations. Removing those 3 drops
+GSM8K accuracy by 53%. Removing 3 random
+experts changes almost nothing.
+SAFEx, 2025
+Our reference
+model's
+shape
+Switching off 12 experts reduces the model's
+refusal rate by 22%.
+Multilingual
+routing, 2025
+Our reference
+model's
+shape and
+others
+Routing is language-specific in the early and late
+layers and shared across languages in the
+middle layers.
+MONET,
+2024
+262,144 small
+experts per
+layer
+Deleting the Python experts drops Python
+accuracy by 30.6 points, and other programming
+languages lose about 1 point.
+REAP, 2025
+Qwen3-
+Coder-480B,
+Kimi K2
+Half the experts can be removed with under 2%
+loss in accuracy.
+Taken together, experts in a standard mixture-of-experts model specialize
+strongly by token type and syntax. Subject-level experts appear in some
+models and some layers, and later sections show which training choices
+encourage them. A few experts matter far more than the rest, and many can be
+removed.
+Crry this forwrd: experts mostly lern kinds of tokens,  few crry
+outsized weight, nd mny cn be removed with little loss.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 23/53
+
+=== PDF PAGE 24 ===
+ 
+The router and the experts train together, and this creates a loop.
+expert 6 is chosen a little more often
+        │
+        ▼
+expert 6 receives more gradient updates and gets better
+        │
+        ▼
+the router scores expert 6 higher
+        │
+        ▼
+expert 6 is chosen even more often  ──►  the other experts get fewer updates and 
+A router left lone fvours  few experts, nd the rest stop lerning.
+This is called routing collapse. An expert that receives no tokens is called a
+dead expert. It still occupies memory, and it contributes nothing.
+The detail. The effect has been measured many times.
+Shazeer and colleagues, 2017. With no balancing, the busiest expert
+received 17.8 times the average load.
+OLMoE, 2024. Without a balancing loss, the first layer initially sent every
+token to its sixth expert, and most other experts stayed unused.
+10. Lod Imblnce nd Collpse
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 24/53
+
+=== PDF PAGE 27 ===
+ 
+Cpcity. Tokens rriving t 1 experts with n uneven lod. Rise or
+lower the cpcity fctor nd count the dropped tokens, then switch to
+dropless nd compre.
+Crry this forwrd: cpcity limits give every expert  fixed number of
+slots, nd current models drop no tokens becuse dropping costs
+qulity.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 27/53
+
+=== PDF PAGE 28 ===
+The first widely used fix for collapse adds a second term to the training loss.
+This auxiliary loss is small when the load is even and large when a few experts
+take most of the tokens.
+The detail. Switch Transformer's version is
+where  is the number of experts,  is the fraction of tokens sent to expert ,
+and  is the average router probability given to expert . The count  has no
+gradient, because choosing the top k is a step with no slope. The probability 
+has a gradient. Minimizing the product lowers the router's probabilities for busy
+experts and raises them for idle ones.
+Take  and .
+STATE
+perfectly even, every 0.01
+collapsed onto one expert, 1 1.28
+Switch tested values of  from 0.1 to 0.00001 and chose 0.01. Our reference
+model's configuration uses 0.001.
+12. Auxiliry Losses
+L  =aux α⋅N⋅  f P ∑i=1
+N i i
+N f 
+i i
+P 
+i i f 
+i
+P 
+i
+N=128 α=0.01
+F  P  ∑ I I L  
+AUX
+f =i P =i 1/128 1/128
+f =P =1
+α
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 28/53
+
+=== PDF PAGE 30 ===
+when choosing the top k. The weight that multiplies the expert's output still
+comes from the original score.
+choosing:   score_i + bias_i   →    top 8
+weighting:  score_i            →    rescaled into the 8 weights
+after each step:
+expert was busier than average   →   bias_i goes down by 0.001
+expert was quieter than average  →   bias_i goes up by 0.001
+The bis steers which experts re chosen nd leves the grdient of
+the lnguge loss untouched.
+The detail. With  as the update speed, after each training step every bias
+moves by
+In the router example from Section 7, adding a bias of −0.5 to expert 5 lowers its
+sigmoid score for selection from 0.858 to 0.358. Expert 2 at 0.769 is chosen in
+its place, and expert 0 keeps its weight from the original scores.
+The original study, by Wang and colleagues, found  best. At 1B
+parameters the auxiliary loss gave a perplexity of 9.56 with a maximum
+violation of 0.72, and the bias method gave 9.50 with 0.04. At 3B the numbers
+were 7.97 with 0.52 against 7.92 with 0.04.
+DeepSeek-V3 adopted the method in 2024 with  for the first 14.3T
+training tokens and 0 for the last 500B. It kept a very small sequence-level
+auxiliary loss with a weight of 0.0001, to stop extreme imbalance within a single
+sequence. This combination is now the common recipe. GLM-4.5, Kimi K2,
+DeepSeek-V4, Ling and MiMo use it.
+DeepSeek-V4.1-Flash, released in September 2026, trains on text and images. It
+keeps two sets of biases, one for text tokens and one for image tokens, and
+γ
+b ←i b +i γ⋅sign( −load load )i
+γ=0.001
+γ=0.001
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 30/53
+
+=== PDF PAGE 37 ===
+METHOD HOW THE EXPERTS START MEASURED RESULT
+Google, 2022 and only the router is new budget
+Partition,
+Qwen1.5-MoE,
+2024
+the network is cut into
+pieces, and each expert
+takes pieces
+64 experts from a 1.8B model,
+with 75% lower training cost
+than a 7B model
+Drop-
+upcycling,
+2025
+each expert is a copy with a
+fraction  of its neurons
+redrawn
+ was best, and the result
+matched a 13B standard model
+at a quarter of the training
+compute
+Branch-Train-
+MiX, Meta,
+2024
+copies are trained
+separately on maths, code
+and Wikipedia, then joined
+as experts
+scored 47.9 against 46.3 for
+sparse upcycling
+Our reference model's shape shows how partition works in numbers. The
+standard width of 6,144 cuts into exactly 8 pieces of 768, and our layer needs
+128 experts. Qwen2's recipe covers that gap in four steps: make about 16
+copies of the network, shuffle each copy's neurons, cut the copies into experts,
+and redraw half of each expert's weights.
+Upcycling saves compute only up to a point. In the original study, a mixture-of-
+experts model trained from scratch caught up after about 120% of the standard
+model's budget. In OLMoE's test it caught up after 25%. Skywork's rule is to
+train from scratch once the mixture-of-experts budget reaches twice the cost
+of the standard model. DeepSeek-V4.1-Flash and MiMo-V2.6 were both trained
+from scratch.
+Three studies from 2026 grow the number of experts inside a mixture-of-
+experts model.
+STUDY GROWTH METHOD RESULT
+Expert
+Upcycling,
+Amazon
+32 →  64
+experts
+copy each
+expert, add tiny
+noise to the
+router biases of
+the copies
+saves 24% to 32% of GPU
+hours; drop-upcycling was
+slightly worse than plain
+copying at this size
+r
+r=0.5
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 37/53
+
+=== PDF PAGE 38 ===
+STUDY GROWTH METHOD RESULT
+Orthogonal
+Growth,
+Microsoft
+96 →  192
+experts
+copy with small
+noise and double
+top-k as well
+keeping top-k fixed
+performed worse; the grown
+model gained 10.6% over
+training from scratch at
+equal extra compute
+EMO
+8 →  16 → 
+32 →  64 → 
+128
+double at planned
+points saves 10% of GPU hours
+The published expansions double the expert count at most. The Lightning LM
+models went much further. The dense 2B model became a 5B model with 20
+routed experts and one shared expert by partition: the dense network became
+the shared expert, and each routed expert took an overlapping random half of
+its 2,048 neurons. The chance that a neuron was left out of all 20 experts is
+, about one in a million. The 9B model then grew from 20
+experts to 460. Each expert was cloned 23 times with half of its neurons
+redrawn, the router was tiled from 20 entries to 460 with small noise, and top-k
+rose from 2 to 12.
+An earlier attempt, which cloned the experts without redrawing any neurons,
+produced a failure that the published growth studies do not describe. With hard
+top-k routing, the number of dead experts rose from 27 to 38, 122, 154 and 168
+out of 460 within a few hundred steps. The router could not tell near-identical
+clones apart, so each family of 23 clones collapsed onto a few members. The
+Lightning LM report calls this "collapse along clone families". The fix replaced
+hard top-k with probabilistic selection during the early training window, so that
+every clone received some gradient before the router settled. The released
+drop-upcycled model showed the same early concentration in a milder form. At
+step 4000 the 120B model had zero dead experts, a busiest expert at about
+0.5% of the load, and a top-10 share of 4.09% against an even share of 2.17%.
+(1−1024/2048)20
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 38/53
+
+=== PDF PAGE 43 ===
+ 
+chosen expert, nd its digit is the token's home GPU. Step through route,
+disptch, compute nd combine, nd chnge the link to red the trffic
+nd the time for  full sequence.
+Crry this forwrd: expert prllelism spreds the experts cross GPUs,
+nd its ll-to-ll trffic stys fst only inside one node.
+A mixture-of-experts model has two kinds of weights, and they are divided
+differently.
+                  ATTENTION, ROUTER, EMBEDDINGS          EXPERTS
+held by           every GPU keeps a full copy            each GPU keeps 16 of 1
+gradients summed  across all 8 GPUs                      within each expert's o
+optimizer state   divided across all 8 (ZeRO-1)          already divided by exp
+Expert prllelism divides the expert weights nd their optimizer stte,
+17. Expert Prllelism with the Other
+Forms
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 43/53
+
+=== PDF PAGE 45 ===
+Two methods reduce the cost of communication and uneven load. DeepSeek-
+V3's DualPipe schedule runs the all-to-all of one micro-batch while the GPU
+computes another. For serving, DeepSeek's EPLB places extra copies of the
+busiest experts on spare GPUs, and in DeepSeek-V3's prefill deployment 32
+extra experts were re-chosen about every 10 minutes.
+Crry this forwrd: expert prllelism divides expert memory, the dense
+prts still use dt prllelism with ZeRO-1, nd ctivtions need the
+sme cre s in ny lrge model.
+MODEL TOTAL /
+ACTIVE
+LAYERS
+/
+HIDDEN
+ROUTED
++
+SHARED
+, TOP-K
+EXPERT
+WIDTH ROUTER BALANCING
+DeepSeek
+-V3, 2024
+671B /
+37B
+61 /
+7,168
+256 + 1,
+top-8 2,048 sigmoid,
+scale 2.5
+bias 0.001 +
+sequence
+loss 0.0001,
+4-node limit
+DeepSeek
+-V4-Pro,
+2026
+1.6T /
+49B
+61 /
+7,168
+384 +
+1, top-6 3,072 , scale 2.5
+bias 0.001 +
+0.0001, node
+limit removed
+18. Cse Studies (SELF STUDY)
+ softplus
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 45/53
+
+=== PDF PAGE 46 ===
+MODEL TOTAL /
+ACTIVE
+LAYERS
+/
+HIDDEN
+ROUTED
++
+SHARED
+, TOP-K
+EXPERT
+WIDTH ROUTER BALANCING
+DeepSeek
+-V4.1-
+Flash,
+2026
+552B +
+196B
+Engram
+/ 8B–
+16B
+40 /
+5,120
+384 +
+1, top-6 2,304 , scale 1.5
+separate text
+and image
+biases, 0.001
+each
+MiMo-
+V2.6-
+Flash,
+2026
+310B /
+15B
+48 /
+4,096
+256 +
+0, top-8 2,048 sigmoid
+bias + small
+sequence
+loss
+MiMo-
+V2.6-Pro,
+2026
+1.02T /
+42B
+70 /
+6,144
+384 +
+0, top-8 2,048 sigmoid
+bias + small
+sequence
+loss
+Kimi K2,
+2025
+1.04T /
+32.6B
+61 /
+7,168
+384 +
+1, top-8 2,048
+sigmoid,
+scale
+2.827
+bias (from its
+configuration)
+Qwen3-
+30B-A3B,
+2025
+30.5B /
+3.3B
+48 /
+2,048
+128 + 0,
+top-8 768 softmax whole-batch
+loss 0.001
+Lightning
+LM 120B,
+2026
+118.7B /
+5.9B
+20 /
+4,096
+460 +
+1, top-
+12
+1,024 sigmoid
+three-tier
+bias
+controller
+DeepSeek-V3. It trained on 2,048 H800 GPUs with 64-way expert parallelism
+across 8 nodes. Its NVLink was only about 3.2 times faster than its network, so
+it capped each token at 4 nodes. A token crosses the network once to each
+chosen node and reaches its experts there over NVLink.
+DeepSeek-V4. It removed the 4-node limit. Its first three mixture-of-experts
+layers route by a fixed hash of the token's identity with no learned router. After
+a loss spike it computes routing with slightly older weights, which costs about
+20% more time and is switched on only when needed.
+ softplus
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 46/53
+
+=== PDF PAGE 47 ===
+DeepSeek-V4.1-Flash. Every one of its 40 layers is a mixture-of-experts layer,
+and the routed experts hold about 544B of its 552B parameters. It was trained
+from scratch on 45T tokens. Its weights show a learned router in the first layer,
+so the hash routing of V4 appears to have been dropped. Its routed experts are
+stored in 4-bit format.
+MiMo-V2.6. Both models use experts of width 2,048, top-8 and no shared
+expert. Pro gains its extra capacity from 1.5 times as many experts. During
+reinforcement learning the team froze the router after measuring the collapse
+described in Section 10, and recorded the experts chosen during generation so
+that training could replay the same choices.
+Kimi K2. Its report measured sparsity directly and chose 48 experts per active
+expert. It stopped there because larger sparsity made the infrastructure harder
+to run.
+Lightning LM. It grew from a dense 2B model to a 120B mixture-of-experts
+model on single nodes of eight GPUs, through the partition and cloning steps
+described in Section 15.
+1. Choosing  Mixture-of-ExpertsLyout
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 47/53
+
+=== PDF PAGE 48 ===
+The layout is decided by the two sizes of the model, in a fixed order.
+Step 1. Count the total and the active size. The total sets the training state:
+30.53B parameters at 16 bytes each is 455 GiB. The active size sets the
+compute: 20.1 GFLOP per token.
+Step 2. Set expert parallelism to the number of GPUs in one node. That is 8,
+which places 16 of the 128 experts on each GPU and keeps the all-to-all on
+NVLink.
+Step 3. Divide the dense parts' optimizer state across the data-parallel
+copies. This is ZeRO-1, and for Our reference model it brings the dense parts to
+7.9 GiB per GPU.
+Step 4. Check the training state per GPU. For Our reference model on one
+B200 node it is 61.9 GiB.
+Step 5. Add the activations. One 8,192-token sequence adds about 25.5 GiB.
+Recomputing some activations in the backward pass lowers this at the cost of
+extra compute.
+Step 6. Check the tokens per expert. Each expert should receive a few
+hundred tokens or more per step, or the grouped multiplication wastes the GPU.
+Step 7. Compare the all-to-all time with the compute. Inside a B200 node they
+are 0.050 s and 0.073 s per sequence, so overlapping them matters.
+Step 8. Cross nodes only when the model does not fit. Add a second node
+with EP = 16, or add pipeline parallelism across nodes, and consider limiting
+how many nodes each token may reach.
+Step 9. Measure the step time. The arithmetic gives candidate layouts, and the
+measured throughput chooses between them.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 48/53
+
+=== PDF PAGE 51 ===
+If V5 uses a mixture-of-experts design, several choices follow from this
+session.
+Balancing. A per-expert bias used only for choosing, with an update speed
+near 0.001, a sequence-level loss near 0.0001, and load counted across the
+whole batch.
+No dropped tokens. Dropless routing with grouped expert computation.
+Expert parallelism inside a node. EP = 8 on one node, with ZeRO-1 for the
+dense parts.
+A stable router. 32-bit router computation, and a frozen router during
+reinforcement learning.
+Several questions remain open.
+QUESTION WHAT WOULD SETTLE IT
+Dense or mixture-of-
+experts?
+The compute budget, the memory available, and
+whether serving can hold all the total parameters.
+What total and active size? A target quality, and the ratio of total to active that
+the hardware can hold.
+20. V5 Decisions
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 51/53
+
+=== PDF PAGE 52 ===
+QUESTION WHAT WOULD SETTLE IT
+From scratch or grown from
+a dense model?
+The planned training budget relative to the dense
+model's cost, since upcycling pays only below
+about twice that cost.
+How many experts, how
+wide, and a shared expert or
+none?
+Small-scale runs at matched active size, which is
+how Kimi K2 chose 48 experts per active expert.
+H100 or B200 nodes? Our shape fits one B200 node and needs two H100
+nodes.
+Train a Linear model and convert that into an MoE! Your call on model size and
+data trained on, but must show they continue to train and reduce loss!
+Studio
+21. Assignment
+Video
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 52/53

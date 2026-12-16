@@ -1,0 +1,61 @@
+{
+  "repo": "HariniJasti/MOE",
+  "path": "",
+  "url": "https://github.com/HariniJasti/MOE/tree/main",
+  "branch": "main",
+  "commit": "9566f33a1839e78c283fb84f2f356d229524ec6c",
+  "items": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "dense.pt",
+      "path": "dense.pt",
+      "contentType": "file"
+    },
+    {
+      "name": "input.txt",
+      "path": "input.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "loss_curves.png",
+      "path": "loss_curves.png",
+      "contentType": "file"
+    },
+    {
+      "name": "moe.pt",
+      "path": "moe.pt",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_sample.txt",
+      "path": "moe_sample.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_upcycle.py",
+      "path": "moe_upcycle.py",
+      "contentType": "file"
+    },
+    {
+      "name": "plot.py",
+      "path": "plot.py",
+      "contentType": "file"
+    },
+    {
+      "name": "results.json",
+      "path": "results.json",
+      "contentType": "file"
+    },
+    {
+      "name": "run.log",
+      "path": "run.log",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

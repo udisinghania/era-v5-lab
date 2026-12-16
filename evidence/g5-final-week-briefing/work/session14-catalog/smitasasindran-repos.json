@@ -1,0 +1,42 @@
+{
+  "login": "smitasasindran",
+  "contributions": 63,
+  "repositories_checked": 13,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "smitasasindran/era5",
+      "branch": "master",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/smitasasindran/era5"
+    },
+    {
+      "repo": "smitasasindran/era4",
+      "branch": "master",
+      "score": 5,
+      "description": " The School of AI - ERA 4 Assignments",
+      "fork": false,
+      "url": "https://github.com/smitasasindran/era4"
+    },
+    {
+      "repo": "smitasasindran/EVA5-1",
+      "branch": "master",
+      "score": 5,
+      "description": "The School of AI - Extensive Vision Program Repo",
+      "fork": true,
+      "url": "https://github.com/smitasasindran/EVA5-1"
+    },
+    {
+      "repo": "smitasasindran/ERA_V4-S9",
+      "branch": "main",
+      "score": 4,
+      "description": "Assignment9 - Train a Resnet50  model on Imagenet dataset from scratch",
+      "fork": false,
+      "url": "https://github.com/smitasasindran/ERA_V4-S9"
+    }
+  ],
+  "known": []
+}

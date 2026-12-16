@@ -1,0 +1,70 @@
+{
+  "commands": [
+    {
+      "name": "g5_base_checker",
+      "exit_code": 0,
+      "stdout": "0 errors\n",
+      "stderr": ""
+    },
+    {
+      "name": "g5_tiny_checker",
+      "exit_code": 0,
+      "stdout": "0 errors\n",
+      "stderr": ""
+    },
+    {
+      "name": "g5_train_clean_environment",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\lab-review-2026-10-30\\snapshot\\teams\\05-architecture\\harness\\train.py\", line 18, in <module>\n    from kronecker_embeddings import KroneckerEmbedding\nModuleNotFoundError: No module named 'kronecker_embeddings'\n"
+    },
+    {
+      "name": "g5_controlled_cpu_a",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "g5_controlled_cpu_b",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "adversarial_probes": {
+    "duplicate_seed": {
+      "errors_after_merge": []
+    },
+    "zero_head_count": {
+      "errors_after_merge": []
+    },
+    "wrong_gradient_clip_type": {
+      "errors_after_merge": []
+    },
+    "unimplemented_optimizer": {
+      "errors_after_merge": []
+    },
+    "unknown_override": {
+      "errors_after_merge": []
+    }
+  },
+  "controlled_cpu_proof": {
+    "stored_loss_files_identical": true,
+    "steps": 40,
+    "first_loss": 4.31079626,
+    "last_loss": 0.44367066,
+    "strictly_decreasing": false,
+    "nonfinite_metrics": 0,
+    "metrics_keys": [
+      "step",
+      "tokens_per_second",
+      "loss_ntp",
+      "loss_mtp",
+      "loss",
+      "lr",
+      "gpu_alloc_gb"
+    ],
+    "committed_loss_files_identical": true,
+    "dependency_note": "Fresh environment lacked kronecker_embeddings; controlled runs injected the existing audited bundle vendor through PYTHONPATH. No package installation or official source edits."
+  }
+}

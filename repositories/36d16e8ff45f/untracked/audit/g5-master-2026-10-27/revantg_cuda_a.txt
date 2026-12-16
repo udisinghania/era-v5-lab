@@ -1,0 +1,19 @@
+C:\Users\udisi\miniforge3\lib\site-packages\torch\distributed\distributed_c10d.py:730: UserWarning: Attempted to get default timeout for nccl backend, but NCCL support is not compiled
+  warnings.warn(
+[W1027 06:53:51.000000000 socket.cpp:752] [c10d] The client socket has failed to connect to [Phoenix]:29500 (system error: 10049 - The requested address is not valid in its context.).
+Traceback (most recent call last):
+  File "C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\team5-master-review\revantg\harness\train.py", line 463, in <module>
+    main()
+  File "C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\team5-master-review\revantg\harness\train.py", line 219, in main
+    d = parallel.setup_dist(cfg, args.device)
+  File "C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\team5-master-review\revantg\harness\parallel.py", line 49, in setup_dist
+    dist.init_process_group("nccl" if cuda else "gloo")
+  File "C:\Users\udisi\miniforge3\lib\site-packages\torch\distributed\c10d_logger.py", line 83, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\udisi\miniforge3\lib\site-packages\torch\distributed\c10d_logger.py", line 97, in wrapper
+    func_return = func(*args, **kwargs)
+  File "C:\Users\udisi\miniforge3\lib\site-packages\torch\distributed\distributed_c10d.py", line 1527, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+  File "C:\Users\udisi\miniforge3\lib\site-packages\torch\distributed\distributed_c10d.py", line 1750, in _new_process_group_helper
+    raise RuntimeError("Distributed package doesn't have NCCL built in")
+RuntimeError: Distributed package doesn't have NCCL built in

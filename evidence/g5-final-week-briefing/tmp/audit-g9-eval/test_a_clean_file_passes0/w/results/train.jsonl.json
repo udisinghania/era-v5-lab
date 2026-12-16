@@ -1,0 +1,16 @@
+{
+ "file": "train.jsonl",
+ "sha256": "b2fd95ad4f87f69a860f25ea3ccfe8af5d0dc93bff8224c598a960891eb46b1a",
+ "bytes": 2530,
+ "docs": 25,
+ "fingerprints_version": "v32",
+ "set_sha256": "3c181379d971bfeb9e48d902d544e74a547ece4147fdabcf3fa81405f517ba20",
+ "scope": "full set",
+ "flagged": 0,
+ "flagged_doc_ids": [],
+ "canaries_checked": 1,
+ "canary_hits": 0,
+ "canary_hit_list": [],
+ "parts": 5,
+ "seconds": 1.5
+}

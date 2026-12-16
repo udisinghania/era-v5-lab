@@ -1,0 +1,46 @@
+{
+  "repo": "maheshsv/erav5-tdes",
+  "path": "",
+  "url": "https://github.com/maheshsv/erav5-tdes",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "submission_artifacts",
+      "path": "submission_artifacts",
+      "contentType": "directory"
+    },
+    {
+      "name": "tdes",
+      "path": "tdes",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "run_demo.py",
+      "path": "run_demo.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

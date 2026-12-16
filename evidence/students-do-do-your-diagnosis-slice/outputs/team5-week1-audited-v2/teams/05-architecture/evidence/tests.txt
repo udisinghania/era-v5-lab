@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "initial_probe": {
+    "ce": 11.879657440185547,
+    "bpb": 3.88633171800802,
+    "perplexity": 144301.11045389593
+  },
+  "final_probe": {
+    "ce": 11.476307220458985,
+    "bpb": 3.754379028270835,
+    "perplexity": 96404.40942337996
+  },
+  "initial_validation": {
+    "ce": 11.872271728515624,
+    "bpb": 3.8490039431046594,
+    "perplexity": 143239.2701085819
+  },
+  "final_validation": {
+    "ce": 11.480192565917969,
+    "bpb": 3.721891434449483,
+    "perplexity": 96779.70245718582
+  },
+  "train_first_ce": 11.899019241333008,
+  "train_last_ce": 11.590845108032227,
+  "every_train_step_decreased": true,
+  "wall_seconds": 5.462599300000875,
+  "nan_count": 0,
+  "note": "No held-out quality claim; compare exact loss.txt across independent runs"
+}
+{
+  "status": "PASS",
+  "initial_probe": {
+    "ce": 11.879657440185547,
+    "bpb": 3.88633171800802,
+    "perplexity": 144301.11045389593
+  },
+  "final_probe": {
+    "ce": 11.476307220458985,
+    "bpb": 3.754379028270835,
+    "perplexity": 96404.40942337996
+  },
+  "initial_validation": {
+    "ce": 11.872271728515624,
+    "bpb": 3.8490039431046594,
+    "perplexity": 143239.2701085819
+  },
+  "final_validation": {
+    "ce": 11.480192565917969,
+    "bpb": 3.721891434449483,
+    "perplexity": 96779.70245718582
+  },
+  "train_first_ce": 11.899019241333008,
+  "train_last_ce": 11.590845108032227,
+  "every_train_step_decreased": true,
+  "wall_seconds": 5.16129959999671,
+  "nan_count": 0,
+  "note": "No held-out quality claim; compare exact loss.txt across independent runs"
+}
+test_activation_alarm (test_alarm_integration.AlarmIntegration) ... ok
+test_gradient_alarm (test_alarm_integration.AlarmIntegration) ... ok
+test_loss_alarm (test_alarm_integration.AlarmIntegration) ... ok
+test_parameter_alarm (test_alarm_integration.AlarmIntegration) ... ok
+test_decreasing_context (test_config.ConfigTests) ... ok
+test_decreasing_theta (test_config.ConfigTests) ... ok
+test_duplicate_rejected (test_config.ConfigTests) ... ok
+test_eps (test_config.ConfigTests) ... ok
+test_false_zero_valid (test_config.ConfigTests) ... ok
+test_gqa (test_config.ConfigTests) ... ok
+test_head_geometry (test_config.ConfigTests) ... ok
+test_increasing_aux (test_config.ConfigTests) ... ok
+test_invalid_curriculum_fraction (test_config.ConfigTests) ... ok
+test_invalid_probe_k (test_config.ConfigTests) ... ok
+test_invalid_zero_stage (test_config.ConfigTests) ... ok
+test_ke_shape (test_config.ConfigTests) ... ok
+test_midpoint_not_silent (test_config.ConfigTests) ... ok
+test_missing_source (test_config.ConfigTests) ... ok
+test_null_rejected (test_config.ConfigTests) ... ok
+test_open_production_reports_missing (test_config.ConfigTests) ... ok
+test_overlap_rejected (test_config.ConfigTests) ... ok
+test_padding (test_config.ConfigTests) ... ok
+test_precision (test_config.ConfigTests) ... ok
+test_quoted_source_is_not_comment (test_config.ConfigTests) ... ok
+test_topk (test_config.ConfigTests) ... ok
+test_unknown_tap (test_config.ConfigTests) ... ok
+test_valid (test_config.ConfigTests) ... ok
+test_attention_causal (test_model.ModelTests) ... ok
+test_latent_backward (test_model.ModelTests) ... ok
+test_padding_excluded_counts (test_model.ModelTests) ... ok
+test_uniform_router_reference (test_model.ModelTests) ... ok
+test_native_probe_leaves_parameter_gradients_identical (test_model_integration.ModelIntegration) ... ok
+test_optimizer_roles (test_model_integration.ModelIntegration) ... ok
+test_telemetry_and_lens_do_not_change_loss (test_model_integration.ModelIntegration) ... ok
+test_curriculum_boundary (test_native_contracts.ContractTests) ... ok
+test_dead_feature_alarm_requires_full_window (test_native_contracts.ContractTests) ... ok
+test_detached_hook_cannot_mutate_model_tensor (test_native_contracts.ContractTests) ... ok
+test_probe_no_rng_effect_and_sparsity (test_native_contracts.ContractTests) ... ok
+test_sampler_isolated_and_reproducible (test_native_contracts.ContractTests) ... ok
+test_zero3_pin_false_rejected_and_true_contract_valid (test_native_contracts.ContractTests) ... ok
+test_zero3_runtime_refuses_silent_fallback (test_native_contracts.ContractTests) ... ok
+test_bin_and_pt_equal_raw (test_native_contracts.DataTests) ... ok
+test_duplicate_documents_not_split_between_partitions (test_native_contracts.DataTests) ... ok
+test_jsonl_txt_and_chunk_byte_accounting (test_native_contracts.DataTests) ... ok
+test_unpinned_or_float_shard_rejected (test_native_contracts.DataTests) ... ok
+test_data_path_two_independent_initializations_match (test_real_data_cli.RealDataCLI) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 46.085s
+
+OK

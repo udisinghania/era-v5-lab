@@ -1,0 +1,46 @@
+{
+  "repo": "revantg/gpt2-training-loop",
+  "path": "",
+  "url": "https://github.com/revantg/gpt2-training-loop/tree/main",
+  "branch": "main",
+  "commit": "3e86120ead28398c02e548ffd33ca3ba6ca5b5bf",
+  "items": [
+    {
+      "name": "exports",
+      "path": "exports",
+      "contentType": "directory"
+    },
+    {
+      "name": "figures",
+      "path": "figures",
+      "contentType": "directory"
+    },
+    {
+      "name": "results",
+      "path": "results",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitattributes",
+      "path": ".gitattributes",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "training_loop.ipynb",
+      "path": "training_loop.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "training_loop.py",
+      "path": "training_loop.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

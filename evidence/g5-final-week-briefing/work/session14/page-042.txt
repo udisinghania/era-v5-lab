@@ -1,0 +1,9 @@
+ 
+average  tokens. An estimate from the B200's
+compute and memory speed puts the point where its matrix units stop waiting
+on memory at about 280 tokens per expert, so 4,096 is comfortably above it.
+Disptch nd combine. One token on ech of 8 GPUs picks 8 experts.
+Ech dot is one copy of  token. Its colour is the GPU tht holds the
+8×8192×8/128=4096
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 42/53

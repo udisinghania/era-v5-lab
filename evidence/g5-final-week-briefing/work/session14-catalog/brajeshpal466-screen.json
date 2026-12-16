@@ -1,0 +1,21 @@
+{
+  "login": "brajeshpal466",
+  "contributions": 3,
+  "candidate_repositories": 2,
+  "repositories_screened": [
+    {
+      "repo": "brajeshpal466/linear-moe-assignment-20231023",
+      "error": null,
+      "url": "https://github.com/brajeshpal466/linear-moe-assignment-20231023"
+    },
+    {
+      "repo": "brajeshpal466/linear-moe-assignment",
+      "error": "Directory payload not found",
+      "url": "https://github.com/brajeshpal466/linear-moe-assignment"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

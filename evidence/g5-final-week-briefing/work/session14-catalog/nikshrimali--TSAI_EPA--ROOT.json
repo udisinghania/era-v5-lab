@@ -1,0 +1,119 @@
+{
+  "repo": "nikshrimali/TSAI_EPA",
+  "path": "",
+  "url": "https://github.com/nikshrimali/TSAI_EPA",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": ".github/workflows",
+      "path": ".github/workflows",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "12_OneWithPackages",
+      "path": "12_OneWithPackages",
+      "contentType": "directory"
+    },
+    {
+      "name": "13_OneWithSequenceTypes",
+      "path": "13_OneWithSequenceTypes",
+      "contentType": "directory"
+    },
+    {
+      "name": "14_OneWithIterables&Iterators",
+      "path": "14_OneWithIterables&Iterators",
+      "contentType": "directory"
+    },
+    {
+      "name": "15_OneWithGenerators&IterationTools",
+      "path": "15_OneWithGenerators&IterationTools",
+      "contentType": "directory"
+    },
+    {
+      "name": "16_OneWithContextManagers",
+      "path": "16_OneWithContextManagers",
+      "contentType": "directory"
+    },
+    {
+      "name": "1_OneWithRefresher",
+      "path": "1_OneWithRefresher",
+      "contentType": "submodule",
+      "submoduleUrl": null,
+      "submoduleDisplayName": "1_OneWithRefresher"
+    },
+    {
+      "name": "2_OneWithObject Mutability_Interning",
+      "path": "2_OneWithObject Mutability_Interning",
+      "contentType": "directory"
+    },
+    {
+      "name": "3_OneWithNumericTypes",
+      "path": "3_OneWithNumericTypes",
+      "contentType": "directory"
+    },
+    {
+      "name": "4_OtherOneWithNumeric Types",
+      "path": "4_OtherOneWithNumeric Types",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-5",
+      "path": "Assignment-5",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-6",
+      "path": "Assignment-6",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-7",
+      "path": "Assignment-7",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-8",
+      "path": "Assignment-8",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment-9",
+      "path": "Assignment-9",
+      "contentType": "directory"
+    },
+    {
+      "name": "OneWithModules",
+      "path": "OneWithModules",
+      "contentType": "directory"
+    },
+    {
+      "name": "OneWithTuples",
+      "path": "OneWithTuples",
+      "contentType": "directory"
+    },
+    {
+      "name": "notebooks",
+      "path": "notebooks",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

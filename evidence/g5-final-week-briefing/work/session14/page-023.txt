@@ -1,0 +1,57 @@
+STUDY MODEL FINDING
+OLMoE,
+2024
+64 experts
+per layer
+Routing is 60% settled after 1% of training. One
+first-layer expert takes nearly all arXiv tokens.
+Later layers route by the token the model is
+about to predict.
+Super
+Experts,
+2025
+Our reference
+model's
+shape
+3 experts out of 6,144 create the model's
+extreme activations. Removing those 3 drops
+GSM8K accuracy by 53%. Removing 3 random
+experts changes almost nothing.
+SAFEx, 2025
+Our reference
+model's
+shape
+Switching off 12 experts reduces the model's
+refusal rate by 22%.
+Multilingual
+routing, 2025
+Our reference
+model's
+shape and
+others
+Routing is language-specific in the early and late
+layers and shared across languages in the
+middle layers.
+MONET,
+2024
+262,144 small
+experts per
+layer
+Deleting the Python experts drops Python
+accuracy by 30.6 points, and other programming
+languages lose about 1 point.
+REAP, 2025
+Qwen3-
+Coder-480B,
+Kimi K2
+Half the experts can be removed with under 2%
+loss in accuracy.
+Taken together, experts in a standard mixture-of-experts model specialize
+strongly by token type and syntax. Subject-level experts appear in some
+models and some layers, and later sections show which training choices
+encourage them. A few experts matter far more than the rest, and many can be
+removed.
+Crry this forwrd: experts mostly lern kinds of tokens,  few crry
+outsized weight, nd mny cn be removed with little loss.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 23/53

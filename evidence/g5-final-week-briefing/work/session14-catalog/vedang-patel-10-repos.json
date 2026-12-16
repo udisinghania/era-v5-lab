@@ -1,0 +1,26 @@
+{
+  "login": "vedang-patel-10",
+  "contributions": 5,
+  "repositories_checked": 17,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "vedang-patel-10/ERA-V5",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/vedang-patel-10/ERA-V5"
+    },
+    {
+      "repo": "vedang-patel-10/moe",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/vedang-patel-10/moe"
+    }
+  ],
+  "known": []
+}

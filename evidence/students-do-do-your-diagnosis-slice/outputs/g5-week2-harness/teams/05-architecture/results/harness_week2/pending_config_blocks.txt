@@ -1,0 +1,10 @@
+Only explicit bias-free expert implementation is supported; pending/bias=true must not be ignored
+Explicit positive RoPE theta required
+Explicit norm epsilon required
+Reversibility unresolved or unsupported; must be explicit false
+MTP must be explicitly true/false
+Explicit finite nonnegative MTP weight required
+Output-head contract unresolved/unsupported
+Head mode and tying must agree explicitly
+Explicit finite positive arm LR required
+9 errors

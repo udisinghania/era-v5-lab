@@ -1,0 +1,22 @@
+{
+ "schema_version": "shard-v1",
+ "dataset_version": "test",
+ "shard_id": "cadj-commits-train-000000",
+ "format": "brahmic_u32_v2+doc_index",
+ "token_dtype": "uint32",
+ "payload_uri": "cadj-commits-train-000000.bin",
+ "payload_sha256": "da6404597e21280c17a7e0d92e484d091633474df151fff398a2ac9c74501be1",
+ "payload_bytes": 6748,
+ "index_uri": "cadj-commits-train-000000.idx.npy",
+ "index_sha256": "c54a49992162dc3962ce72db1ad2b2b33277baefc91a2f715005c654a7816acd",
+ "doc_count": 50,
+ "token_count": 1431,
+ "eos_token_id": 130822,
+ "tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+ "pack_id": "cadj-commits",
+ "language": "code",
+ "script": "Latn",
+ "domain": "code-adjacent",
+ "capability_lane": "code-adjacent",
+ "split": "train"
+}

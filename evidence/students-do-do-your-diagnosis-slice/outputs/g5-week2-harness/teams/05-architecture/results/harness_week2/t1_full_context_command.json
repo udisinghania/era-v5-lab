@@ -1,0 +1,31 @@
+{
+  "command": [
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness\\teams\\05-architecture\\harness\\train_week2.py",
+    "--config",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness\\teams\\05-architecture\\configs\\week2\\t1.yaml",
+    "--arm",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness\\teams\\05-architecture\\configs\\arms\\exp1\\lr_1e-3.yaml",
+    "--tokenizer",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness\\local_artifacts\\tokenizer_v0.json",
+    "--byte-table",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness\\local_artifacts\\raw_table_v0_P32.npz",
+    "--train-data",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness\\local_artifacts\\full_train.jsonl",
+    "--heldout-data",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness\\local_artifacts\\full_heldout.jsonl",
+    "--out",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness\\local_runs\\t1_full_context",
+    "--device",
+    "cuda",
+    "--smoke",
+    "--smoke-steps",
+    "1",
+    "--smoke-seq-len",
+    "1024",
+    "--smoke-batch-size",
+    "1",
+    "--no-checkpoint"
+  ],
+  "exit_code": 0
+}

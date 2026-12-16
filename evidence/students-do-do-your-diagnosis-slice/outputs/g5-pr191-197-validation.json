@@ -1,0 +1,26 @@
+{
+  "status": "PASS_INTEGRATION_ONLY",
+  "docs": 1065,
+  "text_bytes": 3811339,
+  "tokens": 662883,
+  "windows": 1375,
+  "slice_bytes": {
+    "en": 253532,
+    "hi": 255134,
+    "bn": 265042,
+    "ta": 256545,
+    "te": 255189,
+    "kn": 250459,
+    "ml": 251018,
+    "mr": 250524,
+    "gu": 250826,
+    "pa": 254686,
+    "or": 254733,
+    "as": 253230,
+    "math": 259449,
+    "sci": 250710,
+    "code": 250262
+  },
+  "heldout_sha256": "ce9444452f10003e0df8364bc08c260bf4298ca5f11c64094aa761ecf150272c",
+  "note": "PR191 snapshot still subject to requested source-document removals; this does not approve or freeze its content. G9 evidence bound, not rerun."
+}

@@ -1,0 +1,34 @@
+...FF                                                                    [100%]
+================================== FAILURES ===================================
+_ RollbackRecoveryTests.test_precommit_crash_resume_keeps_logger_hold_before_writer_open _
+teams\05-architecture\tests\test_week2_rollback_recovery.py:106: in test_precommit_crash_resume_keeps_logger_hold_before_writer_open
+    with self.assertRaises(SystemExit) as failure:
+E   AssertionError: SystemExit not raised
+_ RollbackRecoveryTests.test_precommit_crash_resume_retains_rollback_quality_exclusion _
+teams\05-architecture\tests\test_week2_rollback_recovery.py:96: in test_precommit_crash_resume_retains_rollback_quality_exclusion
+    self.assertEqual(resumed['status'], 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT')
+E   AssertionError: 'SMOKE_NOT_A_QUALITY_RESULT' != 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT'
+E   - SMOKE_NOT_A_QUALITY_RESULT
+E   ? ^^  -
+E   + DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT
+E   ? ^^^^^^^ +++++
+============================== warnings summary ===============================
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_no_usable_allowed_checkpoint_holds_instead_of_restoring_abandoned_head
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_keeps_logger_hold_before_writer_open
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_retains_rollback_quality_exclusion
+  C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\torch\distributed\checkpoint\utils.py:488: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to save in a single process.
+    return func(*args, **kwargs)
+
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_no_usable_allowed_checkpoint_holds_instead_of_restoring_abandoned_head
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_keeps_logger_hold_before_writer_open
+teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_retains_rollback_quality_exclusion
+  C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\torch\distributed\checkpoint\utils.py:488: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+    return func(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_keeps_logger_hold_before_writer_open
+FAILED teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_precommit_crash_resume_retains_rollback_quality_exclusion
+2 failed, 3 passed, 8 warnings in 92.48s (0:01:32)

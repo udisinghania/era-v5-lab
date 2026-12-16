@@ -1,0 +1,21 @@
+{
+  "repo": "naveen333nav/datasciencecoursera",
+  "path": "",
+  "url": "https://github.com/naveen333nav/datasciencecoursera",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "HelloWorld.md",
+      "path": "HelloWorld.md",
+      "contentType": "file"
+    },
+    {
+      "name": "datasciencecoursera.Rproj",
+      "path": "datasciencecoursera.Rproj",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

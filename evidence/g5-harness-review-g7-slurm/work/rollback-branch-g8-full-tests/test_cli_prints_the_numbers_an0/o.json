@@ -1,0 +1,45 @@
+{
+ "summary": {
+  "step": 3,
+  "billed_s": 10.0,
+  "tokens": 3000.0,
+  "scored_tokens": 1500.0,
+  "cost_usd": 0.2,
+  "usd_per_billion_tokens": 66666.66666666667,
+  "usd_per_billion_scored_tokens": 133333.33333333334,
+  "steps": 3,
+  "steps_with_time": 3,
+  "node_hour_usd": 36.0,
+  "nodes": 2,
+  "max_gap_s": 1800.0
+ },
+ "steps": [
+  {
+   "step": 1,
+   "billed_s": 2.0,
+   "tokens": 1000.0,
+   "scored_tokens": 500.0,
+   "cost_usd": 0.04,
+   "usd_per_billion_tokens": 40000.0,
+   "usd_per_billion_scored_tokens": 80000.0
+  },
+  {
+   "step": 2,
+   "billed_s": 6.0,
+   "tokens": 2000.0,
+   "scored_tokens": 1000.0,
+   "cost_usd": 0.12000000000000001,
+   "usd_per_billion_tokens": 60000.0,
+   "usd_per_billion_scored_tokens": 120000.0
+  },
+  {
+   "step": 3,
+   "billed_s": 10.0,
+   "tokens": 3000.0,
+   "scored_tokens": 1500.0,
+   "cost_usd": 0.2,
+   "usd_per_billion_tokens": 66666.66666666667,
+   "usd_per_billion_scored_tokens": 133333.33333333334
+  }
+ ]
+}

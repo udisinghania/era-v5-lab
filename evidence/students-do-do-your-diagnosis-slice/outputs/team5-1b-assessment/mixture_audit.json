@@ -1,0 +1,335 @@
+{
+  "scope": "All raw train-only text fields, exact Brahmic content tokens; metadata labels not independently verified; no training",
+  "train_documents": 29254,
+  "train_tokens": 29566764,
+  "groups": {
+    "lane": {
+      "general": {
+        "documents": 12796,
+        "tokens": 10748686,
+        "percent": 36.354
+      },
+      "code": {
+        "documents": 3592,
+        "tokens": 5859142,
+        "percent": 19.817
+      },
+      "science_math": {
+        "documents": 2625,
+        "tokens": 4324514,
+        "percent": 14.626
+      },
+      "indic": {
+        "documents": 4637,
+        "tokens": 2962124,
+        "percent": 10.018
+      },
+      "long_context": {
+        "documents": 1184,
+        "tokens": 2846227,
+        "percent": 9.626
+      },
+      "agentic": {
+        "documents": 1779,
+        "tokens": 2396172,
+        "percent": 8.104
+      },
+      "reasoning": {
+        "documents": 2641,
+        "tokens": 429899,
+        "percent": 1.454
+      }
+    },
+    "source": {
+      "codeparrot_permissive_python": {
+        "documents": 3592,
+        "tokens": 5859142,
+        "percent": 19.817
+      },
+      "fineweb_edu": {
+        "documents": 4986,
+        "tokens": 4956092,
+        "percent": 16.762
+      },
+      "openwebmath_science_math": {
+        "documents": 2625,
+        "tokens": 4324514,
+        "percent": 14.626
+      },
+      "wikipedia_general_en": {
+        "documents": 4557,
+        "tokens": 3262103,
+        "percent": 11.033
+      },
+      "wikipedia_long_en": {
+        "documents": 1184,
+        "tokens": 2846227,
+        "percent": 9.626
+      },
+      "hermes_function_calling": {
+        "documents": 910,
+        "tokens": 1835452,
+        "percent": 6.208
+      },
+      "wikipedia_en": {
+        "documents": 1888,
+        "tokens": 1585381,
+        "percent": 5.362
+      },
+      "sangraha_verified_hindi": {
+        "documents": 1813,
+        "tokens": 1200667,
+        "percent": 4.061
+      },
+      "sangraha_synthetic_hindi": {
+        "documents": 1012,
+        "tokens": 969923,
+        "percent": 3.28
+      },
+      "cosmopedia_v2": {
+        "documents": 1365,
+        "tokens": 945110,
+        "percent": 3.197
+      },
+      "sangraha_unverified_hindi": {
+        "documents": 935,
+        "tokens": 715454,
+        "percent": 2.42
+      },
+      "gsm8k_reasoning_train": {
+        "documents": 2641,
+        "tokens": 429899,
+        "percent": 1.454
+      },
+      "hermes_glaive_function_calling": {
+        "documents": 448,
+        "tokens": 306710,
+        "percent": 1.037
+      },
+      "hermes_json_agentic": {
+        "documents": 421,
+        "tokens": 254010,
+        "percent": 0.859
+      },
+      "assignment4_samanantar_translated": {
+        "documents": 877,
+        "tokens": 76080,
+        "percent": 0.257
+      }
+    },
+    "language": {
+      "en": {
+        "documents": 21025,
+        "tokens": 20745498,
+        "percent": 70.165
+      },
+      "python": {
+        "documents": 3592,
+        "tokens": 5859142,
+        "percent": 19.817
+      },
+      "hi": {
+        "documents": 3760,
+        "tokens": 2886044,
+        "percent": 9.761
+      },
+      "multilingual-indic": {
+        "documents": 877,
+        "tokens": 76080,
+        "percent": 0.257
+      }
+    },
+    "license": {
+      "cc-by-sa-3.0-and-gfdl": {
+        "documents": 5741,
+        "tokens": 6108330,
+        "percent": 20.659
+      },
+      "odc-by": {
+        "documents": 4986,
+        "tokens": 4956092,
+        "percent": 16.762
+      },
+      "apache-2.0": {
+        "documents": 3258,
+        "tokens": 4877957,
+        "percent": 16.498
+      },
+      "odc-by-1.0": {
+        "documents": 2625,
+        "tokens": 4324514,
+        "percent": 14.626
+      },
+      "cc-by-4.0": {
+        "documents": 3760,
+        "tokens": 2886044,
+        "percent": 9.761
+      },
+      "mit": {
+        "documents": 3741,
+        "tokens": 2121444,
+        "percent": 7.175
+      },
+      "cc-by-sa-3.0 AND gfdl": {
+        "documents": 1888,
+        "tokens": 1585381,
+        "percent": 5.362
+      },
+      "bsd-3-clause": {
+        "documents": 850,
+        "tokens": 1443325,
+        "percent": 4.882
+      },
+      "odc-by (repository metadata)": {
+        "documents": 1365,
+        "tokens": 945110,
+        "percent": 3.197
+      },
+      "bsd-2-clause": {
+        "documents": 108,
+        "tokens": 168021,
+        "percent": 0.568
+      },
+      "cc-by-nc-4.0": {
+        "documents": 877,
+        "tokens": 76080,
+        "percent": 0.257
+      },
+      "unlicense": {
+        "documents": 46,
+        "tokens": 59321,
+        "percent": 0.201
+      },
+      "isc": {
+        "documents": 9,
+        "tokens": 15145,
+        "percent": 0.051
+      }
+    },
+    "lane_language": {
+      "general / en": {
+        "documents": 12796,
+        "tokens": 10748686,
+        "percent": 36.354
+      },
+      "code / python": {
+        "documents": 3592,
+        "tokens": 5859142,
+        "percent": 19.817
+      },
+      "science_math / en": {
+        "documents": 2625,
+        "tokens": 4324514,
+        "percent": 14.626
+      },
+      "indic / hi": {
+        "documents": 3760,
+        "tokens": 2886044,
+        "percent": 9.761
+      },
+      "long_context / en": {
+        "documents": 1184,
+        "tokens": 2846227,
+        "percent": 9.626
+      },
+      "agentic / en": {
+        "documents": 1779,
+        "tokens": 2396172,
+        "percent": 8.104
+      },
+      "reasoning / en": {
+        "documents": 2641,
+        "tokens": 429899,
+        "percent": 1.454
+      },
+      "indic / multilingual-indic": {
+        "documents": 877,
+        "tokens": 76080,
+        "percent": 0.257
+      }
+    },
+    "lane_source": {
+      "code / codeparrot_permissive_python": {
+        "documents": 3592,
+        "tokens": 5859142,
+        "percent": 19.817
+      },
+      "general / fineweb_edu": {
+        "documents": 4986,
+        "tokens": 4956092,
+        "percent": 16.762
+      },
+      "science_math / openwebmath_science_math": {
+        "documents": 2625,
+        "tokens": 4324514,
+        "percent": 14.626
+      },
+      "general / wikipedia_general_en": {
+        "documents": 4557,
+        "tokens": 3262103,
+        "percent": 11.033
+      },
+      "long_context / wikipedia_long_en": {
+        "documents": 1184,
+        "tokens": 2846227,
+        "percent": 9.626
+      },
+      "agentic / hermes_function_calling": {
+        "documents": 910,
+        "tokens": 1835452,
+        "percent": 6.208
+      },
+      "general / wikipedia_en": {
+        "documents": 1888,
+        "tokens": 1585381,
+        "percent": 5.362
+      },
+      "indic / sangraha_verified_hindi": {
+        "documents": 1813,
+        "tokens": 1200667,
+        "percent": 4.061
+      },
+      "indic / sangraha_synthetic_hindi": {
+        "documents": 1012,
+        "tokens": 969923,
+        "percent": 3.28
+      },
+      "general / cosmopedia_v2": {
+        "documents": 1365,
+        "tokens": 945110,
+        "percent": 3.197
+      },
+      "indic / sangraha_unverified_hindi": {
+        "documents": 935,
+        "tokens": 715454,
+        "percent": 2.42
+      },
+      "reasoning / gsm8k_reasoning_train": {
+        "documents": 2641,
+        "tokens": 429899,
+        "percent": 1.454
+      },
+      "agentic / hermes_glaive_function_calling": {
+        "documents": 448,
+        "tokens": 306710,
+        "percent": 1.037
+      },
+      "agentic / hermes_json_agentic": {
+        "documents": 421,
+        "tokens": 254010,
+        "percent": 0.859
+      },
+      "indic / assignment4_samanantar_translated": {
+        "documents": 877,
+        "tokens": 76080,
+        "percent": 0.257
+      }
+    }
+  },
+  "split_checks": {
+    "exact_raw_text_train_validation_overlap": 0,
+    "group_id_train_validation_overlap": 0,
+    "unique_train_texts": 29254,
+    "limitations": "Exact text and existing group IDs only; not semantic/near-duplicate or external benchmark checks"
+  }
+}

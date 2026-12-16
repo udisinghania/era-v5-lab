@@ -1,0 +1,19 @@
+# XAI / metrics / checkpoints / 1,000-step add-on
+
+Open **KAGGLE_XAI_CHECKPOINT_1000.ipynb** in Kaggle, attach the SAME original 2.7 MB code-bundle dataset and real-data dataset, and select T4 x2. The notebook embeds both helpers and creates external override files. No extra code/data dataset upload is needed. Alternatively copy its additive setup and later cells into the existing notebook after original setup/path discovery.
+
+1. Run setup/config checks. New files are outside the original source tree, preserving prior checkpoint code hashes.
+2. The optional previous-run audit reads `runs/pilot_200` if still present. It can inspect checkpoint contents only if checkpoint.pt exists locally; the results ZIP does not include it.
+3. Set **RUN_DIAGNOSTICS=True**. Four short launches compare XAI on/off and 2+2 resumed vs four uninterrupted updates using the actual 99.1M model on two GPUs. Expect empty CE and total-loss diffs, identical final weights and identical batch hashes. The audit also validates checkpoint contents/state hash and numerical records.
+4. Set **RUN_1000=True** after diagnostics pass. This is a fresh seed-1234 run with its own 1,000-step schedule: 100 warmup updates, 512 valid tokens/update (512,000 scored tokens total), context 128, full corpus available to the sampler, and a larger fixed held-out evaluation sample (up to 64 windows). It does not consume every corpus token in 1,000 updates.
+5. XAI taps run every 50 updates; Logit Lens runs every 200 plus update 1. The random Top-K SAE probe records reconstruction MSE, feature L0 and rolling dead-feature statistics. These test native probe plumbing. Actual mechanistic feature interpretation needs trained SAE weights and validation. There is no learned SAE training or external TransformerLens/SAELens dependency.
+6. Checkpoints save every 100 updates, retaining two numbered checkpoints plus the latest alias. If interrupted, use the dedicated resume cell with the same configuration/code/data/software/world size and a new output directory.
+7. Run the plot and archive cells. Return `team5_xai_1000_results.zip`. Save the chosen `checkpoint.pt` separately if retaining model/optimizer state.
+
+The audit verifies finite records, exact valid-token budgets, PPL and train BPB formulas, the final validation BPB formula, rank window separation, XAI bounds, global expert utilization, checkpoint scheduler/curriculum consistency, per-rank sampler/RNG state, optimizer presence and checkpoint model hash. Per-event validation raw NLL/bytes are not currently in metrics.jsonl, so their byte formula cannot be independently reconstructed for every evaluation event. The summary contains final validation totals. Metric presence/consistency does not certify semantic model quality, trained SAE feature quality or G8's external temporal alarms.
+
+Existing 200-step audit: native residual/attention metrics present at steps 1 and every 25 thereafter; Logit Lens and SAE were disabled. There were no globally unused routed experts in any layer/update after summing both ranks, even though an individual rank occasionally had an unused expert. No dropped tokens or nonfinite records were found.
+
+Local verification: all three new configs load with 0 errors. The actual 99.1M model on one local CUDA GPU produced byte-identical losses and every parameter gradient with XAI+Logit Lens+random probe on/off, while preserving CPU/CUDA RNG states. Both Lens KL and SAE metrics were present in all eight layers. This was forward/backward only (zero optimizer updates); the two-rank Kaggle diagnostic remains your run to execute.
+
+Time: your previous 195-update continuation took 261 seconds. Linear baseline scaling suggests about 22 minutes for 1,000 updates, plus input preparation, more evaluation, XAI and checkpoint overhead. Treat that as an estimate rather than a guaranteed duration.

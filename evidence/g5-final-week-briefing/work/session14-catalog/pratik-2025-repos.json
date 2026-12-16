@@ -1,0 +1,26 @@
+{
+  "login": "pratik-2025",
+  "contributions": 17,
+  "repositories_checked": 11,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "pratik-2025/Assignment14_Dense_to_MoE_Upcycling",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/pratik-2025/Assignment14_Dense_to_MoE_Upcycling"
+    },
+    {
+      "repo": "pratik-2025/Assignment5_Mixture-Curriculum-Plan",
+      "branch": "main",
+      "score": 5,
+      "description": "Assignment 5 of School of AI - ERA V5",
+      "fork": false,
+      "url": "https://github.com/pratik-2025/Assignment5_Mixture-Curriculum-Plan"
+    }
+  ],
+  "known": []
+}

@@ -1,0 +1,63 @@
+{
+  "repo": "dattatreyamanjunath/tsai_assignments",
+  "path": "",
+  "url": "https://github.com/dattatreyamanjunath/tsai_assignments",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": ".github/workflows",
+      "path": ".github/workflows",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "assignment_1",
+      "path": "assignment_1",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment_2",
+      "path": "assignment_2",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment_3",
+      "path": "assignment_3",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment_4/fashion-mnist-cnn",
+      "path": "assignment_4/fashion-mnist-cnn",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "assignment_5",
+      "path": "assignment_5",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment_6",
+      "path": "assignment_6",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "compact_mnist_training_pipeline.ipynb",
+      "path": "compact_mnist_training_pipeline.ipynb",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

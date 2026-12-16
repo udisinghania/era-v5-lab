@@ -1,0 +1,66 @@
+{
+  "shard_id": "code-python-train-000001",
+  "rows_read": 19125,
+  "docs_in_shard": 19116,
+  "left_out": {
+    "secret": 8,
+    "empty": 0,
+    "special": 1,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "15523a1345dbcfd0",
+      "ff71c2df7f7d144f",
+      "c232514c511d0a31",
+      "1fa2ede507532058",
+      "a0c802a737924c18",
+      "4e5428b815c5b58e",
+      "ef4406fd0c057adc",
+      "82fb27b61d594d2e"
+    ],
+    "empty": [],
+    "special": [
+      {
+        "doc_id": "73d0f1f53a046944",
+        "ids": [
+          130822
+        ]
+      }
+    ],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.124,
+    "median": 0.246,
+    "p99": 0.421,
+    "max": 0.763
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "009f2dfdc729b30e",
+      "n_tokens": 432,
+      "n_chars": 566
+    },
+    {
+      "doc_id": "d6b173bf02232f16",
+      "n_tokens": 595,
+      "n_chars": 790
+    },
+    {
+      "doc_id": "be5090f7baffd755",
+      "n_tokens": 1124,
+      "n_chars": 1575
+    },
+    {
+      "doc_id": "f6cc0701cfaed01e",
+      "n_tokens": 1534,
+      "n_chars": 2183
+    },
+    {
+      "doc_id": "bb8a7c14e46a180b",
+      "n_tokens": 572,
+      "n_chars": 839
+    }
+  ]
+}

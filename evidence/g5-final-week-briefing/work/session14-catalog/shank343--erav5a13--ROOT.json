@@ -1,0 +1,31 @@
+{
+  "repo": "shank343/erav5a13",
+  "path": "",
+  "url": "https://github.com/shank343/erav5a13",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "results",
+      "path": "results",
+      "contentType": "directory"
+    },
+    {
+      "name": ".DS_Store",
+      "path": ".DS_Store",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "S13_reversible_training.ipynb",
+      "path": "S13_reversible_training.ipynb",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

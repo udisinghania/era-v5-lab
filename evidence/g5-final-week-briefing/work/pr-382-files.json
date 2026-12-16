@@ -1,0 +1,26 @@
+[
+  {
+    "sha": "a7ef56369a4d8f0fa8396b4e5483067b9d49ee49",
+    "filename": "teams/05-architecture/harness/train_week2.py",
+    "status": "modified",
+    "additions": 12,
+    "deletions": 3,
+    "changes": 15,
+    "blob_url": "https://github.com/theschoolofai/era-v5-lab/blob/cea77c92a0cc662ec1f1451ca71855db7cb181af/teams%2F05-architecture%2Fharness%2Ftrain_week2.py",
+    "raw_url": "https://github.com/theschoolofai/era-v5-lab/raw/cea77c92a0cc662ec1f1451ca71855db7cb181af/teams%2F05-architecture%2Fharness%2Ftrain_week2.py",
+    "contents_url": "https://api.github.com/repos/theschoolofai/era-v5-lab/contents/teams%2F05-architecture%2Fharness%2Ftrain_week2.py?ref=cea77c92a0cc662ec1f1451ca71855db7cb181af",
+    "patch": "@@ -39,6 +39,13 @@ def close(self):\n         self.file.close()\n \n \n+def scored_ntp_loss(model, ids, targets):\n+    \"\"\"Sum next-token NLL without materializing logits for ignored positions.\"\"\"\n+    scored = targets != -100\n+    hidden = model.hidden(ids, scored)\n+    return token_nll(model.head(hidden[scored]), targets[scored]).sum()\n+\n+\n def model_hash(model):\n     h = hashlib.sha256()\n     for name, value in sorted(model.state_dict().items()):\n@@ -417,10 +424,12 @@ def log(row):\n                 tx, ty = x[start : start + micro], y[start : start + micro]\n                 # Normalize each microbatch by the full batch target count.\n                 with amp():\n-                    logits, mtp_logits = model(tx, ty != -100, return_mtp=True)\n-                    ntp = token_nll(logits, ty).sum() / count\n                     mtp = None\n-                    if mtp_logits is not None:\n+                    if model.mtp_head is None:\n+                        ntp = scored_ntp_loss(model, tx, ty) / count\n+                    else:\n+                        logits, mtp_logits = model(tx, ty != -100, return_mtp=True)\n+                        ntp = token_nll(logits, ty).sum() / count\n                         targets = torch.full_like(ty, -100)\n                         targets[:, :-1] = ty[:, 1:]\n                         mtp = token_nll(mtp_logits, targets).sum() / max(mtp_count, 1)"
+  },
+  {
+    "sha": "3d46b51f217b431c955026fb7a2b34303deb10f6",
+    "filename": "teams/05-architecture/tests/test_week2_model.py",
+    "status": "modified",
+    "additions": 33,
+    "deletions": 1,
+    "changes": 34,
+    "blob_url": "https://github.com/theschoolofai/era-v5-lab/blob/cea77c92a0cc662ec1f1451ca71855db7cb181af/teams%2F05-architecture%2Ftests%2Ftest_week2_model.py",
+    "raw_url": "https://github.com/theschoolofai/era-v5-lab/raw/cea77c92a0cc662ec1f1451ca71855db7cb181af/teams%2F05-architecture%2Ftests%2Ftest_week2_model.py",
+    "contents_url": "https://api.github.com/repos/theschoolofai/era-v5-lab/contents/teams%2F05-architecture%2Ftests%2Ftest_week2_model.py?ref=cea77c92a0cc662ec1f1451ca71855db7cb181af",
+    "patch": "@@ -17,7 +17,7 @@\n sys.path.insert(0, str(TEAM / \"harness\"))\n from week2.model import KE2, codec, GQA, MoE, LanguageModel, SwiGLU\n from week2.config import load, load_runtime, merge, validate\n-from train_week2 import apply_resolution\n+from train_week2 import apply_resolution, scored_ntp_loss\n \n \n def fixture(mtp=False):\n@@ -79,6 +79,38 @@ def test_projection_gradients_match_dense(self):\n         )\n \n \n+class ScoredTrainingLossTests(unittest.TestCase):\n+    def test_padding_does_not_change_loss_or_gradients(self):\n+        torch.manual_seed(1234)\n+        cfg, rows, lengths = fixture()\n+        ids = torch.randint(0, 31, (2, 8))\n+        targets = torch.randint(0, 31, (2, 8))\n+        targets[0, 4:] = -100\n+        targets[1, :] = -100\n+\n+        for batch in (slice(None), slice(1, None)):\n+            with self.subTest(batch=batch):\n+                dense = LanguageModel(cfg[\"model\"], rows, lengths)\n+                packed = copy.deepcopy(dense)\n+                x, y = ids[batch], targets[batch]\n+                expected = F.cross_entropy(\n+                    dense(x, y != -100).flatten(0, 1), y.flatten(), reduction=\"sum\"\n+                )\n+                actual = scored_ntp_loss(packed, x, y)\n+                torch.testing.assert_close(actual, expected)\n+                expected.backward()\n+                actual.backward()\n+                for (name, reference), parameter in zip(\n+                    dense.named_parameters(), packed.parameters()\n+                ):\n+                    if reference.grad is None:\n+                        self.assertIsNone(parameter.grad, name)\n+                    else:\n+                        torch.testing.assert_close(\n+                            parameter.grad, reference.grad, rtol=3e-5, atol=3e-6, msg=name\n+                        )\n+\n+\n class BackboneTests(unittest.TestCase):\n     def setUp(self):\n         torch.manual_seed(1234)"
+  }
+]

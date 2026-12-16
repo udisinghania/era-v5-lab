@@ -1,0 +1,6 @@
+....                                                                     [100%]
+4 passed in 21.13s
+Exception ignored in: <function Console.__del__ at 0x0000017D6BEC37E0>
+Traceback (most recent call last):
+  File "C:\Users\udisi\AppData\Roaming\Python\Python312\site-packages\pyreadline3\console\console.py", line 254, in __del__
+OSError: [WinError -1073741816] Windows Error 0xc0000008

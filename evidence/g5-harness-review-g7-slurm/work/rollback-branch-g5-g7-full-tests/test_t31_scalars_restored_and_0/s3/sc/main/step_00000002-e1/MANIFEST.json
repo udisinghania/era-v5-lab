@@ -1,0 +1,330 @@
+{
+ "async_save": false,
+ "branch": "main",
+ "committed_at": 1796739748.467199,
+ "env": {
+  "code_sha256": "970a25505b86944d761b21d71c8b462c51ddd3f1b8c26f442096ceaceca24cd3",
+  "config_sha256": "none",
+  "cuda": "none",
+  "dictionary_sha": "none",
+  "embedding_policy_id": "none",
+  "git_dirty": true,
+  "git_sha": "5981d93e37dd218da0b2b16baf0df2e916face45",
+  "git_sha_source": "git",
+  "image_digest": "unknown",
+  "nccl": "none",
+  "numpy": "2.2.6",
+  "omp_num_threads": "unset",
+  "python": "3.10.14",
+  "tokenizer_sha": "unknown",
+  "torch": "2.14.1+cpu"
+ },
+ "files": {
+  ".metadata": {
+   "bytes": 11090,
+   "sha256": "acb5db2cd27fb160b618a50c0c6e3c8a1b82a31c96ba0ed24103b5224e115590"
+  },
+  "__0_0.distcp": {
+   "bytes": 139349,
+   "sha256": "318a8c31136572e6696b165202dd6fc3cb82eade60f8532d13a0f0093b6dc2e4"
+  },
+  "__0_1.distcp": {
+   "bytes": 139349,
+   "sha256": "6858ab43310f8bb83f8b7341765a546f9f0868626b02b3d6ef84985d4c89a93e"
+  },
+  "__0_2.distcp": {
+   "bytes": 139349,
+   "sha256": "9bbac0aad6f9ebd5da7b0a2521570ad59535905dff8c44a1e2e09ceb35cb4add"
+  },
+  "__0_3.distcp": {
+   "bytes": 140414,
+   "sha256": "9c14704a42463cedcf17e5401edb27efaa1ffc7b6c640cf3dc57bf01a60e7dd7"
+  },
+  "__0_4.distcp": {
+   "bytes": 140542,
+   "sha256": "790d8317edb1c4eebd106d40ce3ad2c0988db3af7f7c4aceaca0eadede5e10a2"
+  },
+  "__0_5.distcp": {
+   "bytes": 139153,
+   "sha256": "347acddcd9327549fda26ecf3b231e0c027e78d3e25f5650da13181670f1384a"
+  },
+  "__0_6.distcp": {
+   "bytes": 139153,
+   "sha256": "ab0b3abc97705837e4e49585d4b3b063bd3162fef9389ada2f5136f67536c116"
+  },
+  "__0_7.distcp": {
+   "bytes": 151513,
+   "sha256": "a9b3a717200356b95c21ebf111d4b23f61fbd0896f2620289296c1e86930839c"
+  },
+  "extra_rank0.json": {
+   "bytes": 16098,
+   "sha256": "d2aab6eb96a69c522fabdd69314156768497c0031a021e8bc84fe51a67b48037"
+  }
+ },
+ "frozen": {},
+ "keys": {
+  "model.embed.weight": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.ff1.bias": [
+   [
+    256
+   ],
+   "torch.float32"
+  ],
+  "model.ff1.weight": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.ff2.bias": [
+   [
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.ff2.weight": [
+   [
+    64,
+    256
+   ],
+   "torch.float32"
+  ],
+  "model.head.weight": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.head_mtp.weight": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.ke2_table": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.norm.bias": [
+   [
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.norm.weight": [
+   [
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.embed.weight.exp_avg": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.embed.weight.exp_avg_sq": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.embed.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.ff1.bias.exp_avg": [
+   [
+    256
+   ],
+   "torch.float32"
+  ],
+  "optim.state.ff1.bias.exp_avg_sq": [
+   [
+    256
+   ],
+   "torch.float32"
+  ],
+  "optim.state.ff1.bias.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.ff1.weight.exp_avg": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.ff1.weight.exp_avg_sq": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.ff1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.ff2.bias.exp_avg": [
+   [
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.ff2.bias.exp_avg_sq": [
+   [
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.ff2.bias.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.ff2.weight.exp_avg": [
+   [
+    64,
+    256
+   ],
+   "torch.float32"
+  ],
+  "optim.state.ff2.weight.exp_avg_sq": [
+   [
+    64,
+    256
+   ],
+   "torch.float32"
+  ],
+  "optim.state.ff2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.weight.exp_avg": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.weight.exp_avg_sq": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head_mtp.weight.exp_avg": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head_mtp.weight.exp_avg_sq": [
+   [
+    256,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head_mtp.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.norm.bias.exp_avg": [
+   [
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.bias.exp_avg_sq": [
+   [
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.bias.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.exp_avg": [
+   [
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.exp_avg_sq": [
+   [
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.step": [
+   [],
+   "torch.float32"
+  ]
+ },
+ "loader_global": true,
+ "next_batch": {
+  "position": 2,
+  "sha256": "a9c209825982cb5809eb1351d6f1fea2d098230ef5f6e8171781e77f300a165f"
+ },
+ "optim_state_absent": [],
+ "probe_loss": {
+  "cpu": "4016e1dfa0000000"
+ },
+ "reason": "interval",
+ "run_id": "sc",
+ "scalars": {
+  "optim.param_groups.0.amsgrad": false,
+  "optim.param_groups.0.base_lr": 0.003,
+  "optim.param_groups.0.betas.0": 0.9,
+  "optim.param_groups.0.betas.1": 0.999,
+  "optim.param_groups.0.capturable": false,
+  "optim.param_groups.0.decoupled_weight_decay": true,
+  "optim.param_groups.0.differentiable": false,
+  "optim.param_groups.0.eps": 1e-08,
+  "optim.param_groups.0.foreach": null,
+  "optim.param_groups.0.fused": null,
+  "optim.param_groups.0.lr": 0.001,
+  "optim.param_groups.0.maximize": false,
+  "optim.param_groups.0.params.0": "embed.weight",
+  "optim.param_groups.0.params.1": "ff1.weight",
+  "optim.param_groups.0.params.2": "ff1.bias",
+  "optim.param_groups.0.params.3": "ff2.weight",
+  "optim.param_groups.0.params.4": "ff2.bias",
+  "optim.param_groups.0.params.5": "norm.weight",
+  "optim.param_groups.0.params.6": "norm.bias",
+  "optim.param_groups.0.params.7": "head.weight",
+  "optim.param_groups.0.params.8": "head_mtp.weight",
+  "optim.param_groups.0.weight_decay": 0.01
+ },
+ "schema": "v5-ckpt/2",
+ "stall_s": 0.109,
+ "state_digest": "96ba549759d90ae2ad5f5bd48ef74193102e51aa7d973200e23b4bc738e0ce83",
+ "step": 2,
+ "store": "local",
+ "tokens": 0,
+ "total_bytes": 1156010,
+ "world_size": 1
+}

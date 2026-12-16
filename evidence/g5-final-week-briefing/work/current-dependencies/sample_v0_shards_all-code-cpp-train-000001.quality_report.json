@@ -1,0 +1,55 @@
+{
+  "shard_id": "code-cpp-train-000001",
+  "rows_read": 14148,
+  "docs_in_shard": 14145,
+  "left_out": {
+    "secret": 2,
+    "empty": 1,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "fb361e9d32cf7904",
+      "4287c066e913b203"
+    ],
+    "empty": [
+      "79fa36f8339f9ebd"
+    ],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.12,
+    "median": 0.276,
+    "p99": 0.44,
+    "max": 0.907
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "70e65681a574cf78",
+      "n_tokens": 2164,
+      "n_chars": 2386
+    },
+    {
+      "doc_id": "1e1174c96b8709e5",
+      "n_tokens": 13320,
+      "n_chars": 17099
+    },
+    {
+      "doc_id": "2ff353c7f1c2207e",
+      "n_tokens": 403,
+      "n_chars": 595
+    },
+    {
+      "doc_id": "b63f0b76337cfd97",
+      "n_tokens": 4299,
+      "n_chars": 6363
+    },
+    {
+      "doc_id": "e92019f6b05c1918",
+      "n_tokens": 3467,
+      "n_chars": 5152
+    }
+  ]
+}

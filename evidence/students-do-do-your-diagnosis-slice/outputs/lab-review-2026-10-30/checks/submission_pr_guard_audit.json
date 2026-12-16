@@ -1,0 +1,15 @@
+[
+  {
+    "path": "teams/05-architecture/SUBMISSION_MANIFEST.json",
+    "issue": "Non-Markdown file at team root; requires a topic subfolder"
+  },
+  {
+    "path": "teams/05-architecture/assets/tokenizer.json",
+    "issue": "Exceeds per-file 5 MiB limit",
+    "bytes": 8033541
+  },
+  {
+    "path": "teams/05-architecture/requirements.txt",
+    "issue": "Non-Markdown file at team root; requires a topic subfolder"
+  }
+]

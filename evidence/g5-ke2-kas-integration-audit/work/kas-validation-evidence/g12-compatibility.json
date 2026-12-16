@@ -1,0 +1,4 @@
+{
+  "g12_current_export_accepts_kas": false,
+  "message": "not a G5 LanguageModel checkpoint: unknown tensors ['codec.G', 'codec.Phi', 'head.W_out', 'head.beta', 'head.tok_c']"
+}

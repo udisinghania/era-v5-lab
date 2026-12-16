@@ -1,0 +1,18 @@
+Memory follows the total. All 30.53B weights must be stored and trained,
+even though a token uses 3.35B of them.
+Communication. Experts live on different GPUs, and every token has to
+travel to them and back. DeepSeek-V3 reported about one unit of
+communication time for every unit of compute time.
+Stability. Switch Transformer diverged when its router ran in 16-bit format.
+Fine-tuning. The ST-MoE study found that mixture-of-experts models
+overfit small fine-tuning datasets more easily than standard models.
+Crry this forwrd:  mixture-of-experts model reches the qulity of 
+much lrger stndrd model for the compute of  smll one, nd it pys
+for tht with memory nd communiction.
+The two sizes of a mixture-of-experts model control different costs.
+COST SET BY OUR REFERENCE
+MODEL
+compute per token active parameters 3.35B
+. Active nd Totl Prmeters
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 13/53

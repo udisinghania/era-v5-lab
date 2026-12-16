@@ -1,0 +1,29 @@
+Softmax divides  by the sum over all experts, so the scores compete and add
+up to one. Experts 0 and 5 win with 0.320 and 0.262, and rescaling gives
+weights of 0.55 and 0.45.
+Sigmoid computes  for each expert on its own, so each score lies
+between 0 and 1 without competing. The same two experts win with 0.881 and
+0.858, and rescaling gives 0.507 and 0.493.
+Our reference model uses softmax over all 128 experts, keeps the top 8, and
+rescales them. DeepSeek-V3, Kimi K2, GLM-4.5 and MiMo-V2.6 use sigmoid.
+DeepSeek-V4 changed the score function to . A study of
+balancing methods found sigmoid less sensitive to uneven load than softmax.
+Some models multiply the rescaled weights by a constant called the routed
+scaling factor, which is 2.5 in DeepSeek-V3 and 1.5 in DeepSeek-V4.1-Flash.
+When each expert is small, each weight is also small, and the factor restores
+the size of the layer's output. The LongCat-Flash report derives this effect, and
+the DeepSeek reports give the values without an explanation.
+Two practical details keep the router stable.
+It runs in 32-bit format. Switch Transformer's base model diverged in 16-bit
+format. Casting only the router to 32-bit fixed it, and the model ran faster
+than full 32-bit training, at 1,390 examples per second against 1,160.
+It starts small. Switch initialized its weights, the router included, at one tenth
+of the usual scale. At the usual scale the quality varied widely between runs,
+and at one tenth it was stable.
+ez 
+i
+1/(1+e )−z 
+i
+ softplus(z)
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 18/53

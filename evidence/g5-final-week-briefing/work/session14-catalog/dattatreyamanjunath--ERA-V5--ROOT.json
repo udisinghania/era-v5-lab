@@ -1,0 +1,67 @@
+{
+  "repo": "dattatreyamanjunath/ERA-V5",
+  "path": "",
+  "url": "https://github.com/dattatreyamanjunath/ERA-V5",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "assignment-10",
+      "path": "assignment-10",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-11",
+      "path": "assignment-11",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-13",
+      "path": "assignment-13",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-14",
+      "path": "assignment-14",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-5",
+      "path": "assignment-5",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-6",
+      "path": "assignment-6",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-7",
+      "path": "assignment-7",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-8",
+      "path": "assignment-8",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-9",
+      "path": "assignment-9",
+      "contentType": "directory"
+    },
+    {
+      "name": "capstone_helper/inline-comments",
+      "path": "capstone_helper/inline-comments",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

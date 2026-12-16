@@ -1,0 +1,267 @@
+[
+  {
+    "commit": "22269287f89374d5c5a4849c2edf5b0f2deeca35",
+    "path": "Udit/configs/config_v0.yaml",
+    "sha256": "85304a5e9bd9c09691327701d62f543598d4a72700afbb3ba8bd16b0482fb0ca"
+  },
+  {
+    "commit": "22269287f89374d5c5a4849c2edf5b0f2deeca35",
+    "path": "Udit/experiments/plan_v0.md",
+    "sha256": "e9cd055a5b2caf4c8e27aa92f82ab731fce0835414a891d9b52b1e9cdf370450"
+  },
+  {
+    "commit": "22269287f89374d5c5a4849c2edf5b0f2deeca35",
+    "path": "Udit/harness/check_config.py",
+    "sha256": "6fcaa01b67213f22ee83c0a398f3f2e27877bc5254cc4d3936b17f5515b7ec0a"
+  },
+  {
+    "commit": "22269287f89374d5c5a4849c2edf5b0f2deeca35",
+    "path": "Udit/harness/metrics_contract_g8.md",
+    "sha256": "40e028620b253c00156830c86f33f0bc8767787eea4a0cc850226c85bf5d3aa1"
+  },
+  {
+    "commit": "22269287f89374d5c5a4849c2edf5b0f2deeca35",
+    "path": "Udit/harness/model.py",
+    "sha256": "31d317f2035cffa2d5a8e3a6150a24135d23314a7420393980a528415887e14b"
+  },
+  {
+    "commit": "22269287f89374d5c5a4849c2edf5b0f2deeca35",
+    "path": "Udit/harness/optimizers.py",
+    "sha256": "5d8ea23c44873e7a57f1d93c4c04d82ec54a156cafa6b8dd42a5383074f640aa"
+  },
+  {
+    "commit": "22269287f89374d5c5a4849c2edf5b0f2deeca35",
+    "path": "Udit/harness/train.py",
+    "sha256": "dc641998ae4d396dc44cbe7f96e31b5d9ce679344d6d61ae2fdbd751a42f22de"
+  },
+  {
+    "commit": "22269287f89374d5c5a4849c2edf5b0f2deeca35",
+    "path": "Udit/tests/test_model.py",
+    "sha256": "90c6779e06e0e3c3d73c1e23491bfdef156d59e320a00f4c4b5217712d5c48a6"
+  },
+  {
+    "commit": "70098c758fd2f4287d67fd6c97378f26319494b4",
+    "path": "Udit/configs/config_v0.yaml",
+    "sha256": "85304a5e9bd9c09691327701d62f543598d4a72700afbb3ba8bd16b0482fb0ca"
+  },
+  {
+    "commit": "70098c758fd2f4287d67fd6c97378f26319494b4",
+    "path": "Udit/experiments/plan_v0.md",
+    "sha256": "e9cd055a5b2caf4c8e27aa92f82ab731fce0835414a891d9b52b1e9cdf370450"
+  },
+  {
+    "commit": "70098c758fd2f4287d67fd6c97378f26319494b4",
+    "path": "Udit/harness/check_config.py",
+    "sha256": "6fcaa01b67213f22ee83c0a398f3f2e27877bc5254cc4d3936b17f5515b7ec0a"
+  },
+  {
+    "commit": "70098c758fd2f4287d67fd6c97378f26319494b4",
+    "path": "Udit/harness/metrics_contract_g8.md",
+    "sha256": "40e028620b253c00156830c86f33f0bc8767787eea4a0cc850226c85bf5d3aa1"
+  },
+  {
+    "commit": "70098c758fd2f4287d67fd6c97378f26319494b4",
+    "path": "Udit/harness/model.py",
+    "sha256": "31d317f2035cffa2d5a8e3a6150a24135d23314a7420393980a528415887e14b"
+  },
+  {
+    "commit": "70098c758fd2f4287d67fd6c97378f26319494b4",
+    "path": "Udit/harness/optimizers.py",
+    "sha256": "5d8ea23c44873e7a57f1d93c4c04d82ec54a156cafa6b8dd42a5383074f640aa"
+  },
+  {
+    "commit": "70098c758fd2f4287d67fd6c97378f26319494b4",
+    "path": "Udit/harness/train.py",
+    "sha256": "dc641998ae4d396dc44cbe7f96e31b5d9ce679344d6d61ae2fdbd751a42f22de"
+  },
+  {
+    "commit": "70098c758fd2f4287d67fd6c97378f26319494b4",
+    "path": "Udit/tests/test_model.py",
+    "sha256": "90c6779e06e0e3c3d73c1e23491bfdef156d59e320a00f4c4b5217712d5c48a6"
+  },
+  {
+    "commit": "71ec8b6c65756c6c893be15d87c6ff4cc33772d3",
+    "path": "Udit/configs/config_v0.yaml",
+    "sha256": "85304a5e9bd9c09691327701d62f543598d4a72700afbb3ba8bd16b0482fb0ca"
+  },
+  {
+    "commit": "71ec8b6c65756c6c893be15d87c6ff4cc33772d3",
+    "path": "Udit/experiments/plan_v0.md",
+    "sha256": "e9cd055a5b2caf4c8e27aa92f82ab731fce0835414a891d9b52b1e9cdf370450"
+  },
+  {
+    "commit": "71ec8b6c65756c6c893be15d87c6ff4cc33772d3",
+    "path": "Udit/harness/check_config.py",
+    "sha256": "6fcaa01b67213f22ee83c0a398f3f2e27877bc5254cc4d3936b17f5515b7ec0a"
+  },
+  {
+    "commit": "71ec8b6c65756c6c893be15d87c6ff4cc33772d3",
+    "path": "Udit/harness/metrics_contract_g8.md",
+    "sha256": "40e028620b253c00156830c86f33f0bc8767787eea4a0cc850226c85bf5d3aa1"
+  },
+  {
+    "commit": "71ec8b6c65756c6c893be15d87c6ff4cc33772d3",
+    "path": "Udit/harness/model.py",
+    "sha256": "31d317f2035cffa2d5a8e3a6150a24135d23314a7420393980a528415887e14b"
+  },
+  {
+    "commit": "71ec8b6c65756c6c893be15d87c6ff4cc33772d3",
+    "path": "Udit/harness/optimizers.py",
+    "sha256": "5d8ea23c44873e7a57f1d93c4c04d82ec54a156cafa6b8dd42a5383074f640aa"
+  },
+  {
+    "commit": "71ec8b6c65756c6c893be15d87c6ff4cc33772d3",
+    "path": "Udit/harness/train.py",
+    "sha256": "dc641998ae4d396dc44cbe7f96e31b5d9ce679344d6d61ae2fdbd751a42f22de"
+  },
+  {
+    "commit": "71ec8b6c65756c6c893be15d87c6ff4cc33772d3",
+    "path": "Udit/tests/test_model.py",
+    "sha256": "90c6779e06e0e3c3d73c1e23491bfdef156d59e320a00f4c4b5217712d5c48a6"
+  },
+  {
+    "commit": "9367082c61eea2a83beb41fa04e45f9ce6060197",
+    "path": "deepjyotisaha/configs/config_v0.yaml",
+    "sha256": "5f38b81759e53ad841a54c20430c461105b025fe037fa4a64ba86a55393c43d1"
+  },
+  {
+    "commit": "9367082c61eea2a83beb41fa04e45f9ce6060197",
+    "path": "deepjyotisaha/harness/check_config.py",
+    "sha256": "32de3d15eca7a246186bd29f845e0bfb0a9ffd4e317751967084554a634065d1"
+  },
+  {
+    "commit": "9367082c61eea2a83beb41fa04e45f9ce6060197",
+    "path": "deepjyotisaha/harness/model.py",
+    "sha256": "ece8ce433a756e6cb81f474f57a7eac1a99ae65c470b8978db2be0969c3187b7"
+  },
+  {
+    "commit": "9367082c61eea2a83beb41fa04e45f9ce6060197",
+    "path": "deepjyotisaha/harness/train.py",
+    "sha256": "d5d56fc7b5e6a7525581d70255762d1b852afae0082f0e5028d42b460de27b31"
+  },
+  {
+    "commit": "9aa4fcf52dcca2edebf3987763bbbb1b17c58ea0",
+    "path": "revantg/configs/config_small.yaml",
+    "sha256": "a6be1879ad081f7c7a37a0c5b489e5dacdaca59320b18cc915641dab588df7dc"
+  },
+  {
+    "commit": "9aa4fcf52dcca2edebf3987763bbbb1b17c58ea0",
+    "path": "revantg/configs/config_v0.yaml",
+    "sha256": "d96e8a1ab671545f1ffd2db6f9762ecc4bb7ffe3735c1a4a43b32d1b1462a185"
+  },
+  {
+    "commit": "9aa4fcf52dcca2edebf3987763bbbb1b17c58ea0",
+    "path": "revantg/experiments/plan_v0.md",
+    "sha256": "d47b0ff2bb597855bc5e2ec115cb9540613cebe333caaf16a7a7c666d67814d4"
+  },
+  {
+    "commit": "9aa4fcf52dcca2edebf3987763bbbb1b17c58ea0",
+    "path": "revantg/harness/check_config.py",
+    "sha256": "f6bc4e7de61bef668fd6595b4aa1c46cf0470110148eaf99386c805af758e8aa"
+  },
+  {
+    "commit": "9aa4fcf52dcca2edebf3987763bbbb1b17c58ea0",
+    "path": "revantg/harness/model.py",
+    "sha256": "66af673ef2650d7a27ad4ce8f96b69babf5fc8d8fe64e4e9531d016add957252"
+  },
+  {
+    "commit": "9aa4fcf52dcca2edebf3987763bbbb1b17c58ea0",
+    "path": "revantg/harness/optim.py",
+    "sha256": "72c2e6bdca98170125d54d43f5f336b9bfba8207d969b87e73608166afc3b048"
+  },
+  {
+    "commit": "9aa4fcf52dcca2edebf3987763bbbb1b17c58ea0",
+    "path": "revantg/harness/train.py",
+    "sha256": "fef7317c9387615602b08c64a649178a431491e2cb97fa49b6c7c8ca31a61c9b"
+  },
+  {
+    "commit": "0fec6d16ac79b715f1221eb81fb97849af22b865",
+    "path": "revantg/configs/config_v0.yaml",
+    "sha256": "57fea77fe1d2dd70ee40269901da73b2873b5f1ed3ba97c7fcef7ca2b3a0594b"
+  },
+  {
+    "commit": "0fec6d16ac79b715f1221eb81fb97849af22b865",
+    "path": "revantg/harness/check_config.py",
+    "sha256": "50ec94f87c6cb47a14ef3df2d730d780eb802cc2f73158769c228b234bfd3f5a"
+  },
+  {
+    "commit": "0fec6d16ac79b715f1221eb81fb97849af22b865",
+    "path": "revantg/harness/model.py",
+    "sha256": "e6b0738ae95d79cb88af42ec20f434d0929990ac336508f89e7b91bdc663e70d"
+  },
+  {
+    "commit": "0fec6d16ac79b715f1221eb81fb97849af22b865",
+    "path": "revantg/harness/optim.py",
+    "sha256": "72c2e6bdca98170125d54d43f5f336b9bfba8207d969b87e73608166afc3b048"
+  },
+  {
+    "commit": "0fec6d16ac79b715f1221eb81fb97849af22b865",
+    "path": "revantg/harness/train.py",
+    "sha256": "f98cd186c3c043485dea26ef0788f2a67bced4f81717ac14d12d90d8f052d191"
+  },
+  {
+    "commit": "e1bedd9b06f06d7e6ebc6eba0f2c402c9fc74e9d",
+    "path": "revantg/configs/config_v0.yaml",
+    "sha256": "57fea77fe1d2dd70ee40269901da73b2873b5f1ed3ba97c7fcef7ca2b3a0594b"
+  },
+  {
+    "commit": "e1bedd9b06f06d7e6ebc6eba0f2c402c9fc74e9d",
+    "path": "revantg/harness/check_config.py",
+    "sha256": "50ec94f87c6cb47a14ef3df2d730d780eb802cc2f73158769c228b234bfd3f5a"
+  },
+  {
+    "commit": "e1bedd9b06f06d7e6ebc6eba0f2c402c9fc74e9d",
+    "path": "revantg/harness/model.py",
+    "sha256": "e6b0738ae95d79cb88af42ec20f434d0929990ac336508f89e7b91bdc663e70d"
+  },
+  {
+    "commit": "e1bedd9b06f06d7e6ebc6eba0f2c402c9fc74e9d",
+    "path": "revantg/harness/optim.py",
+    "sha256": "72c2e6bdca98170125d54d43f5f336b9bfba8207d969b87e73608166afc3b048"
+  },
+  {
+    "commit": "e1bedd9b06f06d7e6ebc6eba0f2c402c9fc74e9d",
+    "path": "revantg/harness/train.py",
+    "sha256": "f98cd186c3c043485dea26ef0788f2a67bced4f81717ac14d12d90d8f052d191"
+  },
+  {
+    "commit": "13bd540944a58b55c936d400d70120f958a38802",
+    "path": "shivman/configs/config_v0.yaml",
+    "sha256": "a170b8c772e598a87f7739d5acc0f30a5e2178bac62f9002b77a4c585795d175"
+  },
+  {
+    "commit": "13bd540944a58b55c936d400d70120f958a38802",
+    "path": "shivman/experiments/plan_v0.md",
+    "sha256": "62a991b8878867f38bae671e475ba74b1272838d547fbab6bcd1662ed2701eb6"
+  },
+  {
+    "commit": "13bd540944a58b55c936d400d70120f958a38802",
+    "path": "shivman/harness/check_config.py",
+    "sha256": "dac6e4c562c6cd7ea859f8d3ea9f6d4e1cdf2d6b6f81191f0813082b215c25ea"
+  },
+  {
+    "commit": "13bd540944a58b55c936d400d70120f958a38802",
+    "path": "shivman/harness/train.py",
+    "sha256": "705ce1ba6ca4a36243722de431ee5bf57a318271c7a093c55a108383aa850870"
+  },
+  {
+    "commit": "395abee95bffdd7de6baa064492f34c823392beb",
+    "path": "shivman/configs/config_v0.yaml",
+    "sha256": "2f0beec3da9f3cc90c767ff31d3945782f87f8ca02e66143c9a0123045590f78"
+  },
+  {
+    "commit": "395abee95bffdd7de6baa064492f34c823392beb",
+    "path": "shivman/experiments/plan_v0.md",
+    "sha256": "eb8a7f0513d9ca9278e127753b638377f63174a9ffcdac98d0cde4989c7df191"
+  },
+  {
+    "commit": "395abee95bffdd7de6baa064492f34c823392beb",
+    "path": "shivman/harness/check_config.py",
+    "sha256": "86d5c380a6187615b041241059297e974e82c7b9720ac86241367cf071fd8e30"
+  },
+  {
+    "commit": "395abee95bffdd7de6baa064492f34c823392beb",
+    "path": "shivman/harness/train.py",
+    "sha256": "0a62750c54bffa153cb81d8dafe08e9b74e6ea410fc1b89844dba853f016c5c4"
+  }
+]

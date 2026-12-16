@@ -1,0 +1,23 @@
+ 
+The router and the experts train together, and this creates a loop.
+expert 6 is chosen a little more often
+        │
+        ▼
+expert 6 receives more gradient updates and gets better
+        │
+        ▼
+the router scores expert 6 higher
+        │
+        ▼
+expert 6 is chosen even more often  ──►  the other experts get fewer updates and 
+A router left lone fvours  few experts, nd the rest stop lerning.
+This is called routing collapse. An expert that receives no tokens is called a
+dead expert. It still occupies memory, and it contributes nothing.
+The detail. The effect has been measured many times.
+Shazeer and colleagues, 2017. With no balancing, the busiest expert
+received 17.8 times the average load.
+OLMoE, 2024. Without a balancing loss, the first layer initially sent every
+token to its sixth expert, and most other experts stayed unused.
+10. Lod Imblnce nd Collpse
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 24/53

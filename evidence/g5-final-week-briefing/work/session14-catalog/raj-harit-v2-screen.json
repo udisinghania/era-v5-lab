@@ -1,0 +1,21 @@
+{
+  "login": "raj-harit-v2",
+  "contributions": 21,
+  "candidate_repositories": 2,
+  "repositories_screened": [
+    {
+      "repo": "raj-harit-v2/ERAv5_Main",
+      "error": null,
+      "url": "https://github.com/raj-harit-v2/ERAv5_Main/tree/All_ERAV5"
+    },
+    {
+      "repo": "raj-harit-v2/Assign_007",
+      "error": null,
+      "url": "https://github.com/raj-harit-v2/Assign_007/tree/main"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

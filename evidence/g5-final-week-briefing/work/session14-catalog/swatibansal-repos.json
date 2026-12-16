@@ -1,0 +1,18 @@
+{
+  "login": "swatibansal",
+  "contributions": 22,
+  "repositories_checked": 20,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "swatibansal/moe-llm-learnings",
+      "branch": "main",
+      "score": 9,
+      "description": "Dense GPT \u2192 sparse-upcycled Mixture of Experts, from scratch in pure JAX",
+      "fork": false,
+      "url": "https://github.com/swatibansal/moe-llm-learnings"
+    }
+  ],
+  "known": []
+}

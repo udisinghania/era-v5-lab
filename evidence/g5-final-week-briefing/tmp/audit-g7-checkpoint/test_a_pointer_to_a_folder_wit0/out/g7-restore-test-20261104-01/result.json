@@ -1,0 +1,1 @@
+{"schema": "g7-job-result/1", "run_id": "g7-restore-test-20261104-01", "status": "pass", "exit_code": 0, "device_kind": "cpu", "device_count": 0, "max_time_min": 15, "elapsed_s": 41.5, "started_utc": "2026-11-04T10:00:00Z", "ended_utc": "2026-11-04T10:00:41Z", "numbers": {"bit_equal_steps": 100}}

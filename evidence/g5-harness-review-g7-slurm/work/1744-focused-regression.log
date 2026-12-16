@@ -1,0 +1,18 @@
+........................ss.........      [100%]
+============================== warnings summary ===============================
+teams/05-architecture/tests/test_week2_team7_checkpoints.py: 6 warnings
+teams/05-architecture/tests/test_week2_attempt.py: 7 warnings
+teams/05-architecture/tests/test_week2_rollback.py: 2 warnings
+teams/05-architecture/tests/test_week2_rollback_branches.py: 1 warning
+  C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\torch\distributed\checkpoint\utils.py:488: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to save in a single process.
+    return func(*args, **kwargs)
+
+teams/05-architecture/tests/test_week2_team7_checkpoints.py: 5 warnings
+teams/05-architecture/tests/test_week2_attempt.py: 6 warnings
+teams/05-architecture/tests/test_week2_rollback.py: 2 warnings
+teams/05-architecture/tests/test_week2_rollback_branches.py: 1 warning
+  C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\torch\distributed\checkpoint\utils.py:488: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+    return func(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+33 passed, 2 skipped, 30 warnings, 32 subtests passed in 144.00s (0:02:23)

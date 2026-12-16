@@ -1,0 +1,42 @@
+{
+  "login": "millermuttu",
+  "contributions": 12,
+  "repositories_checked": 31,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "millermuttu/ERA-V5",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/millermuttu/ERA-V5"
+    },
+    {
+      "repo": "millermuttu/TSAI-EMLO2",
+      "branch": "master",
+      "score": 5,
+      "description": "A repo for MLOPS course from TSAI",
+      "fork": false,
+      "url": "https://github.com/millermuttu/TSAI-EMLO2"
+    },
+    {
+      "repo": "millermuttu/TSAI-EMLO",
+      "branch": "master",
+      "score": 5,
+      "description": "A dedicated repo for EMLO course from TSAI",
+      "fork": false,
+      "url": "https://github.com/millermuttu/TSAI-EMLO"
+    },
+    {
+      "repo": "millermuttu/TSAI-EVA5",
+      "branch": "master",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/millermuttu/TSAI-EVA5"
+    }
+  ],
+  "known": []
+}

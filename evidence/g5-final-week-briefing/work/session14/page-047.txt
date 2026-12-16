@@ -1,0 +1,19 @@
+DeepSeek-V4.1-Flash. Every one of its 40 layers is a mixture-of-experts layer,
+and the routed experts hold about 544B of its 552B parameters. It was trained
+from scratch on 45T tokens. Its weights show a learned router in the first layer,
+so the hash routing of V4 appears to have been dropped. Its routed experts are
+stored in 4-bit format.
+MiMo-V2.6. Both models use experts of width 2,048, top-8 and no shared
+expert. Pro gains its extra capacity from 1.5 times as many experts. During
+reinforcement learning the team froze the router after measuring the collapse
+described in Section 10, and recorded the experts chosen during generation so
+that training could replay the same choices.
+Kimi K2. Its report measured sparsity directly and chose 48 experts per active
+expert. It stopped there because larger sparsity made the infrastructure harder
+to run.
+Lightning LM. It grew from a dense 2B model to a 120B mixture-of-experts
+model on single nodes of eight GPUs, through the partition and cloning steps
+described in Section 15.
+1. Choosing  Mixture-of-ExpertsLyout
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 47/53

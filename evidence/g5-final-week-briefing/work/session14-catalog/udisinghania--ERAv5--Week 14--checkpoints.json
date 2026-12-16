@@ -1,0 +1,21 @@
+{
+  "repo": "udisinghania/ERAv5",
+  "path": "Week 14/checkpoints",
+  "url": "https://github.com/udisinghania/ERAv5/tree/main/Week%2014/checkpoints",
+  "branch": "main",
+  "commit": "2fbf965a23f94b6494ed4fe7e3a4ec015cdde334",
+  "items": [
+    {
+      "name": "dense_final.pt",
+      "path": "Week 14/checkpoints/dense_final.pt",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_final.pt",
+      "path": "Week 14/checkpoints/moe_final.pt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

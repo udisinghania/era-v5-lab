@@ -1,0 +1,545 @@
+{
+  "status": "PASS",
+  "command": "python work/check_shard_metadata.py",
+  "payload_audit_sha256": "a916537e17c8b9ffad33eaea7371d8e3aeed694199a88ecefa32aa5fe370977c",
+  "shards": 41,
+  "documents": 1200725,
+  "unique_doc_ids_across_shards": 1200725,
+  "duplicate_doc_ids_across_shards": 0,
+  "scope": "Parquet hashes, per-shard unique/nonempty IDs, row counts, and all n_tokens versus index offsets; not content deduplication.",
+  "results": [
+    {
+      "shard_id": "code-cpp-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 40355
+    },
+    {
+      "shard_id": "code-cpp-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 14145
+    },
+    {
+      "shard_id": "code-go-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 56588
+    },
+    {
+      "shard_id": "code-go-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 20213
+    },
+    {
+      "shard_id": "code-java-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 62421
+    },
+    {
+      "shard_id": "code-java-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 22228
+    },
+    {
+      "shard_id": "code-js-ts-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 85508
+    },
+    {
+      "shard_id": "code-js-ts-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 30441
+    },
+    {
+      "shard_id": "code-python-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 53221
+    },
+    {
+      "shard_id": "code-python-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 19116
+    },
+    {
+      "shard_id": "code-rust-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 43116
+    },
+    {
+      "shard_id": "code-rust-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 15028
+    },
+    {
+      "shard_id": "en-dclm-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 45032
+    },
+    {
+      "shard_id": "en-dclm-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 14735
+    },
+    {
+      "shard_id": "en-fineweb-edu-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 53444
+    },
+    {
+      "shard_id": "en-fineweb-edu-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 17725
+    },
+    {
+      "shard_id": "en-nemotroncc-synth-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 146778
+    },
+    {
+      "shard_id": "en-nemotroncc-synth-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 49008
+    },
+    {
+      "shard_id": "en-nemotroncc-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 65284
+    },
+    {
+      "shard_id": "en-nemotroncc-train-000001",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 21912
+    },
+    {
+      "shard_id": "ind-bn-fw2-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 10704
+    },
+    {
+      "shard_id": "ind-bn-sangraha-v-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 10112
+    },
+    {
+      "shard_id": "ind-gu-fw2-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 22689
+    },
+    {
+      "shard_id": "ind-hi-fw2-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 13773
+    },
+    {
+      "shard_id": "ind-hi-hplt-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 8386
+    },
+    {
+      "shard_id": "ind-hi-indiccorp-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 109668
+    },
+    {
+      "shard_id": "ind-hi-sangraha-s-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 7467
+    },
+    {
+      "shard_id": "ind-hi-sangraha-v-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 14483
+    },
+    {
+      "shard_id": "ind-kn-fw2-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 7735
+    },
+    {
+      "shard_id": "ind-kn-sangraha-s-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 5185
+    },
+    {
+      "shard_id": "ind-kn-sangraha-v-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 8354
+    },
+    {
+      "shard_id": "ind-mr-fw2-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 11250
+    },
+    {
+      "shard_id": "ind-mr-sangraha-v-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 12164
+    },
+    {
+      "shard_id": "ind-sa-fw2-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 5667
+    },
+    {
+      "shard_id": "ind-ta-sangraha-v-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 6795
+    },
+    {
+      "shard_id": "ind-te-fw2-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 5670
+    },
+    {
+      "shard_id": "ind-te-sangraha-s-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 4419
+    },
+    {
+      "shard_id": "ind-te-sangraha-v-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 8593
+    },
+    {
+      "shard_id": "math-finemath-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 28088
+    },
+    {
+      "shard_id": "math-megamath-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 17232
+    },
+    {
+      "shard_id": "sci-finepdfs-train-000000",
+      "status": "PASS",
+      "columns": [
+        "doc_id",
+        "input_part",
+        "input_row",
+        "n_tokens",
+        "n_chars",
+        "lang_label"
+      ],
+      "documents": 5993
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+open: embedding.ke2_output_shape (G4 Tue 27 Oct)
+0 errors, 1 open

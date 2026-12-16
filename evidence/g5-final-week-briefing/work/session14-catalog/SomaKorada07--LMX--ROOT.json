@@ -1,0 +1,46 @@
+{
+  "repo": "SomaKorada07/LMX",
+  "path": "",
+  "url": "https://github.com/SomaKorada07/LMX/tree/main",
+  "branch": "main",
+  "commit": "1ded820952897d29b04b9168b42b22c48cc6125d",
+  "items": [
+    {
+      "name": "lms",
+      "path": "lms",
+      "contentType": "directory"
+    },
+    {
+      "name": "lmx",
+      "path": "lmx",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "manage.py",
+      "path": "manage.py",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

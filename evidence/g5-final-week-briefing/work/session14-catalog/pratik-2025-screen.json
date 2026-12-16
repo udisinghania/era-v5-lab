@@ -1,0 +1,93 @@
+{
+  "login": "pratik-2025",
+  "contributions": 17,
+  "candidate_repositories": 2,
+  "repositories_screened": [
+    {
+      "repo": "pratik-2025/Assignment14_Dense_to_MoE_Upcycling",
+      "error": null,
+      "url": "https://github.com/pratik-2025/Assignment14_Dense_to_MoE_Upcycling/tree/main"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "pratik-2025/Assignment14_Dense_to_MoE_Upcycling",
+      "path": "",
+      "url": "https://github.com/pratik-2025/Assignment14_Dense_to_MoE_Upcycling/tree/main",
+      "branch": "main",
+      "commit": "62d229e08837edc90d66c07596092f9ba20b2dee",
+      "items": [
+        {
+          "name": "figures",
+          "path": "figures",
+          "contentType": "directory"
+        },
+        {
+          "name": "pilot",
+          "path": "pilot",
+          "contentType": "directory"
+        },
+        {
+          "name": "results",
+          "path": "results",
+          "contentType": "directory"
+        },
+        {
+          "name": "src",
+          "path": "src",
+          "contentType": "directory"
+        },
+        {
+          "name": "tests",
+          "path": "tests",
+          "contentType": "directory"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "README.template.md",
+          "path": "README.template.md",
+          "contentType": "file"
+        },
+        {
+          "name": "build_notebook.py",
+          "path": "build_notebook.py",
+          "contentType": "file"
+        },
+        {
+          "name": "fill_readme.py",
+          "path": "fill_readme.py",
+          "contentType": "file"
+        },
+        {
+          "name": "requirements.txt",
+          "path": "requirements.txt",
+          "contentType": "file"
+        },
+        {
+          "name": "run_all.py",
+          "path": "run_all.py",
+          "contentType": "file"
+        },
+        {
+          "name": "session14_dense_to_moe.ipynb",
+          "path": "session14_dense_to_moe.ipynb",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

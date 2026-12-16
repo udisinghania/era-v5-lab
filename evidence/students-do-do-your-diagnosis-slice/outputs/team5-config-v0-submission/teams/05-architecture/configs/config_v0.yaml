@@ -1,0 +1,37 @@
+# V5 config v0: production model sizes intentionally open until TSAI, 31 Oct 2026.
+# Every leaf is a default followed by its source comment.
+
+model:
+  embedding: "kronecker"  # source: Current user requirement, 25 Oct 2026; reference input implementation only, KE2 contract pending G4.
+  vocab_size: null  # source: TSAI size confirmation, 31 Oct; must agree with G3 tokenizer artifact.
+  pos_dim: null  # source: G4 KE2 contract, 27 Oct; do not infer production codec size from a reference implementation.
+  hidden_size: null  # source: TSAI supplies model sizes on 31 Oct; coordinate with G4 output shape.
+  layers: null  # source: Instructor: keep model size values open until TSAI supplies them on 31 Oct.
+  heads: null  # source: Instructor: keep model size values open until TSAI supplies them on 31 Oct.
+  experts: null  # source: Instructor: keep model size values open until TSAI supplies them on 31 Oct.
+  top_k: null  # source: Routing size choice remains open for TSAI, 31 Oct; no final top-1 commitment.
+  intermediate_size: null  # source: Instructor: keep model size values open until TSAI supplies them on 31 Oct.
+  context_length: null  # source: Instructor: keep model size values open until TSAI supplies them on 31 Oct.
+  rope_theta: 10000.0  # source: Team 5 provisional RoPE reference baseline; RoFormer https://arxiv.org/abs/2104.09864; not a frozen architecture choice.
+  norm_eps: 1.0e-05  # source: Team 5 provisional numerical-stability hypothesis for the reference RMSNorm; review in experiments.
+
+training:
+  seed: 1234  # source: Instructor week-1 gate: compare two runs with seed 1234 using empty loss diff.
+  global_batch: 4  # source: Team 5 tiny-control engineering default: permits 1/2/4-rank divisibility; not a final training batch.
+  micro_batch: 1  # source: Team 5 low-memory engineering control; not a production sizing decision.
+  steps: 50  # source: Team 5 short reproducibility control; no model-capability claim.
+  learning_rate: 0.0003  # source: Team 5 new provisional tiny-run hypothesis; validate stability independently; not tuned or lab-approved.
+  beta1: 0.9  # source: PyTorch 2.5.1 AdamW constructor default; https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py
+  beta2: 0.999  # source: PyTorch 2.5.1 AdamW constructor default; https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py
+  eps: 1.0e-08  # source: PyTorch 2.5.1 AdamW constructor default; https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py
+  weight_decay: 0.01  # source: PyTorch 2.5.1 AdamW constructor default; https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py
+  gradient_clip: 0.5  # source: Team 5 new provisional conservative clipping hypothesis for the tiny control; measure before adoption.
+  router_aux_coefficient: 0.01  # source: Team 5 provisional balancing strength; top-1 balancing formulation inspired by https://arxiv.org/abs/2101.03961, not a full recipe.
+  precision: "fp32"  # source: Team 5 deterministic reference control before lower-precision experiments.
+  schedule: "constant"  # source: Team 5 short-run control; no inherited warmup/decay schedule.
+  eval_every: 10  # source: Team 5 collect five evaluation events during the 50-step reference.
+  eval_windows: 32  # source: Team 5 fixed held-out engineering subset; not full multilingual evaluation.
+  flush_every: 10  # source: Current G8 requirement: writer flushes every 10 steps.
+
+tokenizer:
+  identifier: "theschoolofai/BrahmicTokenizer-131K"  # source: Current user requirement and local tokenizer README; pin actual artifact fingerprint in each run.

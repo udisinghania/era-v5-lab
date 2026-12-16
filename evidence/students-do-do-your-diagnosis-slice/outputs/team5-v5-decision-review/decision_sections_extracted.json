@@ -1,0 +1,109 @@
+[
+  {
+    "session": 8,
+    "pdf_pages": [
+      {
+        "page": 60,
+        "text": "advertised context length is useful only when we know which of these\nconstraints is actually binding.\nWe should not end this session by pretending V5's attention architecture has\nalready been chosen.\nV4 is finished.\nIts configuration gives us evidence.\nIt does not automatically give us the V5 configuration.\nThe frontier moved after those choices were made, the hardware changed,\nthe kernels changed, and some of our own V4 choices were never ablated.\nSo the useful question is not:\nWhat did V4 use?\nIt is:\n16. What V5 has to decide\n8/15/26, 9:33 AM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 60/72"
+      },
+      {
+        "page": 61,
+        "text": "Which V4 decisions are now evidence,\nwhich are merely defaults,\nand what must be re-tested for V5?\nThis is also where the cohort contributes. The candidate techniques and\nablations from these sessions are inputs into the V5 architecture review.\nSome conclusions are already strong enough to carry forward.\nWhat the current evidence already settles\nA stored absolute position table is out. Session 7 already showed the\nhard length wall it creates.\nGQA alone is not enough for the target. It reduces KV-cache growth by a\nconstant factor but does not remove linear growth with context.\nSome stronger long-context mechanism is required. Across the three\nreference architectures, every one uses at least one of linear state,\nsparsity or sequence compression. None uses none.\nThe unresolved questions are more interesting.\nOPEN QUESTION NEEDS\nExtend or build native. V4 stretched 32x with\nDroPE. DeepSeek built for a million natively.\nExtension is much cheaper but has a ceiling;\nnative long training costs much more.\nAn extension-factor study at\nV5's target, plus a real compute\nand memory estimate for\ntraining natively at that length\nThe schedule and its ratio.DDDGDDDG\nworked, but the ratio was never varied\nsystematically.\nA schedule ablation at a scale\nlarge enough that the result is\nlikely to transfer\nLinear state versus sequence compression\nas the primary long-context lever. V4 and\nQwen3.6 chose the first family; DeepSeek\nchose the second.\nA matched-budget comparison\nat genuinely long context, not a\nshort-context benchmark\nThe sparsity budget. V4's cap of 256 came\npartly from kernel constraints on the previous\nRe-measurement on the current\nkernels and current hardware\n8/15/26, 9:33 AM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 61/72"
+      },
+      {
+        "page": 62,
+        "text": "OPEN QUESTION NEEDS\nhardware/software stack. rather than inheritance\nWhether the Memory Stream still earns its\nplace once the normal context window is\nalready very long.\nAn ablation at the actual target\ncontext length\nEvery head count and head dimension.\nThose numbers were derived around a width\nof 4,096, and V5 has not committed to that\nwidth.\nDecide the model width first,\nthen derive the attention\ngeometry from it\nThis is a useful state to be in.\nWe are not searching the entire architecture space from zero.\nWe know the broad design pressures:\nposition must extrapolate or be trained long\ncache cannot remain huge\ncompute cannot remain quadratic everywhere\nexact memory is still useful somewhere\nfixed state is cheap but lossy\ncompression is cheap but destroys detail unless repaired\nWhat remains is an experimental question about which mixture and which\nratios give the best trade at V5's actual target.\nWe know the shape of the decision. We do not yet know the winning\nconfiguration. Getting to this shape is itself the part that took the field years;\nthe remaining questions are narrow enough that well-designed proxy runs\ncan actually settle them.\n8/15/26, 9:33 AM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 62/72"
+      },
+      {
+        "page": 63,
+        "text": "\uedd9 \uedda\nA V5 attention decision board. Build a candidate from the choices in this\nsession: layer schedule, position scheme, extension policy, sparse or\ncompressed attention, head layout, cache precision, cross-chunk state and\ntarget context. The board uses the same formulas introduced earlier to report\ncache, compute, reach and training-cost estimates. Failed constraints are\n8/15/26, 9:33 AM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 63/72"
+      },
+      {
+        "page": 64,
+        "text": "named numerically. The output is a candidate specification, which is what an\narchitecture proposal should eventually become.\nEverything in this session can now be organised around two basic strategies.\nRoad 1: train short, then stretch\nTrain at a context length you can afford.\nThen modify or recalibrate the positional system so the model can operate\nmuch farther beyond that training length.\naffordable training length\n        \u2193\npositional extension / recalibration\n        \u2193\nmuch longer serving context\nThis is the cheaper road.\nIt is the road V4 took with DroPE:\n17. Where this leaves you: two roads\n8/15/26, 9:33 AM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 64/72"
+      }
+    ]
+  },
+  {
+    "session": 9,
+    "pdf_pages": [
+      {
+        "page": 58,
+        "text": "Session 7 factored the front door and won 93.75%. Session 9 has shown that the back\ndoor is still a dense 536.9M matrix, and that the standard escape is unavailable to us\nbecause there is nothing to tie to.\nWhat the evidence already settles:\nThe full-vocabulary softmax stays exact. The field tried approximating it and went\nthe other way. We use fused or chunked cross-entropy, and it changes nothing\nabout what the model learns.\nThe logits tensor should not be materialised at our target context. 64 GiB at 256K\nis an implementation design problem, not a tuning problem.\nMTP is a design decision, not an experiment. Three of the four reference\narchitectures ship it.\nWhat is genuinely open:\nQUESTION WHAT WOULD SETTLE IT\nA factored output head. Kronecker-\nstyle, low-rank, or pay the 536.9M.\nA matched-quality ablation at proxy scale. This is\nours to run and nobody has run it for a byte-codec\ninput side.\nMTP head count. Each head is\nanother 536.9M dense, or another\nfactored head.\nAcceptance rate against parameter cost at our\nwidth.\nChunk size for the fused loss. A memory-against-throughput sweep on the actual\ncluster.\nHead stability: z-loss, soft-cap, or\ncentering.\nCheap to test at proxy scale, and worth doing\nbefore the real run rather than after a NaN.\nThe alignment path: DPO for cost,\nGRPO for reasoning, or both in\nsequence.\nWhat V5 is actually for, which is a Session 18\nconversation informed by today.\nThe pr\ue02cctic\ue02cl summ\ue02cry: we now h\ue02cve \ue02c m\ue02cp of the m\ue02cin losses in the pipeline,\n\ue02cnd one \ue02crchitectur\ue02cl hole rem\ue02cins \ue02ct the very l\ue02cst l\ue02cyer. Th\ue02ct is \ue02c good pl\ue02cce\n2\ue06d. Wh\ue02ct V5 h\ue02cs to decide\n8/23/26, 6:51 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 59/63"
+      },
+      {
+        "page": 59,
+        "text": "to be \ue02ct session nine of twenty.\nOne notebook, one loss harness, and one thing you have to get right by reading rather\nthan by guessing.\nhidden = model(tokens)\nlogits = output_head(hidden)\nloss = cross_entropy(\n    logits[:, :-1].reshape(-1, vocab_size),\n    tokens[:, 1:].reshape(-1),\n)\nTake that and make it correct and observable. You must:\n1. Print every tensor shape and say in one line what each dimension is.\n2. Verify the shift by printing the actual token strings, inputs beside targets. Not the\nids. The strings. You will not catch an off-by-one in a wall of integers.\n3. Mask padding and confirm the count of contributing tokens changes.\n4. Pack two documents into one sequence and mask the boundary. Show the loss\nbefore and after masking it, and explain the difference.\n2\ue06e. The \ue02cssignment\nP\ue02crt 1: the h\ue02crness\n8/23/26, 6:51 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 60/63"
+      }
+    ]
+  },
+  {
+    "session": 10,
+    "pdf_pages": [
+      {
+        "page": 37,
+        "text": "Two details from the run are worth carrying. Dropout was set to zero in every\nreversible model, because a reversible backward pass needs a repeatable\nforward pass and one dropout mask would have broken it silently. And the\nrouters trained more slowly than the rest of the model, deliberately.\nC\ue02crry this forw\ue02crd: the d\ue02cngerous f\ue02cilures do not cr\ue02csh. They produce\n\ue02c pl\ue02cusible number \ue02cnd let you keep going.\nThree things this session settles for us.\nGradients accumulate, and the loss is normalised by token rather than by\nmicro-batch. Clipping is on from step one, and the grad norm is logged from\nstep one. Every memory decision in the next three sessions begins from the\n16 bytes per weight above.\nFour things remain open.\n1\ue06f. Wh\ue02ct V5 h\ue02cs to decide\n9/11/26, 10:15 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 37/41"
+      },
+      {
+        "page": 38,
+        "text": "QUESTION WHAT WOULD SETTLE IT\nWhat precision do we train in? bf16 is\nsafe, fp8 is proven, NVFP4 is faster\nand needs Blackwell.\nA short run in each on our real\narchitecture, comparing loss and\nthroughput.\nWhat clip threshold?\nThe grad norm distribution over the\nfirst thousand steps. Choose it from\ndata rather than from habit.\nWhat MFU will we accept before\nstopping to fix the loop?\nA number agreed before the run\nbegins, so nobody is negotiating it at\nthree in the morning.\nActivation checkpointing everywhere,\nor only in some layers?\nA memory against throughput sweep\non the cluster we actually rent.\nTake a small model and a real loop, and make it tell you the truth about itself.\nPrint every tensor shape in the step, and write one line saying what each\ndimension means.\n17. The \ue02cssignment\n9/11/26, 10:15 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 38/41"
+      },
+      {
+        "page": 39,
+        "text": "Verify one gradient by hand. Nudge a weight, measure how the loss\nchanged, and compare against what backward()  reported. They should\nagree to several decimals, and if they do not, you have found something\nworth understanding.\nBreak gradient accumulation on purpose. Use the average of the averages\nwith micro-batches of different lengths, and plot both curves together so you\nsee the gap rather than take my word for it.\nLog the grad norm at every step, then find one step where it moved before\nthe loss did.\nCompute your own MFU, report it honestly, and say what you believe is\ncosting you the distance to 40%.\nTake the number 0.1 and write out by hand what it looks like in fp32, bf16 and\nfp8 E4M3, showing the bits. Then say which one you would train in, and why.\nPrint things \ue02cnd check things. Every serious tr\ue02cining bug is silent, \ue02cnd\nthe loss curve is not going to be the one th\ue02ct tells you.\nTranscript\n9/11/26, 10:15 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 39/41"
+      }
+    ]
+  },
+  {
+    "session": 11,
+    "pdf_pages": [
+      {
+        "page": 36,
+        "text": "This session settles four decisions. We train with AdamW and decoupled\ndecay, excluding normalization scales and biases from it. We warm up over\nthe first few thousand steps, and we log the update-to-weight ratio per layer\nfrom step one, alongside the grad norm that Session 10 put on the\ndashboard. We treat  as one setting rather than two. The schedule is WSD,\nbecause the run has to be able to stop, branch and continue.\nFour decisions stay open.\nQUESTION WHAT WOULD SETTLE IT\nAdamW or Muon for the\ntwo-dimensional matrices?\nA matched short run at our real width with both\nsides tuned to the same standard, taking the 1.1x\nfigure as the prior.\nWhether to spend a day on\na muP sweep at widths 256\nto 2,048.\nThe sweep costs about one day and fixes every\nhyperparameter that follows, which makes it the\nhighest-value day available to us.\nOne learning rate, or a\nseparate one for the output\nhead?\nThe head is 536.9M weights and dense. Log its\nupdate-to-weight ratio against the body's for a\nthousand steps and compare.\nWhether to decay the\nKronecker factors from\nSession 7.\nNo published result exists. This is an ablation the\ncohort can run.\n1\ue06e. V5 Decisions\n\u03b7\u03bb\n9/11/26, 10:38 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 36/39"
+      },
+      {
+        "page": 37,
+        "text": "Reproduce Adam by hand. Take one weight and five gradients, compute ,\n, ,  and the resulting step yourself, then check each against PyTorch.\nThey should agree to several decimal places.\nDisable bias correction and plot the first twenty steps both ways. Report the\nnumber of steps after which the difference stops mattering.\nLog the update-to-weight ratio for every layer, and identify the step at which\nwarmup stops changing it.\nTrain the same model twice for 300 steps, once under cosine and once\nunder WSD, and stop both at step 200. Report both losses and state which\nmodel you would keep.\nSweep the learning rate at widths 256, 512 and 1,024, plot loss against\nlearning rate, and mark the three minima. State the value you would use at\nwidth 4,096 and how confident you are in it.\nTune both sides before \ue02cccepting \ue02c comp\ue02crison. Almost every\noptimizer cl\ue02cim th\ue02ct f\ue02ciled to replic\ue02cte w\ue02cs \ue02c well tuned method\nme\ue02csured \ue02cg\ue02cinst \ue02c b\ue02cdly tuned one.\nTranscript\n15. Assignment\nm\nv m^ v^\n9/11/26, 10:38 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 37/39"
+      }
+    ]
+  },
+  {
+    "session": 12,
+    "pdf_pages": [
+      {
+        "page": 28,
+        "text": "memory fix, which records that the run hit a memory ceiling and was rescued\nby changing the order in which gradient buckets were assigned. Weight\ndecay was set to zero, which was a deliberate choice for that architecture.\nA stage 3 configuration exists in the same repository, with offload of both the\noptimizer state and the parameters to system memory. It was verified on four\n16 GB cards and it never ran the production model.\nC\ue02crry this forw\ue02crd: the previous run re\ue02cched st\ue02cge 2 on eight GPUs\n\ue02cnd never needed st\ue02cge \ue06d, \ue02cnd our model is l\ue02crge enough th\ue02ct this is\nno longer the c\ue02cse.\nThree things follow from the arithmetic in this session.\nOur model does not fit under data parallelism or under ZeRO-1 at any world\nsize, so the starting point is ZeRO-2 from 32 GPUs or ZeRO-3 from 8.\nCommunication is measured as a fraction of step time and logged from the\nfirst step, because Section 5 shows that fraction rising as the hardware gets\n1\ue06d. V5 Decisions\n9/16/26, 8:12 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 28/31"
+      },
+      {
+        "page": 29,
+        "text": "faster. Gradient bucketing and overlap are enabled from the start, since they\nreduce the fraction without reducing the volume.\nFour questions remain open.\nQUESTION WHAT WOULD SETTLE IT\nZeRO-2 on 32 GPUs,\nor ZeRO-3 on 8?\nA measured step time for both on our real architecture,\nwith activation memory included.\nHow many GPUs per\nnode, and how many\nnodes?\nSection 5 shows a nine-fold difference between the\ntwo interconnects, so the answer follows from how\nmuch traffic can be kept inside a node.\nIs 8-bit arithmetic\ncommitted from the\nstart?\nA short run in bf16 and in MXFP8 on the same\narchitecture, comparing loss and step time. This\ncommits us to Blackwell hardware.\nDoes any state go to\nsystem memory?\nWhether the run is memory-bound or communication-\nbound once the stage is chosen.\nWork with your agents and create a simple 32 virtual GPUs (can be your CPU\nthreads or Colab GPU). Then write a demo model that runs on top of these.\n1\ue06e. Assignment\n9/16/26, 8:12 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 29/31"
+      },
+      {
+        "page": 30,
+        "text": "Simulate ZeRO1, ZeRO2, and ZeRO3. Show how the memory and\ncomputation chanages.\nSubmit your ipynb notebook, and GitHub Repo link with a detailed README\nthat explains that YOU have understood these concepts (and not your agent).\nTranscript\nStudio\nThe Admin\nE R A  V 5  S e s s i o n  1 2  S t u d i o\nE R A  V 5  S e s s i o n  1 2  S t u d i o\nWatch on\nGMeet\nVideo\n9/16/26, 8:12 PM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 30/31"
+      }
+    ]
+  },
+  {
+    "session": 13,
+    "pdf_pages": [
+      {
+        "page": 58,
+        "text": "Three things are settled by this session. The model uses 96 layers, so\npipeline stages divide it evenly. Tensor parallelism stays inside a node,\nbecause it communicates inside every layer and Megatron-LM's\nmeasurements found it best kept within one server. Sequence parallelism\nalways accompanies tensor parallelism, because the activation budget in\nSection 4 depends on it.\nFour questions remain open.\nQUESTION WHAT WOULD SETTLE IT\nTP 8 with data parallelism\nacross nodes, or a\npipeline added as well?\nA measured step time for both on our cluster, with\nactivations and communication buffers included.\nWhich context parallelism\nfor the long-context\nstage?\nThe target sequence length, the attention masks\nthe data needs, and the Ulysses degrees available\nonce TP = 8 leaves 5 query heads on each GPU.\nWhich pipeline schedule,\nif a pipeline is used?\nThe activation memory of 1F1B against the smaller\nbubble of the interleaved schedule, measured at\nour micro-batch count.\nTP 4 or TP 8 on B200\nnodes?\nA measured step time for both, since the TP = 4\ntotal of 144.4 GiB fits a B200 card of 167.6 GiB.\n15. V5 Decisions\n9/19/26, 11:04 AM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms13nr0y6n1u8b5zs9hi/lesson 58/67"
+      }
+    ]
+  },
+  {
+    "session": 14,
+    "pdf_pages": [
+      {
+        "page": 51,
+        "text": "If V5 uses a mixture-of-experts design, several choices follow from this\nsession.\nBalancing. A per-expert bias used only for choosing, with an update speed\nnear 0.001, a sequence-level loss near 0.0001, and load counted across the\nwhole batch.\nNo dropped tokens. Dropless routing with grouped expert computation.\nExpert parallelism inside a node. EP = 8 on one node, with ZeRO-1 for the\ndense parts.\nA stable router. 32-bit router computation, and a frozen router during\nreinforcement learning.\nSeveral questions remain open.\nQUESTION WHAT WOULD SETTLE IT\nDense or mixture-of-\nexperts?\nThe compute budget, the memory available, and\nwhether serving can hold all the total parameters.\nWhat total and active size? A target quality, and the ratio of total to active that\nthe hardware can hold.\n20. V5 Decisions\n9/26/26, 9:50 AM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 51/53"
+      },
+      {
+        "page": 52,
+        "text": "QUESTION WHAT WOULD SETTLE IT\nFrom scratch or grown from\na dense model?\nThe planned training budget relative to the dense\nmodel's cost, since upcycling pays only below\nabout twice that cost.\nHow many experts, how\nwide, and a shared expert or\nnone?\nSmall-scale runs at matched active size, which is\nhow Kimi K2 chose 48 experts per active expert.\nH100 or B200 nodes? Our shape fits one B200 node and needs two H100\nnodes.\nTrain a Linear model and convert that into an MoE! Your call on model size and\ndata trained on, but must show they continue to train and reduce loss!\nStudio\n21. Assignment\nVideo\n9/26/26, 9:50 AM Axiom \u2014 Learning OS\nhttps://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 52/53"
+      }
+    ]
+  }
+]

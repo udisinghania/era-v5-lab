@@ -1,0 +1,23 @@
+[
+  {
+    "size": "T1",
+    "kronecker_untied_dense_parameters": 58080512,
+    "projected_ke_tied_parameters": 24526080,
+    "ordinary_table_tied_analytical_count": 55983360,
+    "note": "Meta construction and analytical alternative counts; no T2/T3 runtime or head approval claimed"
+  },
+  {
+    "size": "T2",
+    "kronecker_untied_dense_parameters": 237052416,
+    "projected_ke_tied_parameters": 169943552,
+    "ordinary_table_tied_analytical_count": 232858112,
+    "note": "Meta construction and analytical alternative counts; no T2/T3 runtime or head approval claimed"
+  },
+  {
+    "size": "T3",
+    "kronecker_untied_dense_parameters": 391529600,
+    "projected_ke_tied_parameters": 307643520,
+    "ordinary_table_tied_analytical_count": 386286720,
+    "note": "Meta construction and analytical alternative counts; no T2/T3 runtime or head approval claimed"
+  }
+]

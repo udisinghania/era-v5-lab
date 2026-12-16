@@ -1,0 +1,2378 @@
+--- a/teams/05-architecture/harness/check_week2.py
++++ b/teams/05-architecture/harness/check_week2.py
+@@ -1,37 +1,70 @@
+ """Check the executable G5 runtime schema, separately from the Week-1 checker."""
++
+ import argparse
+ from pathlib import Path
+ import json
+-from week2.config import load,load_runtime,validate
++from week2.config import load, load_runtime, validate
+ from week2.artifacts import Artifacts
+ from train_week2 import apply_resolution
+ 
++
+ def main():
+-    p=argparse.ArgumentParser()
+-    p.add_argument("config",type=Path)
+-    p.add_argument("--resolution",type=Path)
+-    p.add_argument("--runtime",type=Path)
+-    p.add_argument("--lr",type=float)
+-    p.add_argument("--tokenizer",type=Path)
+-    p.add_argument("--byte-table",type=Path)
+-    a=p.parse_args()
++    p = argparse.ArgumentParser()
++    p.add_argument("config", type=Path)
++    p.add_argument("--resolution", type=Path)
++    p.add_argument("--runtime", type=Path)
++    p.add_argument("--lr", type=float)
++    p.add_argument("--tokenizer", type=Path)
++    p.add_argument("--byte-table", type=Path)
++    a = p.parse_args()
+     try:
+-        cfg=load_runtime(a.config,a.runtime)
+-        if a.resolution:cfg=apply_resolution(cfg,load(a.resolution))
+-        if a.lr is not None:cfg["optim"]["lr"]=a.lr
+-        errors=validate(cfg)
+-        for error in errors:print(error)
+-        print(str(len(errors))+" errors")
+-        if errors:return 1
+-        m=cfg["model"]
+-        print(json.dumps({"profile":cfg["intended"]["profile"],"width":m["n_embd"],"layers":m["n_layer"],"heads":m["n_head"],"kv_heads":m["n_kv_head"],"expert_ffn":m["moe"]["ffn_hidden"],"context":m["block_size"],"output_head":"dense_untied","baseline_approval":cfg["approval"]["status"],"provenance":cfg["provenance"]},indent=2))
+-        if bool(a.tokenizer)!=bool(a.byte_table):raise ValueError("Provide tokenizer AND byte table")
++        cfg = load_runtime(a.config, a.runtime)
++        if a.resolution:
++            cfg = apply_resolution(cfg, load(a.resolution))
++        if a.lr is not None:
++            cfg["optim"]["lr"] = a.lr
++        errors = validate(cfg)
++        for error in errors:
++            print(error)
++        print(str(len(errors)) + " errors")
++        if errors:
++            return 1
++        m = cfg["model"]
++        print(
++            json.dumps(
++                {
++                    "profile": cfg["intended"]["profile"],
++                    "width": m["n_embd"],
++                    "layers": m["n_layer"],
++                    "heads": m["n_head"],
++                    "kv_heads": m["n_kv_head"],
++                    "expert_ffn": m["moe"]["ffn_hidden"],
++                    "context": m["block_size"],
++                    "output_head": "dense_untied",
++                    "baseline_approval": cfg["approval"]["status"],
++                    "provenance": cfg["provenance"],
++                },
++                indent=2,
++            )
++        )
++        if bool(a.tokenizer) != bool(a.byte_table):
++            raise ValueError("Provide tokenizer AND byte table")
+         if a.tokenizer:
+-            artifacts=Artifacts(a.tokenizer,a.byte_table)
+-            if len(artifacts.lengths)!=m["vocab_size"] or artifacts.pos_dim!=m["ke_max_pos"]:raise ValueError("Config/artifact shape mismatch")
+-            print(json.dumps(artifacts.identity(),indent=2))
+-        print("Runtime specification valid; smoke-only status is not experimental approval")
++            artifacts = Artifacts(a.tokenizer, a.byte_table)
++            if (
++                len(artifacts.lengths) != m["vocab_size"]
++                or artifacts.pos_dim != m["ke_max_pos"]
++            ):
++                raise ValueError("Config/artifact shape mismatch")
++            print(json.dumps(artifacts.identity(), indent=2))
++        print(
++            "Runtime specification valid; smoke-only status is not experimental approval"
++        )
+         return 0
+-    except (ValueError,KeyError,OSError) as e:print(str(e));return 1
++    except (ValueError, KeyError, OSError) as e:
++        print(str(e))
++        return 1
+ 
+-if __name__=="__main__":raise SystemExit(main())
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -1,6 +1,8 @@
+ """G5 Week-2 trainer. Accepted Week-1 train.py is deliberately unchanged."""
++
+ from __future__ import annotations
+ import os
++
+ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+ import argparse
+ from contextlib import nullcontext
+@@ -18,219 +20,529 @@
+ from week2.model import LanguageModel
+ from week2.evaluation import evaluate, token_nll
+ 
++
+ class JsonWriter:
+     def __init__(self, out, cadence=10):
+-        self.file=(out/"metrics.jsonl").open("w",encoding="utf8");self.cadence=cadence
+-    def write(self,row):
+-        self.file.write(json.dumps(row,allow_nan=False)+"\n")
+-        if row.get("step",0)%self.cadence==0:self.flush()
+-    def flush(self):self.file.flush()
+-    def close(self):self.file.close()
++        self.file = (out / "metrics.jsonl").open("w", encoding="utf8")
++        self.cadence = cadence
++
++    def write(self, row):
++        self.file.write(json.dumps(row, allow_nan=False) + "\n")
++        if row.get("step", 0) % self.cadence == 0:
++            self.flush()
++
++    def flush(self):
++        self.file.flush()
++
++    def close(self):
++        self.file.close()
++
+ 
+ def model_hash(model):
+-    h=hashlib.sha256()
+-    for name,value in sorted(model.state_dict().items()):
+-        h.update(name.encode());h.update(str(value.dtype).encode());h.update(str(tuple(value.shape)).encode())
++    h = hashlib.sha256()
++    for name, value in sorted(model.state_dict().items()):
++        h.update(name.encode())
++        h.update(str(value.dtype).encode())
++        h.update(str(tuple(value.shape)).encode())
+         h.update(value.detach().cpu().contiguous().numpy().tobytes())
+     return h.hexdigest()
+ 
+-def apply_resolution(cfg,resolution):
+-    allowed={"approval.status","approval.reference","model.rope_theta","model.norm_eps",
+-             
+-             "model.mtp_weight","model.moe.bias","evaluation.approved","run.micro_batch_size"}
+-    def paths(obj,prefix=""):
+-        out=[]
+-        for k,v in obj.items():
+-            key=prefix+k
+-            out.extend(paths(v,key+".")) if isinstance(v,dict) else out.append(key)
++
++def apply_resolution(cfg, resolution):
++    allowed = {
++        "approval.status",
++        "approval.reference",
++        "model.rope_theta",
++        "model.norm_eps",
++        "model.mtp_weight",
++        "model.moe.bias",
++        "evaluation.approved",
++        "run.micro_batch_size",
++    }
++
++    def paths(obj, prefix=""):
++        out = []
++        for k, v in obj.items():
++            key = prefix + k
++            out.extend(paths(v, key + ".")) if isinstance(v, dict) else out.append(key)
+         return out
+-    unknown=set(paths(resolution))-allowed
+-    if unknown:raise ValueError("Resolution cannot change fixed sizes/arms: "+str(sorted(unknown)))
+-    for key, value in cfg.get("provenance",{}).get("lead_explicit_choices",{}).items():
+-        node=resolution
++
++    unknown = set(paths(resolution)) - allowed
++    if unknown:
++        raise ValueError(
++            "Resolution cannot change fixed sizes/arms: " + str(sorted(unknown))
++        )
++    for key, value in (
++        cfg.get("provenance", {}).get("lead_explicit_choices", {}).items()
++    ):
++        node = resolution
+         for component in key.split("."):
+-            if not isinstance(node,dict) or component not in node:break
+-            node=node[component]
++            if not isinstance(node, dict) or component not in node:
++                break
++            node = node[component]
+         else:
+             if node != value:
+-                raise ValueError("Resolution conflicts with explicit lead choice: "+key)
+-    return merge(cfg,resolution)
+-
+-
+-def resolve_run_config(cfg,resolution_path,smoke):
++                raise ValueError(
++                    "Resolution conflicts with explicit lead choice: " + key
++                )
++    return merge(cfg, resolution)
++
++
++def resolve_run_config(cfg, resolution_path, smoke):
+     """Only an explicitly supplied resolution may override the runtime baseline."""
+     if resolution_path is None:
+-        if not smoke:raise ValueError("Baseline choices pending: supply an agreed resolution file")
+-        return merge(cfg,{})
+-    return apply_resolution(cfg,load(resolution_path))
++        if not smoke:
++            raise ValueError(
++                "Baseline choices pending: supply an agreed resolution file"
++            )
++        return merge(cfg, {})
++    return apply_resolution(cfg, load(resolution_path))
++
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__)
+-    for name in ["config","tokenizer","byte-table","train-data","heldout-data","out"]:
+-        p.add_argument("--"+name,type=Path,required=True)
+-    p.add_argument("--runtime",type=Path,help="Harness-only runtime contract; dimensions remain lead-owned")
+-    p.add_argument("--resolution",type=Path,help="Explicit baseline overrides; smoke without this option preserves runtime settings")
+-    p.add_argument("--heldout-sources",type=Path,help="PR191 per-document source/slice sidecar")
+-    p.add_argument("--heldout-sha256",type=Path,help="Official results/heldout_v1.sha256 file")
+-    p.add_argument("--heldout-report",type=Path,help="Data-owner JSON provenance; see HARNESS_WEEK2.md")
+-    p.add_argument("--lr",type=float,help="Explicit LR override, recorded in manifest; no optimizer default")
+-    p.add_argument("--seed",type=int)
+-    p.add_argument("--device",choices=["cpu","cuda"],default="cpu")
+-    p.add_argument("--smoke",action="store_true",help="Marks output NOT a quality result and permits provisional choices")
+-    p.add_argument("--smoke-steps",type=int,default=3)
+-    p.add_argument("--smoke-seq-len",type=int)
+-    p.add_argument("--smoke-batch-size",type=int)
+-    p.add_argument("--logger-factory",help="module:function returning writer(out_dir) with write/flush/close")
+-    p.add_argument("--stop-after",type=int)
+-    p.add_argument("--no-checkpoint",action="store_true",help="Smoke checks only: omit large checkpoint output")
+-    p.add_argument("--resume",type=Path,help="Only load your own trusted harness checkpoint")
+-    args=p.parse_args();started=time.perf_counter()
+-    if args.out.exists() and any(args.out.iterdir()):p.error("Use a fresh output directory")
+-    cfg=load_runtime(args.config,args.runtime)
+-    try:cfg=resolve_run_config(cfg,args.resolution,args.smoke)
+-    except ValueError as error:p.error(str(error))
+-    if args.lr is not None:cfg["optim"]["lr"]=args.lr
+-    if args.seed is not None:cfg["run"]["seed"]=args.seed
++    p = argparse.ArgumentParser(description=__doc__)
++    for name in [
++        "config",
++        "tokenizer",
++        "byte-table",
++        "train-data",
++        "heldout-data",
++        "out",
++    ]:
++        p.add_argument("--" + name, type=Path, required=True)
++    p.add_argument(
++        "--runtime",
++        type=Path,
++        help="Harness-only runtime contract; dimensions remain lead-owned",
++    )
++    p.add_argument(
++        "--resolution",
++        type=Path,
++        help="Explicit baseline overrides; smoke without this option preserves runtime settings",
++    )
++    p.add_argument(
++        "--heldout-sources", type=Path, help="PR191 per-document source/slice sidecar"
++    )
++    p.add_argument(
++        "--heldout-sha256", type=Path, help="Official results/heldout_v1.sha256 file"
++    )
++    p.add_argument(
++        "--heldout-report",
++        type=Path,
++        help="Data-owner JSON provenance; see HARNESS_WEEK2.md",
++    )
++    p.add_argument(
++        "--lr",
++        type=float,
++        help="Explicit LR override, recorded in manifest; no optimizer default",
++    )
++    p.add_argument("--seed", type=int)
++    p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
++    p.add_argument(
++        "--smoke",
++        action="store_true",
++        help="Marks output NOT a quality result and permits provisional choices",
++    )
++    p.add_argument("--smoke-steps", type=int, default=3)
++    p.add_argument("--smoke-seq-len", type=int)
++    p.add_argument("--smoke-batch-size", type=int)
++    p.add_argument(
++        "--logger-factory",
++        help="module:function returning writer(out_dir) with write/flush/close",
++    )
++    p.add_argument("--stop-after", type=int)
++    p.add_argument(
++        "--no-checkpoint",
++        action="store_true",
++        help="Smoke checks only: omit large checkpoint output",
++    )
++    p.add_argument(
++        "--resume", type=Path, help="Only load your own trusted harness checkpoint"
++    )
++    args = p.parse_args()
++    started = time.perf_counter()
++    if args.out.exists() and any(args.out.iterdir()):
++        p.error("Use a fresh output directory")
++    # Resolve the arm before applying explicit run overrides.
++    cfg = load_runtime(args.config, args.runtime)
++    try:
++        cfg = resolve_run_config(cfg, args.resolution, args.smoke)
++    except ValueError as error:
++        p.error(str(error))
++    if args.lr is not None:
++        cfg["optim"]["lr"] = args.lr
++    if args.seed is not None:
++        cfg["run"]["seed"] = args.seed
++    # Smoke changes the run budget and can use a smaller input shape.
+     if args.smoke:
+-        cfg["run"]["steps"]=args.smoke_steps
+-        cfg["run"]["dtype"]="fp32" if args.device=="cpu" else cfg["run"]["dtype"]
+-        if args.smoke_seq_len:cfg["model"]["block_size"]=args.smoke_seq_len
+-        if args.smoke_batch_size:cfg["run"]["batch_size"]=args.smoke_batch_size;cfg["run"]["micro_batch_size"]=args.smoke_batch_size
++        cfg["run"]["steps"] = args.smoke_steps
++        cfg["run"]["dtype"] = "fp32" if args.device == "cpu" else cfg["run"]["dtype"]
++        if args.smoke_seq_len:
++            cfg["model"]["block_size"] = args.smoke_seq_len
++        if args.smoke_batch_size:
++            cfg["run"]["batch_size"] = args.smoke_batch_size
++            cfg["run"]["micro_batch_size"] = args.smoke_batch_size
+     else:
+-        if args.device!="cuda" or cfg["run"]["dtype"]!="bf16":p.error("Lead plan requires GPU BF16 for quality runs")
+-        if cfg["approval"]["status"]!="agreed" or not cfg["approval"]["reference"] or not cfg["evaluation"]["approved"]:
+-            p.error("Baseline/head/scoring agreements are pending; use smoke mode for development")
+-        if not args.heldout_sources or not args.heldout_sha256:p.error("Quality scoring requires official heldout hash and slice sources")
+-        if not args.heldout_report:p.error("Data-owner heldout zero-match provenance required")
+-        if args.no_checkpoint:p.error("Quality runs must save checkpoint state")
+-        if args.smoke_seq_len or args.smoke_batch_size:p.error("Smoke shape overrides forbidden in quality runs")
+-    errors=validate(cfg)
+-    if errors:p.error("; ".join(errors))
+-    if args.smoke_steps<=0 or (args.stop_after is not None and args.stop_after<=0):p.error("Step counts must be positive")
+-    device=torch.device(args.device)
+-    if device.type=="cuda" and (not torch.cuda.is_available()):p.error("CUDA unavailable")
+-    if device.type=="cuda" and cfg["run"]["dtype"]=="bf16" and torch.cuda.get_device_capability()[0]<8:
++        if args.device != "cuda" or cfg["run"]["dtype"] != "bf16":
++            p.error("Lead plan requires GPU BF16 for quality runs")
++        if (
++            cfg["approval"]["status"] != "agreed"
++            or not cfg["approval"]["reference"]
++            or not cfg["evaluation"]["approved"]
++        ):
++            p.error(
++                "Baseline/head/scoring agreements are pending; use smoke mode for development"
++            )
++        if not args.heldout_sources or not args.heldout_sha256:
++            p.error("Quality scoring requires official heldout hash and slice sources")
++        if not args.heldout_report:
++            p.error("Data-owner heldout zero-match provenance required")
++        if args.no_checkpoint:
++            p.error("Quality runs must save checkpoint state")
++        if args.smoke_seq_len or args.smoke_batch_size:
++            p.error("Smoke shape overrides forbidden in quality runs")
++    errors = validate(cfg)
++    if errors:
++        p.error("; ".join(errors))
++    if args.smoke_steps <= 0 or (args.stop_after is not None and args.stop_after <= 0):
++        p.error("Step counts must be positive")
++    device = torch.device(args.device)
++    if device.type == "cuda" and (not torch.cuda.is_available()):
++        p.error("CUDA unavailable")
++    if (
++        device.type == "cuda"
++        and cfg["run"]["dtype"] == "bf16"
++        and torch.cuda.get_device_capability()[0] < 8
++    ):
+         p.error("Native BF16 hardware required; no silent FP16 substitution")
+-    seed=cfg["run"]["seed"];random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
+-    torch.use_deterministic_algorithms(True);torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True
+-    torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+-    artifacts=Artifacts(args.tokenizer,args.byte_table)
+-    if len(artifacts.lengths)!=cfg["model"]["vocab_size"]:p.error("Model/tokenizer vocabulary mismatch")
+-    if artifacts.pos_dim!=cfg["model"]["ke_max_pos"]:p.error("Byte-table P differs from model config")
+-    train_hash=sha256(args.train_data);heldout_hash=sha256(args.heldout_data)
+-    if train_hash==heldout_hash:p.error("Training and holdout files are identical")
+-    train=DocumentWindows(args.train_data,artifacts,cfg["model"]["block_size"])
+-    val=DocumentWindows(args.heldout_data,artifacts,cfg["model"]["block_size"],require_ids=not args.smoke,sources_path=args.heldout_sources)
+-    if train.document_hashes & val.document_hashes:p.error("Exact document overlap between train and holdout")
++    seed = cfg["run"]["seed"]
++    random.seed(seed)
++    np.random.seed(seed)
++    torch.manual_seed(seed)
++    torch.use_deterministic_algorithms(True)
++    torch.backends.cudnn.benchmark = False
++    torch.backends.cudnn.deterministic = True
++    torch.backends.cuda.matmul.allow_tf32 = False
++    torch.backends.cudnn.allow_tf32 = False
++    artifacts = Artifacts(args.tokenizer, args.byte_table)
++    if len(artifacts.lengths) != cfg["model"]["vocab_size"]:
++        p.error("Model/tokenizer vocabulary mismatch")
++    if artifacts.pos_dim != cfg["model"]["ke_max_pos"]:
++        p.error("Byte-table P differs from model config")
++    train_hash = sha256(args.train_data)
++    heldout_hash = sha256(args.heldout_data)
++    if train_hash == heldout_hash:
++        p.error("Training and holdout files are identical")
++    train = DocumentWindows(args.train_data, artifacts, cfg["model"]["block_size"])
++    val = DocumentWindows(
++        args.heldout_data,
++        artifacts,
++        cfg["model"]["block_size"],
++        require_ids=not args.smoke,
++        sources_path=args.heldout_sources,
++    )
++    if train.document_hashes & val.document_hashes:
++        p.error("Exact document overlap between train and holdout")
+     if args.heldout_sha256:
+-        lines=[line.split() for line in args.heldout_sha256.read_text(encoding='utf8').splitlines() if line.strip()]
+-        if len(lines)!=1 or len(lines[0])!=2 or lines[0][0]!=heldout_hash:p.error('Official heldout checksum mismatch')
+-        if Path(lines[0][1].lstrip('*')).name!=args.heldout_data.name:p.error('Official checksum names a different heldout file')
+-    if not args.smoke and set(val.slice_raw_bytes)!={'en','code','math','sci','hi','bn','ta','te','kn','ml','mr','gu','pa','or','as'}:p.error('Official holdout must provide all 15 slices')
+-    report=None
++        lines = [
++            line.split()
++            for line in args.heldout_sha256.read_text(encoding='utf8').splitlines()
++            if line.strip()
++        ]
++        if len(lines) != 1 or len(lines[0]) != 2 or lines[0][0] != heldout_hash:
++            p.error('Official heldout checksum mismatch')
++        if Path(lines[0][1].lstrip('*')).name != args.heldout_data.name:
++            p.error('Official checksum names a different heldout file')
++    if not args.smoke and set(val.slice_raw_bytes) != {
++        'en',
++        'code',
++        'math',
++        'sci',
++        'hi',
++        'bn',
++        'ta',
++        'te',
++        'kn',
++        'ml',
++        'mr',
++        'gu',
++        'pa',
++        'or',
++        'as',
++    }:
++        p.error('Official holdout must provide all 15 slices')
++    report = None
+     if args.heldout_report:
+-        report=json.loads(args.heldout_report.read_text(encoding="utf8"))
+-        if (report.get("heldout_sha256")!=heldout_hash or type(report.get("matches")) is not int or report["matches"]!=0
+-            or not report.get("fingerprint_set_id") or report.get("scope")!="full"
+-            or report.get("docs_checked")!=val.document_count):
+-            p.error("Heldout report must bind this file/document count to full-set zero matches")
+-    model=LanguageModel(cfg["model"],artifacts.bytes,artifacts.lengths).to(device)
+-    optimizer=torch.optim.AdamW(model.parameters(),lr=cfg["optim"]["lr"],betas=tuple(cfg["optim"]["betas"]),eps=cfg["optim"]["eps"],weight_decay=cfg["optim"]["weight_decay"])
+-    stream=BatchStream(train,cfg["run"]["batch_size"],seed)
++        report = json.loads(args.heldout_report.read_text(encoding="utf8"))
++        if (
++            report.get("heldout_sha256") != heldout_hash
++            or type(report.get("matches")) is not int
++            or report["matches"] != 0
++            or not report.get("fingerprint_set_id")
++            or report.get("scope") != "full"
++            or report.get("docs_checked") != val.document_count
++        ):
++            p.error(
++                "Heldout report must bind this file/document count to full-set zero matches"
++            )
++    model = LanguageModel(cfg["model"], artifacts.bytes, artifacts.lengths).to(device)
++    optimizer = torch.optim.AdamW(
++        model.parameters(),
++        lr=cfg["optim"]["lr"],
++        betas=tuple(cfg["optim"]["betas"]),
++        eps=cfg["optim"]["eps"],
++        weight_decay=cfg["optim"]["weight_decay"],
++    )
++    stream = BatchStream(train, cfg["run"]["batch_size"], seed)
++
+     def amp():
+-        return torch.autocast(device_type="cuda",dtype=torch.bfloat16) if device.type=="cuda" and cfg["run"]["dtype"]=="bf16" else nullcontext()
+-    source_files=[Path(__file__),*Path(__file__).with_name("week2").glob("*.py")]
+-    sources={f.name:sha256(f) for f in source_files}
+-    identity={"config":cfg,"artifacts":artifacts.identity(),"train_sha256":train_hash,"heldout_sha256":heldout_hash,
+-              "heldout_sources_sha256":sha256(args.heldout_sources) if args.heldout_sources else None,
+-              "heldout_checksum_sha256":sha256(args.heldout_sha256) if args.heldout_sha256 else None,
+-              "sources":sources,"device":str(device),"torch":torch.__version__,"smoke":args.smoke}
+-    identity_hash=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
+-    args.out.mkdir(parents=True,exist_ok=True)
+-    manifest={**identity,"identity_sha256":identity_hash,"baseline_commit":cfg["provenance"]["lead_snapshot"],
+-              "parameters":model.parameter_count(),"gpu":torch.cuda.get_device_name() if device.type=="cuda" else None,
+-              "status":"SMOKE_NOT_A_QUALITY_RESULT" if args.smoke else "AGREED_BASELINE_RUN",
+-              "heldout_provenance":report,"g8_external_writer":bool(args.logger_factory),
+-              "token_budget_note":"Input positions include right padding; scored tokens/bytes reported separately",
+-              "train_documents":train.document_count,"heldout_documents":val.document_count}
+-    (args.out/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf8")
+-    external=None
++        return (
++            torch.autocast(device_type="cuda", dtype=torch.bfloat16)
++            if device.type == "cuda" and cfg["run"]["dtype"] == "bf16"
++            else nullcontext()
++        )
++
++    source_files = [Path(__file__), *Path(__file__).with_name("week2").glob("*.py")]
++    sources = {f.name: sha256(f) for f in source_files}
++    identity = {
++        "config": cfg,
++        "artifacts": artifacts.identity(),
++        "train_sha256": train_hash,
++        "heldout_sha256": heldout_hash,
++        "heldout_sources_sha256": (
++            sha256(args.heldout_sources) if args.heldout_sources else None
++        ),
++        "heldout_checksum_sha256": (
++            sha256(args.heldout_sha256) if args.heldout_sha256 else None
++        ),
++        "sources": sources,
++        "device": str(device),
++        "torch": torch.__version__,
++        "smoke": args.smoke,
++    }
++    # The resume identity includes source file hashes and the resolved inputs.
++    identity_hash = hashlib.sha256(
++        json.dumps(identity, sort_keys=True).encode()
++    ).hexdigest()
++    args.out.mkdir(parents=True, exist_ok=True)
++    manifest = {
++        **identity,
++        "identity_sha256": identity_hash,
++        "baseline_commit": cfg["provenance"]["lead_snapshot"],
++        "parameters": model.parameter_count(),
++        "gpu": torch.cuda.get_device_name() if device.type == "cuda" else None,
++        "status": "SMOKE_NOT_A_QUALITY_RESULT" if args.smoke else "AGREED_BASELINE_RUN",
++        "heldout_provenance": report,
++        "g8_external_writer": bool(args.logger_factory),
++        "token_budget_note": "Input positions include right padding; scored tokens/bytes reported separately",
++        "train_documents": train.document_count,
++        "heldout_documents": val.document_count,
++    }
++    (args.out / "manifest.json").write_text(
++        json.dumps(manifest, indent=2), encoding="utf8"
++    )
++    external = None
+     if args.logger_factory:
+-        module,name=args.logger_factory.split(":",1);external=getattr(importlib.import_module(module),name)(args.out)
+-    writer=JsonWriter(args.out,cfg["run"]["flush_every_steps"])
+-    rows=[];trace=[];ntp_trace=[];completed=0;resumed_seconds=0.0
++        module, name = args.logger_factory.split(":", 1)
++        external = getattr(importlib.import_module(module), name)(args.out)
++    writer = JsonWriter(args.out, cfg["run"]["flush_every_steps"])
++    rows = []
++    trace = []
++    ntp_trace = []
++    completed = 0
++    resumed_seconds = 0.0
+     if args.resume:
+-        checkpoint=torch.load(args.resume,map_location=device,weights_only=False)
+-        if checkpoint["identity_sha256"]!=identity_hash:p.error("Resume code/config/artifact/data/device/software identity changed")
+-        model.load_state_dict(checkpoint["model"]);optimizer.load_state_dict(checkpoint["optimizer"])
+-        stream.load_state_dict(checkpoint["stream"]);torch.set_rng_state(checkpoint["torch_rng"].cpu())
+-        if checkpoint["cuda_rng"] is not None:torch.cuda.set_rng_state_all([v.cpu() for v in checkpoint["cuda_rng"]])
+-        random.setstate(checkpoint["python_rng"]);np.random.set_state(checkpoint["numpy_rng"])
+-        completed=checkpoint["step"];trace=checkpoint["trace"];ntp_trace=checkpoint["ntp_trace"]
+-        rows=checkpoint["rows"];resumed_seconds=checkpoint["wall_seconds"]
++        checkpoint = torch.load(args.resume, map_location=device, weights_only=False)
++        if checkpoint["identity_sha256"] != identity_hash:
++            p.error("Resume code/config/artifact/data/device/software identity changed")
++        # Restore model and optimizer state before restoring the data position and RNGs.
++        model.load_state_dict(checkpoint["model"])
++        optimizer.load_state_dict(checkpoint["optimizer"])
++        stream.load_state_dict(checkpoint["stream"])
++        torch.set_rng_state(checkpoint["torch_rng"].cpu())
++        if checkpoint["cuda_rng"] is not None:
++            torch.cuda.set_rng_state_all([v.cpu() for v in checkpoint["cuda_rng"]])
++        random.setstate(checkpoint["python_rng"])
++        np.random.set_state(checkpoint["numpy_rng"])
++        completed = checkpoint["step"]
++        trace = checkpoint["trace"]
++        ntp_trace = checkpoint["ntp_trace"]
++        rows = checkpoint["rows"]
++        resumed_seconds = checkpoint["wall_seconds"]
++
+     def log(row):
+-        for key in ["tokens_per_second","loss_ntp","loss_mtp","loss","lr","gpu_alloc_gb","gradient_norm"]:
+-            row.setdefault(key, float(cfg["optim"]["lr"]) if key=="lr" else 0.0)
++        for key in [
++            "tokens_per_second",
++            "loss_ntp",
++            "loss_mtp",
++            "loss",
++            "lr",
++            "gpu_alloc_gb",
++            "gradient_norm",
++        ]:
++            row.setdefault(key, float(cfg["optim"]["lr"]) if key == "lr" else 0.0)
+         writer.write(row)
+-        if external:external.write(row)
++        if external:
++            external.write(row)
++
+     try:
+-        for row in rows:log(row)
++        for row in rows:
++            log(row)
+         if not rows:
+-            row=dict(step=0,**evaluate(model,val,1,device,amp));rows.append(row);log(row)
+-        steps=cfg["run"]["steps"]
+-        if args.stop_after is not None:steps=min(steps,args.stop_after)
+-        timed_out=False
+-        for step in range(completed+1,steps+1):
+-            if resumed_seconds+time.perf_counter()-started>=cfg["run"]["max_time_min"]*60:timed_out=True;break
+-            if device.type=="cuda":torch.cuda.synchronize()
+-            tick=time.perf_counter();x,y,lengths=stream.next(device)
+-            optimizer.zero_grad(set_to_none=True);count=int((y!=-100).sum());mtp_count=int((y[:,1:]!=-100).sum())
+-            total=0.0;ntp_value=0.0;mtp_value=0.0;micro=cfg["run"]["micro_batch_size"]
+-            for start in range(0,len(x),micro):
+-                tx,ty=x[start:start+micro],y[start:start+micro]
++            row = dict(step=0, **evaluate(model, val, 1, device, amp))
++            rows.append(row)
++            log(row)
++        steps = cfg["run"]["steps"]
++        if args.stop_after is not None:
++            steps = min(steps, args.stop_after)
++        timed_out = False
++        for step in range(completed + 1, steps + 1):
++            if (
++                resumed_seconds + time.perf_counter() - started
++                >= cfg["run"]["max_time_min"] * 60
++            ):
++                timed_out = True
++                break
++            if device.type == "cuda":
++                torch.cuda.synchronize()
++            tick = time.perf_counter()
++            x, y, lengths = stream.next(device)
++            optimizer.zero_grad(set_to_none=True)
++            count = int((y != -100).sum())
++            mtp_count = int((y[:, 1:] != -100).sum())
++            total = 0.0
++            ntp_value = 0.0
++            mtp_value = 0.0
++            micro = cfg["run"]["micro_batch_size"]
++            for start in range(0, len(x), micro):
++                tx, ty = x[start : start + micro], y[start : start + micro]
++                # Normalize each microbatch by the full batch target count.
+                 with amp():
+-                    logits,mtp_logits=model(tx,ty!=-100,return_mtp=True)
+-                    ntp=token_nll(logits,ty).sum()/count
+-                    mtp=None
++                    logits, mtp_logits = model(tx, ty != -100, return_mtp=True)
++                    ntp = token_nll(logits, ty).sum() / count
++                    mtp = None
+                     if mtp_logits is not None:
+-                        targets=torch.full_like(ty,-100);targets[:,:-1]=ty[:,1:]
+-                        mtp=token_nll(mtp_logits,targets).sum()/max(mtp_count,1)
+-                    loss=ntp if mtp is None or cfg["model"]["mtp_weight"]==0 else ntp+cfg["model"]["mtp_weight"]*mtp
+-                if not torch.isfinite(loss):raise ValueError("Nonfinite training objective")
+-                if mtp is not None and not torch.isfinite(mtp):raise ValueError("Nonfinite MTP component")
+-                loss.backward();total+=float(loss.detach());ntp_value+=float(ntp.detach())
+-                if mtp is not None:mtp_value+=float(mtp.detach())
+-            for name,param in model.named_parameters():
+-                if param.grad is not None and not torch.isfinite(param.grad).all():raise ValueError("Nonfinite gradient: "+name)
+-            norm=torch.nn.utils.clip_grad_norm_(model.parameters(),cfg["run"]["grad_clip"],error_if_nonfinite=True)
++                        targets = torch.full_like(ty, -100)
++                        targets[:, :-1] = ty[:, 1:]
++                        mtp = token_nll(mtp_logits, targets).sum() / max(mtp_count, 1)
++                    loss = (
++                        ntp
++                        if mtp is None or cfg["model"]["mtp_weight"] == 0
++                        else ntp + cfg["model"]["mtp_weight"] * mtp
++                    )
++                if not torch.isfinite(loss):
++                    raise ValueError("Nonfinite training objective")
++                if mtp is not None and not torch.isfinite(mtp):
++                    raise ValueError("Nonfinite MTP component")
++                loss.backward()
++                total += float(loss.detach())
++                ntp_value += float(ntp.detach())
++                if mtp is not None:
++                    mtp_value += float(mtp.detach())
++            for name, param in model.named_parameters():
++                if param.grad is not None and not torch.isfinite(param.grad).all():
++                    raise ValueError("Nonfinite gradient: " + name)
++            norm = torch.nn.utils.clip_grad_norm_(
++                model.parameters(), cfg["run"]["grad_clip"], error_if_nonfinite=True
++            )
+             optimizer.step()
+-            if any(not torch.isfinite(v).all() for v in model.parameters()):raise ValueError("Nonfinite parameter")
+-            if device.type=="cuda":torch.cuda.synchronize()
+-            ms=(time.perf_counter()-tick)*1000;trace.append(total);ntp_trace.append(ntp_value);completed=step
+-            row={"step":step,"train/ce_loss":ntp_value,"loss_total":total,"loss_ntp":ntp_value,"loss_mtp":mtp_value if cfg["model"]["mtp"] else 0.0,
+-                 "mtp_weight":cfg["model"]["mtp_weight"],"loss":ntp_value,"lr":cfg["optim"]["lr"],"gradient_norm":float(norm),
+-                 "gradient_clipping_applied":float(norm)>cfg["run"]["grad_clip"],"train/scored_tokens":count,"train/input_positions":x.numel(),
+-                 "train/utf8_bytes":int(lengths.sum()),"perf/step_ms":ms,"tokens_per_second":x.numel()/(ms/1000),
+-                 "gpu_alloc_gb":torch.cuda.memory_allocated()/1024**3 if device.type=="cuda" else 0.0}
+-            if step%cfg["run"]["eval_every_steps"]==0 or step==cfg["run"]["steps"]:
+-                row.update(evaluate(model,val,1,device,amp))
+-            rows.append(row);log(row)
++            if any(not torch.isfinite(v).all() for v in model.parameters()):
++                raise ValueError("Nonfinite parameter")
++            if device.type == "cuda":
++                torch.cuda.synchronize()
++            ms = (time.perf_counter() - tick) * 1000
++            trace.append(total)
++            ntp_trace.append(ntp_value)
++            completed = step
++            row = {
++                "step": step,
++                "train/ce_loss": ntp_value,
++                "loss_total": total,
++                "loss_ntp": ntp_value,
++                "loss_mtp": mtp_value if cfg["model"]["mtp"] else 0.0,
++                "mtp_weight": cfg["model"]["mtp_weight"],
++                "loss": ntp_value,
++                "lr": cfg["optim"]["lr"],
++                "gradient_norm": float(norm),
++                "gradient_clipping_applied": float(norm) > cfg["run"]["grad_clip"],
++                "train/scored_tokens": count,
++                "train/input_positions": x.numel(),
++                "train/utf8_bytes": int(lengths.sum()),
++                "perf/step_ms": ms,
++                "tokens_per_second": x.numel() / (ms / 1000),
++                "gpu_alloc_gb": (
++                    torch.cuda.memory_allocated() / 1024**3
++                    if device.type == "cuda"
++                    else 0.0
++                ),
++            }
++            if (
++                step % cfg["run"]["eval_every_steps"] == 0
++                or step == cfg["run"]["steps"]
++            ):
++                row.update(evaluate(model, val, 1, device, amp))
++            rows.append(row)
++            log(row)
+         # Interrupted segments must not introduce extra validation events into resume history.
+         writer.flush()
+-        if external:external.flush()
+-        wall=resumed_seconds+time.perf_counter()-started
++        if external:
++            external.flush()
++        wall = resumed_seconds + time.perf_counter() - started
+         if not args.no_checkpoint:
+-            torch.save({"model":model.state_dict(),"optimizer":optimizer.state_dict(),"stream":stream.state_dict(),"torch_rng":torch.get_rng_state(),
+-                        "cuda_rng":torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,"python_rng":random.getstate(),"numpy_rng":np.random.get_state(),
+-                        "step":completed,"identity_sha256":identity_hash,"trace":trace,"ntp_trace":ntp_trace,"rows":rows,"wall_seconds":wall},args.out/"checkpoint.pt")
+-        (args.out/"losses.txt").write_text("\n".join(v.hex() for v in ntp_trace)+"\n",encoding="utf8")
+-        (args.out/"total_losses.txt").write_text("\n".join(v.hex() for v in trace)+"\n",encoding="utf8")
+-        full=completed==cfg["run"]["steps"] and not timed_out
+-        (args.out/"summary.json").write_text(json.dumps({"status":"SMOKE" if args.smoke else ("COMPLETED" if full else "INCOMPLETE_NOT_A_RESULT"),
+-            "steps":completed,"wall_seconds":wall,"timed_out":timed_out,"first_ce":ntp_trace[0] if ntp_trace else None,
+-            "last_ce":ntp_trace[-1] if ntp_trace else None,"final_model_sha256":model_hash(model),"eligible_for_quality_comparison":full and not args.smoke},indent=2),encoding="utf8")
++            torch.save(
++                {
++                    "model": model.state_dict(),
++                    "optimizer": optimizer.state_dict(),
++                    "stream": stream.state_dict(),
++                    "torch_rng": torch.get_rng_state(),
++                    "cuda_rng": (
++                        torch.cuda.get_rng_state_all()
++                        if torch.cuda.is_available()
++                        else None
++                    ),
++                    "python_rng": random.getstate(),
++                    "numpy_rng": np.random.get_state(),
++                    "step": completed,
++                    "identity_sha256": identity_hash,
++                    "trace": trace,
++                    "ntp_trace": ntp_trace,
++                    "rows": rows,
++                    "wall_seconds": wall,
++                },
++                args.out / "checkpoint.pt",
++            )
++        (args.out / "losses.txt").write_text(
++            "\n".join(v.hex() for v in ntp_trace) + "\n", encoding="utf8"
++        )
++        (args.out / "total_losses.txt").write_text(
++            "\n".join(v.hex() for v in trace) + "\n", encoding="utf8"
++        )
++        full = completed == cfg["run"]["steps"] and not timed_out
++        (args.out / "summary.json").write_text(
++            json.dumps(
++                {
++                    "status": (
++                        "SMOKE"
++                        if args.smoke
++                        else ("COMPLETED" if full else "INCOMPLETE_NOT_A_RESULT")
++                    ),
++                    "steps": completed,
++                    "wall_seconds": wall,
++                    "timed_out": timed_out,
++                    "first_ce": ntp_trace[0] if ntp_trace else None,
++                    "last_ce": ntp_trace[-1] if ntp_trace else None,
++                    "final_model_sha256": model_hash(model),
++                    "eligible_for_quality_comparison": full and not args.smoke,
++                },
++                indent=2,
++            ),
++            encoding="utf8",
++        )
+     finally:
+         writer.close()
+-        if external:external.close()
+-
+-if __name__=="__main__":main()
++        if external:
++            external.close()
++
++
++if __name__ == "__main__":
++    main()
+--- a/teams/05-architecture/harness/week2/artifacts.py
++++ b/teams/05-architecture/harness/week2/artifacts.py
+@@ -1,4 +1,5 @@
+ """Strict tokenizer-v0 and G4 v2 raw-table integrity checks."""
++
+ from pathlib import Path
+ import hashlib
+ import json
+@@ -7,64 +8,109 @@
+ 
+ V0_SHA256 = "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5"
+ 
++
+ def sha256(path):
+-    h=hashlib.sha256()
+-    with open(path,"rb") as f:
+-        for block in iter(lambda:f.read(1024*1024), b""):h.update(block)
++    h = hashlib.sha256()
++    with open(path, "rb") as f:
++        for block in iter(lambda: f.read(1024 * 1024), b""):
++            h.update(block)
+     return h.hexdigest()
+ 
++
+ class Artifacts:
+-    def __init__(self, tokenizer_path, table_path, expected_tokenizer_sha=V0_SHA256, expected_vocab=131072):
+-        self.tokenizer_sha=sha256(tokenizer_path)
+-        if self.tokenizer_sha!=expected_tokenizer_sha:
+-            raise ValueError("Tokenizer identity mismatch: v0 must not silently become baseline/v0.1/v2")
+-        self.tokenizer=Tokenizer.from_file(str(tokenizer_path))
+-        self.tokenizer.no_padding();self.tokenizer.no_truncation()
+-        if self.tokenizer.get_vocab_size(with_added_tokens=True)!=expected_vocab:
++    def __init__(
++        self,
++        tokenizer_path,
++        table_path,
++        expected_tokenizer_sha=V0_SHA256,
++        expected_vocab=131072,
++    ):
++        # Check the tokenizer identity before using its token IDs to index the table.
++        self.tokenizer_sha = sha256(tokenizer_path)
++        if self.tokenizer_sha != expected_tokenizer_sha:
++            raise ValueError(
++                "Tokenizer identity mismatch: v0 must not silently become baseline/v0.1/v2"
++            )
++        self.tokenizer = Tokenizer.from_file(str(tokenizer_path))
++        self.tokenizer.no_padding()
++        self.tokenizer.no_truncation()
++        if self.tokenizer.get_vocab_size(with_added_tokens=True) != expected_vocab:
+             raise ValueError("Vocabulary mismatch")
+-        with np.load(table_path,allow_pickle=False) as z:
+-            if int(z["format_version"])!=2 or str(z["kind"])!="raw":
+-                raise ValueError("Expected Team 4 format-v2 RAW table, not decoded-token bytes")
+-            if str(z["tokenizer_sha256"])!=self.tokenizer_sha:
+-                raise ValueError("G4 table belongs to a different tokenizer: rebuild with G4 tool")
+-            self.bytes=z["bytes"].copy();self.lengths=z["lengths"].copy();self.pos_dim=int(z["pos_dim"])
+-            recorded=str(z["table_sha256"])
+-            if int(z["n_truncated"])!=0:raise ValueError("Truncated table cannot give exact heldout bytes")
+-        if self.bytes.dtype!=np.uint8 or self.lengths.dtype!=np.int16:
++        with np.load(table_path, allow_pickle=False) as z:
++            if int(z["format_version"]) != 2 or str(z["kind"]) != "raw":
++                raise ValueError(
++                    "Expected Team 4 format-v2 RAW table, not decoded-token bytes"
++                )
++            if str(z["tokenizer_sha256"]) != self.tokenizer_sha:
++                raise ValueError(
++                    "G4 table belongs to a different tokenizer: rebuild with G4 tool"
++                )
++            self.bytes = z["bytes"].copy()
++            self.lengths = z["lengths"].copy()
++            self.pos_dim = int(z["pos_dim"])
++            recorded = str(z["table_sha256"])
++            if int(z["n_truncated"]) != 0:
++                raise ValueError("Truncated table cannot give exact heldout bytes")
++        if self.bytes.dtype != np.uint8 or self.lengths.dtype != np.int16:
+             raise ValueError("Invalid table dtype")
+-        if self.bytes.shape!=(expected_vocab,self.pos_dim) or self.lengths.shape!=(expected_vocab,):
++        if self.bytes.shape != (expected_vocab, self.pos_dim) or self.lengths.shape != (
++            expected_vocab,
++        ):
+             raise ValueError("Invalid table shape")
+-        if np.any(self.lengths<=0) or np.any(self.lengths>self.pos_dim):raise ValueError("Invalid byte lengths")
+-        h=hashlib.sha256(f"ke2-table-v2|raw|{self.pos_dim}|".encode())
+-        h.update(np.ascontiguousarray(self.bytes).tobytes());h.update(np.ascontiguousarray(self.lengths).tobytes())
+-        if h.hexdigest()!=recorded:raise ValueError("Table content hash mismatch")
++        if np.any(self.lengths <= 0) or np.any(self.lengths > self.pos_dim):
++            raise ValueError("Invalid byte lengths")
++        h = hashlib.sha256(f"ke2-table-v2|raw|{self.pos_dim}|".encode())
++        h.update(np.ascontiguousarray(self.bytes).tobytes())
++        h.update(np.ascontiguousarray(self.lengths).tobytes())
++        if h.hexdigest() != recorded:
++            raise ValueError("Table content hash mismatch")
+         # Independently check all rows against the tokenizer JSON, not just sample text.
+-        spec=json.loads(Path(tokenizer_path).read_text(encoding="utf8"))
+-        alphabet=list(range(33,127))+list(range(161,173))+list(range(174,256))
+-        chars=alphabet.copy();extra=0
++        spec = json.loads(Path(tokenizer_path).read_text(encoding="utf8"))
++        alphabet = list(range(33, 127)) + list(range(161, 173)) + list(range(174, 256))
++        chars = alphabet.copy()
++        extra = 0
+         for b in range(256):
+-            if b not in alphabet:alphabet.append(b);chars.append(256+extra);extra+=1
+-        inverse={chr(c):b for b,c in zip(alphabet,chars)}
+-        pieces={i:piece for piece,i in spec["model"]["vocab"].items()}
+-        added={a["id"]:a["content"] for a in spec.get("added_tokens",[])}
++            if b not in alphabet:
++                alphabet.append(b)
++                chars.append(256 + extra)
++                extra += 1
++        inverse = {chr(c): b for b, c in zip(alphabet, chars)}
++        pieces = {i: piece for piece, i in spec["model"]["vocab"].items()}
++        added = {a["id"]: a["content"] for a in spec.get("added_tokens", [])}
+         for i in range(expected_vocab):
+-            expected=added[i].encode("utf8") if i in added else bytes(inverse[c] for c in pieces[i])
+-            actual=self.bytes[i,:int(self.lengths[i])].tobytes()
+-            if expected!=actual:raise ValueError(f"Raw table/tokenizer row mismatch at ID {i}")
+-        self.table_content_sha=recorded;self.table_file_sha=sha256(table_path)
+-        self.bos_id=self.tokenizer.token_to_id("<|begin_of_text|>")
+-        self.pad_id=self.tokenizer.token_to_id("<|pad|>")
+-        if self.bos_id is None or self.pad_id is None:raise ValueError("Missing actual BOS/PAD IDs")
++            expected = (
++                added[i].encode("utf8")
++                if i in added
++                else bytes(inverse[c] for c in pieces[i])
++            )
++            actual = self.bytes[i, : int(self.lengths[i])].tobytes()
++            if expected != actual:
++                raise ValueError(f"Raw table/tokenizer row mismatch at ID {i}")
++        self.table_content_sha = recorded
++        self.table_file_sha = sha256(table_path)
++        self.bos_id = self.tokenizer.token_to_id("<|begin_of_text|>")
++        self.pad_id = self.tokenizer.token_to_id("<|pad|>")
++        if self.bos_id is None or self.pad_id is None:
++            raise ValueError("Missing actual BOS/PAD IDs")
+ 
+-    def encode(self,text):
+-        if not isinstance(text,str):raise ValueError("Expected a text string")
+-        ids=self.tokenizer.encode(text,add_special_tokens=False).ids
+-        raw=b"".join(self.bytes[i,:int(self.lengths[i])].tobytes() for i in ids)
+-        if raw!=text.encode("utf8"):
+-            raise ValueError("Tokenizer/table does not exactly reconstruct source UTF-8; BPB would be invalid")
++    def encode(self, text):
++        if not isinstance(text, str):
++            raise ValueError("Expected a text string")
++        ids = self.tokenizer.encode(text, add_special_tokens=False).ids
++        raw = b"".join(self.bytes[i, : int(self.lengths[i])].tobytes() for i in ids)
++        if raw != text.encode("utf8"):
++            raise ValueError(
++                "Tokenizer/table does not exactly reconstruct source UTF-8; BPB would be invalid"
++            )
+         return ids
+ 
+     def identity(self):
+-        return dict(tokenizer_sha256=self.tokenizer_sha,table_file_sha256=self.table_file_sha,
+-                    table_content_sha256=self.table_content_sha,vocab_size=len(self.lengths),
+-                    pos_dim=self.pos_dim,bos_id=self.bos_id,pad_id=self.pad_id)
++        return dict(
++            tokenizer_sha256=self.tokenizer_sha,
++            table_file_sha256=self.table_file_sha,
++            table_content_sha256=self.table_content_sha,
++            vocab_size=len(self.lengths),
++            pos_dim=self.pos_dim,
++            bos_id=self.bos_id,
++            pad_id=self.pad_id,
++        )
+--- a/teams/05-architecture/harness/week2/config.py
++++ b/teams/05-architecture/harness/week2/config.py
+@@ -1,4 +1,5 @@
+ """Adapt lead-owned G5 arm files; do not load mutable G6 defaults."""
++
+ from pathlib import Path
+ import copy
+ import hashlib
+@@ -7,8 +8,10 @@
+ 
+ TEAM = Path(__file__).resolve().parents[2]
+ 
++
+ class UniqueLoader(yaml.SafeLoader):
+     pass
++
+ 
+ def _mapping(loader, node, deep=False):
+     result = {}
+@@ -19,7 +22,9 @@
+         result[key] = loader.construct_object(value_node, deep=deep)
+     return result
+ 
++
+ UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _mapping)
++
+ 
+ def merge(base, override):
+     result = copy.deepcopy(base)
+@@ -30,11 +35,13 @@
+             result[key] = copy.deepcopy(value)
+     return result
+ 
++
+ def read_yaml(path):
+     value = yaml.load(Path(path).read_text(encoding="utf8"), Loader=UniqueLoader)
+     if not isinstance(value, dict):
+         raise ValueError("Config must be a mapping: " + str(path))
+     return value
++
+ 
+ def load(path, seen=None):
+     """Load small harness resolution files, not the G6-inheriting arm tree."""
+@@ -47,10 +54,12 @@
+     parent = obj.pop("inherit", None)
+     return merge(load(path.parent / parent, seen), obj) if parent else obj
+ 
++
+ def _unknown(obj, allowed, context):
+     extra = set(obj) - set(allowed)
+     if extra:
+         raise ValueError(context + ": unsupported fields " + str(sorted(extra)))
++
+ 
+ def load_runtime(arm_path, runtime_path=None):
+     """Resolve G5 declarations to a native runtime config with recorded provenance.
+@@ -62,24 +71,53 @@
+     team = runtime_path.parents[1]
+     arms_root = (team / "configs/arms").resolve()
+     runtime = read_yaml(runtime_path)
+-    _unknown(runtime, ["contract", "model", "optim", "run", "approval", "evaluation", "budgets"], "runtime")
+-    _unknown(runtime["model"], ["activation", "position", "rope_theta", "rotary_fraction", "norm_eps", "mtp_weight", "moe"], "runtime.model")
++    _unknown(
++        runtime,
++        ["contract", "model", "optim", "run", "approval", "evaluation", "budgets"],
++        "runtime",
++    )
++    _unknown(
++        runtime["model"],
++        [
++            "activation",
++            "position",
++            "rope_theta",
++            "rotary_fraction",
++            "norm_eps",
++            "mtp_weight",
++            "moe",
++        ],
++        "runtime.model",
++    )
+     _unknown(runtime["model"]["moe"], ["bias", "bias_gamma"], "runtime.model.moe")
+     _unknown(runtime["optim"], ["betas", "eps", "schedule"], "runtime.optim")
+-    _unknown(runtime["run"], ["micro_batch_size", "eval_every_steps", "compile", "flush_every_steps"], "runtime.run")
++    _unknown(
++        runtime["run"],
++        ["micro_batch_size", "eval_every_steps", "compile", "flush_every_steps"],
++        "runtime.run",
++    )
+     plan = team / "experiments/plan_v1.md"
+-    plan_hash = hashlib.sha256(plan.read_text(encoding="utf8").encode("utf8")).hexdigest()
++    plan_hash = hashlib.sha256(
++        plan.read_text(encoding="utf8").encode("utf8")
++    ).hexdigest()
+     path = Path(arm_path).resolve()
+     seen, nodes, sources = set(), [], []
+     while True:
+         if not path.is_relative_to(arms_root):
+-            raise ValueError("Arm inheritance must stay inside the lead G5 configs/arms tree")
++            raise ValueError(
++                "Arm inheritance must stay inside the lead G5 configs/arms tree"
++            )
+         if path in seen:
+             raise ValueError("Arm inheritance cycle")
+         seen.add(path)
+         obj = read_yaml(path)
+         _unknown(obj, ["inherit", "intended", "model", "optim", "run"], "lead arm")
+-        sources.append({"path": path.relative_to(team).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
++        sources.append(
++            {
++                "path": path.relative_to(team).as_posix(),
++                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
++            }
++        )
+         parent = obj.pop("inherit", None)
+         nodes.append(obj)
+         if path.parent == arms_root and path.stem in ["t1", "t2", "t3"]:
+@@ -91,40 +129,152 @@
+             raise ValueError("Arm does not reach a lead t1/t2/t3 profile")
+         path = (path.parent / parent).resolve()
+     declared = {}
++    # Apply parent settings first so the leaf arm can override them.
+     for obj in reversed(nodes):
+         declared = merge(declared, obj)
+     src = declared["model"]
+-    _unknown(src, ["vocab_size", "block_size", "n_layer", "n_head", "n_kv_head", "n_embd", "mlp_ratio", "embedding", "ke_max_pos", "ke_mode", "ffn", "moe", "activation", "position", "rope_theta", "reversible", "mtp", "mtp_weight", "attn_impl", "ce_impl", "norm_eps", "rotary_fraction", "attn_pattern", "attn_window", "attn_sink", "attn_gate", "attn_gate_input", "attn_gate_bias", "attn_gate_init"], "lead model")
+-    _unknown(src["moe"], ["num_experts", "num_shared", "top_k", "ffn_hidden", "bias", "dispatch", "bias_gamma"], "lead model.moe")
+-    _unknown(declared["optim"], ["name", "lr", "weight_decay", "muon_lr", "schedule", "warmup_steps", "betas", "eps"], "lead optim")
+-    _unknown(declared["run"], ["seed", "batch_size", "grad_clip", "dtype", "compile", "steps", "max_time_min"], "lead run")
++    _unknown(
++        src,
++        [
++            "vocab_size",
++            "block_size",
++            "n_layer",
++            "n_head",
++            "n_kv_head",
++            "n_embd",
++            "mlp_ratio",
++            "embedding",
++            "ke_max_pos",
++            "ke_mode",
++            "ffn",
++            "moe",
++            "activation",
++            "position",
++            "rope_theta",
++            "reversible",
++            "mtp",
++            "mtp_weight",
++            "attn_impl",
++            "ce_impl",
++            "norm_eps",
++            "rotary_fraction",
++            "attn_pattern",
++            "attn_window",
++            "attn_sink",
++            "attn_gate",
++            "attn_gate_input",
++            "attn_gate_bias",
++            "attn_gate_init",
++        ],
++        "lead model",
++    )
++    _unknown(
++        src["moe"],
++        [
++            "num_experts",
++            "num_shared",
++            "top_k",
++            "ffn_hidden",
++            "bias",
++            "dispatch",
++            "bias_gamma",
++        ],
++        "lead model.moe",
++    )
++    _unknown(
++        declared["optim"],
++        [
++            "name",
++            "lr",
++            "weight_decay",
++            "muon_lr",
++            "schedule",
++            "warmup_steps",
++            "betas",
++            "eps",
++        ],
++        "lead optim",
++    )
++    _unknown(
++        declared["run"],
++        [
++            "seed",
++            "batch_size",
++            "grad_clip",
++            "dtype",
++            "compile",
++            "steps",
++            "max_time_min",
++        ],
++        "lead run",
++    )
+     if src.get("embedding") not in ["ke1", "g4_raw_ke"] or src.get("ffn") != "moe":
+         raise ValueError("Native harness requires the declared Kronecker/MoE path")
+-    if src.get("ke_mode") not in [None,"dynamic"]:
+-        raise ValueError("Only dynamic native KE projection is supported; cached mode cannot be ignored")
++    if src.get("ke_mode") not in [None, "dynamic"]:
++        raise ValueError(
++            "Only dynamic native KE projection is supported; cached mode cannot be ignored"
++        )
+     model = copy.deepcopy(runtime["model"])
+     for key in ["embedding", "attn_impl", "mtp", "reversible", "ce_impl"]:
+-        if key not in src:raise ValueError("Missing explicit arm setting: model."+key)
+-        model[key]=src[key]
+-    if "dispatch" not in src["moe"]:raise ValueError("Missing explicit arm setting: model.moe.dispatch")
+-
+-    for key in ["vocab_size", "block_size", "n_layer", "n_head", "n_kv_head", "n_embd", "ke_max_pos"]:
++        if key not in src:
++            raise ValueError("Missing explicit arm setting: model." + key)
++        model[key] = src[key]
++    if "dispatch" not in src["moe"]:
++        raise ValueError("Missing explicit arm setting: model.moe.dispatch")
++
++    for key in [
++        "vocab_size",
++        "block_size",
++        "n_layer",
++        "n_head",
++        "n_kv_head",
++        "n_embd",
++        "ke_max_pos",
++    ]:
+         if key not in src:
+             raise ValueError("Missing explicit lead dimension: model." + key)
+         model[key] = src[key]
+-    for key in ["activation", "position", "rope_theta", "reversible", "mtp", "mtp_weight", "attn_impl", "ce_impl", "norm_eps", "rotary_fraction", "attn_pattern", "attn_window", "attn_sink", "attn_gate", "attn_gate_input", "attn_gate_bias", "attn_gate_init"]:
++    for key in [
++        "activation",
++        "position",
++        "rope_theta",
++        "reversible",
++        "mtp",
++        "mtp_weight",
++        "attn_impl",
++        "ce_impl",
++        "norm_eps",
++        "rotary_fraction",
++        "attn_pattern",
++        "attn_window",
++        "attn_sink",
++        "attn_gate",
++        "attn_gate_input",
++        "attn_gate_bias",
++        "attn_gate_init",
++    ]:
+         if key in src:
+-            model[key] = src[key].lower() if key in ["activation", "position"] and isinstance(src[key], str) else src[key]
++            model[key] = (
++                src[key].lower()
++                if key in ["activation", "position"] and isinstance(src[key], str)
++                else src[key]
++            )
+     model["moe"] = merge(model["moe"], src["moe"])
+     explicit_width = src["moe"].get("ffn_hidden")
+     intended_width = declared.get("intended", {}).get("instructor_expert_ffn")
+-    if explicit_width is not None and intended_width is not None and explicit_width != intended_width:
++    if (
++        explicit_width is not None
++        and intended_width is not None
++        and explicit_width != intended_width
++    ):
+         raise ValueError("Explicit expert width disagrees with lead intended width")
+     width = explicit_width if explicit_width is not None else intended_width
+     if type(width) is not int or width <= 0:
+         raise ValueError("Missing absolute expert width; refuse mlp_ratio fallback")
+     ratio = src.get("mlp_ratio")
+-    if ratio is not None and (type(ratio) not in [float, int] or ratio * model["n_embd"] != width):
++    if ratio is not None and (
++        type(ratio) not in [float, int] or ratio * model["n_embd"] != width
++    ):
+         raise ValueError("Lead ratio and absolute expert width conflict")
+     model["moe"]["ffn_hidden"] = width
+     optim = merge(runtime["optim"], declared["optim"])
+@@ -141,71 +291,176 @@
+         lead_choices["model.moe.bias"] = src["moe"]["bias"]
+     if "max_time_min" in declared["intended"]:
+         run["max_time_min"] = declared["intended"]["max_time_min"]
+-    return {"intended": {**declared["intended"], "profile": profile, "lead_intent": declared["intended"]},
+-            "model": model, "optim": optim, "run": run,
+-            "approval": copy.deepcopy(runtime["approval"]), "evaluation": copy.deepcopy(runtime["evaluation"]),
+-            "provenance": {"arm_sources": sources, "runtime_sha256": hashlib.sha256(runtime_path.read_bytes()).hexdigest(),
+-                           "plan_sha256": plan_hash, "plan_hash_normalization": "UTF-8 with LF newlines", "lead_snapshot": runtime["contract"]["lead_snapshot"],
+-                           "expert_width_source": "model.moe.ffn_hidden" if explicit_width is not None else "intended.instructor_expert_ffn",
+-                           "lead_explicit_choices": lead_choices, "g6_inheritance": "not loaded; explicit G5 declarations only"}}
++    return {
++        "intended": {
++            **declared["intended"],
++            "profile": profile,
++            "lead_intent": declared["intended"],
++        },
++        "model": model,
++        "optim": optim,
++        "run": run,
++        "approval": copy.deepcopy(runtime["approval"]),
++        "evaluation": copy.deepcopy(runtime["evaluation"]),
++        "provenance": {
++            "arm_sources": sources,
++            "runtime_sha256": hashlib.sha256(runtime_path.read_bytes()).hexdigest(),
++            "plan_sha256": plan_hash,
++            "plan_hash_normalization": "UTF-8 with LF newlines",
++            "lead_snapshot": runtime["contract"]["lead_snapshot"],
++            "expert_width_source": (
++                "model.moe.ffn_hidden"
++                if explicit_width is not None
++                else "intended.instructor_expert_ffn"
++            ),
++            "lead_explicit_choices": lead_choices,
++            "g6_inheritance": "not loaded; explicit G5 declarations only",
++        },
++    }
++
+ 
+ def validate(c):
+-    errors=[];m=c["model"];r=c["run"];e=m["moe"];o=c["optim"]
+-    def positive(v):return type(v) is int and v>0
+-    def number(v):return type(v) in (float,int) and math.isfinite(v)
+-    for k in ["vocab_size","block_size","n_layer","n_head","n_kv_head","n_embd"]:
+-        if not positive(m.get(k)):errors.append("model."+k+" must be positive integer")
+-    for k in ["num_experts","top_k","ffn_hidden"]:
+-        if not positive(e.get(k)):errors.append("model.moe."+k+" must be positive integer")
+-    for k in ["batch_size","micro_batch_size","steps","eval_every_steps","flush_every_steps"]:
+-        if not positive(r.get(k)):errors.append("run."+k+" must be positive integer")
+-    if errors:return errors
+-    if m["n_embd"]%m["n_head"] or m["n_head"]%m["n_kv_head"]:errors.append("Invalid GQA geometry")
+-    if (m["n_embd"]//m["n_head"])%2:errors.append("RoPE needs even head dim")
+-    if not 1<=e["top_k"]<=e["num_experts"] or type(e["num_shared"]) is not int or e["num_shared"]<0:errors.append("Invalid experts")
+-    if e.get("bias") is not False:errors.append("Only explicit bias-free expert implementation is supported; pending/bias=true must not be ignored")
+-    if e.get("dispatch")!="loop" or e.get("bias_gamma")!=0.0:errors.append("Only loop dispatch without dynamic router bias is supported")
+-    if m.get("activation")!="swiglu" or m.get("position")!="rope":errors.append("Week2 requires SwiGLU/RoPE")
+-    if not number(m.get("rope_theta")) or m["rope_theta"]<=0:errors.append("Explicit positive RoPE theta required")
+-    if not number(m.get("norm_eps")) or not 0<m["norm_eps"]<1:errors.append("Explicit norm epsilon required")
+-    fraction=m.get("rotary_fraction",1.0)
+-    if not number(fraction) or fraction not in (0.5,1.0):errors.append("rotary_fraction must be 0.5 or 1.0")
+-    elif 2*math.floor(fraction*(m["n_embd"]//m["n_head"])/2)<2:errors.append("Rotary dimension must be at least 2")
+-    pattern=m.get("attn_pattern",["G"]*m["n_layer"])
+-    pattern_ok=isinstance(pattern,list) and len(pattern)==m["n_layer"] and all(x in ("G","L") for x in pattern)
+-    if not pattern_ok:errors.append("attn_pattern must have one G/L entry per layer")
+-    local=pattern_ok and "L" in pattern
+-    window=m.get("attn_window")
+-    if local and (not positive(window) or window>m["block_size"]):errors.append("Local attention needs attn_window in [1, block_size]")
+-    if not local and window is not None:errors.append("attn_window set without local layers")
+-    for key in ["attn_sink","attn_gate"]:
+-        if type(m.get(key,False)) is not bool:errors.append(key+" must be boolean")
+-    if m.get("attn_sink",False) and not local:errors.append("attn_sink requires local layers")
+-    if m.get("attn_gate",False):
+-        if m.get("attn_gate_input") not in ("normalized","residual"):errors.append("Explicit attn_gate_input required: normalized/residual")
+-        if type(m.get("attn_gate_bias")) is not bool:errors.append("Explicit boolean attn_gate_bias required")
+-        if m.get("attn_gate_init") not in ("zero","linear_default"):errors.append("Explicit attn_gate_init required: zero/linear_default")
+-    elif any(m.get(k) is not None for k in ["attn_gate_input","attn_gate_bias","attn_gate_init"]):errors.append("Gate choices set while attn_gate is disabled")
+-    if m.get("reversible") is not False:errors.append("Reversibility unresolved or unsupported; must be explicit false")
+-    if type(m.get("mtp")) is not bool:errors.append("MTP must be explicitly true/false")
+-    if m.get("mtp") is True and (not number(m.get("mtp_weight")) or m["mtp_weight"]<0):errors.append("Explicit finite nonnegative MTP weight required")
+-    if m.get("mtp") is False and m.get("mtp_weight") not in (None,0.0):errors.append("MTP off requires weight 0")
+-    if m.get("ce_impl")!="torch" or m.get("attn_impl")!="eager":errors.append("Only eager attention/torch CE implemented")
+-    if "head_mode" in m or "tie_embeddings" in m:errors.append("Output head is fixed dense untied; head switches are removed")
+-    if m.get("embedding")!="ke1":errors.append("Only arm embedding ke1 is implemented with G4 raw-code projection")
+-    if r["batch_size"]%r["micro_batch_size"]:errors.append("Batch not divisible by microbatch")
+-    if o.get("name")!="adamw":errors.append("Muon backend is an EXP-2 integration dependency, never replaced silently")
+-    if o.get("schedule")!="constant":errors.append("Only lead's constant schedule supported")
+-    if not number(o.get("lr")) or o["lr"]<=0:errors.append("Explicit finite positive arm LR required")
+-    betas=o.get("betas")
+-    if not isinstance(betas,list) or len(betas)!=2 or not all(number(b) and 0<=b<1 for b in betas):errors.append("Invalid AdamW betas")
+-    if not number(o.get("eps")) or o["eps"]<=0:errors.append("Invalid AdamW epsilon")
+-    if not number(o.get("weight_decay")) or o["weight_decay"]<0:errors.append("Invalid weight decay")
+-    if type(r.get("seed")) is not int or not 0<=r["seed"]<2**32:errors.append("Seed outside supported RNG range")
+-    if not positive(m.get("ke_max_pos")):errors.append("Invalid KE/head chunk size")
+-    if c.get("evaluation",{}).get("boundary_policy")!="bos_then_all_text_tokens_document_isolated":errors.append("Unsupported scoring boundary policy")
+-    if r.get("dtype") not in ["fp32","bf16"]:errors.append("Unsupported precision")
+-    if r.get("compile") is not False:errors.append("Compiled backend not verified")
+-    if not number(r.get("grad_clip")) or r["grad_clip"]<=0:errors.append("Invalid gradient clip")
+-    if not number(r.get("max_time_min")) or r["max_time_min"]<=0:errors.append("Invalid time cap")
++    errors = []
++    m = c["model"]
++    r = c["run"]
++    e = m["moe"]
++    o = c["optim"]
++
++    def positive(v):
++        return type(v) is int and v > 0
++
++    def number(v):
++        return type(v) in (float, int) and math.isfinite(v)
++
++    for k in ["vocab_size", "block_size", "n_layer", "n_head", "n_kv_head", "n_embd"]:
++        if not positive(m.get(k)):
++            errors.append("model." + k + " must be positive integer")
++    for k in ["num_experts", "top_k", "ffn_hidden"]:
++        if not positive(e.get(k)):
++            errors.append("model.moe." + k + " must be positive integer")
++    for k in [
++        "batch_size",
++        "micro_batch_size",
++        "steps",
++        "eval_every_steps",
++        "flush_every_steps",
++    ]:
++        if not positive(r.get(k)):
++            errors.append("run." + k + " must be positive integer")
++    if errors:
++        return errors
++    if m["n_embd"] % m["n_head"] or m["n_head"] % m["n_kv_head"]:
++        errors.append("Invalid GQA geometry")
++    if (m["n_embd"] // m["n_head"]) % 2:
++        errors.append("RoPE needs even head dim")
++    if (
++        not 1 <= e["top_k"] <= e["num_experts"]
++        or type(e["num_shared"]) is not int
++        or e["num_shared"] < 0
++    ):
++        errors.append("Invalid experts")
++    if e.get("bias") is not False:
++        errors.append(
++            "Only explicit bias-free expert implementation is supported; pending/bias=true must not be ignored"
++        )
++    if e.get("dispatch") != "loop" or e.get("bias_gamma") != 0.0:
++        errors.append("Only loop dispatch without dynamic router bias is supported")
++    if m.get("activation") != "swiglu" or m.get("position") != "rope":
++        errors.append("Week2 requires SwiGLU/RoPE")
++    if not number(m.get("rope_theta")) or m["rope_theta"] <= 0:
++        errors.append("Explicit positive RoPE theta required")
++    if not number(m.get("norm_eps")) or not 0 < m["norm_eps"] < 1:
++        errors.append("Explicit norm epsilon required")
++    fraction = m.get("rotary_fraction", 1.0)
++    if not number(fraction) or fraction not in (0.5, 1.0):
++        errors.append("rotary_fraction must be 0.5 or 1.0")
++    elif 2 * math.floor(fraction * (m["n_embd"] // m["n_head"]) / 2) < 2:
++        errors.append("Rotary dimension must be at least 2")
++    pattern = m.get("attn_pattern", ["G"] * m["n_layer"])
++    pattern_ok = (
++        isinstance(pattern, list)
++        and len(pattern) == m["n_layer"]
++        and all(x in ("G", "L") for x in pattern)
++    )
++    if not pattern_ok:
++        errors.append("attn_pattern must have one G/L entry per layer")
++    local = pattern_ok and "L" in pattern
++    window = m.get("attn_window")
++    if local and (not positive(window) or window > m["block_size"]):
++        errors.append("Local attention needs attn_window in [1, block_size]")
++    if not local and window is not None:
++        errors.append("attn_window set without local layers")
++    for key in ["attn_sink", "attn_gate"]:
++        if type(m.get(key, False)) is not bool:
++            errors.append(key + " must be boolean")
++    if m.get("attn_sink", False) and not local:
++        errors.append("attn_sink requires local layers")
++    if m.get("attn_gate", False):
++        if m.get("attn_gate_input") not in ("normalized", "residual"):
++            errors.append("Explicit attn_gate_input required: normalized/residual")
++        if type(m.get("attn_gate_bias")) is not bool:
++            errors.append("Explicit boolean attn_gate_bias required")
++        if m.get("attn_gate_init") not in ("zero", "linear_default"):
++            errors.append("Explicit attn_gate_init required: zero/linear_default")
++    elif any(
++        m.get(k) is not None
++        for k in ["attn_gate_input", "attn_gate_bias", "attn_gate_init"]
++    ):
++        errors.append("Gate choices set while attn_gate is disabled")
++    if m.get("reversible") is not False:
++        errors.append("Reversibility unresolved or unsupported; must be explicit false")
++    if type(m.get("mtp")) is not bool:
++        errors.append("MTP must be explicitly true/false")
++    if m.get("mtp") is True and (
++        not number(m.get("mtp_weight")) or m["mtp_weight"] < 0
++    ):
++        errors.append("Explicit finite nonnegative MTP weight required")
++    if m.get("mtp") is False and m.get("mtp_weight") not in (None, 0.0):
++        errors.append("MTP off requires weight 0")
++    if m.get("ce_impl") != "torch" or m.get("attn_impl") != "eager":
++        errors.append("Only eager attention/torch CE implemented")
++    if "head_mode" in m or "tie_embeddings" in m:
++        errors.append("Output head is fixed dense untied; head switches are removed")
++    if m.get("embedding") != "ke1":
++        errors.append(
++            "Only arm embedding ke1 is implemented with G4 raw-code projection"
++        )
++    if r["batch_size"] % r["micro_batch_size"]:
++        errors.append("Batch not divisible by microbatch")
++    if o.get("name") != "adamw":
++        errors.append(
++            "Muon backend is an EXP-2 integration dependency, never replaced silently"
++        )
++    if o.get("schedule") != "constant":
++        errors.append("Only lead's constant schedule supported")
++    if not number(o.get("lr")) or o["lr"] <= 0:
++        errors.append("Explicit finite positive arm LR required")
++    betas = o.get("betas")
++    if (
++        not isinstance(betas, list)
++        or len(betas) != 2
++        or not all(number(b) and 0 <= b < 1 for b in betas)
++    ):
++        errors.append("Invalid AdamW betas")
++    if not number(o.get("eps")) or o["eps"] <= 0:
++        errors.append("Invalid AdamW epsilon")
++    if not number(o.get("weight_decay")) or o["weight_decay"] < 0:
++        errors.append("Invalid weight decay")
++    if type(r.get("seed")) is not int or not 0 <= r["seed"] < 2**32:
++        errors.append("Seed outside supported RNG range")
++    if not positive(m.get("ke_max_pos")):
++        errors.append("Invalid KE/head chunk size")
++    if (
++        c.get("evaluation", {}).get("boundary_policy")
++        != "bos_then_all_text_tokens_document_isolated"
++    ):
++        errors.append("Unsupported scoring boundary policy")
++    if r.get("dtype") not in ["fp32", "bf16"]:
++        errors.append("Unsupported precision")
++    if r.get("compile") is not False:
++        errors.append("Compiled backend not verified")
++    if not number(r.get("grad_clip")) or r["grad_clip"] <= 0:
++        errors.append("Invalid gradient clip")
++    if not number(r.get("max_time_min")) or r["max_time_min"] <= 0:
++        errors.append("Invalid time cap")
+     return errors
+--- a/teams/05-architecture/harness/week2/data.py
++++ b/teams/05-architecture/harness/week2/data.py
+@@ -1,78 +1,129 @@
+ """Document-isolated teacher forcing; every text token/byte scored once."""
++
+ from pathlib import Path
+ import json
+ import hashlib
+ import torch
+ 
+-def read_texts(path,require_ids=False,records=False):
+-    path=Path(path)
+-    if path.suffix==".jsonl":
+-        seen=set()
+-        with path.open(encoding="utf8",errors="strict") as f:
+-            for n,line in enumerate(f,1):
+-                if not line.strip():continue
+-                obj=json.loads(line)
+-                if not isinstance(obj,dict) or not isinstance(obj.get("text"),str):
++
++def read_texts(path, require_ids=False, records=False):
++    path = Path(path)
++    if path.suffix == ".jsonl":
++        seen = set()
++        with path.open(encoding="utf8", errors="strict") as f:
++            for n, line in enumerate(f, 1):
++                if not line.strip():
++                    continue
++                obj = json.loads(line)
++                if not isinstance(obj, dict) or not isinstance(obj.get("text"), str):
+                     raise ValueError(f"{path}:{n}: expected text string")
+-                if require_ids and "id" not in obj:raise ValueError(f"{path}:{n}: missing document id")
++                if require_ids and "id" not in obj:
++                    raise ValueError(f"{path}:{n}: missing document id")
+                 if "id" in obj:
+-                    if type(obj["id"]) not in (str,int):raise ValueError("Document id must be string or integer")
+-                    identity=(type(obj["id"]).__name__,str(obj["id"]))
+-                    if identity in seen:raise ValueError("Duplicate document id")
++                    if type(obj["id"]) not in (str, int):
++                        raise ValueError("Document id must be string or integer")
++                    identity = (type(obj["id"]).__name__, str(obj["id"]))
++                    if identity in seen:
++                        raise ValueError("Duplicate document id")
+                     seen.add(identity)
+                 yield obj if records else obj["text"]
+-    elif path.suffix==".txt":
+-        yield {"text":path.read_text(encoding="utf8",errors="strict")} if records else path.read_text(encoding="utf8",errors="strict")
+-    else:raise ValueError("Week-2 byte-auditable input supports JSONL text documents or UTF-8 TXT")
++    elif path.suffix == ".txt":
++        yield (
++            {"text": path.read_text(encoding="utf8", errors="strict")}
++            if records
++            else path.read_text(encoding="utf8", errors="strict")
++        )
++    else:
++        raise ValueError(
++            "Week-2 byte-auditable input supports JSONL text documents or UTF-8 TXT"
++        )
++
+ 
+ class DocumentWindows:
+-    def __init__(self,path,artifacts,seq_len,require_ids=False,sources_path=None):
+-        self.windows=[];self.raw_bytes=0;self.tokens=0;self.document_hashes=set();self.document_count=0
+-        self.pad_id=artifacts.pad_id;self.seq_len=seq_len
+-        records=list(read_texts(path,require_ids=require_ids,records=True))
++    def __init__(self, path, artifacts, seq_len, require_ids=False, sources_path=None):
++        self.windows = []
++        self.raw_bytes = 0
++        self.tokens = 0
++        self.document_hashes = set()
++        self.document_count = 0
++        self.pad_id = artifacts.pad_id
++        self.seq_len = seq_len
++        records = list(read_texts(path, require_ids=require_ids, records=True))
+         from .scoring import source_slices
+-        slices=source_slices(sources_path,records) if sources_path else [None]*len(records)
+-        self.window_slices=[]
+-        self.slice_raw_bytes={}
+-        for doc,slice_name in zip(records,slices):
+-            text=doc['text']
+-            if slice_name is not None:self.slice_raw_bytes[slice_name]=self.slice_raw_bytes.get(slice_name,0)+len(text.encode('utf8'))
+-            self.document_count+=1
++
++        slices = (
++            source_slices(sources_path, records)
++            if sources_path
++            else [None] * len(records)
++        )
++        self.window_slices = []
++        self.slice_raw_bytes = {}
++        for doc, slice_name in zip(records, slices):
++            text = doc['text']
++            if slice_name is not None:
++                self.slice_raw_bytes[slice_name] = self.slice_raw_bytes.get(
++                    slice_name, 0
++                ) + len(text.encode('utf8'))
++            self.document_count += 1
+             self.document_hashes.add(hashlib.sha256(text.encode("utf8")).hexdigest())
+-            ids=artifacts.encode(text)
+-            self.raw_bytes+=len(text.encode("utf8"));self.tokens+=len(ids)
+-            for start in range(0,len(ids),seq_len):
+-                target=ids[start:start+seq_len]
+-                previous=artifacts.bos_id if start==0 else ids[start-1]
+-                inputs=[previous]+target[:-1]
+-                lengths=[int(artifacts.lengths[i]) for i in target]
+-                self.windows.append((inputs,target,lengths))
++            ids = artifacts.encode(text)
++            self.raw_bytes += len(text.encode("utf8"))
++            self.tokens += len(ids)
++            for start in range(0, len(ids), seq_len):
++                target = ids[start : start + seq_len]
++                previous = artifacts.bos_id if start == 0 else ids[start - 1]
++                inputs = [previous] + target[:-1]
++                lengths = [int(artifacts.lengths[i]) for i in target]
++                self.windows.append((inputs, target, lengths))
+                 self.window_slices.append(slice_name)
+-        if not self.windows or not self.raw_bytes:raise ValueError("Empty/zero-byte dataset")
+-        if sum(sum(x[2]) for x in self.windows)!=self.raw_bytes:raise ValueError("Byte conservation failed")
++        if not self.windows or not self.raw_bytes:
++            raise ValueError("Empty/zero-byte dataset")
++        if sum(sum(x[2]) for x in self.windows) != self.raw_bytes:
++            raise ValueError("Byte conservation failed")
+ 
+-    def batch(self,indices,device):
+-        rows=[self.windows[int(i)] for i in indices]
++    def batch(self, indices, device):
++        rows = [self.windows[int(i)] for i in indices]
+         # No cross-document attention: every row is one window of one document.
+-        x=torch.full((len(rows),self.seq_len),self.pad_id,dtype=torch.long)
+-        y=torch.full_like(x,-100);lengths=torch.zeros_like(x)
+-        for i,(a,b,c) in enumerate(rows):
+-            x[i,:len(a)]=torch.tensor(a);y[i,:len(b)]=torch.tensor(b);lengths[i,:len(c)]=torch.tensor(c)
+-        return x.to(device),y.to(device),lengths.to(device)
++        x = torch.full((len(rows), self.seq_len), self.pad_id, dtype=torch.long)
++        y = torch.full_like(x, -100)
++        lengths = torch.zeros_like(x)
++        for i, (a, b, c) in enumerate(rows):
++            x[i, : len(a)] = torch.tensor(a)
++            y[i, : len(b)] = torch.tensor(b)
++            lengths[i, : len(c)] = torch.tensor(c)
++        return x.to(device), y.to(device), lengths.to(device)
+ 
++
++# The sampler owns its RNG so model initialization cannot change data order.
+ class BatchStream:
+-    def __init__(self,dataset,batch_size,seed):
+-        self.dataset=dataset;self.batch_size=batch_size
+-        self.generator=torch.Generator().manual_seed(seed)
+-        self.order=torch.randperm(len(dataset.windows),generator=self.generator).tolist();self.offset=0
+-    def next(self,device):
+-        ids=[]
+-        while len(ids)<self.batch_size:
+-            if self.offset==len(self.order):
+-                self.order=torch.randperm(len(self.dataset.windows),generator=self.generator).tolist();self.offset=0
+-            n=min(self.batch_size-len(ids),len(self.order)-self.offset)
+-            ids+=self.order[self.offset:self.offset+n];self.offset+=n
+-        return self.dataset.batch(ids,device)
+-    def state_dict(self):return dict(order=self.order,offset=self.offset,rng=self.generator.get_state())
+-    def load_state_dict(self,state):
+-        self.order=state["order"];self.offset=state["offset"];self.generator.set_state(state["rng"])
++    def __init__(self, dataset, batch_size, seed):
++        self.dataset = dataset
++        self.batch_size = batch_size
++        self.generator = torch.Generator().manual_seed(seed)
++        self.order = torch.randperm(
++            len(dataset.windows), generator=self.generator
++        ).tolist()
++        self.offset = 0
++
++    def next(self, device):
++        ids = []
++        while len(ids) < self.batch_size:
++            if self.offset == len(self.order):
++                self.order = torch.randperm(
++                    len(self.dataset.windows), generator=self.generator
++                ).tolist()
++                self.offset = 0
++            n = min(self.batch_size - len(ids), len(self.order) - self.offset)
++            ids += self.order[self.offset : self.offset + n]
++            self.offset += n
++        return self.dataset.batch(ids, device)
++
++    def state_dict(self):
++        return dict(
++            order=self.order, offset=self.offset, rng=self.generator.get_state()
++        )
++
++    def load_state_dict(self, state):
++        self.order = state["order"]
++        self.offset = state["offset"]
++        self.generator.set_state(state["rng"])
+--- a/teams/05-architecture/harness/week2/evaluation.py
++++ b/teams/05-architecture/harness/week2/evaluation.py
+@@ -1,43 +1,89 @@
+ """Heldout sum-of-loss / sum-of-raw-bytes scorer, never batch-mean BPB."""
++
+ import math
+ import torch
+ from torch.nn import functional as F
+ 
+-def token_nll(logits,targets):
+-    return F.cross_entropy(logits.float().reshape(-1,logits.shape[-1]),targets.reshape(-1),ignore_index=-100,reduction="none").reshape(targets.shape)
++
++# Keep per-token losses so evaluation can normalize by bytes after summing.
++def token_nll(logits, targets):
++    return F.cross_entropy(
++        logits.float().reshape(-1, logits.shape[-1]),
++        targets.reshape(-1),
++        ignore_index=-100,
++        reduction="none",
++    ).reshape(targets.shape)
++
+ 
+ @torch.no_grad()
+-def evaluate(model,dataset,batch_size,device,autocast_context):
+-    training=model.training;cpu_rng=torch.get_rng_state();cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+-    values=[];byte_count=0;token_count=0;by_slice={}
++def evaluate(model, dataset, batch_size, device, autocast_context):
++    training = model.training
++    cpu_rng = torch.get_rng_state()
++    cuda_rng = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
++    values = []
++    byte_count = 0
++    token_count = 0
++    by_slice = {}
+     try:
+         model.eval()
+-        for start in range(0,len(dataset.windows),batch_size):
+-            x,y,lengths=dataset.batch(range(start,min(start+batch_size,len(dataset.windows))),device)
+-            with autocast_context():nll=token_nll(model(x,y!=-100),y)
+-            if not torch.isfinite(nll).all():raise ValueError("Nonfinite heldout NLL")
+-            values.append(math.fsum(nll[y!=-100].double().cpu().tolist()))
+-            byte_count+=int(lengths.sum());token_count+=int((y!=-100).sum())
++        for start in range(0, len(dataset.windows), batch_size):
++            x, y, lengths = dataset.batch(
++                range(start, min(start + batch_size, len(dataset.windows))), device
++            )
++            with autocast_context():
++                nll = token_nll(model(x, y != -100), y)
++            if not torch.isfinite(nll).all():
++                raise ValueError("Nonfinite heldout NLL")
++            values.append(math.fsum(nll[y != -100].double().cpu().tolist()))
++            byte_count += int(lengths.sum())
++            token_count += int((y != -100).sum())
+             for offset in range(len(x)):
+-                name=dataset.window_slices[start+offset]
++                name = dataset.window_slices[start + offset]
+                 if name is not None:
+-                    totals=by_slice.setdefault(name,{'nats':[],'bytes':0,'tokens':0})
+-                    totals['nats'].append(math.fsum(nll[offset][y[offset]!=-100].double().cpu().tolist()))
+-                    totals['bytes']+=int(lengths[offset].sum());totals['tokens']+=int((y[offset]!=-100).sum())
+-        if byte_count!=dataset.raw_bytes:raise ValueError("Heldout denominator failed byte conservation")
+-        total=math.fsum(values)
+-        result={"val/nll_nats":total,"val/utf8_bytes":byte_count,"val/scored_tokens":token_count,
+-                "val/bpb":total/math.log(2)/byte_count,"val/perplexity":math.exp(total/token_count)}
++                    totals = by_slice.setdefault(
++                        name, {'nats': [], 'bytes': 0, 'tokens': 0}
++                    )
++                    totals['nats'].append(
++                        math.fsum(
++                            nll[offset][y[offset] != -100].double().cpu().tolist()
++                        )
++                    )
++                    totals['bytes'] += int(lengths[offset].sum())
++                    totals['tokens'] += int((y[offset] != -100).sum())
++        if byte_count != dataset.raw_bytes:
++            raise ValueError("Heldout denominator failed byte conservation")
++        total = math.fsum(values)
++        result = {
++            "val/nll_nats": total,
++            "val/utf8_bytes": byte_count,
++            "val/scored_tokens": token_count,
++            "val/bpb": total / math.log(2) / byte_count,
++            "val/perplexity": math.exp(total / token_count),
++        }
+         if by_slice:
+             from .scoring import group_metrics
+-            bpbs={}
+-            for name,totals in sorted(by_slice.items()):
+-                if totals['bytes']!=dataset.slice_raw_bytes[name] or totals['bytes']<=0:raise ValueError('Slice byte conservation failed')
+-                nats=math.fsum(totals['nats']);bpbs[name]=nats/math.log(2)/totals['bytes']
+-                result.update({f'val/slices/{name}/bpb':bpbs[name],f'val/slices/{name}/nll_nats':nats,
+-                               f'val/slices/{name}/utf8_bytes':totals['bytes'],f'val/slices/{name}/scored_tokens':totals['tokens']})
++
++            bpbs = {}
++            for name, totals in sorted(by_slice.items()):
++                if (
++                    totals['bytes'] != dataset.slice_raw_bytes[name]
++                    or totals['bytes'] <= 0
++                ):
++                    raise ValueError('Slice byte conservation failed')
++                nats = math.fsum(totals['nats'])
++                bpbs[name] = nats / math.log(2) / totals['bytes']
++                result.update(
++                    {
++                        f'val/slices/{name}/bpb': bpbs[name],
++                        f'val/slices/{name}/nll_nats': nats,
++                        f'val/slices/{name}/utf8_bytes': totals['bytes'],
++                        f'val/slices/{name}/scored_tokens': totals['tokens'],
++                    }
++                )
+             result.update(group_metrics(bpbs))
+         return result
+     finally:
+-        model.train(training);torch.set_rng_state(cpu_rng)
+-        if cuda_rng is not None:torch.cuda.set_rng_state_all(cuda_rng)
++        model.train(training)
++        torch.set_rng_state(cpu_rng)
++        if cuda_rng is not None:
++            torch.cuda.set_rng_state_all(cuda_rng)
+--- a/teams/05-architecture/harness/week2/model.py
++++ b/teams/05-architecture/harness/week2/model.py
+@@ -3,159 +3,278 @@
+ Dense untied output head per TSAI review; Kronecker projection is input-only.
+ No fused kernels, reversible layers or expert parallelism are claimed.
+ """
++
+ import math
+ import torch
+ from torch import nn
+ from torch.nn import functional as F
+ 
+ 
+-def codec(rows,lengths):
++def codec(rows, lengths):
+     """Independent dense FP32 reference; same unbiased-std convention as G4."""
+-    p=rows.shape[1];n=len(rows);lengths=lengths.long()
+-    positions=torch.arange(p,device=rows.device).expand(n,-1)
+-    indices=rows.long()*p+positions
+-    source=(positions<lengths[:,None]).float()*lengths.clamp_min(1).float().rsqrt()[:,None]
+-    out=torch.zeros(n,256*p,device=rows.device)
++    p = rows.shape[1]
++    n = len(rows)
++    lengths = lengths.long()
++    positions = torch.arange(p, device=rows.device).expand(n, -1)
++    indices = rows.long() * p + positions
++    source = (positions < lengths[:, None]).float() * lengths.clamp_min(
++        1
++    ).float().rsqrt()[:, None]
++    out = torch.zeros(n, 256 * p, device=rows.device)
+     # Each position has a distinct flattened column, including padded positions.
+-    out.scatter_(1,indices,source)
+-    centered=out-out.mean(-1,keepdim=True)
+-    return centered/(centered.std(-1,keepdim=True,correction=1)+1e-6)
++    out.scatter_(1, indices, source)
++    centered = out - out.mean(-1, keepdim=True)
++    return centered / (centered.std(-1, keepdim=True, correction=1) + 1e-6)
++
+ 
+ class KE2(nn.Module):
+-    def __init__(self,rows,lengths,width):
+-        super().__init__()
+-        self.register_buffer("rows",torch.as_tensor(rows,dtype=torch.uint8).clone())
+-        self.register_buffer("lengths",torch.as_tensor(lengths,dtype=torch.long).clone())
+-        self.p=rows.shape[1];self.vocab=len(rows);self.width=width
+-        self.projection=nn.Linear(256*self.p,width,bias=False)
+-        nn.init.normal_(self.projection.weight,std=1/math.sqrt(256*self.p))
+-
+-    def projected(self,ids):
++    def __init__(self, rows, lengths, width):
++        super().__init__()
++        self.register_buffer("rows", torch.as_tensor(rows, dtype=torch.uint8).clone())
++        self.register_buffer(
++            "lengths", torch.as_tensor(lengths, dtype=torch.long).clone()
++        )
++        self.p = rows.shape[1]
++        self.vocab = len(rows)
++        self.width = width
++        self.projection = nn.Linear(256 * self.p, width, bias=False)
++        nn.init.normal_(self.projection.weight, std=1 / math.sqrt(256 * self.p))
++
++    def projected(self, ids):
+         """Sparse closed-form application of the same normalized G4 code.
+ 
+         Avoid allocating V x (256P) raw codes. Equivalent in real arithmetic;
+         FP32 reduction ordering differs and is tested against the dense reference.
+         """
+-        shape=ids.shape;flat=ids.reshape(-1)
+-        lengths=self.lengths[flat];positions=torch.arange(self.p,device=ids.device)
+-        indices=self.rows[flat].long()*self.p+positions
+-        weight=self.projection.weight.float().t()
+-        selected=weight[indices]  # [tokens, P, d_model]
+-        valid=positions[None,:]<lengths[:,None]
+-        selected_sum=(selected*valid[:,:,None]).sum(1)
+-        dim=256*self.p
+-        l=lengths.float();scale=l.clamp_min(1).rsqrt()
+-        mean=l*scale/dim
+-        variance=(l*(scale-mean).square()+(dim-l)*mean.square())/(dim-1)
+-        denom=variance.sqrt()+1e-6
+-        high=(scale-mean)/denom;low=-mean/denom
+-        result=(high-low)[:,None]*selected_sum+low[:,None]*weight.sum(0)
+-        return result.reshape(*shape,self.width)
+-
+-    def forward(self,ids):return self.projected(ids)
++        shape = ids.shape
++        flat = ids.reshape(-1)
++        lengths = self.lengths[flat]
++        positions = torch.arange(self.p, device=ids.device)
++        indices = self.rows[flat].long() * self.p + positions
++        weight = self.projection.weight.float().t()
++        selected = weight[indices]  # [tokens, P, d_model]
++        valid = positions[None, :] < lengths[:, None]
++        selected_sum = (selected * valid[:, :, None]).sum(1)
++        dim = 256 * self.p
++        l = lengths.float()
++        scale = l.clamp_min(1).rsqrt()
++        mean = l * scale / dim
++        variance = (l * (scale - mean).square() + (dim - l) * mean.square()) / (dim - 1)
++        denom = variance.sqrt() + 1e-6
++        high = (scale - mean) / denom
++        low = -mean / denom
++        result = (high - low)[:, None] * selected_sum + low[:, None] * weight.sum(0)
++        return result.reshape(*shape, self.width)
++
++    def forward(self, ids):
++        return self.projected(ids)
++
+ 
+ class RMSNorm(nn.Module):
+-    def __init__(self,width,eps):super().__init__();self.weight=nn.Parameter(torch.ones(width));self.eps=eps
+-    def forward(self,x):return (x.float()*torch.rsqrt(x.float().square().mean(-1,keepdim=True)+self.eps)*self.weight).to(x.dtype)
++    def __init__(self, width, eps):
++        super().__init__()
++        self.weight = nn.Parameter(torch.ones(width))
++        self.eps = eps
++
++    def forward(self, x):
++        return (
++            x.float()
++            * torch.rsqrt(x.float().square().mean(-1, keepdim=True) + self.eps)
++            * self.weight
++        ).to(x.dtype)
++
+ 
+ class GQA(nn.Module):
+-    def __init__(self,m,layer_index=0):
+-        super().__init__();w=m["n_embd"];self.nh=m["n_head"];self.nkv=m["n_kv_head"];self.d=w//self.nh
+-        self.q=nn.Linear(w,w,bias=False);self.k=nn.Linear(w,self.nkv*self.d,bias=False);self.v=nn.Linear(w,self.nkv*self.d,bias=False);self.o=nn.Linear(w,w,bias=False)
+-        self.theta=m["rope_theta"]
+-        self.rotary_dim=2*math.floor(m.get("rotary_fraction",1.0)*self.d/2)
+-        pattern=m.get("attn_pattern",["G"]*m["n_layer"])
+-        self.local=pattern[layer_index]=="L"
+-        self.window=m.get("attn_window") if self.local else None
+-        self.sink=nn.Parameter(torch.zeros(self.nh,dtype=torch.float32)) if self.local and m.get("attn_sink",False) else None
+-        self.gate=None
+-        if m.get("attn_gate",False):
+-            required=["attn_gate_input","attn_gate_bias","attn_gate_init"]
+-            if any(m.get(k) is None for k in required):raise ValueError("Gate choices must be explicit")
+-            if m["attn_gate_input"] not in ("normalized","residual"):raise ValueError("Invalid gate input")
+-            self.gate_input=m["attn_gate_input"]
+-            self.gate=nn.Linear(w,w,bias=m["attn_gate_bias"])
+-            if m["attn_gate_init"]=="zero":
++    def __init__(self, m, layer_index=0):
++        super().__init__()
++        w = m["n_embd"]
++        self.nh = m["n_head"]
++        self.nkv = m["n_kv_head"]
++        self.d = w // self.nh
++        # Each query head has its own projection. Groups of queries share K and V.
++        self.q = nn.Linear(w, w, bias=False)
++        self.k = nn.Linear(w, self.nkv * self.d, bias=False)
++        self.v = nn.Linear(w, self.nkv * self.d, bias=False)
++        self.o = nn.Linear(w, w, bias=False)
++        self.theta = m["rope_theta"]
++        self.rotary_dim = 2 * math.floor(m.get("rotary_fraction", 1.0) * self.d / 2)
++        pattern = m.get("attn_pattern", ["G"] * m["n_layer"])
++        self.local = pattern[layer_index] == "L"
++        self.window = m.get("attn_window") if self.local else None
++        self.sink = (
++            nn.Parameter(torch.zeros(self.nh, dtype=torch.float32))
++            if self.local and m.get("attn_sink", False)
++            else None
++        )
++        self.gate = None
++        if m.get("attn_gate", False):
++            required = ["attn_gate_input", "attn_gate_bias", "attn_gate_init"]
++            if any(m.get(k) is None for k in required):
++                raise ValueError("Gate choices must be explicit")
++            if m["attn_gate_input"] not in ("normalized", "residual"):
++                raise ValueError("Invalid gate input")
++            self.gate_input = m["attn_gate_input"]
++            self.gate = nn.Linear(w, w, bias=m["attn_gate_bias"])
++            if m["attn_gate_init"] == "zero":
+                 nn.init.zeros_(self.gate.weight)
+-                if self.gate.bias is not None:nn.init.zeros_(self.gate.bias)
+-            elif m["attn_gate_init"]!="linear_default":raise ValueError("Invalid gate initialization")
+-    def rotary(self,x):
++                if self.gate.bias is not None:
++                    nn.init.zeros_(self.gate.bias)
++            elif m["attn_gate_init"] != "linear_default":
++                raise ValueError("Invalid gate initialization")
++
++    def rotary(self, x):
+         # One window per document; position offset zero for each independent window.
+-        inv=self.theta**(-torch.arange(0,self.rotary_dim,2,device=x.device).float()/self.rotary_dim)
+-        angle=torch.arange(x.shape[-2],device=x.device).float()[:,None]*inv[None,:]
+-        a,b=x.float()[...,:self.rotary_dim:2],x.float()[...,1:self.rotary_dim:2]
+-        rotated=torch.stack((a*angle.cos()-b*angle.sin(),a*angle.sin()+b*angle.cos()),-1).flatten(-2).to(x.dtype)
+-        return rotated if self.rotary_dim==self.d else torch.cat((rotated,x[...,self.rotary_dim:]),dim=-1)
+-    def forward(self,x,residual=None):
+-        b,t,w=x.shape
+-        q=self.rotary(self.q(x).view(b,t,self.nh,self.d).transpose(1,2))
+-        k=self.rotary(self.k(x).view(b,t,self.nkv,self.d).transpose(1,2)).repeat_interleave(self.nh//self.nkv,dim=1)
+-        v=self.v(x).view(b,t,self.nkv,self.d).transpose(1,2).repeat_interleave(self.nh//self.nkv,dim=1)
+-        logits=q.float()@k.float().transpose(-2,-1)/math.sqrt(self.d)
+-        mask=torch.ones(t,t,dtype=torch.bool,device=x.device).tril()
++        inv = self.theta ** (
++            -torch.arange(0, self.rotary_dim, 2, device=x.device).float()
++            / self.rotary_dim
++        )
++        angle = (
++            torch.arange(x.shape[-2], device=x.device).float()[:, None] * inv[None, :]
++        )
++        a, b = (
++            x.float()[..., : self.rotary_dim : 2],
++            x.float()[..., 1 : self.rotary_dim : 2],
++        )
++        rotated = (
++            torch.stack(
++                (a * angle.cos() - b * angle.sin(), a * angle.sin() + b * angle.cos()),
++                -1,
++            )
++            .flatten(-2)
++            .to(x.dtype)
++        )
++        return (
++            rotated
++            if self.rotary_dim == self.d
++            else torch.cat((rotated, x[..., self.rotary_dim :]), dim=-1)
++        )
++
++    def forward(self, x, residual=None):
++        b, t, w = x.shape
++        q = self.rotary(self.q(x).view(b, t, self.nh, self.d).transpose(1, 2))
++        k = self.rotary(
++            self.k(x).view(b, t, self.nkv, self.d).transpose(1, 2)
++        ).repeat_interleave(self.nh // self.nkv, dim=1)
++        v = (
++            self.v(x)
++            .view(b, t, self.nkv, self.d)
++            .transpose(1, 2)
++            .repeat_interleave(self.nh // self.nkv, dim=1)
++        )
++        logits = q.float() @ k.float().transpose(-2, -1) / math.sqrt(self.d)
++        mask = torch.ones(t, t, dtype=torch.bool, device=x.device).tril()
++        # Intersect the causal mask with the local window on local layers.
+         if self.local:
+-            positions=torch.arange(t,device=x.device)
+-            mask=mask & ((positions[:,None]-positions[None,:])<self.window)
+-        logits=logits.masked_fill(~mask,float("-inf"))
++            positions = torch.arange(t, device=x.device)
++            mask = mask & ((positions[:, None] - positions[None, :]) < self.window)
++        logits = logits.masked_fill(~mask, float("-inf"))
+         # A disabled (-inf) sink takes the exact legacy softmax path. This also
+         # avoids changing reduction shape in the equivalence regression test.
+         if self.sink is not None and not bool(torch.isneginf(self.sink).all()):
+-            sink=self.sink.float().view(1,self.nh,1,1).expand(b,-1,t,-1)
+-            a=torch.cat((logits,sink),dim=-1).softmax(-1)[...,:t].to(v.dtype)
+-        else:a=logits.softmax(-1).to(v.dtype)
+-        out=(a@v).transpose(1,2).reshape(b,t,w)
++            sink = self.sink.float().view(1, self.nh, 1, 1).expand(b, -1, t, -1)
++            a = torch.cat((logits, sink), dim=-1).softmax(-1)[..., :t].to(v.dtype)
++        else:
++            a = logits.softmax(-1).to(v.dtype)
++        out = (a @ v).transpose(1, 2).reshape(b, t, w)
++        # Apply the channel gate before mixing heads with the output projection.
+         if self.gate is not None:
+-            gate_input=x if self.gate_input=="normalized" else residual
+-            if gate_input is None:raise ValueError("Residual gate input requires the pre-norm residual")
+-            out=out*torch.sigmoid(self.gate(gate_input))
++            gate_input = x if self.gate_input == "normalized" else residual
++            if gate_input is None:
++                raise ValueError("Residual gate input requires the pre-norm residual")
++            out = out * torch.sigmoid(self.gate(gate_input))
+         return self.o(out)
+ 
++
+ class SwiGLU(nn.Module):
+-    def __init__(self,w,h,bias=False):super().__init__();self.gate=nn.Linear(w,h,bias=bias);self.up=nn.Linear(w,h,bias=bias);self.down=nn.Linear(h,w,bias=bias)
+-    def forward(self,x):return self.down(F.silu(self.gate(x))*self.up(x))
++    def __init__(self, w, h, bias=False):
++        super().__init__()
++        self.gate = nn.Linear(w, h, bias=bias)
++        self.up = nn.Linear(w, h, bias=bias)
++        self.down = nn.Linear(h, w, bias=bias)
++
++    def forward(self, x):
++        return self.down(F.silu(self.gate(x)) * self.up(x))
++
+ 
+ class MoE(nn.Module):
+-    def __init__(self,m):
+-        super().__init__();w=m["n_embd"];h=m["moe"]["ffn_hidden"];cfg=m["moe"];self.topk=cfg["top_k"]
+-        self.router=nn.Linear(w,cfg["num_experts"],bias=False)
+-        self.experts=nn.ModuleList(SwiGLU(w,h,cfg["bias"]) for _ in range(cfg["num_experts"]))
+-        self.shared=nn.ModuleList(SwiGLU(w,h,cfg["bias"]) for _ in range(cfg["num_shared"]))
+-    def forward(self,x,valid):
+-        shape=x.shape;flat=x.reshape(-1,shape[-1]);active=valid.reshape(-1)
+-        with torch.autocast(device_type=x.device.type,enabled=False):scores=F.linear(flat.float(),self.router.weight.float()).softmax(-1)
+-        gates,choice=scores.topk(self.topk,dim=-1);gates=gates/gates.sum(-1,keepdim=True)
+-        output=torch.zeros_like(flat)
++    def __init__(self, m):
++        super().__init__()
++        w = m["n_embd"]
++        h = m["moe"]["ffn_hidden"]
++        cfg = m["moe"]
++        self.topk = cfg["top_k"]
++        self.router = nn.Linear(w, cfg["num_experts"], bias=False)
++        self.experts = nn.ModuleList(
++            SwiGLU(w, h, cfg["bias"]) for _ in range(cfg["num_experts"])
++        )
++        self.shared = nn.ModuleList(
++            SwiGLU(w, h, cfg["bias"]) for _ in range(cfg["num_shared"])
++        )
++
++    def forward(self, x, valid):
++        shape = x.shape
++        flat = x.reshape(-1, shape[-1])
++        active = valid.reshape(-1)
++        with torch.autocast(device_type=x.device.type, enabled=False):
++            scores = F.linear(flat.float(), self.router.weight.float()).softmax(-1)
++        gates, choice = scores.topk(self.topk, dim=-1)
++        gates = gates / gates.sum(-1, keepdim=True)
++        output = torch.zeros_like(flat)
+         # Each expert sees only selected non-padding rows. Distinct row indices
+         # within an expert -> no many-to-one atomic combine operation.
+-        for e,expert in enumerate(self.experts):
+-            selected=(choice==e)&active[:,None]
+-            rows=selected.any(-1).nonzero().flatten()
++        for e, expert in enumerate(self.experts):
++            selected = (choice == e) & active[:, None]
++            rows = selected.any(-1).nonzero().flatten()
+             if rows.numel():
+-                weight=(gates[rows]*selected[rows]).sum(-1,keepdim=True)
+-                values=expert(flat[rows])*weight.to(flat.dtype)
+-                output=output+torch.zeros_like(flat).index_copy(0,rows,values)
+-        for expert in self.shared:output=output+expert(flat)*active[:,None]
++                weight = (gates[rows] * selected[rows]).sum(-1, keepdim=True)
++                values = expert(flat[rows]) * weight.to(flat.dtype)
++                output = output + torch.zeros_like(flat).index_copy(0, rows, values)
++        for expert in self.shared:
++            output = output + expert(flat) * active[:, None]
+         return output.reshape(shape)
+ 
++
+ class Block(nn.Module):
+-    def __init__(self,m,layer_index=0):
+-        super().__init__();self.n1=RMSNorm(m["n_embd"],m["norm_eps"]);self.n2=RMSNorm(m["n_embd"],m["norm_eps"]);self.attn=GQA(m,layer_index);self.moe=MoE(m)
+-    def forward(self,x,valid):
+-        x=x+self.attn(self.n1(x),residual=x);return x+self.moe(self.n2(x),valid)
++    def __init__(self, m, layer_index=0):
++        super().__init__()
++        self.n1 = RMSNorm(m["n_embd"], m["norm_eps"])
++        self.n2 = RMSNorm(m["n_embd"], m["norm_eps"])
++        self.attn = GQA(m, layer_index)
++        self.moe = MoE(m)
++
++    def forward(self, x, valid):
++        # Normalize before attention, then add its output to the residual stream.
++        x = x + self.attn(self.n1(x), residual=x)
++        # Feed the updated residual through the pre-norm MoE sublayer.
++        return x + self.moe(self.n2(x), valid)
++
+ 
+ class LanguageModel(nn.Module):
+-    def __init__(self,m,rows,lengths):
+-        super().__init__();self.spec=m;self.embedding=KE2(rows,lengths,m["n_embd"])
+-        self.blocks=nn.ModuleList(Block(m,i) for i in range(m["n_layer"]))
+-        self.norm=RMSNorm(m["n_embd"],m["norm_eps"])
+-        self.mtp_head=nn.Linear(m["n_embd"],m["vocab_size"],bias=False) if m["mtp"] else None
+-        self.head=nn.Linear(m["n_embd"],m["vocab_size"],bias=False)
+-    def hidden(self,ids,valid):
+-        x=self.embedding(ids)
+-        for block in self.blocks:x=block(x,valid)
++    def __init__(self, m, rows, lengths):
++        super().__init__()
++        self.spec = m
++        self.embedding = KE2(rows, lengths, m["n_embd"])
++        self.blocks = nn.ModuleList(Block(m, i) for i in range(m["n_layer"]))
++        self.norm = RMSNorm(m["n_embd"], m["norm_eps"])
++        self.mtp_head = (
++            nn.Linear(m["n_embd"], m["vocab_size"], bias=False) if m["mtp"] else None
++        )
++        self.head = nn.Linear(m["n_embd"], m["vocab_size"], bias=False)
++
++    def hidden(self, ids, valid):
++        x = self.embedding(ids)
++        for block in self.blocks:
++            x = block(x, valid)
+         return self.norm(x)
+-    def forward(self,ids,valid,return_mtp=False):
+-        h=self.hidden(ids,valid)
+-        logits=self.head(h)
+-        return (logits,self.mtp_head(h) if self.mtp_head is not None else None) if return_mtp else logits
+-    def parameter_count(self):return sum(p.numel() for p in self.parameters())
++
++    def forward(self, ids, valid, return_mtp=False):
++        h = self.hidden(ids, valid)
++        logits = self.head(h)
++        return (
++            (logits, self.mtp_head(h) if self.mtp_head is not None else None)
++            if return_mtp
++            else logits
++        )
++
++    def parameter_count(self):
++        return sum(p.numel() for p in self.parameters())
+--- a/teams/05-architecture/harness/week2/scoring.py
++++ b/teams/05-architecture/harness/week2/scoring.py
+@@ -1,64 +1,119 @@
+ """PR191 source binding and PR197 three-group scoring; no corpus mutation."""
++
+ import hashlib
+ import json
+ import math
+ from pathlib import Path
+ 
+-INDIC = ('hi','bn','ta','te','kn','ml','mr','gu','pa','or','as')
++INDIC = ('hi', 'bn', 'ta', 'te', 'kn', 'ml', 'mr', 'gu', 'pa', 'or', 'as')
++
+ 
+ def source_slices(path, records):
+     """Require exact id/order/text binding to the owner's sources sidecar."""
+-    sources=[json.loads(line) for line in Path(path).read_text(encoding='utf8').splitlines() if line.strip()]
+-    if len(sources)!=len(records):raise ValueError('Source/document count mismatch')
+-    result=[];seen=set()
+-    for row,doc in zip(sources,records):
+-        identity=doc.get('id')
+-        if not isinstance(identity,str) or not identity or identity in seen:raise ValueError('Unique nonempty string IDs required for slice scoring')
++    sources = [
++        json.loads(line)
++        for line in Path(path).read_text(encoding='utf8').splitlines()
++        if line.strip()
++    ]
++    if len(sources) != len(records):
++        raise ValueError('Source/document count mismatch')
++    result = []
++    seen = set()
++    for row, doc in zip(sources, records):
++        identity = doc.get('id')
++        if not isinstance(identity, str) or not identity or identity in seen:
++            raise ValueError('Unique nonempty string IDs required for slice scoring')
+         seen.add(identity)
+-        if row.get('id')!=identity:raise ValueError('Source id/order mismatch')
+-        if row.get('text_sha256')!=hashlib.sha256(doc['text'].encode('utf8')).hexdigest():raise ValueError('Source text hash mismatch')
+-        name=row.get('slice')
+-        if name not in ('en','code','math','sci',*INDIC):raise ValueError('Unknown heldout slice: '+str(name))
++        if row.get('id') != identity:
++            raise ValueError('Source id/order mismatch')
++        if (
++            row.get('text_sha256')
++            != hashlib.sha256(doc['text'].encode('utf8')).hexdigest()
++        ):
++            raise ValueError('Source text hash mismatch')
++        name = row.get('slice')
++        if name not in ('en', 'code', 'math', 'sci', *INDIC):
++            raise ValueError('Unknown heldout slice: ' + str(name))
+         result.append(name)
+     return result
+ 
++
+ def group_metrics(slices):
+     """Inputs are BPB after summing nats/bytes WITHIN each slice."""
+-    required={'en','code',*INDIC}
+-    if not required<=slices.keys():raise ValueError('Missing required score slices: '+str(sorted(required-slices.keys())))
+-    if any(not math.isfinite(v) or v<0 for v in slices.values()):raise ValueError('Invalid slice BPB')
+-    indic=math.fsum(slices[k] for k in INDIC)/len(INDIC)
+-    return {'val/groups/english_bpb':slices['en'],'val/groups/code_bpb':slices['code'],
+-            'val/groups/indic_mean_bpb':indic,'val/three_group_bpb':math.fsum([slices['en'],slices['code'],indic])/3}
++    required = {'en', 'code', *INDIC}
++    if not required <= slices.keys():
++        raise ValueError(
++            'Missing required score slices: ' + str(sorted(required - slices.keys()))
++        )
++    if any(not math.isfinite(v) or v < 0 for v in slices.values()):
++        raise ValueError('Invalid slice BPB')
++    # Give each Indic slice equal weight in the Indic group mean.
++    indic = math.fsum(slices[k] for k in INDIC) / len(INDIC)
++    return {
++        'val/groups/english_bpb': slices['en'],
++        'val/groups/code_bpb': slices['code'],
++        'val/groups/indic_mean_bpb': indic,
++        'val/three_group_bpb': math.fsum([slices['en'], slices['code'], indic]) / 3,
++    }
+ 
+-def compare_arms(challenger,runner_up):
++
++def compare_arms(challenger, runner_up):
+     """Compare completed runs at seeds 1234..1236; conservative max spread guard.
+ 
+     Each record: seed, eligible_for_quality_comparison and three group metrics.
+     Caller identifies the plan-required comparator (runner-up or family baseline).
+     """
+-    keys=('val/three_group_bpb','val/groups/code_bpb','val/groups/indic_mean_bpb')
++    keys = ('val/three_group_bpb', 'val/groups/code_bpb', 'val/groups/indic_mean_bpb')
++
+     def stats(rows):
+-        if len(rows)!=3 or {r['seed'] for r in rows}!={1234,1235,1236}:raise ValueError('Exactly seeds 1234, 1235 and 1236 required')
+-        if not all(r.get('eligible_for_quality_comparison') is True for r in rows):raise ValueError('Incomplete/smoke runs cannot select winners')
+-        out={}
++        if len(rows) != 3 or {r['seed'] for r in rows} != {1234, 1235, 1236}:
++            raise ValueError('Exactly seeds 1234, 1235 and 1236 required')
++        if not all(r.get('eligible_for_quality_comparison') is True for r in rows):
++            raise ValueError('Incomplete/smoke runs cannot select winners')
++        out = {}
+         for k in keys:
+-            values=[r[k] for r in rows]
+-            if not all(type(v) in (float,int) and math.isfinite(v) and v>=0 for v in values):raise ValueError('Invalid result metric')
+-            out[k]={'mean':math.fsum(values)/3,'spread':max(values)-min(values)}
++            values = [r[k] for r in rows]
++            if not all(
++                type(v) in (float, int) and math.isfinite(v) and v >= 0 for v in values
++            ):
++                raise ValueError('Invalid result metric')
++            out[k] = {
++                'mean': math.fsum(values) / 3,
++                'spread': max(values) - min(values),
++            }
+         return out
+-    a,b=stats(challenger),stats(runner_up)
+-    gain=b[keys[0]]['mean']-a[keys[0]]['mean']
+-    threshold=max(a[keys[0]]['spread'],b[keys[0]]['spread'])
+-    guards={k:a[k]['mean']-b[k]['mean']<=max(a[k]['spread'],b[k]['spread']) for k in keys[1:]}
+-    return {'wins':gain>threshold and all(guards.values()),'score_improvement':gain,
+-            'required_improvement':threshold,'regression_guards':guards,'challenger':a,'comparator':b,
+-            'noise_policy':'larger of the two arms seed spreads for each compared metric'}
+ 
+-if __name__=='__main__':
++    a, b = stats(challenger), stats(runner_up)
++    gain = b[keys[0]]['mean'] - a[keys[0]]['mean']
++    threshold = max(a[keys[0]]['spread'], b[keys[0]]['spread'])
++    guards = {
++        k: a[k]['mean'] - b[k]['mean'] <= max(a[k]['spread'], b[k]['spread'])
++        for k in keys[1:]
++    }
++    return {
++        'wins': gain > threshold and all(guards.values()),
++        'score_improvement': gain,
++        'required_improvement': threshold,
++        'regression_guards': guards,
++        'challenger': a,
++        'comparator': b,
++        'noise_policy': 'larger of the two arms seed spreads for each compared metric',
++    }
++
++
++if __name__ == '__main__':
+     import argparse
+-    parser=argparse.ArgumentParser(description='Compare completed three-seed arms; input JSON has challenger and runner_up arrays.')
+-    parser.add_argument('results',type=Path)
+-    args=parser.parse_args()
+-    payload=json.loads(args.results.read_text(encoding='utf8'))
+-    print(json.dumps(compare_arms(payload['challenger'],payload['runner_up']),indent=2,allow_nan=False))
++
++    parser = argparse.ArgumentParser(
++        description='Compare completed three-seed arms; input JSON has challenger and runner_up arrays.'
++    )
++    parser.add_argument('results', type=Path)
++    args = parser.parse_args()
++    payload = json.loads(args.results.read_text(encoding='utf8'))
++    print(
++        json.dumps(
++            compare_arms(payload['challenger'], payload['runner_up']),
++            indent=2,
++            allow_nan=False,
++        )
++    )

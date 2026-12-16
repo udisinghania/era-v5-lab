@@ -1,0 +1,12 @@
+{
+  "status": "SMOKE",
+  "run_id": "chain",
+  "steps": 3,
+  "wall_seconds": 11.161642700084485,
+  "timed_out": false,
+  "team7_checkpoint_path": "main/step_00000003-e1",
+  "first_ce": 3.0958523750305176,
+  "last_ce": 2.609266757965088,
+  "final_model_sha256": "8d97d68bec151a5459e8cf3f8f13f9cf1968842ff6cd68f34e4c1df081225714",
+  "eligible_for_quality_comparison": false
+}

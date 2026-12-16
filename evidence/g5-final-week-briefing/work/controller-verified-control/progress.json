@@ -1,0 +1,8 @@
+{
+  "status": "COMPLETED_REQUESTED_STAGES",
+  "executed": 1,
+  "verified_skips": 0,
+  "requested_stages_complete": true,
+  "scientific": false,
+  "study_sha256": "94145280311c010332e449c36ea84bfa3545b2138abdb2bce72146cae4e3f931"
+}

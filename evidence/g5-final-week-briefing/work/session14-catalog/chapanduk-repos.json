@@ -1,0 +1,18 @@
+{
+  "login": "chapanduk",
+  "contributions": 5,
+  "repositories_checked": 6,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "chapanduk/ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/chapanduk/ERAV5"
+    }
+  ],
+  "known": []
+}

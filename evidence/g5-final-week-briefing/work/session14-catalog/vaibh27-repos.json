@@ -1,0 +1,18 @@
+{
+  "login": "vaibh27",
+  "contributions": 60,
+  "repositories_checked": 5,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "vaibh27/era-v5",
+      "branch": "main",
+      "score": 9,
+      "description": "Assignment Submission for School of AI ERAv5",
+      "fork": false,
+      "url": "https://github.com/vaibh27/era-v5"
+    }
+  ],
+  "known": []
+}

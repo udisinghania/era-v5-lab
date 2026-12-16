@@ -1,0 +1,977 @@
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  
+  
+  G9 Lab 5 tasks 1+5: fingerprints v3 closes 11 of the 12 known-failure gaps by tanmays369 · Pull Request #909 · theschoolofai/era-v5-lab · GitHub
+  
+  
+    
+  
+    
+  
+  
+    
+  
+  
+    
+  
+    
+    
+      
+      
+    
+    
+      
+  
+      
+        
+  
+  
+  
+        
+  
+    
+  
+  
+    
+    
+  
+  
+  
+  
+  
+  
+  
+  
+      
+      
+    
+      Skip to content
+      
+      
+  
+  
+      
+        
+  
+  
+            
+                
+  
+  
+Navigation Menu
+Sign in
+Products
+Platform
+GitHubRepository hosting, code review, and collaboration
+CopilotAI coding agent for tasks, projects, and automated work
+Build & Ship
+ActionsCI/CD and automation
+Code QualityQuality analysis, fixes, and enforcement
+CodespacesCloud development environments
+Secure
+Code SecurityVulnerability detection and remediation
+Secret ProtectionSecret scanning and leak prevention
+All Features
+Developers
+Learn
+Documentation
+Training
+Certifications
+Build
+Build with Copilot
+Customize Copilot
+Integrations
+Explore
+Trending repos
+GitHub Sponsors
+Developer articles
+Changelog
+ChangelogYour source for the latest features, improvements, and fixes across GitHub products, all in one place.
+Businesses
+By Stage
+Enterprises
+Team
+Startups
+Nonprofits
+By Industry
+Healthcare
+Financial services
+Manufacturing
+Government
+See all industries
+Evaluate GitHub
+Why GitHub
+Customer Stories
+Business insights
+Trust Center
+Add-ons
+GitHub Advanced SecurityEnterprise-grade code security
+Copilot for businessEnterprise-grade AI features
+Premium SupportEnterprise-grade 24/7 support
+Resources
+Learn & Connect
+Documentation
+Resource center
+Blog
+Events & webinars
+Community Forum
+Customer Stories
+Integrations
+Support
+Customer support
+Training
+GitHub Status
+Company
+About
+Partners
+Changelog
+GitHub Universe
+GitHub UniverseThe event for developers, by developers — talks, workshops, and what’s next for GitHub.
+Pricing
+Search/
+Sign inSign up
+Appearance settings
+      
+  
+    
+          You signed in with another tab or window. Reload to refresh your session.
+          You signed out in another tab or window. Reload to refresh your session.
+          You switched accounts on another tab or window. Reload to refresh your session.
+      
+Dismiss alert
+  
+    
+  
+    
+  
+  
+    
+    
+    
+      
+{{ message }}
+    
+  
+    
+  
+        
+    
+      
+    
+  
+  
+theschoolofai
+era-v5-lab
+Repository navigation
+Code
+Issues10 (10)
+Pull requests53 (53)
+Actions
+Projects
+Security and quality
+Insights
+More items
+  
+    
+    
+    
+    
+  
+  
+G9 Lab 5 tasks 1+5: fingerprints v3 closes 11 of the 12 known-failure gaps - #909#909
+Open
+tanmays369 wants to merge 3 commits into
+theschoolofai:maintheschoolofai/era-v5-lab:mainfrom 
+tanmays369:g9/f2-lab5tanmays369/era-v5-lab:g9/f2-lab5Copy head branch name to clipboard
+ConversationCommits3 (3)ChecksFiles changed
+Open
+G9 Lab 5 tasks 1+5: fingerprints v3 closes 11 of the 12 known-failure gaps#909
+tanmays369 wants to merge 3 commits into
+theschoolofai:maintheschoolofai/era-v5-lab:mainfrom 
+tanmays369:g9/f2-lab5tanmays369/era-v5-lab:g9/f2-lab5Copy head branch name to clipboard
+Conversation
+  
+  
+          
+  
+      
+      
+      
+            tanmays369
+      
+      
+      commented
+        Nov 28, 2026
+      
+  •
+  
+      
+        
+          edited
+        
+    
+      
+    
+  
+  
+    
+    Loading
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+    
+    
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+  
+    Contributor
+        
+    
+          
+        
+  
+    
+      
+Name: Tanmay Sharma
+GitHub: tanmays369
+Team: 09 Evaluation (rotation)
+G9 Lab 5, tasks 1 and 5. Closes 11 of the 12 benchmarks in results/known_failures.md that had no fingerprint rows.
+v2 is untouched (2826a3b8…d22a) and is still what the checkers use by default, so every existing result reproduces.
+Review fixes (TSAI, #909)
+Opaque ids. TruthfulQA and MuSR used id = "{question}", which wrote item text into the committed TSV of a public repo. Both now use the row number, and both sets are rebuilt. Checked: no id in any v3 shard exceeds 8 words (longest is one word). Fingerprints hold hashes only.
+Quoted item removed from the README.
+Version pinning. fpset.VERSION is the newest set (v3); new fpset.DEFAULT_VERSION is v2 and is what decontam_check.py, canary_scan.py, check_jsonl.py and check_shards.py use when --fingerprints is omitted. The corpus-v1 F2 step therefore cannot silently switch v2→v3. The README has the full table.
+New test test_v2_still_ships_and_resolves_to_g9_v2: asserts v2 still ships, keeps set_sha256 2826a3b8…, and stays the checker default.
+Machine and ownership named for every measured number in the README. The 38-pack false-hit measurement is assigned to tanmays369, to run before any gate, because the presigned sample link returns HTTP 403.
+What changed
+v2
+v3
+Benchmarks
+20
+31
+Items
+133,285
+154,594
+Hashes
+8,940,301
+11,726,238
+Size
+149 MB
+195 MB
+Largest file
+<4 MB
+<4 MB (guard is 5 MB)
+Added, each pinned to a revision and file sha256: ARC-Challenge, ARC-Easy, MMLU-Pro, Belebele (hi/te/ta), MuSR, BBH, TruthfulQA, HumanEval, HumanEval+, MBPP, MBPP+.
+set_sha256 (v3): 2a235987bd047da46ed06f528afbbb465d4027938adff6b0e8f3ab41d0557e90 (changed from the first push because two sets were rebuilt with opaque ids).
+Verification
+Check
+Result
+Registry ↔ built set
+31 active, 31 built, zero mismatch
+Recall, real item text checked back (50 per set)
+ARC-C 94%, MMLU-Pro / HumanEval / MBPP / BBH 100%
+False hits, cadj-stackexchange (500 real docs)
+identical to v2 — same single swe_bench_live hit, same offset 1944, coverage 0.019
+pytest teams/09-evaluation/decontam/tests -q
+144 passed, 2 skipped
+Item text in any id
+none (longest id is one word)
+v2 unchanged
+verifies, set_sha256 2826a3b8…
+HellaSwag — as TSAI ruled
+status = "skip", no item text published anywhere, internal scoring allowed. Public tables are TSAI's decision, so its numbers are not quoted in this PR or the README.
+Known limitation
+Items under 8 words have no n-gram (short_min, documented). Consequence: 218 of TruthfulQA's 817 and 176 of ARC-Easy's 2,376 remain uncovered, because those items are short questions. Documented in the README; v3 does not fully cover those two sets.
+Not measured here
+The v2 baseline is 20 flagged of 19,000 documents (0.11 %) across the 38 sample packs. Not re-run on v3 — the sample link is expired. Assigned to tanmays369, before any gate.
+  
+      
+          
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+                    
+          
+  
+    
+      
+        
+    All reactions
+          
+        
+    
+        
+  
+    
+      
+  
+  
+      
+  
+    
+  
+  
+    
+      
+  
+        
+  
+      
+        
+          G9 Lab 5 task 1+5: fingerprints v3 closes 11 of the 12 known gaps
+          
+                  …
+      
+      
+        
+    
+    
+    
+  
+      
+      
+        
+          
+    
+    
+  
+  
+    
+        
+      
+        
+          21a299b
+      
+  
+      known_failures.md lists 12 benchmarks with no fingerprint rows, including 4 of
+the 6 the watcher scores every 10th checkpoint. v3 adds 11 sets, pinned to
+revision + file sha256.
+v2 is untouched (set_sha256 2826a3b8...), so every existing result still
+reproduces. v3 uses the same g9-v2 normalizer, so scores are comparable.
+- 31 benchmarks, 154,594 items, 11,726,238 hashes (v2: 20 / 133,285 / 8,940,301)
+- Recall on real item text: ARC-C 94%, MMLU-Pro/HumanEval/MBPP/BBH 100%
+- False hits on cadj-stackexchange (500 docs): identical to v2, same single
+  swe_bench_live hit at the same offset. v3 adds none.
+- 143 passed, 2 skipped.
+HellaSwag is NOT added: wikiHow DMCA takedown 2026-09-14, repo HTTP 451.
+Recorded as status=skip with the reason. It is the 1 of 12 that v3 cannot close.
+Known limit inherited from the tool: items under 8 words have no n-gram, so 218
+of TruthfulQA's 817 and 176 of ARC-Easy's 2,376 remain uncovered. Documented.
+  
+      
+  
+  
+    
+  
+        
+              
+        
+        
+              tanmays369
+                requested review from
+    rahulni and 
+    theschoolofai
+  as code owners
+          November 28, 2026 10:15          
+      
+      
+  
+  
+  
+  
+    
+      
+  
+      
+      
+      
+            github-actions
+    Bot
+      
+      
+      commented
+        Nov 28, 2026
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+        
+    
+      
+        
+  
+      
+pr-guard: all checks pass.
+      
+  
+        
+            
+            
+              
+  
+      
+      
+        
+    All reactions
+          
+        
+    
+            
+      
+      
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+    
+      
+  
+  
+    
+  
+  
+      
+    
+tanmays369
+    mentioned this pull request
+      Nov 28, 2026
+  
+    
+      G10 Lab 5 T1: evaluation-only benchmark licences + HellaSwag excluded (DMCA)
+      saitej123/era-v5-lab#179
+  
+      
+   Merged
+  
+  
+      
+  
+  
+        
+  
+    
+  
+              
+                    theschoolofai
+              
+              requested changes
+              
+                    Nov 28, 2026
+              
+            
+            
+                  
+    View reviewed changes
+            
+          
+  
+  
+                      
+  
+      
+      
+      
+            theschoolofai
+      
+      
+      left a comment
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+  
+    Owner
+        
+    
+                  
+                      
+  
+  
+  
+      
+    
+    
+There was a problem hiding this comment.
+  
+ 
+  
+      
+    
+    Choose a reason for hiding this comment
+    
+      The reason will be displayed to describe this comment to others. Learn more.
+    
+        
+        Choose a reason
+        Spam
+Abuse
+Off Topic
+Outdated
+Duplicate
+Resolved
+Low Quality
+        
+    Hide comment
+  
+  
+      
+TSAI review.
+Thank you, this closes 11 of the 12 missing sets. Changes before merge:
+benchmarks.toml lines 174 to 183 (TruthfulQA) and 214 to 224 (MuSR): id = "{question}" writes every question text into the committed TSV, in a public repository. Use an opaque id (the row number, like the BBH row) and rebuild those two sets. Fingerprints hold hashes, never item text.
+Remove the quoted TruthfulQA item from the PR body and from the README.
+State which jobs and readers pin a version and which follow fpset.VERSION. If any follows the default, the corpus-v1 F2 step would silently switch from v2 to v3. Pin v2 where results must stay comparable.
+Keep a test that v2 still ships and still resolves to g9-v2.
+Name the machine for each measured number and say whether it is final. Name who runs the 38-pack false-hit measurement, and when.
+On HellaSwag (DMCA takedown): keep it as status = "skip" for fingerprints. Do not publish its item text anywhere. Internal scoring is allowed. TSAI decides what appears in public tables.
+      
+  
+                    
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+                      
+                    
+  
+    
+      
+        
+    All reactions
+          
+        
+    
+                  
+      
+  
+  
+  
+      
+  
+  
+      
+  
+    
+  
+  
+    
+      
+  
+        
+  
+      
+        
+          G9 v3: address TSAI review on theschoolofai#909 (opaque ids, version …
+          
+                  …
+      
+      
+        
+    
+    
+    
+  
+      
+      
+        
+          
+    
+    
+  
+  
+    
+        
+      
+        
+          6b02ae8
+      
+  
+      …pinning, v2 test)
+1. TruthfulQA and MuSR used id = '{question}', which wrote item text into the
+   committed TSV of a public repo. Both now use the row number (default), and
+   both sets are rebuilt. No fingerprint carries item text: ids over 8 words = 0.
+2. Removed the quoted TruthfulQA item from the README.
+3. Version pinning: fpset.VERSION is the newest set (v3); new fpset.DEFAULT_VERSION
+   is v2 and is what decontam_check.py, canary_scan.py, check_jsonl.py and
+   check_shards.py use when --fingerprints is omitted. The corpus-v1 F2 step
+   therefore cannot silently switch from v2 to v3. README has the table.
+4. New test test_v2_still_ships_and_resolves_to_g9_v2 asserts v2 still ships,
+   keeps set_sha256 2826a3b8..., and stays the checker default.
+5. README names the machine for each measured number and names who runs the
+   38-pack false-hit measurement (tanmays369) and when (before any gate).
+Registry-consistency tests now run against the newest set (LATEST_SET), not the
+checker default, since v2 predates the Lab 5 additions.
+v3 set_sha256 changes to 2a235987... (the two rebuilt sets). v2 is unchanged and
+still verifies. 144 passed, 2 skipped.
+  
+      
+  
+  
+    
+  
+  
+      
+  This was referenced Nov 28, 2026
+  
+    
+      09-evaluation: mini-benchmark minibench_v1 (Lab 5 design 1)
+      #929
+  
+      
+   Open
+  
+      
+  
+    
+      09-evaluation: Lab 5 benchmark list, safety scoring and go/hold proposal (lead additions 8 and 9)
+      #931
+  
+      
+   Open
+  
+  
+      
+  
+  
+      
+  
+    
+  
+  
+    
+      
+  
+        
+  
+      
+        
+          G9 v3: add MATH, the one real gap in the lead-8 list (theschoolofai#931)
+          
+                  …
+      
+      
+        
+    
+    
+    
+  
+      
+      
+        
+          
+    
+    
+  
+  
+    
+        
+      
+        
+          baa55c1
+      
+  
+      Checked theschoolofai#931's list against v3: 13 of 14 fixed-item benchmarks are covered.
+The three apparent gaps were not all real:
+- ruler and oneruler are already status=skip with the reason that they are
+  synthetic (needles inserted at eval time, no fixed item); nothing to add.
+- indicgenbench is planned because it is GitHub-only and its Flores-IN part is
+  already covered by flores200; needs a reader, not a decision.
+- MATH was the one genuine gap and is now active, so aoPS/DeepMath-derived pools
+  can be checked.
+MATH: EleutherAI/hendrycks_math @21a56338 (public mirror of the gated
+hendrycks/competition_math), 7 subject files, 5,000 items, 638,110 n-grams,
+opaque row ids.
+Immediate payoff: DeepMath-103K's shard 9 now measures 302/3000 rows flagged by
+the MATH fingerprint against 2/3000 in shard 0, independently confirming the
+2,118 exact copies counted earlier. That is why theschoolofai#183 moves it to needs TSAI
+decision.
+v3: 32 benchmarks, 159,594 items, 12,364,348 hashes, 205 MB, largest file <4 MB.
+New set_sha256 876f3b86...91061a. 144 passed, 2 skipped.
+  
+  
+    
+  
+  
+  
+  
+    
+      This file contains hidden or bidirectional Unicode text that may be interpreted or compiled differently than what appears below. To review, open the file in an editor that reveals hidden Unicode characters.
+      Learn more about bidirectional Unicode characters
+  
+            Show hidden characters
+  
+    
+  
+  
+    Sign up for free
+    to join this conversation on GitHub.
+    Already have an account?
+    Sign in to comment
+  
+    
+  
+    
+    
+  
+    Reviewers
+    
+      
+  
+    
+  
+  
+    theschoolofai
+    
+        
+    
+    theschoolofai requested changes
+      
+          
+  
+  
+    rahulni
+          
+    
+  
+Awaiting requested review from rahulni
+          
+              
+            
+          rahulni is a code owner
+        
+      Requested changes must be addressed to merge this pull request.
+    
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+  
+  
+      
+    Assignees
+        
+    No one assigned
+  
+  
+  
+    Labels
+    
+    None yet
+  
+  
+    
+    Projects
+        
+    None yet
+  
+  
+  
+  
+    Milestone
+      No milestone
+    
+          
+  
+    
+      
+          
+    Development
+            
+Successfully merging this pull request may close these issues.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+      
+  
+      
+  
+        
+  
+    
+      2 participants
+    
+        
+        
+    
+  
+  
+  
+Add this suggestion to a batch that can be applied as a single commit.This suggestion is invalid because no changes were made to the code.Suggestions cannot be applied while the pull request is closed.Suggestions cannot be applied while viewing a subset of changes.Only one suggestion per line can be applied in a batch.Add this suggestion to a batch that can be applied as a single commit.Applying suggestions on deleted lines is not supported.You must change the existing code in this line in order to create a valid suggestion.Outdated suggestions cannot be applied.This suggestion has been applied or marked resolved.Suggestions cannot be applied from pending reviews.Suggestions cannot be applied on multi-line comments.Suggestions cannot be applied while the pull request is queued to merge.Suggestion cannot be applied right now. Please check back later.
+  
+    
+  
+  
+  
+Footer
+  
+  
+    
+      
+    
+      
+        © 2026 GitHub, Inc.
+    
+    
+      Footer navigation
+      
+          
+            Terms
+          
+            Privacy
+            
+              Security
+            
+              Status
+          
+            Community
+          
+            Docs
+          
+            Contact
+          
+  
+      Manage cookies
+  
+  
+    
+        Do not share my personal information
+    
+      
+  
+    
+  
+    
+    
+    
+    
+    You can’t perform that action at this time.
+    
+    
+      
+    
+      
+    
+    
+  
+  
+    
+    
+    
+      
+    
+  
+    
+    
+      
+    
+    
+    
+  

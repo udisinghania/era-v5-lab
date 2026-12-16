@@ -1,0 +1,232 @@
+{
+  "seed": 1234,
+  "config": {
+    "meta": {
+      "schema_version": 1,
+      "profile": "tiny_reference",
+      "target": "Code + Indic"
+    },
+    "tokenizer": {
+      "identifier": "theschoolofai/BrahmicTokenizer-131K",
+      "sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+      "vocab_size": 131072,
+      "pad_multiple": 128,
+      "padded_vocab_size": 131072,
+      "bos_id": 130725,
+      "eos_id": 36,
+      "pad_id": 130726
+    },
+    "embedding": {
+      "type": "kronecker",
+      "implementation": "reference_v1",
+      "pos_dim": 32,
+      "output_dim": 96,
+      "ke2": {
+        "status": "reference_only",
+        "layout": "batch_sequence_hidden",
+        "output_dim": 96,
+        "adapter": "none"
+      }
+    },
+    "model": {
+      "hidden_size": 96,
+      "num_layers": 2,
+      "norm_eps": 1e-06,
+      "norm_gain": true,
+      "residual": "standard"
+    },
+    "attention": {
+      "type": "gqa",
+      "query_heads": 3,
+      "kv_heads": 1,
+      "head_dim": 32,
+      "rope_theta": 1000000.0,
+      "qk_norm": true,
+      "dropout": 0.0,
+      "bias": false
+    },
+    "moe": {
+      "type": "standard",
+      "num_experts": 8,
+      "num_experts_per_tok": 2,
+      "shared_experts": 1,
+      "routed_intermediate_size": 192,
+      "shared_intermediate_size": 192,
+      "latent_size": 48,
+      "normalize_selected_weights": true,
+      "output_scale": 1.0,
+      "aux_coefficient": 0.01,
+      "router_z_coefficient": 0.001,
+      "dropless": true
+    },
+    "output": {
+      "tie_embeddings": false,
+      "loss_chunk_tokens": 16,
+      "logit_z_coefficient": 0.0001
+    },
+    "optimizer": {
+      "policy": "muon_adamw",
+      "adamw": {
+        "learning_rate": 0.0003,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "eps": 1e-08,
+        "weight_decay": 0.01
+      },
+      "muon": {
+        "learning_rate": 0.002,
+        "momentum": 0.95,
+        "nesterov": true,
+        "ns_steps": 5,
+        "eps": 1e-07,
+        "weight_decay": 0.0
+      },
+      "embedding_weight_decay": 0.0
+    },
+    "training": {
+      "seed": 1234,
+      "steps": 30,
+      "sequence_length": 64,
+      "batch_size": 2,
+      "precision": "fp32",
+      "gradient_clip": 1.0,
+      "warmup_steps": 5,
+      "eval_every": 5,
+      "flush_every": 10
+    },
+    "telemetry": {
+      "enabled": true,
+      "every_steps": 10,
+      "logit_lens": false,
+      "logit_lens_every_steps": 10
+    },
+    "data": {
+      "mode": "fixed_smoke_fixture",
+      "bpb_denominator": "raw_utf8_bytes",
+      "document_attention": "isolated",
+      "loss_normalization": "valid_tokens"
+    }
+  },
+  "source_hashes": {
+    "configs\\config_v0.yaml": "cdab0f240858e20e9b9ba30566018320b2b1bbe2a60b5b5ae78d27af7593f5a4",
+    "configs\\tiny_moe.yaml": "db14f62424e8647a57b1ad59216689b3e68b79daf9d3e08e491aa865ee230f73",
+    "harness\\check_config.py": "ef91207858860d50c2b3a7a9a415b4e0bfe0bf7c7126acf0151a1f3e0d077d6b",
+    "harness\\input_utils.py": "5b36b0b28b58e4e053d2059b1e843556dd9e16fd149d854b9dd787286ef3f0f9",
+    "harness\\model.py": "b2d4efa6b5b59f5155b4d11484facb3b3f9f292ee78ec38610995a70aa053fdf",
+    "harness\\optimizers.py": "733a509707996152a4dde17fbe23250b39e8765a1d6509aac7b48e64b013cfd3",
+    "harness\\source_audit.py": "3653fd1ac8072bb553186f8ea1fabb94d711ac0481d1806550a55d90d9af25f9",
+    "harness\\train.py": "257b8aa69ca53cacfdef8074a10be2f2ed51740797915b15d69748410ab66978",
+    "harness\\verify_runs.py": "bd89584ab6d06ef036fa9a27a467cbd970e4db9dc8dd58759d4913d4584f0912",
+    "harness\\vendor\\kronecker_embeddings\\codec.py": "d9613ac99f437ee8d309450eef3d3b43e729d1cbb780d835bf3a9b36353e516a",
+    "harness\\vendor\\kronecker_embeddings\\embedding.py": "623bd6a169cb7dd3f3ac13f8f741da69ae76471901ca5ebcc26a5cfc8beddb0b",
+    "harness\\vendor\\kronecker_embeddings\\tokenizer_utils.py": "76a1a39391093207b8f043a9a8a542982c8eb60b04e1f3900675b40ef0e43bbd",
+    "harness\\vendor\\kronecker_embeddings\\_version.py": "e71bcdfe06fad6729eab94c44797527dc02b4cfdc355ab1918dfcc42ae5d3690",
+    "harness\\vendor\\kronecker_embeddings\\__init__.py": "49cccd4d77955a534f672973f2d8ba515bd2c70e21c5db0b82f2a6cf0e88b056",
+    "tests\\test_config.py": "0fa77169ddadaf47fbf026416aba78cca573b8bb20e7d432ed141ca40b174ca7",
+    "tests\\test_model.py": "953dac9447fff9960215fd47eff7c7656891f8d0401d638a1b2a0caf70d782d5"
+  },
+  "tokenizer_sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+  "torch": "2.5.1",
+  "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:40:08) [MSC v.1938 64 bit (AMD64)]",
+  "cuda": "12.1",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "parameters": 14415968,
+  "optimizer_groups": {
+    "muon": [
+      "blocks.0.attn.q.weight",
+      "blocks.0.attn.k.weight",
+      "blocks.0.attn.v.weight",
+      "blocks.0.attn.out.weight",
+      "blocks.0.moe.router.weight",
+      "blocks.0.moe.experts.0.gate.weight",
+      "blocks.0.moe.experts.0.up.weight",
+      "blocks.0.moe.experts.0.down.weight",
+      "blocks.0.moe.experts.1.gate.weight",
+      "blocks.0.moe.experts.1.up.weight",
+      "blocks.0.moe.experts.1.down.weight",
+      "blocks.0.moe.experts.2.gate.weight",
+      "blocks.0.moe.experts.2.up.weight",
+      "blocks.0.moe.experts.2.down.weight",
+      "blocks.0.moe.experts.3.gate.weight",
+      "blocks.0.moe.experts.3.up.weight",
+      "blocks.0.moe.experts.3.down.weight",
+      "blocks.0.moe.experts.4.gate.weight",
+      "blocks.0.moe.experts.4.up.weight",
+      "blocks.0.moe.experts.4.down.weight",
+      "blocks.0.moe.experts.5.gate.weight",
+      "blocks.0.moe.experts.5.up.weight",
+      "blocks.0.moe.experts.5.down.weight",
+      "blocks.0.moe.experts.6.gate.weight",
+      "blocks.0.moe.experts.6.up.weight",
+      "blocks.0.moe.experts.6.down.weight",
+      "blocks.0.moe.experts.7.gate.weight",
+      "blocks.0.moe.experts.7.up.weight",
+      "blocks.0.moe.experts.7.down.weight",
+      "blocks.0.moe.shared.0.gate.weight",
+      "blocks.0.moe.shared.0.up.weight",
+      "blocks.0.moe.shared.0.down.weight",
+      "blocks.1.attn.q.weight",
+      "blocks.1.attn.k.weight",
+      "blocks.1.attn.v.weight",
+      "blocks.1.attn.out.weight",
+      "blocks.1.moe.router.weight",
+      "blocks.1.moe.experts.0.gate.weight",
+      "blocks.1.moe.experts.0.up.weight",
+      "blocks.1.moe.experts.0.down.weight",
+      "blocks.1.moe.experts.1.gate.weight",
+      "blocks.1.moe.experts.1.up.weight",
+      "blocks.1.moe.experts.1.down.weight",
+      "blocks.1.moe.experts.2.gate.weight",
+      "blocks.1.moe.experts.2.up.weight",
+      "blocks.1.moe.experts.2.down.weight",
+      "blocks.1.moe.experts.3.gate.weight",
+      "blocks.1.moe.experts.3.up.weight",
+      "blocks.1.moe.experts.3.down.weight",
+      "blocks.1.moe.experts.4.gate.weight",
+      "blocks.1.moe.experts.4.up.weight",
+      "blocks.1.moe.experts.4.down.weight",
+      "blocks.1.moe.experts.5.gate.weight",
+      "blocks.1.moe.experts.5.up.weight",
+      "blocks.1.moe.experts.5.down.weight",
+      "blocks.1.moe.experts.6.gate.weight",
+      "blocks.1.moe.experts.6.up.weight",
+      "blocks.1.moe.experts.6.down.weight",
+      "blocks.1.moe.experts.7.gate.weight",
+      "blocks.1.moe.experts.7.up.weight",
+      "blocks.1.moe.experts.7.down.weight",
+      "blocks.1.moe.shared.0.gate.weight",
+      "blocks.1.moe.shared.0.up.weight",
+      "blocks.1.moe.shared.0.down.weight"
+    ],
+    "adamw_decay": [
+      "head.weight"
+    ],
+    "adamw_no_decay": [
+      "embedding.projection.weight",
+      "blocks.0.n1.weight",
+      "blocks.0.n2.weight",
+      "blocks.0.attn.qnorm.weight",
+      "blocks.0.attn.knorm.weight",
+      "blocks.1.n1.weight",
+      "blocks.1.n2.weight",
+      "blocks.1.attn.qnorm.weight",
+      "blocks.1.attn.knorm.weight",
+      "norm.weight"
+    ],
+    "optimizer_order": [
+      "muon",
+      "adamw"
+    ]
+  },
+  "data_mode": "fixed_smoke_fixture",
+  "train_text_sha256": "f2874ff29d38b3eec23fb1c09f87b1ad2844b030fb68dd3f05e0b94522bff958",
+  "validation_text_sha256": "18f5ceba02a936d50d30814e5040bc239a77048328f3d2cb79b2982b1bacf6b0",
+  "bpb": "NLL nats / (ln(2) * original UTF-8 bytes); all text tokens scored, BOS context only; no EOS/PAD targets",
+  "limitations": [
+    "Single process FP32 correctness reference",
+    "Dense evaluation of all experts is deliberately slow",
+    "Fixed fixture repeated every step is only a wiring/overfit test",
+    "No G4 KE2 implementation or midpoint claim"
+  ]
+}

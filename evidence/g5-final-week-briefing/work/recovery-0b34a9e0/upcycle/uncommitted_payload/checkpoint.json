@@ -1,0 +1,9 @@
+{
+  "file_sha256": "efdce73b233685715188cc68bcb5c960f0daf98d9a3b9d61a3d0cd1573ded01a",
+  "format_version": 1,
+  "identity_sha256": "87058e905e9254a689b314563cadb123e0d4d54b8e754aced4f814c598da5841",
+  "payload": "checkpoint-6ef767ab9a6381e6dc76e99760cdab816acca7f0cb19f2bc6c1c0b2f7ed9538b.pt",
+  "payload_sha256": "6ef767ab9a6381e6dc76e99760cdab816acca7f0cb19f2bc6c1c0b2f7ed9538b",
+  "stage_id": "upcycle",
+  "step": 8
+}

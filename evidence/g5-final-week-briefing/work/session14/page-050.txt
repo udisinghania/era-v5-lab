@@ -1,0 +1,9 @@
+ 
+Choosing  lyout. Our reference model on H100 or B200 nodes.
+Chnge the node type nd the expert-prllel degree, nd red the
+memory on ech crd, the tokens per expert nd the ll-to-ll time.
+Crry this forwrd: keep expert prllelism inside  node, divide the
+dense prts with ZeRO-1, nd dd nodes only when the trining stte
+nd ctivtions do not fit.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 50/53

@@ -1,0 +1,730 @@
+diff --git a/teams/05-architecture/docs/D3_PRECOMMIT_RECOVERY_DRAFT.md b/teams/05-architecture/docs/D3_PRECOMMIT_RECOVERY_DRAFT.md
+new file mode 100644
+index 000000000..26dbc1dbe
+--- /dev/null
++++ b/teams/05-architecture/docs/D3_PRECOMMIT_RECOVERY_DRAFT.md
+@@ -0,0 +1,150 @@
++# D3: interrupted initialization recovery (week-5 draft)
++
++This revision follows the Team 7 review on
++[G5: draft recovery before the first committed checkpoint (#826)](https://github.com/theschoolofai/era-v5-lab/pull/826),
++including the read-only candidate precheck, and the G5 lead's scope constraints.
++It remains a draft. Do not deploy it into Dry Run 2 or change this week's fresh
++start or launcher behavior. Target week 5, after the main-run go/no-go on
++28 Nov and confirmation of the main-run checkpoint store. D4 rollback is separate.
++
++## Problem
++
++A trainer can claim a run ID and stop before its first checkpoint commits.
++Ordinary fresh mode refuses that run ID, while committed resume has nothing to
++restore. D3 lets an authorized replacement attempt initialize the logical run
++again when no committed checkpoints exist. Uncommitted training work is not
++restored. This is initialization recovery, not failure diagnosis or rollback.
++
++## Entry condition and ownership
++
++There is no new recovery flag or G7 API. For the proposed week-5 flow, the
++launcher passes the existing `--checkpoint-at-start` for fresh and claim-only
++initialization. Before resubmitting a claim-only run, G7 requires the launcher
++to check the previous job with `sacct` and establish it is no longer RUNNING or
++PENDING. That check belongs in Team 7's #820; this trainer does not perform it.
++Direct callers likewise must establish the previous attempt stopped before
++using this initialization path. An empty checkpoint history is not that proof.
++
++With a checkpoint store and `--checkpoint-at-start`, and without native or
++committed resume, the trainer calls G7's existing public methods:
++
++1. Read `candidates()` without claiming. If committed candidates already exist,
++   exit 78 with `use --resume-committed`, preserving the pointer and live owner.
++2. `claim()` advances the ownership epoch using G7's conditional writes and
++   existing retry/fencing rules.
++3. `candidates()` rechecks committed state after the claim. If candidates
++   exist, exit 78 with `use --resume-committed`; do not initialize over them.
++4. Without candidates, initialize step zero and request a checkpoint. Wait for
++   its commit before the first training update, with the step watchdog active.
++
++The Team 7 review requires the read-only precheck: an accidental start against an
++already-committed run must not fence its live owner. The second check remains
++necessary. If an old attempt commits after the precheck but before/during claim,
++the claim can advance ownership, then the new candidate is refused. Existing
++checkpoint references/history are preserved. An old attempt publishing after
++takeover is fenced. A competing claim causes `FencedError` rather than a G5
++takeover retry.
++
++Without `--checkpoint-at-start`, ordinary fresh startup retains the existing
++run-ID check and lazy claim at save time. Committed resume retains its existing
++restore path. The initialization flag now waits for step-zero commit on fresh
++starts as well as on claim-only restarts; that is a proposed future behavior,
++not a change to an active launch. Native resume is not an initialization restart.
++
++## Data, metadata and failures
++
++- G7 checkpoint source and pointer schema are unchanged from the pre-D3 base.
++  No identity fields or ownership protocol markers are added to `latest.json`.
++- G5 records the initialization epoch in its output `manifest.json` under
++  `team7_initialization`. Existing training identity and checkpoint manifest
++  config/code/data checks remain in their normal locations.
++- No previous identity is inferred from an uncommitted claim. The launcher must
++  supply reviewed inputs for reinitialization; no checkpoint exists to compare
++  or restore. Normal committed restore keeps its identity/checksum checks.
++- Unreferenced uploads, including sealed manifests, are not restored. Nothing
++  deletes claim metadata, old upload directories or leftover lock files.
++- Claim/candidate errors hold with exit 78. Candidates require committed resume.
++  A lost claim exits 78. A skipped, failed or unconfirmed step-zero checkpoint
++  exits 75 before training updates. Existing CheckpointError/FencedError causes
++  are used; no PrecommitRecoveryError reason-catalog entry is needed.
++- The watchdog covers initial evaluation, the step-zero save and its wait.
++  A stall exits through the existing watchdog event/note and stack dump.
++
++## Scope and pending work
++
++- **G5:** this draft implements the trainer entry path and regressions. It does
++  not enable a launcher route or modify the current DR2 job/run inputs.
++- **G7 launcher (#820):** implement and validate the prior-job check, owned arguments
++  and fresh/claim-only routing. Until agreement and adoption, keep claim-only
++  as exit 78. The interim runbook workaround is to confirm the old job ended
++  and resubmit under a new run ID. G7 owns that runbook update.
++- **G7 checkpoint-contract review:** the [review on #826](https://github.com/theschoolofai/era-v5-lab/pull/826#issuecomment-7224230860)
++  confirms the precheck revision matches the checkpoint contract. This does not
++  approve deployment or change the draft status.
++- **G7/G8:** review existing event and exit-note handling with the actual launcher.
++  G7 emits its normal checkpoint.claimed event; G5 does not duplicate it.
++- **TSAI/G7/G5:** confirm the main-run store and validate the agreed integrated
++  flow on the target environment before adoption. Final deployment/run approval
++  remains with the G5 lead and TSAI.
++
++The adapter uses G7's existing interfaces without a new store-type gate. This
++does not establish that G5 training supports distributed main-run topologies:
++the two-rank test validates the initialization/checkpoint boundary
++using G7's tiny model/loader, not a multi-rank G5 training run. Object-store and
++live SLURM integration remain validation work; no such acceptance is claimed.
++
++**Future multi-rank D2 prerequisite (week 5 or later).** Each rank currently reads
++`candidates()` independently. Ranks could observe different state or read errors:
++one could exit while another enters collective `claim()` and waits for it. Before
++enabling distributed G5 training, have rank 0 classify candidates and broadcast
++the decision or error for both the preclaim and postclaim checks, so all ranks
++take the same path. Add tests for divergent reads/errors and coordinated exits
++without hangs. The current two-process success test does not cover disagreement.
++This coordination is not implemented here and is not required for the current
++single-process, one-GPU scope.
++
++## Regression coverage
++
++- Public candidates/claim/candidates order with no private state assignments.
++- Fresh and claim-only initialization with the standard G7 pointer schema.
++- An actual stale-writer checkpoint upload rejected after takeover.
++- Existing committed candidates rejected without changing the pointer/history;
++  the live owner can still commit afterwards.
++- A checkpoint committed between the precheck and claim is caught by the second
++  candidate check, without initializing over it.
++- An actual commit racing with claim: G7 retries, then G5 rejects the candidate.
++- A competing claim fences the losing initialization attempt.
++- Metadata exceptions hold rather than triggering an initialization fallback.
++- Actual trainer exits 78 for candidates/competing claims and 75 for skipped,
++  failed or unconfirmed step-zero saves, with no optimizer update.
++- Actual two-process gloo ranks acquire one shared epoch and commit step zero.
++- Ordinary fresh/committed-resume paths bypass the initialization adapter.
++- CPU fp32 and CUDA bf16 AdamW/Muon loss-trace and recovered-step-zero restore parity,
++  including the real KAS V2 head; watchdog protection of the initialization wait.
++
++Validation of the candidate-precheck revision on 27 Nov 2026:
++
++- Initialization contract, real trainer checkpoint/restore, watchdog and CUDA
++  regressions: **28 passed, 24 subtests passed, no skips**. Includes read-only
++  rejection with the live owner's next commit succeeding, both commit-race
++  windows, competing claims, actual two-process gloo commit, and real KAS V2
++  CUDA bf16 recovery/restore with AdamW and Muon.
++- `git diff --check` passed. No trainer flags, G7 files or launch scripts changed.
++
++Previous revision's validation on 26 Nov 2026 (before the candidate-precheck fix):
++
++- Full G5 CPU suite and G8 adapter: **299 passed, 13 skipped, 91 subtests passed**
++  with PyTorch 2.5.1 CPU. Includes the initialization-wait watchdog test and the
++  actual two-process gloo checkpoint test.
++- Targeted CUDA/KAS, checkpoint and public-interface regressions:
++  **21 passed, 22 subtests passed, no skips**, with PyTorch 2.5.1, CUDA 12.1
++  and RTX 3070 Laptop GPU. Includes real KAS V2 bf16 AdamW/Muon recovery and
++  step-zero restore parity. The two-process case uses CPU gloo in this run.
++- `git diff --check` passed. G7 checkpoint source matches the pre-D3 base;
++  the proposed G7 API and its dedicated tests were removed.
++- Inspected #820 at `8077cc82`: the public claim/candidates/wait interfaces
++  remain compatible with these calls. This is a source-interface check, not
++  a live launcher or combined-branch acceptance test.
++
++Earlier API/lock-based test counts do not validate this implementation. These
++local checks do not establish S3, SLURM, target-filesystem or production acceptance.
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 776e4f83b..d27ad905f 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -29,6 +29,7 @@ from week2.evaluation import EVAL_BATCH_TOKENS, evaluate, token_nll
+ from week2.optim import Optimizers, build_optimizer, describe, lr_scale, set_lr_scale
+ from week2 import tst as tst_mod
+ from week2.team7_checkpoints import CheckpointProgress, write_native_checkpoint
++from week2.precommit import claim_for_start
+ 
+ 
+ class JsonWriter:
+@@ -264,7 +265,7 @@ def main():
+     )
+     p.add_argument(
+         "--checkpoint-at-start", action="store_true",
+-        help="Commit resumable step-0 state on a fresh run before training",
++        help="Claim initialization and commit step zero before training; caller must stop any previous attempt",
+     )
+     resume = p.add_mutually_exclusive_group()
+     resume.add_argument(
+@@ -541,8 +542,17 @@ def main():
+             config_path=str(args.config), seed=seed,
+             frozen_keys=("embedding.rows", "embedding.lengths") + (("codec.G", "codec.Phi") if hasattr(model, "codec") else ()), code_paths=source_files,
+         )
+-        if not args.resume_committed and checkpointer.store.exists("latest.json"):
+-            p.error("Team 7 run ID already exists. Use --resume-committed or a fresh run ID")
++        try:
++            if not args.resume_committed:
++                if args.checkpoint_at_start and args.resume is None:
++                    epoch = claim_for_start(checkpointer)
++                    manifest["team7_initialization"] = {"epoch": epoch}
++                elif checkpointer.store.exists("latest.json"):
++                    p.error("Team 7 run ID already exists. Use --resume-committed or a fresh run ID")
++        except CheckpointError as error:
++            print(str(error), file=sys.stderr)
++            write_exit_note(EXIT_FATAL, type(error).__name__, 0, str(error))
++            raise SystemExit(EXIT_FATAL) from error
+         optimizers = tuple(o for _, o in optimizer.named) if isinstance(optimizer, Optimizers) else optimizer
+         progress = CheckpointProgress(stream, identity_hash, run_id)
+         manifest["team7_checkpoint"] = {
+@@ -694,7 +704,14 @@ def main():
+                 torch.cuda.empty_cache()  # execution-only (TSAI)
+         if args.checkpoint_at_start and not args.resume and not args.resume_committed:
+             if not save_committed("start"):
++                if checkpointer.any_fenced():
++                    checkpoint_exit(EXIT_FATAL, "FencedError", "Initialization lost ownership before step zero committed")
+                 checkpoint_exit(EXIT_RETRY, "crash", "Step-0 Team 7 checkpoint was skipped")
++            committed_start = checkpointer.wait()
++            if checkpointer.any_fenced():
++                checkpoint_exit(EXIT_FATAL, "FencedError", "Initialization lost ownership before step zero committed")
++            if not committed_start or checkpointer.last_commit_step != 0:
++                checkpoint_exit(EXIT_RETRY, "crash", "Initialization did not commit step zero")
+         steps = cfg["run"]["steps"]
+         if args.stop_after is not None:
+             steps = min(steps, args.stop_after)
+diff --git a/teams/05-architecture/harness/week2/precommit.py b/teams/05-architecture/harness/week2/precommit.py
+new file mode 100644
+index 000000000..29817e338
+--- /dev/null
++++ b/teams/05-architecture/harness/week2/precommit.py
+@@ -0,0 +1,26 @@
++"""G5 initialization through G7's existing public checkpoint interfaces."""
++
++
++def claim_for_start(checkpointer):
++    """Refuse committed runs before claiming; recheck after claiming for races.
++
++    The launcher/caller must first establish that the previous attempt stopped.
++    Existing candidates are refused without changing ownership. A checkpoint
++    racing with the claim is detected by the second check after ownership changes.
++    Committed restore and ordinary startup without --checkpoint-at-start do not
++    use this path. No private fields or pointer schema extensions are needed.
++    """
++    from ckpt.ckpt import CheckpointError
++
++    refuse = "Committed checkpoints exist; use --resume-committed"
++    try:
++        if checkpointer.candidates():
++            raise CheckpointError(refuse)
++        epoch = checkpointer.claim()
++        if checkpointer.candidates():
++            raise CheckpointError(refuse)
++    except CheckpointError:
++        raise
++    except Exception as error:
++        raise CheckpointError(f"Cannot claim or classify initialization state: {error}") from error
++    return epoch
+diff --git a/teams/05-architecture/tests/precommit_distributed_worker.py b/teams/05-architecture/tests/precommit_distributed_worker.py
+new file mode 100644
+index 000000000..4941fd0bd
+--- /dev/null
++++ b/teams/05-architecture/tests/precommit_distributed_worker.py
+@@ -0,0 +1,46 @@
++"""Two actual ranks exercise the G5 initialization adapter and G7 step-zero commit.
++
++This validates the checkpoint boundary, not distributed G5 training support.
++"""
++from datetime import timedelta
++import json
++import os
++from pathlib import Path
++import sys
++
++import torch
++import torch.distributed as dist
++
++TEAM = Path(__file__).resolve().parents[1]
++G7 = TEAM.parent / "07-infrastructure"
++sys.path[:0] = [str(TEAM / "harness"), str(G7), str(G7 / "support" / "simulation")]
++from ckpt.ckpt import Checkpointer
++from trainer.tiny import TinyLM, SyntheticLoader, make_probe_fn
++from week2.precommit import claim_for_start
++
++
++def main():
++    root, rank = Path(sys.argv[1]), int(sys.argv[2])
++    os.environ["LOCAL_RANK"] = str(rank)
++    torch.set_num_threads(1)
++    store = dist.FileStore(str(root / "rendezvous"), 2)
++    dist.init_process_group("gloo", store=store, rank=rank, world_size=2, timeout=timedelta(seconds=60))
++    try:
++        torch.manual_seed(1234)
++        model = TinyLM(1234)
++        optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
++        loader = SyntheticLoader(1234, 8, rank, 2)
++        checkpointer = Checkpointer("run", str(root / f"rank-cache-{rank}"), str(root / "store"))
++        epoch = claim_for_start(checkpointer)
++        assert checkpointer.save(0, model, optimizer, loader, make_probe_fn(1234), reason="start")
++        assert checkpointer.wait() and not checkpointer.any_fenced()
++        dist.barrier()
++        pointer = checkpointer.store.get_json("latest.json")
++        assert pointer["step"] == 0
++        (root / f"rank-{rank}.json").write_text(json.dumps({"epoch": epoch, "step": pointer["step"], "world": dist.get_world_size()}))
++    finally:
++        dist.destroy_process_group()
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/teams/05-architecture/tests/test_week2_kas_cuda.py b/teams/05-architecture/tests/test_week2_kas_cuda.py
+index a2143fc2c..c4e116671 100644
+--- a/teams/05-architecture/tests/test_week2_kas_cuda.py
++++ b/teams/05-architecture/tests/test_week2_kas_cuda.py
+@@ -2,6 +2,7 @@
+ 
+ import copy
+ import unittest
++from unittest.mock import patch
+ 
+ import numpy as np
+ import torch
+@@ -154,6 +155,21 @@ class KASCudaTests(unittest.TestCase):
+                 self.assertEqual(actual, expected)
+         same(resumed_optim.state_dict(), expected_optim)
+ 
++    def test_precommit_recovery_cuda_bf16_with_real_kas_head(self):
++        self.require_bf16()
++        import test_week2_team7_checkpoints as checkpoint_tests
++
++        for optimizer in ("adamw", "muon"):
++            with self.subTest(optimizer=optimizer):
++                helper = kas_fixture.ModelIntegration()
++                self.addCleanup(helper.doCleanups)
++                cfg, rows, lengths, _ = helper.model()
++                with patch.object(checkpoint_tests, "fixture",
++                                  side_effect=lambda mtp=False: (copy.deepcopy(cfg), rows, lengths)):
++                    checkpoint_tests.Team7CheckpointTests.check_resume(
++                        self, optimizer, False, at_start=True, precommit=True, device="cuda",
++                    )
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_precommit.py b/teams/05-architecture/tests/test_week2_precommit.py
+new file mode 100644
+index 000000000..a1ae7a596
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_precommit.py
+@@ -0,0 +1,179 @@
++"""D3 uses G7 public claim/candidate/fencing contracts without pointer extensions."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++import unittest
++from unittest.mock import Mock, patch
++
++import torch
++
++TEAM = Path(__file__).resolve().parents[1]
++G7 = TEAM.parent / "07-infrastructure"
++sys.path[:0] = [str(TEAM / "harness"), str(G7), str(G7 / "support" / "simulation")]
++from ckpt.ckpt import Checkpointer, CheckpointError, FencedError
++from trainer.tiny import TinyLM, SyntheticLoader, make_probe_fn
++from week2.precommit import claim_for_start
++
++
++def state():
++    torch.manual_seed(1234)
++    model = TinyLM(1234)
++    return model, torch.optim.AdamW(model.parameters(), lr=1e-3), SyntheticLoader(1234, 8, 0, 1), make_probe_fn(1234)
++
++
++class PrecommitTests(unittest.TestCase):
++    def test_public_call_order_and_no_private_writes(self):
++        calls = []
++        attempt = SimpleNamespace(
++            claim=Mock(side_effect=lambda: calls.append("claim") or 2),
++            candidates=Mock(side_effect=lambda: calls.append("candidates") or []),
++        )
++        self.assertEqual(claim_for_start(attempt), 2)
++        self.assertEqual(calls, ["candidates", "claim", "candidates"])
++        self.assertEqual(set(vars(attempt)), {"claim", "candidates"})
++
++    def test_fresh_and_claim_only_use_unmodified_pointer_schema(self):
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            for epoch in (1, 2):
++                attempt = Checkpointer("run", str(root / f"local-{epoch}"), str(root / "store"))
++                self.assertEqual(claim_for_start(attempt), epoch)
++                pointer = attempt.store.get_json("latest.json")
++                self.assertEqual(pointer["epoch"], epoch)
++                self.assertIsNone(pointer["path"])
++                self.assertFalse(any("identity" in key or key.startswith("g5_") for key in pointer))
++
++    def test_old_attempt_commit_after_takeover_is_fenced(self):
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            old = Checkpointer("run", str(root / "old"), str(root / "store"))
++            old.claim()
++            new = Checkpointer("run", str(root / "new"), str(root / "store"))
++            self.assertEqual(claim_for_start(new), 2)
++            self.assertTrue(old.save(0, *state(), reason="start"))
++            self.assertFalse(old.wait())
++            self.assertTrue(old.any_fenced())
++            self.assertEqual(new.store.get_json("latest.json")["epoch"], 2)
++            self.assertIsNone(new.store.get_json("latest.json")["path"])
++            self.assertEqual(new.commits(), [])
++
++    def test_existing_candidates_refused_without_fencing_live_owner(self):
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            old = Checkpointer("run", str(root / "old"), str(root / "store"))
++            self.assertTrue(old.save(0, *state(), reason="start"))
++            self.assertTrue(old.wait())
++            previous = old.store.get_json("latest.json")
++            pointer_before = old.store.get_json_ver("latest.json")
++            history_before = old.store.get_text("commits.jsonl")
++            new = Checkpointer("run", str(root / "new"), str(root / "store"))
++            with self.assertRaisesRegex(CheckpointError, "use --resume-committed"):
++                claim_for_start(new)
++            pointer = new.store.get_json("latest.json")
++            self.assertEqual(new.store.get_json_ver("latest.json"), pointer_before)
++            self.assertEqual(new.store.get_text("commits.jsonl"), history_before)
++            self.assertIsNone(new.epoch)
++            self.assertEqual(pointer["epoch"], 1)
++            self.assertEqual(pointer["path"], previous["path"])
++            self.assertTrue(new.store.exists(previous["path"] + "/MANIFEST.json"))
++            self.assertTrue(old.save(1, *state(), reason="interval"))
++            self.assertTrue(old.wait())
++            self.assertFalse(old.any_fenced())
++
++    def test_commit_between_precheck_and_claim_is_detected_by_second_check(self):
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            old = Checkpointer("run", str(root / "old"), str(root / "store"))
++            old.claim()
++            new = Checkpointer("run", str(root / "new"), str(root / "store"))
++            claim = new.claim
++            def race():
++                self.assertTrue(old.save(0, *state(), reason="start"))
++                self.assertTrue(old.wait())
++                return claim()
++            with patch.object(new, "claim", race):
++                with self.assertRaisesRegex(CheckpointError, "use --resume-committed"):
++                    claim_for_start(new)
++            self.assertEqual(new.epoch, 2)
++            self.assertEqual(new.store.get_json("latest.json")["step"], 0)
++            self.assertEqual(len(new.commits()), 1)
++
++    def test_old_commit_during_claim_is_retried_then_detected_as_candidate(self):
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            old = Checkpointer("run", str(root / "old"), str(root / "store"))
++            old.claim()
++            new = Checkpointer("run", str(root / "new"), str(root / "store"))
++            put = new.store.put_json_if
++            calls = []
++            def race(key, value, version):
++                calls.append(value)
++                if len(calls) == 1:
++                    self.assertTrue(old.save(0, *state(), reason="start"))
++                    self.assertTrue(old.wait())
++                return put(key, value, version)
++            with patch.object(new.store, "put_json_if", race):
++                with self.assertRaisesRegex(CheckpointError, "use --resume-committed"):
++                    claim_for_start(new)
++            self.assertEqual(len(calls), 2)
++            self.assertEqual(new.epoch, 2)
++            self.assertEqual(new.store.get_json("latest.json")["step"], 0)
++
++    def test_competing_claim_is_fenced_without_postclaim_candidate_lookup(self):
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            Checkpointer("run", str(root / "old"), str(root / "store")).claim()
++            new = Checkpointer("run", str(root / "new"), str(root / "store"))
++            winner = Checkpointer("run", str(root / "winner"), str(root / "store"))
++            put = new.store.put_json_if
++            def race(key, value, version):
++                winner.claim()
++                return put(key, value, version)
++            with patch.object(new.store, "put_json_if", race), patch.object(new, "candidates", return_value=[]) as candidates:
++                with self.assertRaises(FencedError):
++                    claim_for_start(new)
++            candidates.assert_called_once_with()
++            self.assertIsNone(new.epoch)
++            self.assertEqual(new.store.get_json("latest.json")["epoch"], 2)
++
++    def test_metadata_errors_hold_instead_of_resetting(self):
++        for stage in ("claim", "candidates"):
++            with self.subTest(stage=stage):
++                attempt = SimpleNamespace(claim=Mock(return_value=2), candidates=Mock(return_value=[]))
++                getattr(attempt, stage).side_effect = PermissionError("unavailable")
++                with self.assertRaisesRegex(CheckpointError, "Cannot claim or classify"):
++                    claim_for_start(attempt)
++
++    def test_two_rank_initialization_commits_step_zero(self):
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            Checkpointer("run", str(root / "old"), str(root / "store")).claim()
++            env = {**os.environ, "OMP_NUM_THREADS": "1", "V5_ASYNC_SAVE": "0"}
++            worker = TEAM / "tests" / "precommit_distributed_worker.py"
++            processes = [subprocess.Popen(
++                [sys.executable, "-B", str(worker), str(root), str(rank)],
++                env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
++            ) for rank in range(2)]
++            try:
++                for process in processes:
++                    stdout, stderr = process.communicate(timeout=90)
++                    self.assertEqual(process.returncode, 0, stdout + stderr)
++            finally:
++                for process in processes:
++                    if process.poll() is None:
++                        process.kill()
++                        process.communicate()
++            results = [json.loads((root / f"rank-{rank}.json").read_text()) for rank in range(2)]
++            self.assertEqual(results, [{"epoch": 2, "step": 0, "world": 2}] * 2)
++            pointer = json.loads((root / "store" / "run" / "latest.json").read_text())
++            self.assertEqual((pointer["epoch"], pointer["step"]), (2, 0))
++            manifest = json.loads((root / "store" / "run" / pointer["path"] / "MANIFEST.json").read_text())
++            self.assertEqual(manifest["world_size"], 2)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_step_watchdog.py b/teams/05-architecture/tests/test_week2_step_watchdog.py
+index 4ca579f58..307c18b27 100644
+--- a/teams/05-architecture/tests/test_week2_step_watchdog.py
++++ b/teams/05-architecture/tests/test_week2_step_watchdog.py
+@@ -74,7 +74,7 @@ def run_fixture(root, mode):
+         stack.enter_context(patch.object(train_week2, "Artifacts", return_value=artifacts))
+         stack.enter_context(patch.object(train_week2.BatchStream, "next", read_batch))
+         stack.enter_context(patch.object(train_week2, "evaluate", run_evaluation))
+-        if mode == "save":
++        if mode in ("save", "recovery_wait"):
+             args.remove("--no-checkpoint")
+             args.extend([
+                 "--checkpoint-store", str(root / "store"), "--run-id", "watchdog-save",
+@@ -91,12 +91,37 @@ def run_fixture(root, mode):
+             save = Checkpointer.save
+ 
+             def stalled_save(checkpointer, *args, **kwargs):
+-                if kwargs["reason"] == "interval":
++                if mode == "save" and kwargs["reason"] == "interval":
+                     (root / "save-stall-entered").write_text("interval", encoding="utf8")
+                     time.sleep(8)
+                 return save(checkpointer, *args, **kwargs)
+ 
+             stack.enter_context(patch.object(Checkpointer, "save", stalled_save))
++            if mode == "recovery_wait":
++                abandoned_args = list(args)
++                abandoned_args[abandoned_args.index("--out") + 1] = str(root / "abandoned")
++                abandoned_args.append("--checkpoint-at-start")
++
++                def interrupted_save(checkpointer, *args, **kwargs):
++                    checkpointer.claim()
++                    raise SystemExit(9)
++
++                with patch.object(sys, "argv", abandoned_args), patch.object(
++                        Checkpointer, "save", interrupted_save):
++                    try:
++                        train_week2.main()
++                    except SystemExit as error:
++                        if error.code != 9:
++                            raise
++                args.append("--checkpoint-at-start")
++                wait = Checkpointer.wait
++
++                def stalled_wait(checkpointer):
++                    (root / "recovery-wait-entered").write_text("wait", encoding="utf8")
++                    time.sleep(8)
++                    return wait(checkpointer)
++
++                stack.enter_context(patch.object(Checkpointer, "wait", stalled_wait))
+         stack.enter_context(patch.object(sys, "argv", args))
+         train_week2.main()
+ 
+@@ -127,11 +152,15 @@ class StepWatchdogTests(unittest.TestCase):
+             if mode == "save":
+                 self.assertTrue((root / "save-stall-entered").exists(),
+                                 "The test did not reach the injected periodic-save stall")
++            if mode == "recovery_wait":
++                self.assertTrue((root / "recovery-wait-entered").exists(),
++                                "The test did not reach the recovery step-zero wait")
+             self.assertEqual(result.returncode, 75, result.stderr)
+             self.assertIn("G5 step watchdog", result.stderr)
+             self.assertIn(frame, result.stderr)
+-            event_file, = (root / "events").glob("*.jsonl")
+-            event = json.loads(event_file.read_text())
++            events = [json.loads(line) for path in (root / "events").glob("*.jsonl")
++                      for line in path.read_text().splitlines() if line.strip()]
++            event, = [record for record in events if record["event"] == "train.watchdog"]
+             self.assertEqual((event["event"], event["step"]), ("train.watchdog", step))
+             self.assertEqual(event["limit_s"], 1.5)
+             note_file, = (root / "notes" / "g5-watchdog-test").glob("*.json")
+@@ -152,6 +181,9 @@ class StepWatchdogTests(unittest.TestCase):
+     def test_periodic_save_stall_trips_watchdog(self):
+         self.assert_timeout("save", 1, "in stalled_save")
+ 
++    def test_recovery_step_zero_wait_remains_watchdog_protected(self):
++        self.assert_timeout("recovery_wait", 0, "in stalled_wait")
++
+     def test_explicit_zero_and_cli_timeout_override_environment(self):
+         for mode in ("off", "cli"):
+             with self.subTest(mode=mode), TemporaryDirectory() as temp:
+diff --git a/teams/05-architecture/tests/test_week2_team7_checkpoints.py b/teams/05-architecture/tests/test_week2_team7_checkpoints.py
+index 54007eb1f..3e6e03949 100644
+--- a/teams/05-architecture/tests/test_week2_team7_checkpoints.py
++++ b/teams/05-architecture/tests/test_week2_team7_checkpoints.py
+@@ -102,6 +102,20 @@ class Team7CheckpointTests(unittest.TestCase):
+             with self.subTest(optimizer=optimizer, inactive_mtp=mtp):
+                 self.check_resume(optimizer, mtp, at_start=True)
+ 
++    def test_precommit_recovery_preserves_initialization_and_resumes(self):
++        for optimizer in ("adamw", "muon"):
++            with self.subTest(optimizer=optimizer):
++                self.check_resume(optimizer, False, at_start=True, precommit=True)
++
++    def test_normal_fresh_and_resume_do_not_call_initialization_adapter(self):
++        with patch.object(train_week2, "claim_for_start", side_effect=AssertionError("initialization adapter called")):
++            self.check_resume("adamw", False, check_fresh=True)
++
++    def test_recovery_requires_step_zero_commit_before_any_optimizer_update(self):
++        for failure in ("skipped", "upload", "fenced", "unconfirmed", "candidates", "competing"):
++            with self.subTest(failure=failure):
++                self.check_resume("adamw", False, precommit=True, failure=failure)
++
+     def test_failed_native_export_preserves_previous_artifact(self):
+         with TemporaryDirectory() as temp:
+             checkpoint = Path(temp) / "checkpoint.pt"
+@@ -126,10 +140,12 @@ class Team7CheckpointTests(unittest.TestCase):
+         self.assertEqual(failure.exception.code, 2)
+         load.assert_not_called()
+ 
+-    def check_resume(self, optimizer, mtp, at_start=False):
++    def check_resume(self, optimizer, mtp, at_start=False, precommit=False, device="cpu", failure=None, check_fresh=False):
+         cfg, byte_rows, _ = fixture(mtp=mtp)
+         cfg["model"].update(ke_max_pos=byte_rows.shape[1], mtp_weight=0.0)
+         cfg["optim"].update(name=optimizer, muon_lr=0.01 if optimizer == "muon" else None)
++        if device == "cuda":
++            cfg["run"]["dtype"] = "bf16"
+         artifacts = SimpleNamespace(
+             bytes=byte_rows,
+             lengths=np.ones(len(byte_rows), dtype=np.int16),
+@@ -154,7 +170,10 @@ class Team7CheckpointTests(unittest.TestCase):
+                 "--train-data", str(train), "--heldout-data", str(val),
+                 "--smoke", "--smoke-steps", "5", "--smoke-batch-size", "1",
+                 "--logger-factory", "g5_adapter:make_writer",
++                "--device", device,
+             ]
++            if device == "cuda":
++                common.extend(["--watchdog-s", "60"])
+             store = root / "store"
+             run_store = store / "g5-test"
+             committed = [
+@@ -188,6 +207,62 @@ class Team7CheckpointTests(unittest.TestCase):
+                 from ckpt.store import LocalStore
+ 
+                 baseline = run("baseline")
++                if check_fresh:
++                    with patch.object(train_week2, "evaluate", side_effect=SystemExit(9)):
++                        with self.assertRaises(SystemExit) as early:
++                            run("before-save", *committed)
++                    self.assertEqual(early.exception.code, 9)
++                    self.assertFalse((run_store / "latest.json").exists())
++                if precommit:
++                    # Ordinary startup still claims lazily at save time. Fail
++                    # after that existing claim, before any upload/commit.
++                    def interrupted_save(checkpointer, *args, **kwargs):
++                        checkpointer.claim()
++                        raise SystemExit(9)
++
++                    with patch.object(Checkpointer, "save", interrupted_save):
++                        with self.assertRaises(SystemExit) as interrupted:
++                            run("interrupted", *committed)
++                    self.assertEqual(interrupted.exception.code, 9)
++                    initial_claim = json.loads((run_store / "latest.json").read_text())
++                    self.assertIsNone(initial_claim["path"])
++                    self.assertFalse((run_store / "commits.jsonl").exists())
++                    # A sealed but unreferenced upload is still not a commit.
++                    orphan = run_store / "main" / "step_00000000-e1"
++                    orphan.mkdir(parents=True)
++                    (orphan / "MANIFEST.json").write_text('{"step":0}')
++                    if "--checkpoint-at-start" not in committed:
++                        committed.append("--checkpoint-at-start")
++                if failure is not None:
++                    faults = {
++                        "skipped": patch.object(Checkpointer, "save", return_value=False),
++                        "upload": patch.object(LocalStore, "put_file", side_effect=OSError("upload failed")),
++                        "fenced": patch.object(Checkpointer, "wait", side_effect=FencedError("new owner")),
++                        "unconfirmed": patch.object(Checkpointer, "wait", return_value=False),
++                        "candidates": patch.object(Checkpointer, "candidates", return_value=[{"path": "committed"}]),
++                        "competing": patch.object(Checkpointer, "claim", side_effect=FencedError("competing claim")),
++                    }
++                    # For wait failures, simulate an accepted request without
++                    # starting a real uploader that could commit after the test.
++                    from contextlib import nullcontext
++                    accepted = (patch.object(Checkpointer, "save", return_value=True)
++                                if failure in ("fenced", "unconfirmed") else nullcontext())
++                    with accepted, faults[failure], patch.object(train_week2, "set_lr_scale") as update:
++                        with self.assertRaises(SystemExit) as stopped:
++                            run("failed-recovery", *committed)
++                    self.assertEqual(stopped.exception.code, 78 if failure in ("fenced", "candidates", "competing") else 75)
++                    # set_lr_scale immediately precedes the optimizer update.
++                    update.assert_not_called()
++                    self.assertFalse((root / "failed-recovery" / "checkpoint.pt").exists())
++                    self.assertFalse((root / "failed-recovery" / "summary.json").exists())
++                    self.assertFalse((run_store / "commits.jsonl").exists())
++                    notes = list((root / "exit-notes").rglob("exit-*.json"))
++                    self.assertEqual(len(notes), 1)
++                    note = json.loads(notes[0].read_text())
++                    self.assertEqual(note["code"], stopped.exception.code)
++                    if failure == "candidates":
++                        self.assertIn("use --resume-committed", note["detail"])
++                    return
+                 actions = []
+                 save = Checkpointer.save
+                 wait = Checkpointer.wait
+@@ -202,9 +277,20 @@ class Team7CheckpointTests(unittest.TestCase):
+ 
+                 with patch.object(Checkpointer, "save", track_save), patch.object(Checkpointer, "wait", track_wait):
+                     first = run("first", *committed, "--stop-after", "3")
+-                self.assertEqual(actions, (["start"] if at_start else []) + ["interval", "final", "wait"])
++                self.assertEqual(actions, (["start"] if at_start else [])
++                                 + (["wait"] if at_start else []) + ["interval", "final", "wait"])
++
++                if check_fresh:
++                    pointer = (run_store / "latest.json").read_bytes()
++                    with self.assertRaises(SystemExit) as duplicate:
++                        run("duplicate-fresh", *committed)
++                    self.assertEqual(duplicate.exception.code, 2)
++                    self.assertEqual((run_store / "latest.json").read_bytes(), pointer)
+ 
+                 if at_start:
++                    if precommit:
++                        initialization = json.loads((first / "manifest.json").read_text())["team7_initialization"]
++                        self.assertEqual(initialization, {"epoch": 2})
+                     self.assertEqual(
+                         (first / "losses.txt").read_text().splitlines(),
+                         (baseline / "losses.txt").read_text().splitlines()[:3],

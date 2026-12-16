@@ -1,0 +1,98 @@
+{
+  "login": "truesrini",
+  "contributions": 6,
+  "repositories_checked": 18,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "truesrini/era-v5-s14-dense-to-moe",
+      "branch": "main",
+      "score": 18,
+      "description": "ERA V5 Session 14 Dense to Mixture of Experts",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s14-dense-to-moe"
+    },
+    {
+      "repo": "truesrini/era-v5-s13-reversible",
+      "branch": "main",
+      "score": 9,
+      "description": "training a 20M-parameter GPT on 50M TinyStories tokens on a local GPU, comparing standard backprop with reversible layers (midpoint, Euler, leapfrog) on loss, tokens/s and peak memory, including a max-batch-size reversible run.",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s13-reversible"
+    },
+    {
+      "repo": "truesrini/era-v5-s12-zero",
+      "branch": "main",
+      "score": 9,
+      "description": "Simulating Simulate ZeRO, ZeRO1, ZeRO2, and ZeRO3 on a simple 32 virtual GPU",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s12-zero"
+    },
+    {
+      "repo": "truesrini/era-v5-s11-optimizers",
+      "branch": "main",
+      "score": 9,
+      "description": "Adam reproduced by hand and checked against PyTorch, bias correction on/off, per-layer update-to-weight ratio under warmup, cosine vs WSD stopped early, and a learning-rate sweep across widths 256 to 1,024, all on a small character-level GPT. Both sides are tuned before every comparison.",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s11-optimizers"
+    },
+    {
+      "repo": "truesrini/era-v5-s10-training-loop",
+      "branch": "main",
+      "score": 9,
+      "description": "A small GPT trained on Tiny Shakespeare with every training-loop step checked. Tensor shapes, a hand-verified gradient, broken gradient accumulation, grad norm vs loss, honest MFU, and 0.1 in fp32/bf16/fp8.",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s10-training-loop"
+    },
+    {
+      "repo": "truesrini/era-v5-s09-loss-harness",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s09-loss-harness"
+    },
+    {
+      "repo": "truesrini/era-v5-s08-attention-timeline",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s08-attention-timeline"
+    },
+    {
+      "repo": "truesrini/era-v5-s07-reversible-kronecker-embedding",
+      "branch": "main",
+      "score": 9,
+      "description": "Kronecker turns a token into a fixed 8,192-number code. This work runs it backwards: from a code, or from a model's guess at a code, back to the exact token. That lets the 131K \u00d7 8,096 output head be replaced by one whose size does not depend on the vocabulary at all.",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s07-reversible-kronecker-embedding"
+    },
+    {
+      "repo": "truesrini/era-v5-s04-data-cleaning",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 04 Assignment Data Cleaning Pipeline",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s04-data-cleaning"
+    },
+    {
+      "repo": "truesrini/era-v5-s06-training-data-execution",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 6: training data execution system (shards, manifests, mixture, packing, OPUS, ledgers, crash/resume/replay/fork, audit)",
+      "fork": false,
+      "url": "https://github.com/truesrini/era-v5-s06-training-data-execution"
+    },
+    {
+      "repo": "truesrini/ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "Content related to the ERA V5 Course",
+      "fork": false,
+      "url": "https://github.com/truesrini/ERAV5"
+    }
+  ],
+  "known": []
+}

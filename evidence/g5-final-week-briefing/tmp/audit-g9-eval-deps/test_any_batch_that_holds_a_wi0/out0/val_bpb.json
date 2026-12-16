@@ -1,0 +1,153 @@
+{
+ "mode": "packs",
+ "header": {
+  "command": "val_bpb.py --packs text --repo . --model-config config16.json --tokenizer unused --random-init --max-batch-tokens 16 --out out0",
+  "metric": "metric_v1 (#971): summed -log2 p / UTF-8 bytes as stored, no cross-doc context; production rule: one leading EOS, final EOS scored (0 bytes)",
+  "rule": "production",
+  "segmentation": "bpb@tokwin (16-token windows)",
+  "tokenizer": "unused",
+  "tokenizer_sha256": "stand-in",
+  "byte_table": "teams/04-ke2/results/tables/p1536-s0/raw_table_P32.npz",
+  "byte_table_sha256": "e19a6cae8a6e9e5f74c47748f459df4b156bb61b8cec2af485b439c7132a39b0",
+  "model_config": "config16.json",
+  "model_config_sha256": "26ddfdd643d9f17042b331233e99d84d0dddf036b235ab040c92c705266395ba",
+  "pack_table_sha256": "629f7a871b26a9d2418c92aaf3aab4fda5e771945f490d46b4ba166859c1cc0a",
+  "input": "text",
+  "sources": null,
+  "weights": {
+   "random_init": true
+  },
+  "device": "cpu",
+  "precision": "float32",
+  "max_docs_per_pack": null,
+  "max_batch_tokens": 16,
+  "vocab_size": 131072,
+  "ids_above_p1536": 0,
+  "torch": "2.14.1+cpu",
+  "python": "3.10.14",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "seconds": 0.35845179995521903,
+  "tokens_per_second": 295.7161883780259
+ },
+ "result": {
+  "packs": [
+   {
+    "pack": "code-python",
+    "lane": "code",
+    "docs": 1,
+    "utf8_bytes": 50,
+    "normalized_bytes": 50,
+    "scored_tokens": 21,
+    "nll_nats": 203.44824886322021,
+    "bits": 293.5137797125115,
+    "bpb": 5.87027559425023,
+    "seconds": 0.08,
+    "ids_above_p1536": 0,
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "files": [
+     {
+      "path": "Cap1-packs/code-python/Heldout/part-00000.parquet",
+      "sha256": "fab2548cd09dff127dd98b96be9d9da328dbc0fe16688005560976d229cfa0a6"
+     }
+    ]
+   },
+   {
+    "pack": "en-dclm",
+    "lane": "english",
+    "docs": 2,
+    "utf8_bytes": 127,
+    "normalized_bytes": 127,
+    "scored_tokens": 29,
+    "nll_nats": 326.8007609844208,
+    "bits": 471.4738372309633,
+    "bpb": 3.7123924191414432,
+    "seconds": 0.09,
+    "ids_above_p1536": 0,
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "files": [
+     {
+      "path": "Cap1-packs/en-dclm/Heldout/part-00000.parquet",
+      "sha256": "957b0d7888cde8e2c4000892d7afbcb1698c5f431c7c2d362b95d72797485f58"
+     }
+    ]
+   },
+   {
+    "pack": "ind-kn-sangraha-v",
+    "lane": "indic",
+    "docs": 1,
+    "utf8_bytes": 690,
+    "normalized_bytes": 690,
+    "scored_tokens": 56,
+    "nll_nats": 566.7153306007385,
+    "bits": 817.5973970534349,
+    "bpb": 1.1849237638455579,
+    "seconds": 0.16,
+    "ids_above_p1536": 0,
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "files": [
+     {
+      "path": "Cap1-packs/ind-kn-sangraha-v/Heldout/part-00000.parquet",
+      "sha256": "69c3082cf530b0155af619249d5e78dfba70c6e287814ff37c16ea8651dbe4ee"
+     }
+    ]
+   }
+  ],
+  "lanes": {
+   "code": {
+    "packs": 1,
+    "docs": 1,
+    "utf8_bytes": 50,
+    "scored_tokens": 21,
+    "nll_nats": 203.44824886322021,
+    "bits": 293.5137797125115,
+    "bpb_pooled": 5.87027559425023,
+    "bpb_pack_mean": 5.87027559425023,
+    "ids_above_p1536": 0,
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0
+   },
+   "english": {
+    "packs": 1,
+    "docs": 2,
+    "utf8_bytes": 127,
+    "scored_tokens": 29,
+    "nll_nats": 326.8007609844208,
+    "bits": 471.4738372309633,
+    "bpb_pooled": 3.7123924191414432,
+    "bpb_pack_mean": 3.7123924191414432,
+    "ids_above_p1536": 0,
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0
+   },
+   "indic": {
+    "packs": 1,
+    "docs": 1,
+    "utf8_bytes": 690,
+    "scored_tokens": 56,
+    "nll_nats": 566.7153306007385,
+    "bits": 817.5973970534349,
+    "bpb_pooled": 1.1849237638455579,
+    "bpb_pack_mean": 1.1849237638455579,
+    "ids_above_p1536": 0,
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0
+   }
+  },
+  "all": {
+   "packs": 3,
+   "docs": 4,
+   "utf8_bytes": 867,
+   "scored_tokens": 106,
+   "nll_nats": 1096.9643404483795,
+   "bits": 1582.5850139969098,
+   "bpb_pooled": 1.8253575709306917,
+   "bpb_pack_mean": 3.589197259079077,
+   "ids_above_p1536": 0,
+   "non_nfc_docs": 0,
+   "non_nfc_bytes": 0
+  }
+ }
+}

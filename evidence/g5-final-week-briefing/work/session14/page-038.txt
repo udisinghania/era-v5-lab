@@ -1,0 +1,43 @@
+STUDY GROWTH METHOD RESULT
+Orthogonal
+Growth,
+Microsoft
+96 →  192
+experts
+copy with small
+noise and double
+top-k as well
+keeping top-k fixed
+performed worse; the grown
+model gained 10.6% over
+training from scratch at
+equal extra compute
+EMO
+8 →  16 → 
+32 →  64 → 
+128
+double at planned
+points saves 10% of GPU hours
+The published expansions double the expert count at most. The Lightning LM
+models went much further. The dense 2B model became a 5B model with 20
+routed experts and one shared expert by partition: the dense network became
+the shared expert, and each routed expert took an overlapping random half of
+its 2,048 neurons. The chance that a neuron was left out of all 20 experts is
+, about one in a million. The 9B model then grew from 20
+experts to 460. Each expert was cloned 23 times with half of its neurons
+redrawn, the router was tiled from 20 entries to 460 with small noise, and top-k
+rose from 2 to 12.
+An earlier attempt, which cloned the experts without redrawing any neurons,
+produced a failure that the published growth studies do not describe. With hard
+top-k routing, the number of dead experts rose from 27 to 38, 122, 154 and 168
+out of 460 within a few hundred steps. The router could not tell near-identical
+clones apart, so each family of 23 clones collapsed onto a few members. The
+Lightning LM report calls this "collapse along clone families". The fix replaced
+hard top-k with probabilistic selection during the early training window, so that
+every clone received some gradient before the router settled. The released
+drop-upcycled model showed the same early concentration in a milder form. At
+step 4000 the 120B model had zero dead experts, a busiest expert at about
+0.5% of the load, and a top-10 share of 4.09% against an even share of 2.17%.
+(1−1024/2048)20
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 38/53

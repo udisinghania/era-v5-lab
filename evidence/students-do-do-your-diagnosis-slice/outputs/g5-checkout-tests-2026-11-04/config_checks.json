@@ -1,0 +1,18 @@
+[
+  {
+    "check": "week1",
+    "exit": 0
+  },
+  {
+    "check": "t1",
+    "exit": 0
+  },
+  {
+    "check": "t2",
+    "exit": 0
+  },
+  {
+    "check": "t3",
+    "exit": 0
+  }
+]

@@ -1,0 +1,19 @@
+test_router_intervention_zero_without_bias (test_master_release.AdoptedRoutingTests) ... ok
+test_sequence_aux_formula_excludes_padding (test_master_release.AdoptedRoutingTests) ... ok
+test_unique_slot_matches_dense_outputs_gradients_cpu (test_master_release.AdoptedRoutingTests) ... ok
+test_unique_slot_matches_dense_outputs_gradients_cuda (test_master_release.AdoptedRoutingTests) ... ok
+test_scored_only_projection_matches_full_ignore_index_loss_and_gradients (test_master_release.MaskedProjectionTests) ... ok
+test_concrete_override_executable (test_master_release.MasterCLITests) ... ok
+test_every_mapping_group_and_setting_has_comment (test_master_release.MasterCLITests) ... ok
+test_exact_handover_command_zero_and_explicit_waiting (test_master_release.MasterCLITests) ... ok
+test_pending_mode_still_checks_padding (test_master_release.MasterCLITests) ... ok
+test_strict_rejects_unresolved_sizes (test_master_release.MasterCLITests) ... ok
+test_fixed_eval_includes_each_available_slice_without_rng (test_master_release.MonitoringTests) ... ok
+test_injected_spike_warns_after_warmup (test_master_release.MonitoringTests) ... ok
+test_sustained_imbalance_requires_patience (test_master_release.MonitoringTests) ... ok
+test_warmup_and_state_restore (test_master_release.MonitoringTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.526s
+
+OK

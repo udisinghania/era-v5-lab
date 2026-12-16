@@ -1,0 +1,208 @@
+{
+  "vocab_size": {
+    "present": 13,
+    "total": 13,
+    "values": {
+      "129280": 1,
+      "262144": 2,
+      "154880": 1,
+      "201088": 1,
+      "163840": 1,
+      "128000": 1,
+      "152576": 1,
+      "131072": 2,
+      "50304": 1,
+      "248320": 2
+    }
+  },
+  "hidden_size": {
+    "present": 13,
+    "total": 13,
+    "values": {
+      "5120": 2,
+      "5376": 1,
+      "2816": 1,
+      "4096": 3,
+      "2880": 1,
+      "7168": 1,
+      "2048": 2,
+      "8192": 1,
+      "2560": 1
+    }
+  },
+  "layer_count": {
+    "present": 12,
+    "total": 13,
+    "values": {
+      "40": 2,
+      "60": 1,
+      "30": 1,
+      "45": 1,
+      "24": 1,
+      "93": 1,
+      "48": 2,
+      "36": 1,
+      "16": 1,
+      "64": 1
+    }
+  },
+  "attention_heads": {
+    "present": 13,
+    "total": 13,
+    "values": {
+      "64": 5,
+      "32": 3,
+      "16": 2,
+      "96": 1,
+      "24": 2
+    }
+  },
+  "kv_heads": {
+    "present": 13,
+    "total": 13,
+    "values": {
+      "1": 1,
+      "16": 2,
+      "8": 3,
+      "64": 1,
+      "96": 1,
+      "4": 2,
+      "32": 1,
+      "2": 2
+    }
+  },
+  "norm_epsilon": {
+    "present": 13,
+    "total": 13,
+    "values": {
+      "1e-20": 1,
+      "1e-06": 6,
+      "1e-05": 6
+    }
+  },
+  "activation": {
+    "present": 12,
+    "total": 13,
+    "values": {
+      "\"silu\"": 8,
+      "\"gelu_pytorch_tanh\"": 2,
+      "\"situ\"": 1,
+      "\"relu2\"": 1
+    }
+  },
+  "tie_embeddings": {
+    "present": 13,
+    "total": 13,
+    "values": {
+      "false": 10,
+      "true": 3
+    }
+  },
+  "dropout": {
+    "present": 11,
+    "total": 13,
+    "values": {
+      "0.0": 11
+    }
+  },
+  "attention_bias": {
+    "present": 11,
+    "total": 13,
+    "values": {
+      "false": 10,
+      "true": 1
+    }
+  },
+  "use_cache": {
+    "present": 13,
+    "total": 13,
+    "values": {
+      "true": 13
+    }
+  },
+  "dtype": {
+    "present": 12,
+    "total": 13,
+    "values": {
+      "\"bfloat16\"": 11,
+      "\"float32\"": 1
+    }
+  },
+  "experts": {
+    "present": 12,
+    "total": 13,
+    "values": {
+      "384": 1,
+      "null": 1,
+      "128": 2,
+      "288": 1,
+      "32": 1,
+      "896": 1,
+      "64": 2,
+      "256": 1,
+      "512": 2
+    }
+  },
+  "experts_per_token": {
+    "present": 12,
+    "total": 13,
+    "values": {
+      "6": 1,
+      "null": 1,
+      "8": 4,
+      "4": 3,
+      "16": 1,
+      "22": 1,
+      "10": 1
+    }
+  },
+  "selected_normalization": {
+    "present": 8,
+    "total": 13,
+    "values": {
+      "true": 7,
+      "false": 1
+    }
+  },
+  "route_scale": {
+    "present": 7,
+    "total": 13,
+    "values": {
+      "1.5": 1,
+      "2.5": 1,
+      "1.0": 3,
+      "null": 1,
+      "5.0": 1
+    }
+  },
+  "latent_width": {
+    "present": 2,
+    "total": 13,
+    "values": {
+      "3584": 1,
+      "2048": 1
+    }
+  },
+  "dense_prefix": {
+    "present": 4,
+    "total": 13,
+    "values": {
+      "3": 1,
+      "1": 1,
+      "2": 1,
+      "0": 1
+    }
+  },
+  "mtp_count": {
+    "present": 7,
+    "total": 13,
+    "values": {
+      "3": 2,
+      "1": 4,
+      "0": 1
+    }
+  },
+  "explicit_layer_schedule": 10,
+  "quantization_declared": 6,
+  "moe_models": 11
+}

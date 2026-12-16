@@ -1,0 +1,12 @@
+{
+  "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:40:08) [MSC v.1938 64 bit (AMD64)]",
+  "executable": "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch": "2.5.1",
+  "numpy": "2.2.5",
+  "PyYAML": "6.0.3",
+  "tokenizers": "0.20.3",
+  "cuda_runtime": "12.1",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cpu_threads_for_repeats": 1
+}

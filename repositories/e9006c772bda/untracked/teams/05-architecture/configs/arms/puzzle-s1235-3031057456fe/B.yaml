@@ -1,0 +1,67 @@
+inherit: ../dryrun2.yaml
+intended:
+  arm: puzzle-B
+  comparison_final: false
+  instructor_expert_ffn: 192
+model:
+  activation: swiglu
+  position: rope
+  rope_theta: 10000.0
+  rotary_fraction: 1.0
+  norm_eps: 1.0e-05
+  mtp_weight: 0.0
+  moe:
+    bias: false
+    bias_gamma: 0.001
+    num_experts: 16
+    top_k: 2
+    num_shared: 1
+    dispatch: loop
+    ffn_hidden: 192
+    route_sample_bias: true
+  embedding: ke1
+  attn_impl: sdpa
+  mtp: false
+  reversible: false
+  ce_impl: torch
+  vocab_size: 131072
+  block_size: 2048
+  n_layer: 8
+  n_head: 12
+  n_kv_head: 4
+  n_embd: 768
+  ke_max_pos: 32
+  attn_pattern:
+  - G
+  - G
+  - G
+  - G
+  - G
+  - G
+  - G
+  - G
+  head_mode: kas_v2
+optim:
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  schedule: wsd
+  name: muon
+  lr: 0.001
+  weight_decay: 0.0
+  muon_lr: 0.006
+  warmup_frac: 0.05
+  decay_frac: 0.1
+  final_lr_frac: 0.0
+  head_sgd: false
+run:
+  compile: false
+  steps: 9
+  max_time_min: 540
+  seed: 1235
+  batch_size: 2
+  grad_clip: 1.0
+  dtype: fp32
+  tst: false
+  pack: false

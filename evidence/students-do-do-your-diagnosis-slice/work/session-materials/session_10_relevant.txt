@@ -1,0 +1,139 @@
+=== PDF PAGE 1 ===
+Session 9 left us holding a single number. The model reads a batch,
+produces logits, compares them against the truth, and hands back one scalar
+called the loss.
+tokens model logits loss
+one number
+One number, for a model with 536.9M weights in its output head alone and
+several billion more behind it. Which raises the question we spend today on:
+Session 10: The Trining Loop
+1. Wht this session is
+C o u r s e s E R A  V 5 S e s s i o n  1 0  -  T h e  T r  i n i n g  L o o p
+Tble of Contents
+9/11/26, 10:15 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 1/41
+
+=== PDF PAGE 4 ===
+The second is the floating point number, which we have written as bf16
+since Session 7 as though its meaning were self-evident. It is not, and the
+newer formats only become readable once the original is clear.
+Session 9
+prediction to loss
+Session 10
+loss to weight update
+Session 11
+which optimiser, which sche
+Every section today answers one of two questions.
+Two questions: Wht does one trining step ctully do? And wht
+does it cost V5 to tke tht step, over nd over, for weeks?
+Before we follow a loss backwards, it is worth agreeing on the words for the
+pieces involved, because they are used loosely almost everywhere else and
+the confusion is avoidable.
+2. The words we will need
+9/11/26, 10:15 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 4/41
+
+=== PDF PAGE 14 ===
+Everything above assembles into five lines, and every training run in the
+world is these five lines repeated until the data runs out.
+logits = model(batch)          # forward
+loss   = loss_fn(logits, y)    # one number
+loss.backward()                # fill in every gradient
+optimizer.step()               # move every weight
+optimizer.zero_grad()          # wipe before the next batch
+That last line surprises people. Gradients add up rather than replace, so
+each call to backward()  piles the new gradient onto whatever was already
+there, and forgetting to wipe means batch two trains on top of batch one.
+The loss will still fall, the model will simply be learning from a stale blend of
+everything it has seen, and nothing will raise an error. That looks like a defect
+until the next section, which is why it was built this way on purpose.
+9/11/26, 10:15 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 14/41
+
+=== PDF PAGE 16 ===
+There is a tension at the centre of every run. We want a large batch, because
+averaging over more samples gives a steadier gradient, and the accelerator
+wants a small one, because a large batch will not fit.
+Gradient accumulation settles it using the behaviour that looked like a bug a
+moment ago. Run several small batches in turn, let their gradients pile up,
+and take one step once they have all contributed.
+micro-batch 1 micro-batch 2 micro-batch 3 step once
+then wipe
+QUANTITY MEANING EXAMPLE
+micro-batch what actually fits 8 sequences
+accumulation steps how many we gather 4
+global batch what the optimiser sees 32 sequences
+7. Borrowing  bigger btch
+9/11/26, 10:15 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 16/41
+
+=== PDF PAGE 17 ===
+ 
+For scale, V4 trained with a micro-batch of 7 per GPU and a global batch of
+56 across one eight-GPU node, which is a good deal smaller than most
+people imagine.
+Crry this forwrd: the btch the optimiser sees is  choice, nd it is
+independent of wht fits in memory.
+9/11/26, 10:15 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 17/41
+
+=== PDF PAGE 36 ===
+V4 recorded eight failures during its run, and what they share matters more
+than any one of them.
+FAILURE WHAT HAPPENED
+Silent checkpoint
+misload
+the checkpoint did not match the model, and loaded
+without complaint
+Flush divergence at
+scale a technique that worked below 1B diverged at 120B
+Clone-family collapse copied experts died before they learned to differ
+Role-blind expansion auxiliary heads inflated when expanded like experts
+Curriculum
+accounting the data guarantee was never actually measured
+Spectral upcycling variety was created, function was not preserved
+Mixture-shift
+instability routing destabilised as the expert count changed
+The write-up puts it plainly: several of these pass every cheap check while
+staying silent. Not one raised an exception, and several produced loss curves
+that looked normal.
+15. The filures tht sty quiet
+9/11/26, 10:15 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 36/41
+
+=== PDF PAGE 37 ===
+Two details from the run are worth carrying. Dropout was set to zero in every
+reversible model, because a reversible backward pass needs a repeatable
+forward pass and one dropout mask would have broken it silently. And the
+routers trained more slowly than the rest of the model, deliberately.
+Crry this forwrd: the dngerous filures do not crsh. They produce
+ plusible number nd let you keep going.
+Three things this session settles for us.
+Gradients accumulate, and the loss is normalised by token rather than by
+micro-batch. Clipping is on from step one, and the grad norm is logged from
+step one. Every memory decision in the next three sessions begins from the
+16 bytes per weight above.
+Four things remain open.
+1. Wht V5 hs to decide
+9/11/26, 10:15 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 37/41
+
+=== PDF PAGE 39 ===
+Verify one gradient by hand. Nudge a weight, measure how the loss
+changed, and compare against what backward()  reported. They should
+agree to several decimals, and if they do not, you have found something
+worth understanding.
+Break gradient accumulation on purpose. Use the average of the averages
+with micro-batches of different lengths, and plot both curves together so you
+see the gap rather than take my word for it.
+Log the grad norm at every step, then find one step where it moved before
+the loss did.
+Compute your own MFU, report it honestly, and say what you believe is
+costing you the distance to 40%.
+Take the number 0.1 and write out by hand what it looks like in fp32, bf16 and
+fp8 E4M3, showing the bits. Then say which one you would train in, and why.
+Print things nd check things. Every serious trining bug is silent, nd
+the loss curve is not going to be the one tht tells you.
+Transcript
+9/11/26, 10:15 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms10mq7v3k8p5w2xn6de/lesson 39/41

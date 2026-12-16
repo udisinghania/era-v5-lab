@@ -1,0 +1,224 @@
+--- a/teams/05-architecture/configs/config_v0.yaml
++++ b/teams/05-architecture/configs/config_v0.yaml
+@@ -60,8 +60,11 @@
+     open: true
+     source: "TSAI fills model sizes on 31 Oct."
+   - key: loss.train_on
+-    value: ntp
+-    source: "The logged training loss is next-token loss. A second head is trained on t+2 and logged as loss_mtp."
++    value: ntp_plus_weighted_mtp
++    source: "G5 existing harness objective; merge review requested explicit MTP weighting. loss remains an NTP logging alias."
++  - key: loss.mtp_weight
++    value: 1.0
++    source: "G5 existing harness objective uses ntp + mtp; merge review requested an explicit weight. This preserves that baseline, not a production optimum."
+   - key: data.seq_len
+     value: null
+     open: true
+--- a/teams/05-architecture/harness/train.py
++++ b/teams/05-architecture/harness/train.py
+@@ -23,6 +23,26 @@
+ 
+ def as_map(settings: list[dict]) -> dict:
+     return {item["key"]: item["value"] for item in settings}
++
++
++def mtp_weight_for(cfg: dict) -> float:
++    """Retain the historical objective for older configs; reject invalid weights."""
++    value = cfg.get("loss.mtp_weight", 1.0)
++    if isinstance(value, bool) or not isinstance(value, (int, float)):
++        raise ValueError("loss.mtp_weight must be a finite non-negative number")
++    weight = float(value)
++    if not math.isfinite(weight) or weight < 0:
++        raise ValueError("loss.mtp_weight must be a finite non-negative number")
++    return weight
++
++
++def training_loss(ntp: torch.Tensor, mtp: torch.Tensor, weight: float) -> torch.Tensor:
++    """Weight 1 preserves the previous ntp + mtp expression exactly."""
++    if weight == 0.0:
++        return ntp
++    if weight == 1.0:
++        return ntp + mtp
++    return ntp + weight * mtp
+ 
+ 
+ def byte_buffers(vocab: int, pos_dim: int) -> tuple[torch.Tensor, torch.Tensor]:
+@@ -152,6 +172,7 @@
+ 
+ 
+ def run(cfg: dict, out_dir: Path, device: torch.device) -> None:
++    mtp_weight = mtp_weight_for(cfg)
+     seed = int(cfg["run.seed"])
+     torch.manual_seed(seed)
+     model = TinyMoE(cfg).to(device)
+@@ -176,7 +197,10 @@
+                 mtp_logits[:, :-2].reshape(-1, mtp_logits.shape[-1]),
+                 tokens[:, 2:].reshape(-1),
+             )
+-            (ntp + mtp).backward()
++            total = training_loss(ntp, mtp, mtp_weight)
++            if not all(bool(torch.isfinite(term).all()) for term in (ntp, mtp, total)):
++                raise SystemExit(f"Nonfinite loss at step {step}")
++            total.backward()
+             torch.nn.utils.clip_grad_norm_(model.parameters(), clip)
+             optimizer.step()
+             value = float(ntp.detach())
+@@ -190,7 +214,9 @@
+                 "tokens_per_second": tokens.numel() / elapsed,
+                 "loss_ntp": value,
+                 "loss_mtp": mtp_value,
+-                "loss": value,
++                "loss": value,  # Backward-compatible NTP alias.
++                "loss_total": float(total.detach()),
++                "mtp_weight": mtp_weight,
+                 "lr": float(cfg["optim.lr"]),
+                 "gpu_alloc_gb": gpu_alloc_gb(device),
+             }
+--- a/teams/05-architecture/harness/check_config.py
++++ b/teams/05-architecture/harness/check_config.py
+@@ -7,6 +7,7 @@
+ from __future__ import annotations
+ 
+ import argparse
++import math
+ import sys
+ from pathlib import Path
+ 
+@@ -61,6 +62,9 @@
+ def relation_errors(settings: list[dict]) -> list[str]:
+     values = {item.get("key"): item.get("value") for item in settings}
+     found = []
++    weight = values.get("loss.mtp_weight", 1.0)
++    if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not math.isfinite(weight) or weight < 0:
++        found.append("loss.mtp_weight must be a finite non-negative number")
+     d_model = values.get("model.d_model")
+     n_head = values.get("model.n_head")
+     if isinstance(d_model, int) and isinstance(n_head, int) and n_head > 0 and d_model % n_head:
+--- /dev/null
++++ b/teams/05-architecture/harness/metrics_contract_g8.md
+@@ -0,0 +1,28 @@
++# G5 loss clarification â€” proposed G8-compatible extension
++
++This documents current smoke-harness behavior and proposed additive fields. It
++is not a claim of G8 approval or external writer/alarm integration.
++
++| Field | Meaning / unit |
++|---|---|
++| step | Zero-based training-step index |
++| loss_ntp | Mean next-token cross-entropy, natural-log units; predicts t+1 |
++| loss_mtp | Mean t+2 cross-entropy from a separate linear head, not a stacked MTP block |
++| loss | Historical alias of loss_ntp; unchanged |
++| loss_total | Actual pre-update objective: loss_ntp + mtp_weight * loss_mtp |
++| mtp_weight | Resolved nonnegative finite loss.mtp_weight; default 1.0 preserves baseline |
++| lr | AdamW learning rate |
++| tokens_per_second | Existing input-token count / measured step wall time; not a new synchronized CUDA benchmark |
++| gpu_alloc_gb | Existing allocator bytes / 1024**3, i.e. GiB despite historical name; 0 on CPU |
++
++Each CE is averaged over its own valid target positions: T-1 for NTP, T-2 for
++MTP in this unpadded fixture. Their weighted sum is an objective, not one combined
++per-token CE. Do not compute token perplexity from loss_total.
++
++Metrics are measured from the forward pass before the update and written once
++per step. Existing buffering is unchanged; this PR does not promise ten-step
++flush integration. Losses.txt remains the eight-decimal NTP trace. At weight 0
++the MTP head is still constructed/evaluated/logged, but is excluded from the
++backward objective; this is not a compute-saving architecture switch. Nonfinite
++component or total losses abort before backward. Gradient/parameter alarm
++coverage is outside this focused PR.
+--- /dev/null
++++ b/teams/05-architecture/tests/test_loss_objective.py
+@@ -0,0 +1,63 @@
++"""Objective/gradient semantics, configuration rejection and metric integration."""
++import sys
++import unittest
++import tempfile
++import json
++from pathlib import Path
++import torch
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "harness"))
++from train import training_loss, mtp_weight_for, run, as_map
++from check_config import load_settings, merge, errors_for
++
++class LossObjectiveTests(unittest.TestCase):
++    def test_zero_weight_excludes_mtp_gradient(self):
++        n = torch.tensor(2.0, requires_grad=True)
++        m = torch.tensor(3.0, requires_grad=True)
++        total = training_loss(n, m, 0.0)
++        total.backward()
++        self.assertEqual(total.item(), 2.0)
++        self.assertEqual(n.grad.item(), 1.0)
++        self.assertIsNone(m.grad)
++
++    def test_one_weight_matches_legacy_value_and_gradients(self):
++        n = torch.tensor(2.0, requires_grad=True)
++        m = torch.tensor(3.0, requires_grad=True)
++        total = training_loss(n, m, 1.0)
++        self.assertTrue(torch.equal(total, n + m))
++        total.backward()
++        self.assertEqual((n.grad.item(), m.grad.item()), (1.0, 1.0))
++
++    def test_fractional_weight_scales_gradient(self):
++        n = torch.tensor(2.0, requires_grad=True)
++        m = torch.tensor(3.0, requires_grad=True)
++        total = training_loss(n, m, 0.25)
++        total.backward()
++        self.assertEqual(total.item(), 2.75)
++        self.assertEqual(m.grad.item(), 0.25)
++
++    def test_legacy_config_default(self):
++        self.assertEqual(mtp_weight_for({}), 1.0)
++
++    def test_invalid_weights_rejected_by_runtime_and_checker(self):
++        for value in [-1.0, float("nan"), float("inf"), True, "1", None]:
++            with self.subTest(value=value):
++                with self.assertRaises(ValueError):
++                    mtp_weight_for({"loss.mtp_weight": value})
++                self.assertTrue(errors_for([{"key": "loss.mtp_weight", "value": value, "source": "test"}]))
++
++    def test_metric_objective_and_legacy_alias(self):
++        cfg = as_map(merge(load_settings(ROOT / "configs/config_v0.yaml"), ROOT / "configs/small/tiny_moe.yaml"))
++        cfg["tiny.steps"] = 3
++        cfg["loss.mtp_weight"] = 0.25
++        with tempfile.TemporaryDirectory() as tmp:
++            run(cfg, Path(tmp), torch.device("cpu"))
++            rows = [json.loads(line) for line in (Path(tmp) / "metrics.jsonl").read_text().splitlines()]
++        self.assertEqual(len(rows), 3)
++        for row in rows:
++            self.assertEqual(row["loss"], row["loss_ntp"])
++            self.assertEqual(row["mtp_weight"], 0.25)
++            self.assertAlmostEqual(row["loss_total"], row["loss_ntp"] + 0.25 * row["loss_mtp"], places=5)
++
++if __name__ == "__main__":
++    unittest.main()
+--- a/teams/05-architecture/experiments/plan_v0.md
++++ b/teams/05-architecture/experiments/plan_v0.md
+@@ -16,6 +16,27 @@
+ - `loss_mtp` is a second linear head scored at t+2. It is not a stacked MTP block.
+ - `loss`
+ - `lr`
+-- `gpu_alloc_gb` is `torch.cuda.memory_allocated` after the step, in GB. This run is CPU, so the value is 0.
++- `gpu_alloc_gb` is `torch.cuda.memory_allocated` after the step, in GiB (bytes / 1024**3; historical field name). This run is CPU, so the value is 0.
+ 
+ Not in this draft: a production learning rate, a model size, or the KE2 output shape. Those stay empty until TSAI and G4 fill them.
++
++## Repeat the accepted seed-match check
++
++Run from repository root with PyYAML, PyTorch and kronecker_embeddings installed.
++The configured seed is 1234; use fresh output directories. The CPU smoke fixture
++checks repeatability and first-to-last NTP loss reduction, not production quality.
++
++```bash
++python teams/05-architecture/harness/train.py --config teams/05-architecture/configs/config_v0.yaml --tiny teams/05-architecture/configs/small/tiny_moe.yaml --device cpu --out /tmp/g5_seed_run_a && python teams/05-architecture/harness/train.py --config teams/05-architecture/configs/config_v0.yaml --tiny teams/05-architecture/configs/small/tiny_moe.yaml --device cpu --out /tmp/g5_seed_run_b && cmp /tmp/g5_seed_run_a/losses.txt /tmp/g5_seed_run_b/losses.txt
++```
++
++`cmp` exits 0 without output when the stored traces match. Hold the software,
++hardware and thread settings fixed between runs. The unchanged losses.txt format
++contains NTP losses rounded to eight decimals; it is not a full-state identity proof.
++
++## Objective clarification (review follow-up)
++
++The optimizer minimizes `loss_ntp + loss.mtp_weight * loss_mtp`. The default weight
++1.0 preserves the existing objective. `loss_total` reports that objective before
++the update; `loss` remains an NTP alias for existing G8 consumers. See
++`harness/metrics_contract_g8.md`. This adds no architecture or efficient-dispatch claim.

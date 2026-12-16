@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "steps": 200,
+  "parameters": 99122560,
+  "world_size": 2,
+  "metrics_finite": true,
+  "ppl_formula_verified": true,
+  "train_bpb_formula_verified": true,
+  "validation_bpb_note": "Val NLL/bytes are not logged per event; final values are in summary, so raw-byte formula cannot be independently reconstructed for every val event",
+  "disjoint_rank_windows": true,
+  "global_tokens_per_step": 512,
+  "nan_count": 0,
+  "rank_model_states_identical": true,
+  "xai_step_coverage": {
+    "explain/residual_cosine": [
+      1,
+      25,
+      50,
+      75,
+      100,
+      125,
+      150,
+      175,
+      200
+    ],
+    "explain/residual_l2": [
+      1,
+      25,
+      50,
+      75,
+      100,
+      125,
+      150,
+      175,
+      200
+    ],
+    "explain/attention_entropy_per_head": [
+      1,
+      25,
+      50,
+      75,
+      100,
+      125,
+      150,
+      175,
+      200
+    ],
+    "explain/logit_lens_kl": []
+  },
+  "sae_step_coverage": [],
+  "global_expert_entropy_min": 0.8234517213869712,
+  "global_expert_entropy_mean": 0.9553360755212718,
+  "globally_unused_experts_in_one_layer_update_max": 0,
+  "global_max_load_violation_max": 2.109375,
+  "peak_pytorch_allocated_gib": 2.34788179397583,
+  "training_documents": 64,
+  "validation_documents": 64,
+  "final_validation": {
+    "ce": 6.941405985205396,
+    "perplexity": 1034.2232958689665,
+    "bpb": 2.2809323360434477,
+    "tokens": 461,
+    "bytes": 2024
+  },
+  "sae_note": "Random Top-K probe only checks hook/reconstruction/sparsity plumbing; no trained SAE features or calibrated collapse diagnosis",
+  "final_validation_bpb_formula_verified": true
+}

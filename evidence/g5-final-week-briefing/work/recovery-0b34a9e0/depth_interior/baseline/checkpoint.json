@@ -1,0 +1,9 @@
+{
+  "file_sha256": "52b605647b2d59b3d437ed2c0ae694eccc2fa5df3ce9dba40a00ab70958279ae",
+  "format_version": 1,
+  "identity_sha256": "eb568f87446629d86b3bc04b67a19612f77c6022866deb562d2ae772196209ef",
+  "payload": "checkpoint-b604d94cbce46116f4883585e0cae1b592e6fe445bdd3acb29caadf0cfea3209.pt",
+  "payload_sha256": "b604d94cbce46116f4883585e0cae1b592e6fe445bdd3acb29caadf0cfea3209",
+  "stage_id": "depth_interior",
+  "step": 8
+}

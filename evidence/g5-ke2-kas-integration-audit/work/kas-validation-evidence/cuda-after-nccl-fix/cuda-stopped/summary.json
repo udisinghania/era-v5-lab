@@ -1,0 +1,12 @@
+{
+  "status": "SMOKE",
+  "run_id": "kas-cuda-validation",
+  "steps": 1,
+  "wall_seconds": 103.31662729999516,
+  "timed_out": false,
+  "team7_checkpoint_path": "main/step_00000001-e1",
+  "first_ce": 11.001002788543701,
+  "last_ce": 11.001002788543701,
+  "final_model_sha256": "a2046773dfd823f0bf7cb7f9b6f6fa6882a5d945f7aaaeadb53148c8f49c2b3c",
+  "eligible_for_quality_comparison": false
+}

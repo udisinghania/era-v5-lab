@@ -1,0 +1,8 @@
+# Explicit tied-KE development profile; not a signed EXP-5/head agreement.
+inherit: smoke_resolution.yaml  # source: Existing provisional smoke choices; no experimental approval implied
+approval:  # source: User requirement 1 Nov; lead/G4 agreement remains outstanding
+  status: smoke_only  # source: No approved head/scoring contract received
+  reference: "User requested tied KE; projected-code tying is explicit and remains subject to G4 agreement"  # source: User instruction 1 Nov 2026
+model:  # source: User requested KE weights remain tied
+  head_mode: projected_ke2_tied  # source: Same projected G4 codes used for input and output; see model.py
+  tie_embeddings: true  # source: User requirement and instructor Week-2 test-size line

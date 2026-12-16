@@ -1,0 +1,76 @@
+{
+  "repo": "shekar-maker/-dense-to-moe-upcycling",
+  "path": "results",
+  "url": "https://github.com/shekar-maker/-dense-to-moe-upcycling/tree/main/results",
+  "branch": "main",
+  "commit": "5f1b2f5e75a6ea0bcc16b628aa733e94d299a780",
+  "items": [
+    {
+      "name": "conversion.json",
+      "path": "results/conversion.json",
+      "contentType": "file"
+    },
+    {
+      "name": "conversion_zoom.png",
+      "path": "results/conversion_zoom.png",
+      "contentType": "file"
+    },
+    {
+      "name": "dense.json",
+      "path": "results/dense.json",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_continue.json",
+      "path": "results/dense_continue.json",
+      "contentType": "file"
+    },
+    {
+      "name": "expert_load.png",
+      "path": "results/expert_load.png",
+      "contentType": "file"
+    },
+    {
+      "name": "loss_curves.png",
+      "path": "results/loss_curves.png",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_copy.json",
+      "path": "results/moe_copy.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_copy_nobal.json",
+      "path": "results/moe_copy_nobal.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_drop.json",
+      "path": "results/moe_drop.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_partition.json",
+      "path": "results/moe_partition.json",
+      "contentType": "file"
+    },
+    {
+      "name": "routing.png",
+      "path": "results/routing.png",
+      "contentType": "file"
+    },
+    {
+      "name": "samples.json",
+      "path": "results/samples.json",
+      "contentType": "file"
+    },
+    {
+      "name": "summary.json",
+      "path": "results/summary.json",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

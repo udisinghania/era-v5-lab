@@ -1,0 +1,98 @@
+{
+  "login": "aneeshads",
+  "contributions": 19,
+  "repositories_checked": 23,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "aneeshads/ERA5-session-14-assignment",
+      "branch": "main",
+      "score": 14,
+      "description": "A linear model has been trained and converted into a mixture of experts (MoE)",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-14-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-4-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-4-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-13-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "Exercise to train a 20M-parameter language model for 50M tokens",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-13-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-12-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "A 32 virtual GPU-system was created to simulate ZeRO1, ZeRO2, and ZeRO3.",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-12-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-11-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "This repository demonstrates the functions of an optimizer - Adam - plays in model training",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-11-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-10-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "This repository contains the detailed technical steps involved in training a model, the architecture required and the parameters involved.",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-10-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-9-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "This repository contains the codes used for training a nanoGPT model on FineWeb",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-9-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-8-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "This repository discusses the evolution of the concept of attention in model training",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-8-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-7-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "Making the Kronecker embedding reversible",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-7-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-6-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "Training data system",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-6-assignment"
+    },
+    {
+      "repo": "aneeshads/ERA5-session-5-assignment",
+      "branch": "main",
+      "score": 5,
+      "description": "A Data Mixture and Curriculum Specification for a 40-Billion-Parameter India-First Language Model",
+      "fork": false,
+      "url": "https://github.com/aneeshads/ERA5-session-5-assignment"
+    }
+  ],
+  "known": []
+}

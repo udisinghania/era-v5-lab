@@ -1,0 +1,556 @@
+From 84bb3b3f7c896c4da6e82d4167d6acce16835296 Mon Sep 17 00:00:00 2001
+From: Udit Singhania <udisinghania1998@gmail.com>
+Date: Sat, 21 Nov 2026 08:49:48 +0530
+Subject: [PATCH] G5: extract opt-in SDPA and Flash attention from earlier 536
+
+---
+ .../results/global_attention_followup.md      |  72 ++++++++
+ teams/05-architecture/harness/train_week2.py  |  16 +-
+ teams/05-architecture/harness/week2/model.py  |  66 +++++---
+ .../notebooks/benchmark_global_attention.py   | 108 ++++++++++++
+ .../tests/test_week2_attention_backends.py    | 155 ++++++++++++++++++
+ 5 files changed, 394 insertions(+), 23 deletions(-)
+ create mode 100644 teams/05-architecture/experiments/results/global_attention_followup.md
+ create mode 100644 teams/05-architecture/notebooks/benchmark_global_attention.py
+ create mode 100644 teams/05-architecture/tests/test_week2_attention_backends.py
+
+diff --git a/teams/05-architecture/experiments/results/global_attention_followup.md b/teams/05-architecture/experiments/results/global_attention_followup.md
+new file mode 100644
+index 0000000..6fb55e8
+--- /dev/null
++++ b/teams/05-architecture/experiments/results/global_attention_followup.md
+@@ -0,0 +1,72 @@
++# Global attention follow-up to #536
++
++## Scope and provenance
++
++Restores the global attention implementation and its original attention tests from
++#536 commit `91e00cd`, onto main `f09d424` (merged #536: `c4df253`).
++Only the attention portion is extracted: no sparse expert dispatch, padding trimming,
++optimizer changes, reversibility or distributed training.
++
++`--global-attention eager|sdpa|flash` defaults to **eager**. Global SDPA uses
++compact KV heads and PyTorch `enable_gqa`; forced flash restricts the SDPA backend
++to `FLASH_ATTENTION`. Unsupported forced-flash requests fail rather than silently
++falling back. Local sliding-window/sink layers stay eager. Existing gates and RoPE
++are preserved. There is no new flash-attn package dependency.
++
++The archived kernel code is reused, with explicit invalid-choice and CPU-flash
++request guards. The requested implementation and effective per-layer requests are
++recorded in the run identity, so changing them invalidates checkpoint resume.
++SDPA is automatic backend selection: the manifest does not claim it selects Flash.
++No config_v1, runtime contract or lead-owned arm is edited.
++
++## Verification, 21 November 2026
++
++- Full G5 pytest suite: **168 passed, 4 skipped**, 56.49 s.
++- Original #536 attention tests retained, plus causality, GQA/MQA/MHA output and
++  gradient agreement, partial RoPE, gates/initialization, local/sink preservation,
++  deterministic CUDA SDPA backward, and model/optimizer split-resume tests.
++- Two independent seed-1234 CUDA BF16 T2-Muon smoke runs: 5 steps, context 128,
++  batch 2, local tiny text fixtures; losses.txt byte-identical and final model hashes
++  identical. This is execution evidence, not official T2 quality evidence.
++- Final model SHA256: `1c27461454fa8cbb1a0c774e4e91d2ccb93749345b67dd902b974ec9239c9f38`.
++- First CE 12.031235694885254, last CE 1.0725690126419067.
++- First run training/evaluation wall time: 6.972626700000546 s.
++- SDPA and eager traces differ; neither bitwise cross-backend equivalence nor a
++  held-out quality winner is claimed.
++
++## Local synthetic attention-only timing
++
++RTX 3070 Laptop, PyTorch 2.5.1, BF16, width512/8Q/2KV, sequence1024, batch2.
++Three warmup iterations and ten timed forward/backward iterations per backend;
++CUDA synchronized at measurement boundaries. Ratio is eager median / candidate
++median. This is attention-only timing, not end-to-end training step timing.
++
++| Path | Median ms | Before/after | Observed backend |
++| --- | ---: | ---: | --- |
++| eager | 9.666 | 1.000 | explicit eager |
++| sdpa | 12.121 | 0.797 | SDPA math |
++| forced flash | unavailable | unavailable | not compiled in this Windows build |
++
++SDPA BF16 relative L2 error against eager: output 0.003235,
++input gradient 0.003537, weight gradient 0.003498.
++The local math backend is slower; this PR does not claim a local fused-kernel gain.
++
++Reproduce the kernel screen from the repository root:
++
++```bash
++python teams/05-architecture/notebooks/benchmark_global_attention.py --device cuda --seq-len 1024 --batch-size 2 --repeats 10 --out out/attention_ab.json
++python -m pytest teams/05-architecture/tests -q
++```
++
++## Target-GPU acceptance still required
++
++TSAI's previous official #536 screen reported 1.098x for global SDPA and 1.079x
++for forced Flash, with changed traces. Those historical numbers are not fresh
++measurements of this branch. See [the official result](https://github.com/theschoolofai/era-v5-lab/pull/536#issuecomment-7033189262).
++
++Before considering any default change: run matched current eager/SDPA/forced-flash
++commands on the supported GPU with the same arm, seed, precision, data, global and
++microbatch sizes. Record the actual selected kernels, warmup-excluded median step
++time, ratio, memory, output/gradient errors, per-step loss differences and held-out
++BPB differences. Check deterministic repeat and checkpoint/resume on each selected
++backend. Numerical acceptance and any default change remain with TSAI/G5 lead.
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index b50599d..095393e 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -172,6 +172,10 @@ def main():
+     )
+     p.add_argument("--seed", type=int)
+     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
++    p.add_argument(
++        "--global-attention", choices=["eager", "sdpa", "flash"], default="eager",
++        help="Global layers only; SDPA is auto backend, flash is forced CUDA FlashAttention. Numerical traces may change.",
++    )
+     p.add_argument(
+         "--consolidate-step-checks",
+         action=argparse.BooleanOptionalAction,
+@@ -207,6 +211,8 @@ def main():
+         "--resume", type=Path, help="Only load your own trusted harness checkpoint"
+     )
+     args = p.parse_args()
++    if args.global_attention == "flash" and args.device != "cuda":
++        p.error("FlashAttention requires CUDA")
+     if not math.isfinite(args.watchdog_s) or args.watchdog_s < 0:
+         p.error("--watchdog-s must be a finite nonnegative number")
+     if args.watchdog_s:
+@@ -345,7 +351,10 @@ def main():
+             p.error(
+                 "Heldout report must bind this file/document count to full-set zero matches"
+             )
+-    model = LanguageModel(cfg["model"], artifacts.bytes, artifacts.lengths).to(device)
++    model = LanguageModel(
++        cfg["model"], artifacts.bytes, artifacts.lengths,
++        global_attention=args.global_attention,
++    ).to(device)
+     # Use the optimizer selected by the resolved arm configuration.
+     optimizer = build_optimizer(model, cfg["optim"])
+     stream = BatchStream(train, cfg["run"]["batch_size"], seed)
+@@ -375,6 +384,11 @@ def main():
+         "torch": torch.__version__,
+         "smoke": args.smoke,
+         "consolidate_step_checks": args.consolidate_step_checks,
++        "global_attention": args.global_attention,
++        "attention_layer_requests": [
++            "eager" if block.attn.local else args.global_attention
++            for block in model.blocks
++        ],
+     }
+     if artifacts.normalize_input:
+         identity["bpb_policy"] = (
+diff --git a/teams/05-architecture/harness/week2/model.py b/teams/05-architecture/harness/week2/model.py
+index 34fed8d..9cd4d8c 100644
+--- a/teams/05-architecture/harness/week2/model.py
++++ b/teams/05-architecture/harness/week2/model.py
+@@ -1,13 +1,16 @@
+ """Reference GQA/RoPE/SwiGLU MoE with G4-compatible projected byte codes.
+ 
+ Dense untied output head per TSAI review; Kronecker projection is input-only.
+-No fused kernels, reversible layers or expert parallelism are claimed.
++Optional global SDPA/Flash kernels are execution choices; eager remains the default.
++Local window/sink attention stays eager. No expert parallelism is claimed.
+ """
+ 
+ import math
++from contextlib import nullcontext
+ import torch
+ from torch import nn
+ from torch.nn import functional as F
++from torch.nn.attention import SDPBackend, sdpa_kernel
+ 
+ 
+ def codec(rows, lengths):
+@@ -85,8 +88,10 @@ class RMSNorm(nn.Module):
+ 
+ 
+ class GQA(nn.Module):
+-    def __init__(self, m, layer_index=0):
++    def __init__(self, m, layer_index=0, *, global_attention="eager"):
+         super().__init__()
++        if global_attention not in ("eager", "sdpa", "flash"):
++            raise ValueError("global_attention must be eager, sdpa or flash")
+         w = m["n_embd"]
+         self.nh = m["n_head"]
+         self.nkv = m["n_kv_head"]
+@@ -100,6 +105,7 @@ class GQA(nn.Module):
+         self.rotary_dim = 2 * math.floor(m.get("rotary_fraction", 1.0) * self.d / 2)
+         pattern = m.get("attn_pattern", ["G"] * m["n_layer"])
+         self.local = pattern[layer_index] == "L"
++        self.attention_backend = "eager" if self.local else global_attention
+         self.window = m.get("attn_window") if self.local else None
+         self.sink = (
+             nn.Parameter(torch.zeros(self.nh, dtype=torch.float32))
+@@ -154,18 +160,39 @@ class GQA(nn.Module):
+         q = self.rotary(self.q(x).view(b, t, self.nh, self.d).transpose(1, 2))
+         k = self.rotary(
+             self.k(x).view(b, t, self.nkv, self.d).transpose(1, 2)
+-        ).repeat_interleave(self.nh // self.nkv, dim=1)
+-        v = (
+-            self.v(x)
+-            .view(b, t, self.nkv, self.d)
+-            .transpose(1, 2)
+-            .repeat_interleave(self.nh // self.nkv, dim=1)
+         )
++        v = self.v(x).view(b, t, self.nkv, self.d).transpose(1, 2)
++        if self.attention_backend == "eager":
++            heads = self.eager_attention(q, k, v)
++        else:
++            if self.attention_backend == "flash" and x.device.type != "cuda":
++                raise RuntimeError("Forced FlashAttention requires a CUDA device")
++            backend = (
++                sdpa_kernel(SDPBackend.FLASH_ATTENTION)
++                if self.attention_backend == "flash" else nullcontext()
++            )
++            with backend:
++                heads = F.scaled_dot_product_attention(
++                    q, k, v, is_causal=True, enable_gqa=self.nh != self.nkv
++                )
++        out = heads.transpose(1, 2).reshape(b, t, w)
++        # Apply the channel gate before mixing heads with the output projection.
++        if self.gate is not None:
++            gate_input = x if self.gate_input == "normalized" else residual
++            if gate_input is None:
++                raise ValueError("Residual gate input requires the pre-norm residual")
++            out = out * torch.sigmoid(self.gate(gate_input))
++        return self.o(out)
++
++    def eager_attention(self, q, k, v):
++        b, _, t, _ = q.shape
++        k = k.repeat_interleave(self.nh // self.nkv, dim=1)
++        v = v.repeat_interleave(self.nh // self.nkv, dim=1)
+         logits = q.float() @ k.float().transpose(-2, -1) / math.sqrt(self.d)
+-        mask = torch.ones(t, t, dtype=torch.bool, device=x.device).tril()
++        mask = torch.ones(t, t, dtype=torch.bool, device=q.device).tril()
+         # Intersect the causal mask with the local window on local layers.
+         if self.local:
+-            positions = torch.arange(t, device=x.device)
++            positions = torch.arange(t, device=q.device)
+             mask = mask & ((positions[:, None] - positions[None, :]) < self.window)
+         logits = logits.masked_fill(~mask, float("-inf"))
+         # A disabled (-inf) sink takes the exact legacy softmax path. This also
+@@ -175,14 +202,7 @@ class GQA(nn.Module):
+             a = torch.cat((logits, sink), dim=-1).softmax(-1)[..., :t].to(v.dtype)
+         else:
+             a = logits.softmax(-1).to(v.dtype)
+-        out = (a @ v).transpose(1, 2).reshape(b, t, w)
+-        # Apply the channel gate before mixing heads with the output projection.
+-        if self.gate is not None:
+-            gate_input = x if self.gate_input == "normalized" else residual
+-            if gate_input is None:
+-                raise ValueError("Residual gate input requires the pre-norm residual")
+-            out = out * torch.sigmoid(self.gate(gate_input))
+-        return self.o(out)
++        return a @ v
+ 
+ 
+ class SwiGLU(nn.Module):
+@@ -241,11 +261,11 @@ class MoE(nn.Module):
+ 
+ 
+ class Block(nn.Module):
+-    def __init__(self, m, layer_index=0):
++    def __init__(self, m, layer_index=0, *, global_attention="eager"):
+         super().__init__()
+         self.n1 = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.n2 = RMSNorm(m["n_embd"], m["norm_eps"])
+-        self.attn = GQA(m, layer_index)
++        self.attn = GQA(m, layer_index, global_attention=global_attention)
+         self.moe = MoE(m)
+ 
+     def forward(self, x, valid):
+@@ -256,11 +276,13 @@ class Block(nn.Module):
+ 
+ 
+ class LanguageModel(nn.Module):
+-    def __init__(self, m, rows, lengths):
++    def __init__(self, m, rows, lengths, *, global_attention="eager"):
+         super().__init__()
+         self.spec = m
+         self.embedding = KE2(rows, lengths, m["n_embd"])
+-        self.blocks = nn.ModuleList(Block(m, i) for i in range(m["n_layer"]))
++        self.blocks = nn.ModuleList(
++            Block(m, i, global_attention=global_attention) for i in range(m["n_layer"])
++        )
+         self.norm = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.mtp_head = (
+             nn.Linear(m["n_embd"], m["vocab_size"], bias=False) if m["mtp"] else None
+diff --git a/teams/05-architecture/notebooks/benchmark_global_attention.py b/teams/05-architecture/notebooks/benchmark_global_attention.py
+new file mode 100644
+index 0000000..7f7e28b
+--- /dev/null
++++ b/teams/05-architecture/notebooks/benchmark_global_attention.py
+@@ -0,0 +1,108 @@
++"""Synthetic attention-only A/B screen, not a model-quality experiment.
++
++Run from any directory. Includes forward/backward and CUDA synchronization at
++measurement boundaries. Forced flash never silently falls back to math.
++"""
++import argparse
++import copy
++import json
++from pathlib import Path
++import statistics
++import sys
++import time
++import os
++os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
++import torch
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
++from week2.model import GQA
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
++    p.add_argument("--seq-len", type=int, default=2048)
++    p.add_argument("--batch-size", type=int, default=2)
++    p.add_argument("--repeats", type=int, default=20)
++    p.add_argument("--out", type=Path, default=Path("out/attention_ab.json"))
++    args = p.parse_args()
++    if min(args.seq_len, args.batch_size, args.repeats) < 1:
++        p.error("sequence length, batch size and repeats must be positive")
++    torch.use_deterministic_algorithms(True)
++    torch.manual_seed(1234)
++    torch.set_num_threads(1)
++    device = torch.device(args.device)
++    m = dict(n_embd=512, n_head=8, n_kv_head=2, n_layer=8, rope_theta=10000.0)
++    baseline = GQA(m).to(device)
++    initial = copy.deepcopy(baseline.state_dict())
++    x = torch.randn(args.batch_size, args.seq_len, 512, device=device)
++    results = {}
++    reference = None
++
++    def sync():
++        if device.type == "cuda":
++            torch.cuda.synchronize()
++
++    for backend in ("eager", "sdpa", "flash"):
++        layer = GQA(m, global_attention=backend).to(device)
++        layer.load_state_dict(initial)
++        inp = x.detach().clone().requires_grad_()
++
++        def step():
++            layer.zero_grad(set_to_none=True)
++            inp.grad = None
++            with torch.autocast(device.type, dtype=torch.bfloat16,
++                                enabled=device.type == "cuda"):
++                output = layer(inp)
++                loss = output.float().square().mean()
++            loss.backward()
++            return output
++
++        try:
++            for _ in range(3):
++                step()
++            sync()
++            if device.type == "cuda":
++                torch.cuda.reset_peak_memory_stats()
++            times = []
++            for _ in range(args.repeats):
++                sync()
++                start = time.perf_counter()
++                output = step()
++                sync()
++                times.append(1000 * (time.perf_counter() - start))
++            tensors = (output.detach().float(), inp.grad.detach().float(),
++                       torch.cat([v.grad.detach().flatten().float() for v in layer.parameters()]))
++            if reference is None:
++                reference = tuple(t.clone() for t in tensors)
++            errors = {}
++            for name, ref, value in zip(("output", "input_grad", "weight_grad"), reference, tensors):
++                errors[name] = dict(max_abs=(ref - value).abs().max().item(),
++                                    relative_l2=((ref - value).norm() / ref.norm().clamp_min(1e-30)).item())
++            # Profile separately: profiling overhead is excluded from timing.
++            with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) as prof:
++                step()
++            operators = sorted({e.key for e in prof.key_averages()
++                                if "scaled_dot_product" in e.key or "flash_attention" in e.key})
++            results[backend] = dict(median_ms=statistics.median(times), errors=errors,
++                                    observed_attention_ops=operators,
++                                    peak_allocated_bytes=torch.cuda.max_memory_allocated() if device.type == "cuda" else None)
++        except RuntimeError as exc:
++            if backend != "flash":
++                raise
++            results[backend] = dict(unavailable=str(exc))
++    before = results["eager"]["median_ms"]
++    for value in results.values():
++        if "median_ms" in value:
++            value["before_over_after"] = before / value["median_ms"]
++    report = dict(scope="SYNTHETIC_ATTENTION_ONLY_NOT_QUALITY", torch=torch.__version__,
++                  device=torch.cuda.get_device_name() if device.type == "cuda" else "cpu",
++                  seq_len=args.seq_len, batch_size=args.batch_size, repeats=args.repeats,
++                  seed=1234, dtype="bf16" if device.type == "cuda" else "fp32",
++                  results=results)
++    args.out.parent.mkdir(parents=True, exist_ok=True)
++    args.out.write_text(json.dumps(report, indent=2), encoding="utf8")
++    print(json.dumps(report, indent=2))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/teams/05-architecture/tests/test_week2_attention_backends.py b/teams/05-architecture/tests/test_week2_attention_backends.py
+new file mode 100644
+index 0000000..1386021
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_attention_backends.py
+@@ -0,0 +1,155 @@
++"""Attention execution contracts; cross-backend equality is tolerance based."""
++import copy
++import unittest
++import torch
++from test_week2_model import fixture
++from week2.model import GQA, LanguageModel
++
++
++class AttentionBackendTests(unittest.TestCase):
++    def setUp(self):
++        torch.manual_seed(1234)
++        self.cfg, self.rows, self.lengths = fixture()
++        self.m = self.cfg["model"]
++
++    def test_sdpa_output_and_gradients(self):
++        for kv_heads in (1, 2, 4):
++            for rotary in (0.5, 1.0):
++                with self.subTest(kv_heads=kv_heads, rotary=rotary):
++                    m = copy.deepcopy(self.m)
++                    m.update(n_kv_head=kv_heads, rotary_fraction=rotary)
++                    eager = GQA(m)
++                    sdpa = GQA(m, global_attention="sdpa")
++                    sdpa.load_state_dict(eager.state_dict())
++                    x = torch.randn(2, 8, 16, requires_grad=True)
++                    y = x.detach().clone().requires_grad_()
++                    a, b = eager(x), sdpa(y)
++                    torch.testing.assert_close(a, b, atol=2e-6, rtol=2e-5)
++                    a.square().sum().backward()
++                    b.square().sum().backward()
++                    torch.testing.assert_close(x.grad, y.grad, atol=2e-6, rtol=2e-5)
++                    for pa, pb in zip(eager.parameters(), sdpa.parameters()):
++                        torch.testing.assert_close(pa.grad, pb.grad, atol=3e-6, rtol=3e-5)
++
++    def test_causal_future_does_not_change_prefix(self):
++        layer = GQA(self.m, global_attention="sdpa")
++        x = torch.randn(2, 8, 16)
++        y = x.clone()
++        y[:, 4:] += 10
++        torch.testing.assert_close(layer(x)[:, :4], layer(y)[:, :4], atol=0, rtol=0)
++
++    def test_local_sink_is_exact_eager_even_when_flash_requested(self):
++        m = copy.deepcopy(self.m)
++        m.update(attn_pattern=["L", "G"], attn_window=3, attn_sink=True)
++        eager = GQA(m)
++        selected = GQA(m, global_attention="flash")
++        selected.load_state_dict(eager.state_dict())
++        x = torch.randn(2, 8, 16)
++        torch.testing.assert_close(eager(x), selected(x), atol=0, rtol=0)
++
++    def test_gate_and_initialization_are_preserved(self):
++        m = copy.deepcopy(self.m)
++        m.update(attn_gate=True, attn_gate_input="normalized",
++                 attn_gate_bias=False, attn_gate_init="linear_default")
++        torch.manual_seed(1234)
++        eager = LanguageModel(m, self.rows, self.lengths)
++        rng = torch.get_rng_state()
++        torch.manual_seed(1234)
++        sdpa = LanguageModel(m, self.rows, self.lengths, global_attention="sdpa")
++        self.assertTrue(torch.equal(rng, torch.get_rng_state()))
++        self.assertEqual(list(eager.state_dict()), list(sdpa.state_dict()))
++        for key in eager.state_dict():
++            self.assertTrue(torch.equal(eager.state_dict()[key], sdpa.state_dict()[key]))
++        ids = torch.randint(0, 31, (2, 8))
++        valid = torch.ones_like(ids, dtype=torch.bool)
++        torch.testing.assert_close(eager(ids, valid), sdpa(ids, valid), atol=3e-6, rtol=3e-5)
++
++    def test_invalid_backend(self):
++        with self.assertRaises(ValueError):
++            GQA(self.m, global_attention="unknown")
++
++    def test_forced_flash_does_not_silently_fallback_on_cpu(self):
++        with self.assertRaisesRegex(RuntimeError, "CUDA"):
++            GQA(self.m, global_attention="flash")(torch.randn(1, 8, 16))
++
++    @unittest.skipUnless(torch.cuda.is_available(), "CUDA unavailable")
++    def test_cuda_sdpa_repeat_and_finite_backward(self):
++        old = torch.are_deterministic_algorithms_enabled()
++        torch.use_deterministic_algorithms(True)
++        try:
++            def run():
++                torch.manual_seed(1234)
++                layer = GQA(self.m, global_attention="sdpa").cuda()
++                x = torch.randn(2, 8, 16, device="cuda", requires_grad=True)
++                with torch.autocast("cuda", dtype=torch.bfloat16):
++                    out = layer(x)
++                    loss = out.float().square().mean()
++                loss.backward()
++                self.assertTrue(torch.isfinite(x.grad).all().item())
++                return out.detach(), x.grad
++            a, ga = run()
++            b, gb = run()
++            self.assertTrue(torch.equal(a, b))
++            self.assertTrue(torch.equal(ga, gb))
++        finally:
++            torch.use_deterministic_algorithms(old)
++
++    def test_sdpa_repeat_and_resume(self):
++        def run(split=False):
++            torch.manual_seed(1234)
++            model = LanguageModel(self.m, self.rows, self.lengths, global_attention="sdpa")
++            opt = torch.optim.AdamW(model.parameters(), lr=0.001)
++            ids = torch.arange(16).reshape(2, 8) % 31
++            valid = torch.ones_like(ids, dtype=torch.bool)
++            trace = []
++            for step in range(4):
++                opt.zero_grad(set_to_none=True)
++                loss = model(ids, valid).float().square().mean()
++                loss.backward()
++                opt.step()
++                trace.append(loss.item())
++                if split and step == 1:
++                    state = copy.deepcopy(model.state_dict())
++                    optim = copy.deepcopy(opt.state_dict())
++                    rng = torch.get_rng_state()
++                    model = LanguageModel(self.m, self.rows, self.lengths, global_attention="sdpa")
++                    model.load_state_dict(state)
++                    opt = torch.optim.AdamW(model.parameters(), lr=0.001)
++                    opt.load_state_dict(optim)
++                    torch.set_rng_state(rng)
++            return trace, model.state_dict()
++        a, sa = run()
++        for split in (False, True):
++            b, sb = run(split)
++            self.assertEqual(a, b)
++            self.assertTrue(all(torch.equal(sa[k], sb[k]) for k in sa))
++
++
++class AttentionVariantsTests(unittest.TestCase):
++    def test_global_sdpa_matches_eager_gqa(self):
++        torch.manual_seed(1234)
++        cfg, _, _ = fixture()
++        m = cfg["model"]
++        eager, sdpa = GQA(m), GQA(m, global_attention="sdpa")
++        sdpa.load_state_dict(eager.state_dict())
++        a = torch.randn(2, 8, 16, requires_grad=True)
++        b = a.detach().clone().requires_grad_()
++        expected, actual = eager(a), sdpa(b)
++        torch.testing.assert_close(actual, expected, rtol=1e-5, atol=1e-6)
++        actual.square().sum().backward()
++        expected.square().sum().backward()
++        torch.testing.assert_close(b.grad, a.grad, rtol=2e-5, atol=2e-6)
++        for left, right in zip(eager.parameters(), sdpa.parameters()):
++            torch.testing.assert_close(right.grad, left.grad, rtol=2e-5, atol=2e-6)
++
++    def test_sdpa_leaves_local_attention_with_sink_on_eager(self):
++        cfg, _, _ = fixture()
++        m = cfg["model"]
++        m.update(attn_pattern=["L", "G"], attn_window=4, attn_sink=True)
++        layer = GQA(m, global_attention="sdpa")
++        self.assertEqual(layer.attention_backend, "eager")
++        self.assertIsNotNone(layer.sink)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.39.1.windows.1
+

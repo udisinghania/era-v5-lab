@@ -1,0 +1,436 @@
+diff --git a/teams/05-architecture/harness/preflight_growth.py b/teams/05-architecture/harness/preflight_growth.py
+index 26c01c26..0ffa4d63 100644
+--- a/teams/05-architecture/harness/preflight_growth.py
++++ b/teams/05-architecture/harness/preflight_growth.py
+@@ -21,6 +21,8 @@ def main():
+     parser.add_argument('--steps',type=int,default=4)
+     parser.add_argument('--batch-size',type=int,default=1)
+     parser.add_argument('--seed',type=int,default=1234)
++    parser.add_argument('--heldout',type=Path,help='Explicit short validation fixture for a prepared real training pool')
++    parser.add_argument('--attention',choices=['eager','sdpa'],default='eager')
+     parser.add_argument('--parent',type=Path,help='Native preflight parent checkpoint directory')
+     parser.add_argument('--transition',choices=['upcycle','depth','experts'])
+     args=parser.parse_args()
+@@ -30,7 +32,7 @@ def main():
+     args.out.mkdir(parents=True,exist_ok=True)
+     args.out=args.out.resolve();args.fixture=args.fixture.resolve()
+     declaration=json.loads((args.fixture/'train.shard-windows.json').read_text(encoding='utf8'))
+-    if declaration.get('purpose')!='engineering_preflight_only':parser.error('Only an engineering fixture may be used')
++    if declaration.get('purpose') not in {'engineering_preflight_only','scientific_training'}:parser.error('Unknown training input purpose')
+     team=Path(__file__).resolve().parents[1];repo=team.parents[1]
+     arm_dir=team/'configs/arms'/('preflight-'+uuid.uuid4().hex[:8]);arm_dir.mkdir()
+     arm=arm_dir/'dense.yaml'
+@@ -55,7 +57,7 @@ def main():
+     arm.write_text(yaml.safe_dump(dict(inherit='../dryrun2.yaml',
+         intended=dict(arm='growth-dense-preflight',instructor_expert_ffn=hidden,comparison_final=False),
+         model=dict(n_embd=width,n_layer=layers,n_head=heads,n_kv_head=kv,block_size=declaration['seq_len'],
+-            attn_pattern=['G']*layers,moe=dict(num_experts=experts,top_k=top_k,num_shared=0,ffn_hidden=hidden)),
++            attn_pattern=['G']*layers,attn_impl=args.attention,moe=dict(num_experts=experts,top_k=top_k,num_shared=0,ffn_hidden=hidden)),
+         optim=dict(warmup_frac=0.25,decay_frac=0.25),
+         run=dict(batch_size=args.batch_size,max_time_min=5,tst=False)),sort_keys=False),encoding='utf8')
+     stage=args.out/'dense-stage.json'
+@@ -66,7 +68,7 @@ def main():
+     stage.write_text(json.dumps(stage_spec,indent=2)+'\n',encoding='utf8')
+     command=[sys.executable,str(team/'harness/train_week2.py'),'--config',str(arm),
+         '--tokenizer',str(args.tokenizer.resolve()),'--byte-table',str(args.byte_table.resolve()),
+-        '--train-data',str(args.fixture/'train.shard-windows.json'),'--heldout-data',str(args.fixture/'validation.jsonl'),
++        '--train-data',str(args.fixture/'train.shard-windows.json'),'--heldout-data',str(args.heldout.resolve() if args.heldout else args.fixture/'validation.jsonl'),
+         '--out',str(args.out/'native'),'--tokenizer-release','frozen-p1536','--device',args.device,
+         '--smoke','--smoke-steps',str(args.steps),'--smoke-batch-size',str(args.batch_size),
+         '--growth-stage',str(stage),'--seed',str(args.seed),
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index adb2ecc9..8c61210d 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -221,6 +221,8 @@ def main():
+         help="Select the pinned tokenizer hash and byte-reconstruction policy",
+     )
+     p.add_argument("--growth-stage", type=Path, help="Frozen growth stage declaration; engineering smoke integration")
++    p.add_argument("--growth-study", type=Path, help="Hash-sealed study manifest with input, code and budget pins")
++    p.add_argument("--growth-key", help="Stage key in the frozen study")
+     p.add_argument("--prepare-only", action="store_true", help="Publish an untrained native step-zero template; no evaluation or updates")
+     p.add_argument("--seed", type=int)
+     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+@@ -275,11 +277,23 @@ def main():
+     resume.add_argument(
+         "--resume-committed", action="store_true", help="Restore from the trusted Team 7 checkpoint store"
+     )
++    resume.add_argument("--growth-initial", type=Path, help="Verified converted step-zero initializer for a new scientific stage")
+     args = p.parse_args()
++    study = study_stage = None
++    if bool(args.growth_study) != bool(args.growth_key):
++        p.error("--growth-study and --growth-key are required together")
++    if args.growth_study:
++        from week2.growth_study import load_frozen, stage_record
++        study = load_frozen(args.growth_study)
++        study_stage = stage_record(study, args.growth_key)
++        if not args.growth_stage:
++            p.error("A study stage requires --growth-stage")
++    if args.growth_initial and (study is None or args.smoke or args.prepare_only):
++        p.error("--growth-initial requires a scientific study and a new training stage")
+     if args.expert_load_every < 0:
+         p.error("--expert-load-every must be nonnegative")
+     if not args.smoke:
+-        if not args.checkpoint_store:
++        if not args.checkpoint_store and not (study is not None and args.prepare_only):
+             p.error("Quality runs require --checkpoint-store and --run-id for Team 7 commits")
+         if args.resume is not None:
+             p.error("Quality runs resume through --resume-committed")
+@@ -309,7 +323,12 @@ def main():
+         p.error("Use a fresh output directory")
+     cfg = load_runtime(args.config, args.runtime)
+     try:
+-        cfg = resolve_run_config(cfg, args.resolution, args.smoke)
++        if study is not None:
++            if args.resolution is not None:
++                p.error("A frozen study cannot take an additional resolution override")
++            cfg = merge(cfg, {})
++        else:
++            cfg = resolve_run_config(cfg, args.resolution, args.smoke)
+     except ValueError as error:
+         p.error(str(error))
+     if args.lr is not None:
+@@ -328,9 +347,9 @@ def main():
+         if args.device != "cuda" or cfg["run"]["dtype"] != "bf16":
+             p.error("Lead plan requires GPU BF16 for quality runs")
+         if (
+-            cfg["approval"]["status"] != "agreed"
++            study is None and (cfg["approval"]["status"] != "agreed"
+             or not cfg["approval"]["reference"]
+-            or not cfg["evaluation"]["approved"]
++            or not cfg["evaluation"]["approved"])
+         ):
+             p.error(
+                 "Baseline/head/scoring agreements are pending; use smoke mode for development"
+@@ -346,16 +365,23 @@ def main():
+     errors = validate(cfg)
+     if errors:
+         p.error("; ".join(errors))
++    if study is not None:
++        from week2.growth_study import verify_stage_arguments
++        study_stage = verify_stage_arguments(study, args.growth_key, cfg, args)
+     growth_stage = None
+     if args.growth_stage:
+         from week2.growth_native import read_stage
+         growth_stage = read_stage(args.growth_stage)
+-        if not args.smoke:
++        if not args.smoke and study is None:
+             p.error("Growth integration is engineering-only until protocol/data quality inputs are frozen")
+-        if args.checkpoint_store or args.resume_committed or args.no_checkpoint:
++        if args.no_checkpoint or ((args.checkpoint_store or args.resume_committed) and study is None):
+             p.error("Growth integration currently requires the native file checkpoint path")
+-        if growth_stage["kind"] != "dense" and not args.prepare_only and not args.resume:
++        if growth_stage["kind"] != "dense" and not args.prepare_only and not (args.resume or args.growth_initial or args.resume_committed):
+             p.error("Non-dense growth must resume a converted native stage-zero checkpoint")
++        if study_stage is not None and (growth_stage['kind'] != study_stage['kind']
++                or growth_stage['stage_id'] != study_stage['key']
++                or growth_stage.get('conversion', {}) != study_stage['conversion']):
++            p.error("Growth declaration differs from the frozen study stage")
+     if args.prepare_only and (growth_stage is None or args.resume):
+         p.error("--prepare-only requires --growth-stage and cannot be combined with resume")
+     if args.smoke_steps <= 0 or (args.stop_after is not None and args.stop_after <= 0):
+@@ -392,7 +418,7 @@ def main():
+         p.error("Training and holdout files are identical")
+     data_load_started = time.perf_counter() if artifacts.normalize_input else None
+     from week2.shard_windows import training_windows
+-    train = training_windows(args.train_data, artifacts, cfg["model"]["block_size"], engineering=args.smoke)
++    train = training_windows(args.train_data, artifacts, cfg["model"]["block_size"], engineering=args.smoke, study=study)
+     val = DocumentWindows(
+         args.heldout_data,
+         artifacts,
+@@ -447,6 +473,8 @@ def main():
+                 "Heldout report must bind this file/document count to full-set zero matches"
+             )
+     model = LanguageModel(cfg["model"], artifacts.bytes, artifacts.lengths).to(device)
++    if study_stage is not None and model.parameter_count() != study_stage['parameter_count']:
++        p.error("Actual model size differs from the frozen study")
+     # Use the optimizer selected by the resolved arm configuration.
+     optimizer = build_optimizer(model, cfg["optim"])
+     growth_optimizer_layout = None
+@@ -495,22 +523,29 @@ def main():
+         identity["kas_v2"] = {"codec_fixture_sha256": FIXTURE_SHA, "prior": model.prior_identity}
+     if growth_stage is not None:
+         identity["growth_stage"] = growth_stage
++    if study is not None:
++        identity.update(growth_study_sha256=study['sha256'], growth_study_key=args.growth_key,
++                        growth_study_parent=study_stage['parent'])
+     # Resume checks bind the checkpoint to the resolved inputs and source hashes.
+     identity_hash = hashlib.sha256(
+         json.dumps(identity, sort_keys=True).encode()
+     ).hexdigest()
+     checkpoint = None
+     run_id = args.run_id
+-    if args.resume:
+-        checkpoint = torch.load(args.resume, map_location=device, weights_only=False)
++    initial_path = args.resume or args.growth_initial
++    if initial_path:
++        checkpoint = torch.load(initial_path, map_location=device, weights_only=False)
++        if args.growth_initial and (checkpoint['step'] != 0 or study_stage['kind'] == 'dense'):
++            p.error("Scientific growth initialization requires a converted non-dense step-zero checkpoint")
+         if checkpoint["identity_sha256"] != identity_hash:
+             p.error("Resume code/config/artifact/data/device/software identity changed")
+         saved_run_id = checkpoint.get("run_id")
+         if saved_run_id is None:
+-            saved_run_id = sha256(args.resume)
+-        if run_id is not None and run_id != saved_run_id:
++            saved_run_id = sha256(initial_path)
++        if args.resume and run_id is not None and run_id != saved_run_id:
+             p.error("--run-id does not match the checkpoint run ID")
+-        run_id = saved_run_id
++        if not args.growth_initial or run_id is None:
++            run_id = saved_run_id
+     if run_id is None:
+         run_id = uuid4().hex
+     if not isinstance(run_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", run_id):
+@@ -533,7 +568,7 @@ def main():
+         "parameters": model.parameter_count(),
+         "optimizer": describe(model, cfg["optim"]),
+         "gpu": torch.cuda.get_device_name() if device.type == "cuda" else None,
+-        "status": "SMOKE_NOT_A_QUALITY_RESULT" if args.smoke else "AGREED_BASELINE_RUN",
++        "status": "SMOKE_NOT_A_QUALITY_RESULT" if args.smoke else ("SCIENTIFIC_GROWTH_EXPERIMENT" if study is not None else "AGREED_BASELINE_RUN"),
+         "heldout_provenance": report,
+         "g8_external_writer": bool(args.logger_factory),
+         "expert_load_every": args.expert_load_every,
+@@ -648,9 +683,21 @@ def main():
+         ntp_trace = history["ntp_trace"]
+         rows = history["rows"]
+         resumed_seconds = history["wall_seconds"]
++        if growth_stage is not None:
++            saved_growth = history.get('growth_native')
++            if (not saved_growth or saved_growth.get('study_sha256') != study['sha256']
++                    or saved_growth.get('study_key') != args.growth_key):
++                p.error("Committed growth checkpoint metadata differs")
++            growth_lineage = saved_growth['lineage']
++            manifest['growth_lineage'] = growth_lineage
++            (args.out/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
+ 
+     if checkpoint is not None:
+         tokens = sum(row.get("train/scored_tokens", 0) for row in rows)
++    if study is not None and not args.prepare_only:
++        from week2.growth_study import expected_sampler, sampler_hash
++        if sampler_hash(stream.state_dict()) != sampler_hash(expected_sampler(study,args.growth_key,completed)):
++            p.error("Sampler cursor differs from the frozen study exposure")
+ 
+     def save_committed(reason):
+         nonlocal last_requested_step
+@@ -661,6 +708,8 @@ def main():
+             "trace": trace, "ntp_trace": ntp_trace, "rows": rows,
+             "wall_seconds": resumed_seconds + time.perf_counter() - started,
+         }
++        if growth_stage is not None and study is not None:
++            progress.history['growth_native'] = dict(study_sha256=study['sha256'],study_key=args.growth_key,lineage=growth_lineage)
+         initial_optimizer = copy.deepcopy(optimizer.state_dict()) if reason == "start" else None
+         inactive_mtp = reason == "start" and model.mtp_head is not None and cfg["model"]["mtp_weight"] == 0
+         if initial_optimizer is not None:
+@@ -718,7 +767,9 @@ def main():
+             log(row)
+         if watchdog is not None:
+             watchdog.arm(completed)
+-        if not rows and not args.prepare_only:
++        initial_evaluation = not (study is not None and growth_stage['kind'] == 'dense'
++                                  and study['payload']['protocol'].get('initial_dense_evaluation') is False)
++        if not rows and not args.prepare_only and initial_evaluation:
+             row = dict(
+                 step=0,
+                 **evaluate(
+@@ -905,6 +956,11 @@ def main():
+                 checkpoint_deadline = checkpoint_clock() + args.checkpoint_interval_s
+         if watchdog is not None:
+             watchdog.disarm()
++        if study is not None and not args.prepare_only:
++            if sampler_hash(stream.state_dict()) != sampler_hash(expected_sampler(study,args.growth_key,completed)):
++                p.error("Completed sampler cursor differs from the frozen study")
++            if completed == cfg['run']['steps'] and tokens != study_stage['budget']['loss_targets']:
++                p.error("Completed token exposure differs from the frozen study budget")
+         # Interrupted segments must not introduce extra validation events into resume history.
+         writer.flush()
+         if external is not None:
+diff --git a/teams/05-architecture/harness/week2/growth_native.py b/teams/05-architecture/harness/week2/growth_native.py
+index 2153634c..4058a63b 100644
+--- a/teams/05-architecture/harness/week2/growth_native.py
++++ b/teams/05-architecture/harness/week2/growth_native.py
+@@ -106,9 +106,11 @@ def convert_native_stage(parent_directory, template_directory, output_directory,
+     if source["step"] < 1:
+         raise ValueError("Growth source must have completed native updates")
+     shared = ("artifacts", "train_sha256", "heldout_sha256", "heldout_sources_sha256",
+-              "heldout_checksum_sha256", "sources", "device", "torch", "smoke", "bpb_policy")
++              "heldout_checksum_sha256", "sources", "device", "torch", "smoke", "bpb_policy", "growth_study_sha256")
+     if any(source_id.get(key) != target_id.get(key) for key in shared):
+         raise ValueError("Source/template data, artifacts, code or environment differ")
++    if target_id.get('growth_study_sha256') and source_id.get('growth_study_key') != target_id.get('growth_study_parent'):
++        raise ValueError('Converted parent differs from the frozen study graph')
+     if source_id["config"]["run"]["seed"] != target_id["config"]["run"]["seed"]:
+         raise ValueError("Growth must retain the paired lineage seed")
+     if artifacts.identity() != target_id["artifacts"]:
+diff --git a/teams/05-architecture/harness/week2/shard_windows.py b/teams/05-architecture/harness/week2/shard_windows.py
+index 4591fd4b..4243077f 100644
+--- a/teams/05-architecture/harness/week2/shard_windows.py
++++ b/teams/05-architecture/harness/week2/shard_windows.py
+@@ -10,13 +10,15 @@ from .data import _load_window_cache, _sha256
+ 
+ 
+ class ShardWindows:
+-    def __init__(self, path, artifacts, seq_len, *, engineering=False):
+-        if not engineering:
++    def __init__(self, path, artifacts, seq_len, *, engineering=False, study=None):
++        scientific = study is not None and study['payload']['mode'] == 'scientific' and not study['payload']['launch_blockers']
++        if not engineering and not scientific:
+             raise ValueError("Shard-window input is engineering-only until the data protocol is frozen")
+         path = Path(path).resolve()
+         declaration = json.loads(path.read_text(encoding="utf8"))
++        allowed_purposes={"scientific_training"} if scientific else {"engineering_preflight_only","scientific_training"}
+         if (declaration.get("schema") != "g5-shard-windows/1"
+-                or declaration.get("purpose") != "engineering_preflight_only"
++                or declaration.get("purpose") not in allowed_purposes
+                 or declaration.get("boundary_policy") != "bos_then_text_and_eos"
+                 or declaration.get("seq_len") != seq_len):
+             raise ValueError("Shard-window declaration/schema/sequence/boundary mismatch")
+@@ -56,8 +58,8 @@ class ShardWindows:
+         self.close()
+ 
+ 
+-def training_windows(path, artifacts, seq_len, *, engineering=False):
++def training_windows(path, artifacts, seq_len, *, engineering=False, study=None):
+     if str(path).endswith(".shard-windows.json"):
+-        return ShardWindows(path, artifacts, seq_len, engineering=engineering)
++        return ShardWindows(path, artifacts, seq_len, engineering=engineering, study=study)
+     from .data import DocumentWindows
+     return DocumentWindows(path, artifacts, seq_len)
+diff --git a/teams/07-infrastructure/ckpt/ckpt.py b/teams/07-infrastructure/ckpt/ckpt.py
+index 73b2bb98..d668c302 100644
+--- a/teams/07-infrastructure/ckpt/ckpt.py
++++ b/teams/07-infrastructure/ckpt/ckpt.py
+@@ -40,6 +40,7 @@ import sys
+ import threading
+ import time
+ import warnings
++from contextlib import contextmanager
+ from functools import lru_cache
+ 
+ import numpy as np
+@@ -80,6 +81,86 @@ class StrictLoadError(CheckpointError):
+     """Key names or shapes differ from the model. Every checkpoint would fail the same way: stop."""
+ 
+ 
++@contextmanager
++def _without_lazy_initialization(optim):
++    """Keep state-dict inspection from taking PyTorch's synthetic zero-gradient step.
++
++    An empty dict is an uninitialized optimizer state, not a momentum buffer or
++    Adam counter. A temporary empty entry stops PyTorch's eager initialization;
++    it is removed again without changing parameters, gradients, LR or RNG.
++    """
++    optimizers = (optim,) if isinstance(optim, torch.optim.Optimizer) else tuple(optim)
++    markers = []
++    for optimizer in optimizers:
++        if not optimizer.state:
++            parameter = next((p for g in optimizer.param_groups for p in g['params']), None)
++            if parameter is not None:
++                marker = {}
++                optimizer.state[parameter] = marker
++                markers.append((optimizer, parameter, marker))
++    try:
++        yield
++    finally:
++        for optimizer, parameter, marker in markers:
++            if optimizer.state.get(parameter) is marker:
++                del optimizer.state[parameter]
++
++
++def _get_state_preserving_lazy(model, optim):
++    with _without_lazy_initialization(optim):
++        msd, osd = get_state_dict(model, optim)
++    # Empty marker entries carry no saved state and must not become real state.
++    if 'state' in osd:
++        osd = {**osd, 'state': {name: state for name, state in osd['state'].items() if state}}
++    return msd, osd
++
++
++def _saved_optimizer_template(msd, osd, saved_keys):
++    """Allocate load destinations only for optimizer tensors named in the saved schema.
++
++    These are DCP destinations, never replacement values for absent checkpoint
++    data. Strict key/shape checks and DCP loading still require every saved tensor.
++    Standard Muon/AdamW/SGD slots are parameter-shaped, except Adam's scalar step.
++    """
++    names = sorted({name for group in osd.get('param_groups', []) for name in group['params']}, key=len, reverse=True)
++    state = {}
++    for key, (shape, dtype_name) in saved_keys.items():
++        if not key.startswith('optim.state.'):
++            continue
++        rest = key[len('optim.state.'):]
++        name = next((n for n in names if rest.startswith(n + '.')), None)
++        if name is None or name not in msd:
++            continue  # The ordinary strict check will name the missing/renamed key.
++        slot = rest[len(name) + 1:]
++        reference = msd[name]
++        dtype = getattr(torch, dtype_name.removeprefix('torch.'), None)
++        if not isinstance(dtype, torch.dtype):
++            raise StrictLoadError('Unsupported optimizer slot dtype: ' + key)
++        value = (torch.zeros((), dtype=dtype) if slot == 'step'
++                 else torch.zeros_like(reference))
++        destination = state.setdefault(name, {})
++        parts = slot.split('.')
++        for part in parts[:-1]:
++            destination = destination.setdefault(part, {})
++        destination[parts[-1]] = value
++    return {**osd, 'state': state}
++
++
++def _set_state_preserving_lazy(model, optim, msd, osd):
++    # torch 2.5 mistakes an empty FQN-state mapping for integer-indexed state, and
++    # otherwise expects every parameter to have an entry when splitting tuples.
++    # Empty containers satisfy that API; they contain no synthesized tensor/counter.
++    names = {name for group in osd.get('param_groups', []) for name in group['params']}
++    load_osd = {**osd, 'state': {**{name: {} for name in names}, **osd.get('state', {})}}
++    with _without_lazy_initialization(optim):
++        set_state_dict(model, optim, model_state_dict=msd, optim_state_dict=load_osd)
++    optimizers = (optim,) if isinstance(optim, torch.optim.Optimizer) else tuple(optim)
++    for optimizer in optimizers:
++        for parameter in list(optimizer.state):
++            if not optimizer.state[parameter]:
++                del optimizer.state[parameter]
++
++
+ class EnvMismatchError(CheckpointError):
+     """Software or config differs from the saved run. Stop unless --allow-env-change is given."""
+ 
+@@ -594,7 +675,7 @@ class Checkpointer:
+             if rank() == 0:
+                 emit("checkpoint.backpressure", step=step, waited_s=waited)
+ 
+-        msd, osd = get_state_dict(model, optim)
++        msd, osd = _get_state_preserving_lazy(model, optim)
+         state = {"model": msd, "optim": osd}
+         if not all_true(all_finite(state)):
+             if rank() == 0:
+@@ -842,7 +923,8 @@ class Checkpointer:
+         download_s = td.s()
+ 
+         # 4. Strict key check: every name, shape and dtype must match. Lists every bad key.
+-        msd, osd = get_state_dict(model, optim)
++        msd, osd = _get_state_preserving_lazy(model, optim)
++        osd = _saved_optimizer_template(msd, osd, man['keys'])
+         target = {"model": msd, "optim": osd}
+         want, have = man["keys"], key_spec(target)
+         missing = sorted(set(want) - set(have))
+@@ -855,7 +937,9 @@ class Checkpointer:
+         # 5. Load tensors (DCP reshards to the current world size), then RNG and data position.
+         tl = Timer()
+         dcp.load(target, checkpoint_id=local_dir)
+-        set_state_dict(model, optim, model_state_dict=target["model"], optim_state_dict=target["optim"])
++        if key_spec(target) != want:
++            raise StrictLoadError('Loaded checkpoint discarded or changed saved tensor keys')
++        _set_state_preserving_lazy(model, optim, target["model"], target["optim"])
+         resharded = man["world_size"] != world()
+         if resharded and not man.get("loader_global", False):
+             raise ReshardError(f"step {c['step']} was saved at world size {man['world_size']} by a data loader "
+@@ -872,7 +956,7 @@ class Checkpointer:
+ 
+         # 6. Checks: the restored state must be the saved state.
+         tc = Timer()
+-        msd, osd = get_state_dict(model, optim)
++        msd, osd = _get_state_preserving_lazy(model, optim)
+         restored = {"model": msd, "optim": osd}
+         problems = []
+         digest = state_digest(restored)

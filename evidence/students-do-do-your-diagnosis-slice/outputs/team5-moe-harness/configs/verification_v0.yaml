@@ -1,0 +1,86 @@
+model:
+  embedding:
+    default: kronecker
+    source: 'User requirement: Kronecker input only'
+  vocab_size:
+    default: 131072
+    source: Local Brahmic tokenizer artifact
+  pos_dim:
+    default: 32
+    source: Local tokenizer raw-byte audit and KE reference contract
+  hidden_size:
+    default: 128
+    source: Tiny harness design matching colleague-reported width
+  layers:
+    default: 2
+    source: Tiny harness design matching colleague-reported depth
+  heads:
+    default: 4
+    source: Team 5 provisional 32-dimensional heads
+  experts:
+    default: 4
+    source: Colleague-reported tiny MoE design
+  top_k:
+    default: 1
+    source: Colleague-reported top-1 design
+  intermediate_size:
+    default: 256
+    source: Team 5 provisional per-expert SwiGLU width
+  context_length:
+    default: 64
+    source: Team 5 short backend-verification run; not a quality experiment
+  rope_theta:
+    default: 10000.0
+    source: Conventional RoPE baseline; provisional
+  norm_eps:
+    default: 1.0e-05
+    source: Team 5 provisional RMSNorm epsilon
+training:
+  seed:
+    default: 42
+    source: Repeatability protocol
+  global_batch:
+    default: 8
+    source: Team 5 fixed effective batch across world sizes
+  micro_batch:
+    default: 1
+    source: Conservative memory default
+  steps:
+    default: 20
+    source: Team 5 fast backend-integration check before 500-step repeats
+  learning_rate:
+    default: 0.0001
+    source: Colleague reports V4 3B MoE peak LR; not tuned for tiny model
+  beta1:
+    default: 0.9
+    source: Colleague-reported V4 setting
+  beta2:
+    default: 0.95
+    source: Colleague-reported V4 setting
+  eps:
+    default: 1.0e-10
+    source: Colleague-reported V4 setting; may need stability review
+  weight_decay:
+    default: 0.0
+    source: Colleague-reported V4 setting
+  gradient_clip:
+    default: 1.0
+    source: Colleague-reported V4 setting
+  router_aux_coefficient:
+    default: 0.01
+    source: Team 5 provisional load-balancing coefficient; not colleague result
+  precision:
+    default: fp32
+    source: Establish deterministic reference first; T4 AMP is a later change
+  schedule:
+    default: constant
+    source: Short pilot simplification; no inferred V4 warmup/decay schedule
+  eval_every:
+    default: 5
+    source: Team 5 collect multiple held-out events during the 20-step check
+  eval_windows:
+    default: 32
+    source: Fixed validation subset for engineering checks, not full quality assessment
+  flush_every:
+    default: 10
+    source: Team 8 stated flush requirement

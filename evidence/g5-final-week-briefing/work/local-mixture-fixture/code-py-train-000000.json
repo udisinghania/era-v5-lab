@@ -1,0 +1,22 @@
+{
+ "schema_version": "shard-v1",
+ "dataset_version": "test",
+ "shard_id": "code-py-train-000000",
+ "format": "brahmic_u32_v2+doc_index",
+ "token_dtype": "uint32",
+ "payload_uri": "code-py-train-000000.bin",
+ "payload_sha256": "22a8750a6099f1c54b22517626fb36cd23c35316f28141ae6f8ac6bc60960bab",
+ "payload_bytes": 9112,
+ "index_uri": "code-py-train-000000.idx.npy",
+ "index_sha256": "dea649688d57fbfee2747d6a3d47ff98a415cbce848fbe736baf62e17fa138fa",
+ "doc_count": 60,
+ "token_count": 2022,
+ "eos_token_id": 130822,
+ "tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+ "pack_id": "code-py",
+ "language": "python",
+ "script": "Latn",
+ "domain": "code",
+ "capability_lane": "code",
+ "split": "train"
+}

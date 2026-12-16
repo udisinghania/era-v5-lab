@@ -1,0 +1,70 @@
+WAITING embedding.output_dim: TSAI/G7 sizing decision
+WAITING embedding.ke2.output_dim: G4 output-shape contract
+WAITING model.d_ff: TSAI/G7 sizing decision
+WAITING model.hidden_size: TSAI/G7 sizing decision
+WAITING model.num_layers: TSAI/G7 sizing decision
+WAITING attention.v_head_dim: TSAI/G7 sizing decision
+WAITING attention.kv_lora_rank: TSAI/G7 sizing decision
+WAITING attention.q_lora_rank: TSAI/G7 sizing decision
+WAITING attention.qk_nope_head_dim: TSAI/G7 sizing decision
+WAITING attention.qk_rope_head_dim: TSAI/G7 sizing decision
+WAITING attention.sliding_window_size: TSAI/G7 sizing decision
+WAITING attention.rope_scaling.original_max_position_embeddings: TSAI/G7 sizing decision
+WAITING attention.query_heads: TSAI/G7 sizing decision
+WAITING attention.kv_heads: TSAI/G7 sizing decision
+WAITING attention.qk_head_dim: TSAI/G7 sizing decision
+WAITING moe.num_shared_experts: TSAI/G7 sizing decision
+WAITING moe.num_experts: TSAI/G7 sizing decision
+WAITING moe.num_experts_per_tok: TSAI/G7 sizing decision
+WAITING moe.shared_experts: TSAI/G7 sizing decision
+WAITING moe.moe_intermediate_size: TSAI/G7 sizing decision
+WAITING moe.shared_intermediate_size: TSAI/G7 sizing decision
+WAITING moe.latent_size: TSAI/G7 sizing decision
+WAITING training.sequence_length: TSAI/G7 sizing decision
+WAITING distributed.dp_size: TSAI/G7 sizing decision
+WAITING distributed.ep_size: TSAI/G7 sizing decision
+WAITING distributed.tp_size: TSAI/G7 sizing decision
+WAITING distributed.cp_size: TSAI/G7 sizing decision
+WAITING distributed.stage3_param_persistence_threshold: TSAI/G7 sizing decision
+WAITING distributed.reduce_bucket_size_elements: TSAI/G7 sizing decision
+WAITING distributed.stage3_prefetch_bucket_size_elements: TSAI/G7 sizing decision
+WAITING data_curriculum.global_tokens_per_step: TSAI/G7 sizing decision
+WAITING data_curriculum.stage_1_warmup.seq_len: TSAI/G7 sizing decision
+WAITING data_curriculum.stage_2_main.seq_len: TSAI/G7 sizing decision
+WAITING data_curriculum.stage_3_anneal.seq_len: TSAI/G7 sizing decision
+attention.kv_heads: MISSING_VALUE
+attention.kv_lora_rank: MISSING_VALUE
+attention.q_lora_rank: MISSING_VALUE
+attention.qk_head_dim: MISSING_VALUE
+attention.qk_nope_head_dim: MISSING_VALUE
+attention.qk_rope_head_dim: MISSING_VALUE
+attention.query_heads: MISSING_VALUE
+attention.rope_scaling.original_max_position_embeddings: MISSING_VALUE
+attention.sliding_window_size: MISSING_VALUE
+attention.v_head_dim: MISSING_VALUE
+data_curriculum.global_tokens_per_step: MISSING_VALUE
+data_curriculum.stage_1_warmup.seq_len: MISSING_VALUE
+data_curriculum.stage_2_main.seq_len: MISSING_VALUE
+data_curriculum.stage_3_anneal.seq_len: MISSING_VALUE
+distributed.cp_size: MISSING_VALUE
+distributed.dp_size: MISSING_VALUE
+distributed.ep_size: MISSING_VALUE
+distributed.reduce_bucket_size_elements: MISSING_VALUE
+distributed.stage3_param_persistence_threshold: MISSING_VALUE
+distributed.stage3_prefetch_bucket_size_elements: MISSING_VALUE
+distributed.tp_size: MISSING_VALUE
+embedding.ke2.output_dim: MISSING_VALUE
+embedding.output_dim: MISSING_VALUE
+model.d_ff: MISSING_VALUE
+model.hidden_size: MISSING_VALUE
+model.num_layers: MISSING_VALUE
+moe.latent_size: MISSING_VALUE
+moe.moe_intermediate_size: MISSING_VALUE
+moe.num_experts: MISSING_VALUE
+moe.num_experts_per_tok: MISSING_VALUE
+moe.num_shared_experts: MISSING_VALUE
+moe.shared_experts: MISSING_VALUE
+moe.shared_intermediate_size: MISSING_VALUE
+training.sequence_length: MISSING_VALUE
+34 declared pending sizes; dimension checks deferred; NOT a runnable production configuration
+34 errors

@@ -1,0 +1,138 @@
+diff --git a/teams/07-infrastructure/ckpt/ckpt.py b/teams/07-infrastructure/ckpt/ckpt.py
+index 73b2bb98..d668c302 100644
+--- a/teams/07-infrastructure/ckpt/ckpt.py
++++ b/teams/07-infrastructure/ckpt/ckpt.py
+@@ -40,6 +40,7 @@ import sys
+ import threading
+ import time
+ import warnings
++from contextlib import contextmanager
+ from functools import lru_cache
+ 
+ import numpy as np
+@@ -80,6 +81,86 @@ class StrictLoadError(CheckpointError):
+     """Key names or shapes differ from the model. Every checkpoint would fail the same way: stop."""
+ 
+ 
++@contextmanager
++def _without_lazy_initialization(optim):
++    """Keep state-dict inspection from taking PyTorch's synthetic zero-gradient step.
++
++    An empty dict is an uninitialized optimizer state, not a momentum buffer or
++    Adam counter. A temporary empty entry stops PyTorch's eager initialization;
++    it is removed again without changing parameters, gradients, LR or RNG.
++    """
++    optimizers = (optim,) if isinstance(optim, torch.optim.Optimizer) else tuple(optim)
++    markers = []
++    for optimizer in optimizers:
++        if not optimizer.state:
++            parameter = next((p for g in optimizer.param_groups for p in g['params']), None)
++            if parameter is not None:
++                marker = {}
++                optimizer.state[parameter] = marker
++                markers.append((optimizer, parameter, marker))
++    try:
++        yield
++    finally:
++        for optimizer, parameter, marker in markers:
++            if optimizer.state.get(parameter) is marker:
++                del optimizer.state[parameter]
++
++
++def _get_state_preserving_lazy(model, optim):
++    with _without_lazy_initialization(optim):
++        msd, osd = get_state_dict(model, optim)
++    # Empty marker entries carry no saved state and must not become real state.
++    if 'state' in osd:
++        osd = {**osd, 'state': {name: state for name, state in osd['state'].items() if state}}
++    return msd, osd
++
++
++def _saved_optimizer_template(msd, osd, saved_keys):
++    """Allocate load destinations only for optimizer tensors named in the saved schema.
++
++    These are DCP destinations, never replacement values for absent checkpoint
++    data. Strict key/shape checks and DCP loading still require every saved tensor.
++    Standard Muon/AdamW/SGD slots are parameter-shaped, except Adam's scalar step.
++    """
++    names = sorted({name for group in osd.get('param_groups', []) for name in group['params']}, key=len, reverse=True)
++    state = {}
++    for key, (shape, dtype_name) in saved_keys.items():
++        if not key.startswith('optim.state.'):
++            continue
++        rest = key[len('optim.state.'):]
++        name = next((n for n in names if rest.startswith(n + '.')), None)
++        if name is None or name not in msd:
++            continue  # The ordinary strict check will name the missing/renamed key.
++        slot = rest[len(name) + 1:]
++        reference = msd[name]
++        dtype = getattr(torch, dtype_name.removeprefix('torch.'), None)
++        if not isinstance(dtype, torch.dtype):
++            raise StrictLoadError('Unsupported optimizer slot dtype: ' + key)
++        value = (torch.zeros((), dtype=dtype) if slot == 'step'
++                 else torch.zeros_like(reference))
++        destination = state.setdefault(name, {})
++        parts = slot.split('.')
++        for part in parts[:-1]:
++            destination = destination.setdefault(part, {})
++        destination[parts[-1]] = value
++    return {**osd, 'state': state}
++
++
++def _set_state_preserving_lazy(model, optim, msd, osd):
++    # torch 2.5 mistakes an empty FQN-state mapping for integer-indexed state, and
++    # otherwise expects every parameter to have an entry when splitting tuples.
++    # Empty containers satisfy that API; they contain no synthesized tensor/counter.
++    names = {name for group in osd.get('param_groups', []) for name in group['params']}
++    load_osd = {**osd, 'state': {**{name: {} for name in names}, **osd.get('state', {})}}
++    with _without_lazy_initialization(optim):
++        set_state_dict(model, optim, model_state_dict=msd, optim_state_dict=load_osd)
++    optimizers = (optim,) if isinstance(optim, torch.optim.Optimizer) else tuple(optim)
++    for optimizer in optimizers:
++        for parameter in list(optimizer.state):
++            if not optimizer.state[parameter]:
++                del optimizer.state[parameter]
++
++
+ class EnvMismatchError(CheckpointError):
+     """Software or config differs from the saved run. Stop unless --allow-env-change is given."""
+ 
+@@ -594,7 +675,7 @@ class Checkpointer:
+             if rank() == 0:
+                 emit("checkpoint.backpressure", step=step, waited_s=waited)
+ 
+-        msd, osd = get_state_dict(model, optim)
++        msd, osd = _get_state_preserving_lazy(model, optim)
+         state = {"model": msd, "optim": osd}
+         if not all_true(all_finite(state)):
+             if rank() == 0:
+@@ -842,7 +923,8 @@ class Checkpointer:
+         download_s = td.s()
+ 
+         # 4. Strict key check: every name, shape and dtype must match. Lists every bad key.
+-        msd, osd = get_state_dict(model, optim)
++        msd, osd = _get_state_preserving_lazy(model, optim)
++        osd = _saved_optimizer_template(msd, osd, man['keys'])
+         target = {"model": msd, "optim": osd}
+         want, have = man["keys"], key_spec(target)
+         missing = sorted(set(want) - set(have))
+@@ -855,7 +937,9 @@ class Checkpointer:
+         # 5. Load tensors (DCP reshards to the current world size), then RNG and data position.
+         tl = Timer()
+         dcp.load(target, checkpoint_id=local_dir)
+-        set_state_dict(model, optim, model_state_dict=target["model"], optim_state_dict=target["optim"])
++        if key_spec(target) != want:
++            raise StrictLoadError('Loaded checkpoint discarded or changed saved tensor keys')
++        _set_state_preserving_lazy(model, optim, target["model"], target["optim"])
+         resharded = man["world_size"] != world()
+         if resharded and not man.get("loader_global", False):
+             raise ReshardError(f"step {c['step']} was saved at world size {man['world_size']} by a data loader "
+@@ -872,7 +956,7 @@ class Checkpointer:
+ 
+         # 6. Checks: the restored state must be the saved state.
+         tc = Timer()
+-        msd, osd = get_state_dict(model, optim)
++        msd, osd = _get_state_preserving_lazy(model, optim)
+         restored = {"model": msd, "optim": osd}
+         problems = []
+         digest = state_digest(restored)

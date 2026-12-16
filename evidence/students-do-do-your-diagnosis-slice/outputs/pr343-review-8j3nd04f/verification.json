@@ -1,0 +1,8 @@
+{
+  "head": "a7e1403",
+  "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "scope": "T1 full-vocabulary, 2 CUDA smoke steps, context 8, batch 1, synthetic inputs",
+  "losses_equal": true,
+  "final_model_sha256": "4fb16233852d57faed7d76c2030bff5adc2390c2ccaded5975c8690658e6245b",
+  "bpb_equal": true
+}

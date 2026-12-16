@@ -1,0 +1,73 @@
+{
+  "stage_id": "dense",
+  "run_id": "recovery-fixture-dense-1234",
+  "model_spec": {
+    "n_embd": 16,
+    "n_layer": 2,
+    "n_head": 4,
+    "n_kv_head": 2,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "block_size": 8,
+    "attn_pattern": [
+      "G",
+      "G"
+    ],
+    "head_mode": "kas_v2",
+    "vocab_size": 31,
+    "mtp": false,
+    "moe": {
+      "num_experts": 1,
+      "num_shared": 0,
+      "top_k": 1,
+      "ffn_hidden": 32,
+      "bias": false,
+      "bias_gamma": 0.001
+    }
+  },
+  "schedule": {
+    "total_steps": 8,
+    "optim": {
+      "name": "muon",
+      "muon_lr": 0.006,
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "wsd",
+      "warmup_frac": 0.5,
+      "decay_frac": 0.25,
+      "final_lr_frac": 0.0,
+      "head_sgd": false,
+      "router_on_muon": true
+    }
+  },
+  "artifacts": {
+    "scope": "synthetic_byte_table_and_prior_fixture",
+    "codec_fixture_sha256": "1d77a48ed3fc1e2609dcb9eb91a2036f9ca773613f7a4b4be45d4c198b7cd50f"
+  },
+  "data_sha256": "0b526554533499e384eb55a0b9ef39b9a0643c084cf20f8aef084fd98bf0bc2a",
+  "code_sha256": {
+    "tests\\growth_recovery_fixture.py": "aeaa6d270d89c77fd5288fcd188e93817623919e2512039433081ca4ba1b37ed",
+    "harness\\week2\\growth_checkpoint.py": "1f887b91ba594ebbdd49fe7deeaed9a73f38f38849458c80f464f616d1d0a72d",
+    "harness\\week2\\growth_depth.py": "5935e490434c390e4f02ef952afdda526f1314e7e25d89926c7cd3596a366c0b",
+    "harness\\week2\\growth_experts.py": "795d1a6f208aa8f17510013c9589ca598c93748fa73bafe820b73907b1c82871",
+    "harness\\week2\\growth_optimizer.py": "b7a7b211fd111d46626242d6010ff64f544418c262ca7b5a1b48947eca51c1f1",
+    "harness\\week2\\growth_reference.py": "e3e016af1e24a5c6a95bc6871b8fdd74bf55ed535483303677f1c19d60593508",
+    "harness\\week2\\growth_sparse.py": "f8eedf82f9b12c4510032efee7560d5321c8470dbf22016c0f88144a77180ddf",
+    "harness\\week2\\model.py": "e3387366eece4817a62f217b4979adbcb9dd88c995560b1225a461a24abead97",
+    "harness\\week2\\optim.py": "674451b4b5554d60723d96c2a2bb7b071b3b0e387fa6a74da6cd14f94b2bf154",
+    "harness\\week2\\data.py": "e5c9e15e35e4361e3038daa8d4b85c79f769ef12a62db26c76acb007e40a4535",
+    "harness\\week2\\team7_checkpoints.py": "8842f0fbb0c8c96a871207361e51f5d93da246eddceb21db6ffcec1ddbf46aff"
+  },
+  "environment": {
+    "torch": "2.5.1",
+    "device": "cpu",
+    "threads": 1,
+    "deterministic": true
+  },
+  "lineage_sha256": "bdc96e37890d0801d8af04304152cd0af74cb6f0da547ccf6bd6fe9bfc2f09ba"
+}

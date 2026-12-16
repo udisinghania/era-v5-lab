@@ -1,0 +1,18 @@
+{
+ "file": "t7.jsonl",
+ "sha256": "7970d00b6adc9457fa4ef44a80d05a2c737833976baae22f45fa65f3f4b39038",
+ "bytes": 231,
+ "docs": 2,
+ "fingerprints_version": "v32",
+ "set_sha256": "3c181379d971bfeb9e48d902d544e74a547ece4147fdabcf3fa81405f517ba20",
+ "scope": "full set",
+ "flagged": 1,
+ "flagged_doc_ids": [
+  "t7.jsonl:0"
+ ],
+ "canaries_checked": 1,
+ "canary_hits": 0,
+ "canary_hit_list": [],
+ "parts": 1,
+ "seconds": 1.6
+}

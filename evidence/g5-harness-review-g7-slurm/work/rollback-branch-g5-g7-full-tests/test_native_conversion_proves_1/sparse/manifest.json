@@ -1,0 +1,370 @@
+{
+  "config": {
+    "model": {
+      "n_embd": 16,
+      "n_layer": 2,
+      "n_head": 4,
+      "n_kv_head": 2,
+      "norm_eps": 1e-05,
+      "rope_theta": 10000.0,
+      "block_size": 8,
+      "attn_pattern": [
+        "G",
+        "G"
+      ],
+      "attn_impl": "eager",
+      "mtp": false,
+      "head_mode": "kas_v2",
+      "vocab_size": 31,
+      "kas_tok_dropout": 0.05,
+      "kas_prior": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-25\\g5-harness-review-g7-slurm\\work\\rollback-branch-g5-g7-full-tests\\test_native_conversion_proves_1\\fixture_counts.json",
+        "sha256": "8a7ddbd65f763501c4bc9746fce19c7759ceaf5a7b1570e20118c2e387213c50",
+        "tokenizer_sha256": "0cf271911f9402e0678f2a62ef4be74252f16f6f53e6ce667a3c5c3a69094df4"
+      },
+      "moe": {
+        "num_experts": 2,
+        "top_k": 1,
+        "num_shared": 0,
+        "ffn_hidden": 16,
+        "bias": false,
+        "bias_gamma": 0.001
+      }
+    },
+    "optim": {
+      "name": "muon",
+      "muon_lr": 0.006,
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "wsd",
+      "warmup_frac": 0.0,
+      "decay_frac": 0.0,
+      "final_lr_frac": 0.0,
+      "head_sgd": false,
+      "router_on_muon": true,
+      "skip_zero_grad": true
+    },
+    "run": {
+      "seed": 1234
+    }
+  },
+  "artifacts": {
+    "scope": "synthetic-unit-fixture",
+    "rows_sha256": "e9864cfbf74ef6a2d534daa9a208f814056091789c16c15e03daa2f715c0f493",
+    "prior_sha256": "8a7ddbd65f763501c4bc9746fce19c7759ceaf5a7b1570e20118c2e387213c50"
+  },
+  "train_sha256": "fixed-mechanics-batches",
+  "heldout_sha256": "fixed-parity-batches",
+  "sources": {
+    "scope": "R2 mechanics"
+  },
+  "device": "cpu",
+  "torch": "2.14.1+cpu",
+  "smoke": true,
+  "growth_stage": {
+    "schema_version": 1,
+    "kind": "upcycle",
+    "stage_id": "sparse",
+    "parent": {
+      "checkpoint_sha256": "3e187c07b7fc9b8ff1f92a5f6f9d8c26a7f2977754eb137946e14a209c17bff1",
+      "manifest_sha256": "9f9e06639e723d17ccf7d5af252ec9652b2f59f91c0c36f1a96b03b64765c03c"
+    },
+    "conversion": {
+      "seed": 1337,
+      "perturbation_rms": 0.0
+    }
+  },
+  "identity_sha256": "2520cd23ea63e2aedb65d7ca427292c1a289861c6d2fe81ae957f1ef747e5d9d",
+  "run_id": "sparse",
+  "growth_lineage": {
+    "parent": {
+      "checkpoint_sha256": "3e187c07b7fc9b8ff1f92a5f6f9d8c26a7f2977754eb137946e14a209c17bff1",
+      "manifest_sha256": "9f9e06639e723d17ccf7d5af252ec9652b2f59f91c0c36f1a96b03b64765c03c"
+    },
+    "parent_stage": "dense",
+    "source_cumulative_tokens": 30,
+    "conversion_sha256": "0d1bf6a8ec5ef3f6ceca15b1c4db5d1636322e5c2af8a516d048405c35a7257d",
+    "optimizer_migration": {
+      "schema_version": 1,
+      "conversion_kind": "partitioned_sparse_upcycle",
+      "conversion_receipt_sha256": "0d1bf6a8ec5ef3f6ceca15b1c4db5d1636322e5c2af8a516d048405c35a7257d",
+      "source_optimizer_sha256": "272bc31e15cf680844c78e3fdfb7dc2a36f371ccab4d3a89ba66c46c19969b67",
+      "target_optimizer_sha256": "f150f30a9e86c31d579eacbc7f4cde08a197dd252953e6a33a89ec65dae74b1d",
+      "entries": [
+        {
+          "target_key": "embedding.projection.weight",
+          "source_key": "embedding.projection.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "db2ea5737407daff96dd0c72610a68f76b19c7ca24ad0329a2348c8f7cf6d379"
+        },
+        {
+          "target_key": "blocks.0.attn.q.weight",
+          "source_key": "blocks.0.attn.q.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "0635a472660923f21fac2f907569e0f8d74c8bab6adfa5bde68f77f4ecd1f739"
+        },
+        {
+          "target_key": "blocks.0.attn.k.weight",
+          "source_key": "blocks.0.attn.k.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "44a86f63d9af317995c95366b14202d0a2443f94ee1043b6552f79c65270fbbe"
+        },
+        {
+          "target_key": "blocks.0.attn.v.weight",
+          "source_key": "blocks.0.attn.v.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "150f909ba5e3ce3639f88474c54e0d6842dd935b36163af333a2fa3cf8b3787e"
+        },
+        {
+          "target_key": "blocks.0.attn.o.weight",
+          "source_key": "blocks.0.attn.o.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "2dd8bb754eb08d3435074b67bf62aee2c873598e9c5960771f04f744a7cfb5d3"
+        },
+        {
+          "target_key": "blocks.0.moe.router.weight",
+          "source_key": "blocks.0.moe.router.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.0.gate.weight",
+          "source_key": "blocks.0.moe.experts.0.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.0.up.weight",
+          "source_key": "blocks.0.moe.experts.0.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.0.down.weight",
+          "source_key": "blocks.0.moe.experts.0.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.1.gate.weight",
+          "source_key": "blocks.0.moe.experts.0.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.1.up.weight",
+          "source_key": "blocks.0.moe.experts.0.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.1.down.weight",
+          "source_key": "blocks.0.moe.experts.0.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.attn.q.weight",
+          "source_key": "blocks.1.attn.q.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "65eda113c63aa92cb72c6862b4414c3d60e97d7cff121e697f25fee3baf7980b"
+        },
+        {
+          "target_key": "blocks.1.attn.k.weight",
+          "source_key": "blocks.1.attn.k.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "6e7028daa1d26bec37607e3406a00592dcf8560181cf0095f3fb1843bf40a4a2"
+        },
+        {
+          "target_key": "blocks.1.attn.v.weight",
+          "source_key": "blocks.1.attn.v.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "c3c9eaa4dc2d4973a2553c802890374bce7aaf85b990998a662073aa43c10ff2"
+        },
+        {
+          "target_key": "blocks.1.attn.o.weight",
+          "source_key": "blocks.1.attn.o.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "f48f74cdabc685282327ce686151b57206c7dd066baeaa33527226dc4437dfe8"
+        },
+        {
+          "target_key": "blocks.1.moe.router.weight",
+          "source_key": "blocks.1.moe.router.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.0.gate.weight",
+          "source_key": "blocks.1.moe.experts.0.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.0.up.weight",
+          "source_key": "blocks.1.moe.experts.0.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.0.down.weight",
+          "source_key": "blocks.1.moe.experts.0.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.1.gate.weight",
+          "source_key": "blocks.1.moe.experts.0.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.1.up.weight",
+          "source_key": "blocks.1.moe.experts.0.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.1.down.weight",
+          "source_key": "blocks.1.moe.experts.0.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "head.W_out",
+          "source_key": "head.W_out",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "1fc81b26a55b4846f89c88ae7184a29143f6d7376872ec817f9822be03fa18b7"
+        },
+        {
+          "target_key": "head.tok_u",
+          "source_key": "head.tok_u",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "99b79127a61f6735c66d7975f7e62ff634671302ce4fdb2a994399c88f9f9fe2"
+        },
+        {
+          "target_key": "head.tok_c",
+          "source_key": "head.tok_c",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "207563d1aa0fd84d4d7da5d8896a1d4710677b5fd3683eabc8e9a14182266565"
+        },
+        {
+          "target_key": "blocks.0.n1.weight",
+          "source_key": "blocks.0.n1.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "fee6ffa81f0adf53094b9ae1fe86806230927ff2b98198f4fc347e2ff3117f06"
+        },
+        {
+          "target_key": "blocks.0.n2.weight",
+          "source_key": "blocks.0.n2.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "2b3e76c8402decad5f30c996341da7f285216a4bb1597f93bda5d98156c594df"
+        },
+        {
+          "target_key": "blocks.1.n1.weight",
+          "source_key": "blocks.1.n1.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "5bcc1987f3d8bfebf873c6b7fdebd2666b3d640642dd4e4f62572d9ca6f201cc"
+        },
+        {
+          "target_key": "blocks.1.n2.weight",
+          "source_key": "blocks.1.n2.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "6a3badedea8de537ccf1c6d870ddf52e261764d94a59155ade41b852fb4a51c8"
+        },
+        {
+          "target_key": "norm.weight",
+          "source_key": "norm.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "ca92360c93d4911c7ac397e25ee1279797af3a97f9a470d79fe239dc37ec3ca5"
+        },
+        {
+          "target_key": "head.beta",
+          "source_key": "head.beta",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "d88ce3d7751925363bf036c198d64006c75652658beed4ba81eb9c1f95e60b70"
+        },
+        {
+          "target_key": "head.unigram",
+          "source_key": "head.unigram",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "befb3135a22b20cec2563823320cfb9503fe3ce980a676bd68cf653b413ed180"
+        }
+      ],
+      "copied_parameters": 19,
+      "reset_parameters": 14,
+      "target_group_settings": "retained; LR/stage schedule supplied separately"
+    }
+  },
+  "prepare_only": true
+}

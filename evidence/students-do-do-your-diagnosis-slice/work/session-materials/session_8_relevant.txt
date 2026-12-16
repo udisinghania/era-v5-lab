@@ -1,0 +1,153 @@
+=== PDF PAGE 1 ===
+At the end of Session 7, we had reached this point:
+token id
+   ↓
+fixed byte codec
+   ↓
+code
+   ↓
+trainable projection
+   ↓
+[B, T, D]
+So every token has now become a vector of width D .
+Session 8: Modern Attention Variants
+1. What this session is
+C o u r s e s E R A  V 5 Session 8 - Modern A tt ention V ariants
+Table of Contents
+Mark Complete
+8/15/26, 9:33 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 1/72
+
+=== PDF PAGE 59 ===
+ 
+A context-readiness board. Choose a target context and a model
+configuration. The board checks the six conditions above and reports which
+constraint fails first and by how much. Beside it, the same document is
+represented under different tokenizer fertility assumptions so that the cost
+appears as lost document capacity rather than an abstract ratio. A model's
+8/15/26, 9:33 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 59/72
+
+=== PDF PAGE 60 ===
+advertised context length is useful only when we know which of these
+constraints is actually binding.
+We should not end this session by pretending V5's attention architecture has
+already been chosen.
+V4 is finished.
+Its configuration gives us evidence.
+It does not automatically give us the V5 configuration.
+The frontier moved after those choices were made, the hardware changed,
+the kernels changed, and some of our own V4 choices were never ablated.
+So the useful question is not:
+What did V4 use?
+It is:
+16. What V5 has to decide
+8/15/26, 9:33 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 60/72
+
+=== PDF PAGE 61 ===
+Which V4 decisions are now evidence,
+which are merely defaults,
+and what must be re-tested for V5?
+This is also where the cohort contributes. The candidate techniques and
+ablations from these sessions are inputs into the V5 architecture review.
+Some conclusions are already strong enough to carry forward.
+What the current evidence already settles
+A stored absolute position table is out. Session 7 already showed the
+hard length wall it creates.
+GQA alone is not enough for the target. It reduces KV-cache growth by a
+constant factor but does not remove linear growth with context.
+Some stronger long-context mechanism is required. Across the three
+reference architectures, every one uses at least one of linear state,
+sparsity or sequence compression. None uses none.
+The unresolved questions are more interesting.
+OPEN QUESTION NEEDS
+Extend or build native. V4 stretched 32x with
+DroPE. DeepSeek built for a million natively.
+Extension is much cheaper but has a ceiling;
+native long training costs much more.
+An extension-factor study at
+V5's target, plus a real compute
+and memory estimate for
+training natively at that length
+The schedule and its ratio.DDDGDDDG
+worked, but the ratio was never varied
+systematically.
+A schedule ablation at a scale
+large enough that the result is
+likely to transfer
+Linear state versus sequence compression
+as the primary long-context lever. V4 and
+Qwen3.6 chose the first family; DeepSeek
+chose the second.
+A matched-budget comparison
+at genuinely long context, not a
+short-context benchmark
+The sparsity budget. V4's cap of 256 came
+partly from kernel constraints on the previous
+Re-measurement on the current
+kernels and current hardware
+8/15/26, 9:33 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 61/72
+
+=== PDF PAGE 62 ===
+OPEN QUESTION NEEDS
+hardware/software stack. rather than inheritance
+Whether the Memory Stream still earns its
+place once the normal context window is
+already very long.
+An ablation at the actual target
+context length
+Every head count and head dimension.
+Those numbers were derived around a width
+of 4,096, and V5 has not committed to that
+width.
+Decide the model width first,
+then derive the attention
+geometry from it
+This is a useful state to be in.
+We are not searching the entire architecture space from zero.
+We know the broad design pressures:
+position must extrapolate or be trained long
+cache cannot remain huge
+compute cannot remain quadratic everywhere
+exact memory is still useful somewhere
+fixed state is cheap but lossy
+compression is cheap but destroys detail unless repaired
+What remains is an experimental question about which mixture and which
+ratios give the best trade at V5's actual target.
+We know the shape of the decision. We do not yet know the winning
+configuration. Getting to this shape is itself the part that took the field years;
+the remaining questions are narrow enough that well-designed proxy runs
+can actually settle them.
+8/15/26, 9:33 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 62/72
+
+=== PDF PAGE 63 ===
+ 
+A V5 attention decision board. Build a candidate from the choices in this
+session: layer schedule, position scheme, extension policy, sparse or
+compressed attention, head layout, cache precision, cross-chunk state and
+target context. The board uses the same formulas introduced earlier to report
+cache, compute, reach and training-cost estimates. Failed constraints are
+8/15/26, 9:33 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 63/72
+
+=== PDF PAGE 64 ===
+named numerically. The output is a candidate specification, which is what an
+architecture proposal should eventually become.
+Everything in this session can now be organised around two basic strategies.
+Road 1: train short, then stretch
+Train at a context length you can afford.
+Then modify or recalibrate the positional system so the model can operate
+much farther beyond that training length.
+affordable training length
+        ↓
+positional extension / recalibration
+        ↓
+much longer serving context
+This is the cheaper road.
+It is the road V4 took with DroPE:
+17. Where this leaves you: two roads
+8/15/26, 9:33 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms8msrhwu8ss0yxe9zg/lesson 64/72

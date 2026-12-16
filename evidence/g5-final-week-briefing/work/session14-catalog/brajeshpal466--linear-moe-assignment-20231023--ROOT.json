@@ -1,0 +1,31 @@
+{
+  "repo": "brajeshpal466/linear-moe-assignment-20231023",
+  "path": "",
+  "url": "https://github.com/brajeshpal466/linear-moe-assignment-20231023",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "train_linear_moe.py",
+      "path": "train_linear_moe.py",
+      "contentType": "file"
+    },
+    {
+      "name": "training_log.txt",
+      "path": "training_log.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

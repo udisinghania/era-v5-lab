@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "stage_id": "sparse",
+  "kind": "upcycle",
+  "parent": {
+    "checkpoint_sha256": "3ce2d97c7a2ce45c0a8a678b6e07cc690890e46202e13ee74718ff79150a3196",
+    "manifest_sha256": "94d2db93e95f464cee32f7633b4f3d07fd2edacf587066e95b6cec70393975a4"
+  },
+  "conversion": {
+    "seed": 101234
+  }
+}

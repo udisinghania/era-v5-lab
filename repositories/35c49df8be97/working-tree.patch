@@ -1,0 +1,1085 @@
+diff --git a/teams/05-architecture/docs/D3_PRECOMMIT_RECOVERY_DRAFT.md b/teams/05-architecture/docs/D3_PRECOMMIT_RECOVERY_DRAFT.md
+index 2df2c7d53..c1b962b33 100644
+--- a/teams/05-architecture/docs/D3_PRECOMMIT_RECOVERY_DRAFT.md
++++ b/teams/05-architecture/docs/D3_PRECOMMIT_RECOVERY_DRAFT.md
+@@ -1,6 +1,7 @@
+ # D3: interrupted initialization recovery (week-5 draft)
+ 
+-This revision follows Suresh's Team 7 decision and Shivanshu's review on #826.
++This revision follows Suresh's Team 7 direction, Shivanshu's review and Pradeep's
++read-only candidate-precheck request on #826.
+ It remains a draft. Do not deploy it into Dry Run 2 or change this week's fresh
+ start or launcher behavior. Target week 5, after the main-run go/no-go on
+ 28 Nov and confirmation of the main-run checkpoint store. D4 rollback is separate.
+@@ -26,18 +27,22 @@ using this initialization path. An empty checkpoint history is not that proof.
+ With a checkpoint store and `--checkpoint-at-start`, and without native or
+ committed resume, the trainer calls G7's existing public methods:
+ 
+-1. `claim()` advances the ownership epoch using G7's conditional writes and
++1. Read `candidates()` without claiming. If committed candidates already exist,
++   exit 78 with `use --resume-committed`, preserving the pointer and live owner.
++2. `claim()` advances the ownership epoch using G7's conditional writes and
+    existing retry/fencing rules.
+-2. `candidates()` classifies committed state after the claim. If candidates
++3. `candidates()` rechecks committed state after the claim. If candidates
+    exist, exit 78 with `use --resume-committed`; do not initialize over them.
+-3. Without candidates, initialize step zero and request a checkpoint. Wait for
++4. Without candidates, initialize step zero and request a checkpoint. Wait for
+    its commit before the first training update, with the step watchdog active.
+ 
+-Claiming first is intentional: even a later candidate rejection has already
+-advanced ownership and fenced the prior attempt. The existing checkpoint
+-reference/history is preserved. An old attempt that publishes first is detected
+-as a candidate after G7's claim retry; an old attempt publishing after takeover
+-is fenced. A competing claim causes `FencedError` rather than a G5 takeover retry.
++Pradeep's review adds the read-only precheck: an accidental start against an
++already-committed run must not fence its live owner. The second check remains
++necessary. If an old attempt commits after the precheck but before/during claim,
++the claim can advance ownership, then the new candidate is refused. Existing
++checkpoint references/history are preserved. An old attempt publishing after
++takeover is fenced. A competing claim causes `FencedError` rather than a G5
++takeover retry.
+ 
+ Without `--checkpoint-at-start`, ordinary fresh startup retains the existing
+ run-ID check and lazy claim at save time. Committed resume retains its existing
+@@ -73,7 +78,7 @@ not a change to an active launch. Native resume is not an initialization restart
+   as exit 78. The interim runbook workaround is to confirm the old job ended
+   and resubmit under a new run ID. G7 owns that runbook update.
+ - **G7/Pradeep:** review this revision against the existing checkpoint contract,
+-  including claim retries, candidate rejection after ownership changed, and
++  including read-only candidate rejection, postclaim race detection, and
+   the two-process test.
+ - **G7/G8:** review existing event and exit-note handling with the actual launcher.
+   G7 emits its normal checkpoint.claimed event; G5 does not duplicate it.
+@@ -81,18 +86,31 @@ not a change to an active launch. Native resume is not an initialization restart
+   flow on the target environment before adoption. Shivanshu's draft review and
+   deployment/run approval remain pending.
+ 
+-The adapter imposes no new rank-count or store-type restriction on G7's existing
+-interfaces. This does not establish that G5 training supports distributed main-run
+-topologies: the two-rank test validates the initialization/checkpoint boundary
++The adapter uses G7's existing interfaces without a new store-type gate. This
++does not establish that G5 training supports distributed main-run topologies:
++the two-rank test validates the initialization/checkpoint boundary
+ using G7's tiny model/loader, not a multi-rank G5 training run. Object-store and
+ live SLURM integration remain validation work; no such acceptance is claimed.
+ 
++**Future multi-rank D2 prerequisite (week 5 or later).** Each rank currently reads
++`candidates()` independently. Ranks could observe different state or read errors:
++one could exit while another enters collective `claim()` and waits for it. Before
++enabling distributed G5 training, have rank 0 classify candidates and broadcast
++the decision or error for both the preclaim and postclaim checks, so all ranks
++take the same path. Add tests for divergent reads/errors and coordinated exits
++without hangs. The current two-process success test does not cover disagreement.
++This coordination is not implemented here and is not required for the current
++single-process, one-GPU scope.
++
+ ## Regression coverage
+ 
+-- Public claim-before-candidates order with no private state assignments.
++- Public candidates/claim/candidates order with no private state assignments.
+ - Fresh and claim-only initialization with the standard G7 pointer schema.
+ - An actual stale-writer checkpoint upload rejected after takeover.
+-- Existing committed candidates rejected after claim while preserving artifacts.
++- Existing committed candidates rejected without changing the pointer/history;
++  the live owner can still commit afterwards.
++- A checkpoint committed between the precheck and claim is caught by the second
++  candidate check, without initializing over it.
+ - An actual commit racing with claim: G7 retries, then G5 rejects the candidate.
+ - A competing claim fences the losing initialization attempt.
+ - Metadata exceptions hold rather than triggering an initialization fallback.
+@@ -103,7 +121,16 @@ live SLURM integration remain validation work; no such acceptance is claimed.
+ - CPU fp32 and CUDA bf16 AdamW/Muon loss-trace and recovered-step-zero restore parity,
+   including the real KAS V2 head; watchdog protection of the initialization wait.
+ 
+-Local validation on 26 Nov 2026:
++Validation of Pradeep's precheck revision on 27 Nov 2026:
++
++- Initialization contract, real trainer checkpoint/restore, watchdog and CUDA
++  regressions: **28 passed, 24 subtests passed, no skips**. Includes read-only
++  rejection with the live owner's next commit succeeding, both commit-race
++  windows, competing claims, actual two-process gloo commit, and real KAS V2
++  CUDA bf16 recovery/restore with AdamW and Muon.
++- `git diff --check` passed. No trainer flags, G7 files or launch scripts changed.
++
++Previous revision's validation on 26 Nov 2026 (before Pradeep's precheck fix):
+ 
+ - Full G5 CPU suite and G8 adapter: **299 passed, 13 skipped, 91 subtests passed**
+   with PyTorch 2.5.1 CPU. Includes the initialization-wait watchdog test and the
+diff --git a/teams/05-architecture/harness/week2/precommit.py b/teams/05-architecture/harness/week2/precommit.py
+index 1e065e709..29817e338 100644
+--- a/teams/05-architecture/harness/week2/precommit.py
++++ b/teams/05-architecture/harness/week2/precommit.py
+@@ -2,19 +2,23 @@
+ 
+ 
+ def claim_for_start(checkpointer):
+-    """Claim before classifying, as agreed with G7 for the week-5 D3 draft.
++    """Refuse committed runs before claiming; recheck after claiming for races.
+ 
+     The launcher/caller must first establish that the previous attempt stopped.
+-    This changes ownership even if candidates are subsequently found and refused.
++    Existing candidates are refused without changing ownership. A checkpoint
++    racing with the claim is detected by the second check after ownership changes.
+     Committed restore and ordinary startup without --checkpoint-at-start do not
+     use this path. No private fields or pointer schema extensions are needed.
+     """
+     from ckpt.ckpt import CheckpointError
+ 
++    refuse = "Committed checkpoints exist; use --resume-committed"
+     try:
++        if checkpointer.candidates():
++            raise CheckpointError(refuse)
+         epoch = checkpointer.claim()
+         if checkpointer.candidates():
+-            raise CheckpointError("Committed checkpoints exist; use --resume-committed")
++            raise CheckpointError(refuse)
+     except CheckpointError:
+         raise
+     except Exception as error:
+diff --git a/teams/05-architecture/tests/test_week2_precommit.py b/teams/05-architecture/tests/test_week2_precommit.py
+index 0cfd06263..a1ae7a596 100644
+--- a/teams/05-architecture/tests/test_week2_precommit.py
++++ b/teams/05-architecture/tests/test_week2_precommit.py
+@@ -33,7 +33,7 @@ class PrecommitTests(unittest.TestCase):
+             candidates=Mock(side_effect=lambda: calls.append("candidates") or []),
+         )
+         self.assertEqual(claim_for_start(attempt), 2)
+-        self.assertEqual(calls, ["claim", "candidates"])
++        self.assertEqual(calls, ["candidates", "claim", "candidates"])
+         self.assertEqual(set(vars(attempt)), {"claim", "candidates"})
+ 
+     def test_fresh_and_claim_only_use_unmodified_pointer_schema(self):
+@@ -61,20 +61,46 @@ class PrecommitTests(unittest.TestCase):
+             self.assertIsNone(new.store.get_json("latest.json")["path"])
+             self.assertEqual(new.commits(), [])
+ 
+-    def test_existing_candidates_refused_after_claim_preserving_checkpoint(self):
++    def test_existing_candidates_refused_without_fencing_live_owner(self):
+         with TemporaryDirectory() as temp:
+             root = Path(temp)
+             old = Checkpointer("run", str(root / "old"), str(root / "store"))
+             self.assertTrue(old.save(0, *state(), reason="start"))
+             self.assertTrue(old.wait())
+             previous = old.store.get_json("latest.json")
++            pointer_before = old.store.get_json_ver("latest.json")
++            history_before = old.store.get_text("commits.jsonl")
+             new = Checkpointer("run", str(root / "new"), str(root / "store"))
+             with self.assertRaisesRegex(CheckpointError, "use --resume-committed"):
+                 claim_for_start(new)
+             pointer = new.store.get_json("latest.json")
+-            self.assertEqual(pointer["epoch"], 2)
++            self.assertEqual(new.store.get_json_ver("latest.json"), pointer_before)
++            self.assertEqual(new.store.get_text("commits.jsonl"), history_before)
++            self.assertIsNone(new.epoch)
++            self.assertEqual(pointer["epoch"], 1)
+             self.assertEqual(pointer["path"], previous["path"])
+             self.assertTrue(new.store.exists(previous["path"] + "/MANIFEST.json"))
++            self.assertTrue(old.save(1, *state(), reason="interval"))
++            self.assertTrue(old.wait())
++            self.assertFalse(old.any_fenced())
++
++    def test_commit_between_precheck_and_claim_is_detected_by_second_check(self):
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            old = Checkpointer("run", str(root / "old"), str(root / "store"))
++            old.claim()
++            new = Checkpointer("run", str(root / "new"), str(root / "store"))
++            claim = new.claim
++            def race():
++                self.assertTrue(old.save(0, *state(), reason="start"))
++                self.assertTrue(old.wait())
++                return claim()
++            with patch.object(new, "claim", race):
++                with self.assertRaisesRegex(CheckpointError, "use --resume-committed"):
++                    claim_for_start(new)
++            self.assertEqual(new.epoch, 2)
++            self.assertEqual(new.store.get_json("latest.json")["step"], 0)
++            self.assertEqual(len(new.commits()), 1)
+ 
+     def test_old_commit_during_claim_is_retried_then_detected_as_candidate(self):
+         with TemporaryDirectory() as temp:
+@@ -97,7 +123,7 @@ class PrecommitTests(unittest.TestCase):
+             self.assertEqual(new.epoch, 2)
+             self.assertEqual(new.store.get_json("latest.json")["step"], 0)
+ 
+-    def test_competing_claim_is_fenced_without_candidate_lookup(self):
++    def test_competing_claim_is_fenced_without_postclaim_candidate_lookup(self):
+         with TemporaryDirectory() as temp:
+             root = Path(temp)
+             Checkpointer("run", str(root / "old"), str(root / "store")).claim()
+@@ -107,10 +133,10 @@ class PrecommitTests(unittest.TestCase):
+             def race(key, value, version):
+                 winner.claim()
+                 return put(key, value, version)
+-            with patch.object(new.store, "put_json_if", race), patch.object(new, "candidates") as candidates:
++            with patch.object(new.store, "put_json_if", race), patch.object(new, "candidates", return_value=[]) as candidates:
+                 with self.assertRaises(FencedError):
+                     claim_for_start(new)
+-            candidates.assert_not_called()
++            candidates.assert_called_once_with()
+             self.assertIsNone(new.epoch)
+             self.assertEqual(new.store.get_json("latest.json")["epoch"], 2)
+ 
+diff --git a/teams/07-infrastructure/ckpt/README.md b/teams/07-infrastructure/ckpt/README.md
+index d9ee00e08..5b5c4c8c0 100644
+--- a/teams/07-infrastructure/ckpt/README.md
++++ b/teams/07-infrastructure/ckpt/README.md
+@@ -272,6 +272,7 @@ old branch stays, so the run can be replayed exactly later. You can also restart
+ | File | What it does |
+ |---|---|
+ | `ckpt.py` | the `Checkpointer` (save, background upload and commit, restore with all checks), `run_retention`, `export_safetensors`, and a small CLI |
++| `candidates.py` | the one rule for which committed checkpoints a restart may try (`pick_candidates`), no torch. `Checkpointer.candidates()` restores with it and `queue/job_queue.py start-mode` chooses fresh or resume with it, so the two cannot disagree |
+ | `store.py` | one interface, two stores: `LocalStore` (a folder) and `S3Store` (boto3: multipart above 64 MB, retries, SHA256 checksums). `open_store("s3://…")` picks S3 |
+ | `supervisor.py` | restarts a killed or saved-and-stopped trainer from its last COMPLETE checkpoint, with crash, 75 and crash-loop limits; logs every attempt. Tests: `test_supervisor.py` |
+ | `loader_contract.py` | the test Teams 01/02's real data loader must pass: `state_dict` (**one global ledger offset, the same on every rank**), `load_state_dict`, `next_batch_id`, `add_skip`, and a resume at another world size |
+diff --git a/teams/07-infrastructure/ckpt/candidates.py b/teams/07-infrastructure/ckpt/candidates.py
+new file mode 100644
+index 000000000..f9a18b5d9
+--- /dev/null
++++ b/teams/07-infrastructure/ckpt/candidates.py
+@@ -0,0 +1,25 @@
++"""Which committed checkpoints a restart may try, newest first (ADR 0001 §3).
++
++In simple words: this is the one rule for "is there anything to resume from?". `Checkpointer.candidates()` uses it
++to restore, and `queue/job_queue.py start-mode` uses it to choose fresh or resume before the trainer starts, so the
++launcher and the restore can never disagree. It has no torch import, so the job wrapper stays light.
++
++The function only decides. Reading `latest.json` and `commits.jsonl` is the caller's job, because the callers need
++different failure behavior: a restore may treat a missing file as empty, and start-mode must fail closed.
++"""
++
++
++def pick_candidates(commits: list, latest, from_step: int = None) -> list:
++    """Commits to try, newest first.
++
++    commits    the parsed lines of commits.jsonl, oldest first
++    latest     the parsed latest.json, or None when the file does not exist
++    from_step  a rollback: only the newest commit at that step, whatever latest.json says
++    """
++    if from_step is not None:
++        return [c for c in reversed(commits) if c["step"] == from_step][:1]
++    if latest is None:
++        return []
++    rest = [c for c in reversed(commits) if c["path"] != latest.get("path")]
++    # a claim with no commit yet has path None: only the commit history is left to try
++    return ([latest] if latest.get("path") else []) + rest
+diff --git a/teams/07-infrastructure/ckpt/ckpt.py b/teams/07-infrastructure/ckpt/ckpt.py
+index 0d1f76075..ed303e9c4 100644
+--- a/teams/07-infrastructure/ckpt/ckpt.py
++++ b/teams/07-infrastructure/ckpt/ckpt.py
+@@ -48,6 +48,7 @@ import torch.distributed.checkpoint as dcp
+ from torch.distributed.checkpoint.state_dict import get_state_dict, set_state_dict
+ 
+ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
++from ckpt.candidates import pick_candidates  # noqa: E402
+ from ckpt.store import Conflict, open_store, wait_for  # noqa: E402
+ from common.events import Timer, emit  # noqa: E402
+ 
+@@ -751,15 +752,12 @@ class Checkpointer:
+         return [json.loads(line) for line in self.store.get_text("commits.jsonl").splitlines() if line.strip()]
+ 
+     def candidates(self, from_step: int = None) -> list:
++        """The commits restore may try, newest first. The rule is ckpt/candidates.py, shared with start-mode."""
+         commits = self.commits()
+-        if from_step is not None:
+-            return [c for c in reversed(commits) if c["step"] == from_step][:1]
+-        if not self.store.exists("latest.json"):
+-            return []
+-        first = self.store.get_json("latest.json")
+-        rest = [c for c in reversed(commits) if c["path"] != first.get("path")]
+-        # a claim with no commit yet has path None: only the commit history is left to try
+-        return ([first] if first.get("path") else []) + rest
++        latest = None
++        if from_step is None and self.store.exists("latest.json"):
++            latest = self.store.get_json("latest.json")
++        return pick_candidates(commits, latest, from_step)
+ 
+     def restore(self, model, optim, loader, probe_fn, from_step: int = None, skip: int = 0,
+                 new_branch: str = None, allow_env_change: bool = False):
+diff --git a/teams/07-infrastructure/common/reasons.py b/teams/07-infrastructure/common/reasons.py
+index 0c0a9386c..f4cbc7b31 100644
+--- a/teams/07-infrastructure/common/reasons.py
++++ b/teams/07-infrastructure/common/reasons.py
+@@ -160,6 +160,14 @@ CAUSES = {
+         auto="restore refused before any step; nothing was lost",
+         you_do="resubmit at the saved world size (the job log names it), or fix the loader to keep one global "
+                "ledger offset (ckpt/loader_contract.py)", alert="CK-06"),
++    "startup_check_failed": dict(
++        title="startup check failed", severity="high",
++        meaning="mainrun.sbatch stopped the job before any training started: a setting is missing or not allowed, "
++                "or the checkpoint store could not be read or is in a state the trainer cannot start from. The exact "
++                "reason is in the job comment and the event detail.",
++        auto="job held (exit 78); nothing was started and nothing was written to the checkpoint store",
++        you_do="read the reason in `squeue -o \"%.10i %k\"` or the job log, fix it, then `scontrol release <id>`",
++        alert="Q-02"),
+     "crash_ledger_unavailable": dict(
+         title="crash count not stored", severity="medium",
+         meaning="The crash was retried, but the crash count could not be written to the run's S3 folder, so "
+diff --git a/teams/07-infrastructure/docs/runbook.md b/teams/07-infrastructure/docs/runbook.md
+index f70d46e92..6b8d8ecfe 100644
+--- a/teams/07-infrastructure/docs/runbook.md
++++ b/teams/07-infrastructure/docs/runbook.md
+@@ -122,6 +122,13 @@ grep -h '"restore.done"' $V5_EVENTS_DIR/*.jsonl | grep "\"run_id\": \"$RUN_ID\""
+ 
+ **With Slurm** (the main run, later): nothing to type. `queue/job_queue.py run` (called by `slurm/mainrun.sbatch`)
+ turns the trainer's exit into 0, 75 or 78; Slurm requeues on 75, and the next attempt restores as in section 3.
++For Team 05's trainer, `mainrun.sbatch` first reads the store (`job_queue.py start-mode`) and starts fresh
++(`--checkpoint-at-start`) or with `--resume-committed`. If a startup check fails (a setting, an unreadable store, a
++claim with no commit) it holds the job with exit 78 and sends a `job.held` event with the reason (section 7).
++
++**Metrics across attempts.** Each attempt writes its own `<run>/<job>.<restart>/train/metrics.jsonl` (the `--out`
++folder, new for every attempt). Team 8's ingestion must read all of them. Team 9's watcher reads committed
++checkpoints, so it is not affected.
+ 
+ **Without Slurm** (one machine, the TSAI runner, the CPU tests): `ckpt/supervisor.py` runs the trainer as a child
+ and starts the **same command** again after a 75 or a crash. The supervisor knows nothing about the model.
+@@ -153,9 +160,9 @@ RUN_ID=<run_id> V5_REMOTE_ROOT=<remote_root> \
+ | Case | Command |
+ |---|---|
+ | Held job, cause fixed | `scontrol release <id>` |
+-| Job cancelled or gone (Slurm) | `sbatch slurm/mainrun.sbatch` (it restores from `latest.json`) |
++| Job cancelled or gone (Slurm) | `sbatch --export=ALL,RUN_ID=<run>,V5_TRAINER=week2,V5_TRAIN_SCRIPT=<path>/train_week2.py,V5_TRAIN_ARGS_FILE=<path>/mainrun.args slurm/mainrun.sbatch` (it reads the store and restores from the last commit; the simulation trainer needs `V5_TRAINER=sim` and `V5_SIMULATION=1` instead) |
+ | Job gone (no Slurm) | run the same supervisor command again (section 4) |
+-| Approved environment change | add `--allow-env-change` to the trainer command (`TRAIN_EXTRA=--allow-env-change` under Slurm); it is logged |
++| Approved environment change | add `--allow-env-change` to the trainer command (`TRAIN_EXTRA=--allow-env-change` under Slurm); it is logged. **Simulation trainer only:** `train_week2.py` has no such flag and `mainrun.sbatch` holds (78) on `TRAIN_EXTRA` for it (main-run checklist D4, open) |
+ | Older step needed | section 6 |
+ 
+ Then check it worked (section 3, "How to tell it worked").
+@@ -164,6 +171,12 @@ Then check it worked (section 3, "How to tell it worked").
+ 
+ ## 6. Roll back to a chosen step (after a NaN or a loss spike)
+ 
++> **Team 05's trainer (`train_week2.py`): not available yet.** It does not accept `--from-step`, `--skip`, `--branch`
++> or `--allow-env-change`. `mainrun.sbatch` rejects `TRAIN_EXTRA` and these flags for it and holds the job (78) instead
++> of crash-looping. There is no approved manual alternative until Team 05 decides D4 in the main-run checklist (PR #819, draft). Until
++> then, `verify` and `pin` step K (below) so retention keeps it, and tell the lead and Team 05. The command below runs
++> with the simulation trainer (`V5_TRAINER=sim`, `V5_SIMULATION=1`) and shows the restore API the trainer must call.
++
+ ```bash
+ python ckpt/ckpt.py list   --run <run>                # pick the last good step K
+ python ckpt/ckpt.py verify --run <run> --step K
+@@ -196,6 +209,7 @@ Full list with alert ids: [`codes_and_actions.md`](../support/docs/codes_and_act
+ | `FencedError` | 78 | this attempt's commit was refused; the newer attempt is untouched | nothing for the run; find why the old attempt was still alive | - |
+ | `nonfinite`, `loss_spike` | 78 | nothing saved after the bad step | roll back (section 6); tell Team 05 | CK-07, H-24 |
+ | `crash_loop` | 78 | 3 crashes in 30 min; held so it stops burning device hours | read the last trainer error (`logs/job.log` in a job, else the supervisor's terminal), fix it, then restart | Q-04 |
++| `startup_check_failed` | 78 | `mainrun.sbatch` held the job before any training: a setting is missing or not allowed, the store cannot be read, a run has a claim but no commit (`claimed_only`), or a commit history has no `latest.json`. The reason is in the Slurm comment and the `job.held` event | read it (`squeue -o "%.10i %k"`), fix it, then `scontrol release <id>`. For a claim with no commit (`claimed_only`) do not release: confirm in `sacct` that the earlier job for this run ID has ended, cancel the held job, then resubmit with a new `RUN_ID`. Nothing was committed, so only setup time is lost. A release would hold again | Q-02 |
+ 
+ **Code check:** `code_sha256` (the trainer, model and loader files, plus `ckpt.py`) must match; a docs-only commit
+ does not change it. `git_sha` is recorded but not compared: from `GIT_SHA`, else the checkout's HEAD, else `none`
+@@ -537,6 +551,12 @@ Then section 6 (`--from-step K --skip N --branch <new>`), after `verify` and `pi
+ a protected or pinned step. So **pin the last known-good step** as soon as a CK-04, CK-05 or loss alarm fires,
+ before retention runs again. Pinned steps are never deleted (`pins.json`).
+ 
++**Main run: pin step 0.** As soon as the first commit exists (`--checkpoint-at-start` writes step 0), run
++`python ckpt/ckpt.py pin --run <remote_root>/<run id> --step 0`. `--run` needs the full store path; the run id alone
++fails. `--protect-every` counts commits and step 0 is commit 1, so without the pin retention deletes step 0 once it is
++older than the newest 9 commits. Check that `pins.json` contains 0 and that a retention `--dry-run` lists step 0 under
++`protected` (C15 in the main-run checklist, PR #819, draft).
++
+ ---
+ 
+ ## 13. Sources
+@@ -568,6 +588,8 @@ Other evidence: [`results/restore_test_cpu.txt`](../results/restore_test_cpu.txt
+ | Confirm Team 5's trainer has the step watchdog (`--watchdog-s`); today only the test trainer in `support/simulation/` has it | Team 5 | Tue 17 Nov |
+ | Fill the 10.4 checks from the dry run 1 logs (restarts, restored steps, steps run again) | Member C, with the lead's restore drill | Fri 20 Nov |
+ | NCCL timeout test on 2 real GPUs (`support/kaggle/nccl_timeout_test.py`), trace read with `torchfrtrace` | TSAI job | after dry run 1 |
++| Claim with no commit (D3). Now: `mainrun.sbatch` holds `claimed_only` (78); the operator checks `sacct` and resubmits under a new `RUN_ID`. Proposed for week 5, not yet agreed by Team 05 (draft #826): the launcher does the `sacct` check and passes `--checkpoint-at-start`; Team 05's trainer calls `claim()`, then `candidates()` (none: fresh start; some: exit 78, use `--resume-committed`) | Team 05 (trainer), Team 07 (launcher) | target week 5, after the main-run store is confirmed |
++| `--from-step`, `--skip`, `--branch`, `--allow-env-change` in `train_week2.py` (D4); update sections 5 and 6 when decided | Team 05, then Team 7 | open |
+ 
+ ## 15. Change log
+ 
+@@ -575,3 +597,4 @@ Other evidence: [`results/restore_test_cpu.txt`](../results/restore_test_cpu.txt
+ |---|---|---|
+ | v1 | 2026-11-11 | one runbook from the five rotation runbooks (R1–R5); replaces `docs/runbook_restore_restart_cpu.md` |
+ | v2 | 2026-11-15 | week-3 core task 4: node failures (10), NCCL hangs (11), bad checkpoints (12); Gate 3 restart checks from the returned logs (10.4); sources, open items and change log move to 13–15 |
++| v3 | 2026-11-26 | main run on Team 05's trainer: `TRAIN_EXTRA` rollback and `--allow-env-change` marked simulation-only (5, 6), startup holds and `job.held` (4, 7), pin step 0 (12.3), open items D3 and D4 (14); `claimed_only` hold wording and runbook row (4, 7, 14), metrics file per attempt (4) |
+diff --git a/teams/07-infrastructure/queue/job_queue.py b/teams/07-infrastructure/queue/job_queue.py
+index e27ed29ba..e87cf849b 100644
+--- a/teams/07-infrastructure/queue/job_queue.py
++++ b/teams/07-infrastructure/queue/job_queue.py
+@@ -14,6 +14,8 @@ hardware or network faults. If it crashes 3 times in 30 minutes, it is not one-o
+ 
+ Commands:
+     job_queue.py run -- <srun args> -- <trainer args>   the job wrapper; every sbatch script calls it
++    job_queue.py start-mode --remote-root R --run-id I  fresh | resume | claimed_only for the next attempt
++    job_queue.py hold-event --reason TEXT               record job.held when a startup check holds the job (sbatch)
+     job_queue.py spot-watch                             per node: cloud's 2-minute spot warning -> drain + save
+     job_queue.py drain <reason> [--node N]              take a node out; its jobs save and move
+     job_queue.py status                                 jobs and drained nodes, explained in plain words
+@@ -27,8 +29,10 @@ Not called `queue.py` on purpose: that name would hide Python's own `queue` modu
+ import argparse
+ import json
+ import os
++import re
+ import signal
+ import socket
++import stat
+ import shutil
+ import subprocess
+ import sys
+@@ -36,7 +40,8 @@ import time
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.join(HERE, ".."))
+-from ckpt.store import open_store  # noqa: E402  (no torch: the wrapper stays light)
++from ckpt.candidates import pick_candidates  # noqa: E402  (no torch: the wrapper stays light)
++from ckpt.store import open_store  # noqa: E402
+ from common.events import emit  # noqa: E402
+ from common.reasons import (DRAIN, EXIT_CODES, EXIT_DONE, EXIT_FATAL, EXIT_RETRY, RAW_EXIT, SLURM,  # noqa: E402
+                             lookup, read_exit_notes)
+@@ -147,6 +152,163 @@ def crash_loop(run_url: str) -> tuple:
+     return len(log) >= CRASHLOOP_N, len(log)
+ 
+ 
++def start_mode(remote_root: str, run_id: str, tries: int = 3, wait_s: float = 10.0) -> str:
++    """Return fresh, resume or claimed_only for the next Team 05 trainer attempt.
++
++    This check fails closed. A missing local store root is not created, and S3 uses list operations because
++    S3Store.exists() deliberately maps every ClientError to False. The latter is useful for optional probes but
++    unsafe here: AccessDenied must hold the job, never look like a fresh run.
++
++    `latest.json` can be only a fencing claim: the first attempt writes it before its first commit. What counts
++    as something to resume is decided by ckpt/candidates.py, the same rule Checkpointer.candidates() restores with,
++    so this check and the restore cannot drift apart. A claim with no candidate is claimed_only; train_week2.py
++    currently refuses both fresh and resume in that state, so mainrun.sbatch holds it (exit 78): the operator
++    confirms in sacct that the earlier job ended and resubmits under a new RUN_ID. Proposed for week 5 (draft #826, not yet agreed
++    by Team 05): the launcher does that sacct check and passes --checkpoint-at-start. A commit history
++    without a latest.json is an inconsistent store: restore would find nothing to resume, so this raises and the
++    job is held instead of guessing."""
++    root = remote_root.rstrip("/") or "/"
++    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", run_id):
++        raise ValueError("run ID must begin with a letter or digit and contain only letters, digits, dots, "
++                         "dashes and underscores")
++    run_url = (root.rstrip("/") + "/" + run_id) if root != "/" else "/" + run_id
++    error = None
++    for attempt in range(tries):
++        try:
++            local_store = not root.startswith("s3://")
++            run_present = True
++            if local_store:
++                if not os.path.isdir(root):
++                    raise FileNotFoundError(f"checkpoint store root {root} does not exist (is it mounted?)")
++                # List the parent instead of os.path.exists(run_url): exists() maps traversal errors to False.
++                with os.scandir(root) as entries:
++                    entry = next((item for item in entries if item.name == run_id), None)
++                run_present = entry is not None
++                if run_present:
++                    if entry.is_symlink() or not entry.is_dir(follow_symlinks=False):
++                        raise NotADirectoryError(f"checkpoint run path {run_url} must be a real directory")
++                    with os.scandir(run_url):
++                        pass
++            # Avoid LocalStore creating the per-run directory merely to answer a read-only fresh-run check.
++            if local_store and not run_present:
++                mode = "fresh"
++            else:
++                st = open_store(run_url)
++
++                def has(key: str) -> bool:
++                    if getattr(st, "kind", "") == "local":
++                        full = os.path.join(st.root, key)
++                        real_root = os.path.realpath(st.root)
++                        if os.path.commonpath((real_root, os.path.realpath(full))) != real_root:
++                            raise ValueError(f"checkpoint metadata {key} escapes the run store")
++                        try:
++                            info = os.lstat(full)
++                        except FileNotFoundError:
++                            return False
++                        if not stat.S_ISREG(info.st_mode):
++                            raise ValueError(f"checkpoint metadata {key} must be a regular file, not a symlink or directory")
++                        return True
++                    return any(obj.get("key") == key for obj in st.list(key))
++
++                def safe_relative_path(path: str, label: str) -> None:
++                    if (not path or path.startswith("/") or "\\" in path
++                            or any(part in ("", ".", "..") for part in path.split("/"))):
++                        raise ValueError(f"{label} must be a normalized relative store path")
++
++                def validate_candidate(obj, label: str, require_path: bool) -> None:
++                    if not isinstance(obj, dict):
++                        raise ValueError(f"{label} must contain a JSON object")
++                    path = obj.get("path")
++                    if require_path and not isinstance(path, str):
++                        raise ValueError(f"{label}.path must be a non-empty string")
++                    if path is not None:
++                        if not isinstance(path, str):
++                            raise ValueError(f"{label}.path must be a non-empty string or null")
++                        safe_relative_path(path, f"{label}.path")
++                        step = obj.get("step")
++                        if isinstance(step, bool) or not isinstance(step, int) or step < 0:
++                            raise ValueError(f"{label}.step must be a nonnegative integer")
++                        branch = obj.get("branch")
++                        if not isinstance(branch, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", branch):
++                            raise ValueError(f"{label}.branch must be a safe non-empty name")
++
++                def validate_manifest(candidate: dict) -> None:
++                    key = f"{candidate['path']}/MANIFEST.json"
++                    if not has(key):
++                        raise ValueError(f"committed checkpoint is missing {key}")
++                    manifest = st.get_json(key)
++                    if not isinstance(manifest, dict):
++                        raise ValueError(f"{key} must contain a JSON object")
++                    if manifest.get("step") != candidate["step"]:
++                        raise ValueError(f"{key}.step does not match its commit")
++                    expected = {"files": dict, "env": dict, "keys": dict, "probe_loss": dict, "frozen": dict}
++                    for field, field_type in expected.items():
++                        if not isinstance(manifest.get(field), field_type):
++                            raise ValueError(f"{key}.{field} must be a {field_type.__name__}")
++                    world_size = manifest.get("world_size")
++                    if isinstance(world_size, bool) or not isinstance(world_size, int) or world_size < 1:
++                        raise ValueError(f"{key}.world_size must be a positive integer")
++                    for field in ("state_digest",):
++                        if not isinstance(manifest.get(field), str) or not manifest[field]:
++                            raise ValueError(f"{key}.{field} must be a non-empty string")
++                    tokens = manifest.get("tokens")
++                    if isinstance(tokens, bool) or not isinstance(tokens, int) or tokens < 0:
++                        raise ValueError(f"{key}.tokens must be a nonnegative integer")
++                    if "next_batch" not in manifest:
++                        raise ValueError(f"{key}.next_batch is required")
++                    for name, file_info in manifest["files"].items():
++                        safe_relative_path(name, f"{key}.files name")
++                        if not isinstance(file_info, dict) or not isinstance(file_info.get("sha256"), str):
++                            raise ValueError(f"{key}.files[{name!r}] must contain sha256")
++
++                latest_present = has("latest.json")
++                latest = st.get_json("latest.json") if latest_present else None
++                if latest_present:
++                    validate_candidate(latest, "latest.json", require_path=False)
++                    epoch = latest.get("epoch")
++                    if isinstance(epoch, bool) or not isinstance(epoch, int) or epoch < 0:
++                        raise ValueError("latest.json.epoch must be a nonnegative integer")
++                commits_text = st.get_text("commits.jsonl") if has("commits.jsonl") else ""
++                commits = []
++                for line_number, line in enumerate(commits_text.splitlines(), 1):
++                    if not line.strip():
++                        continue
++                    try:
++                        commit = json.loads(line)
++                    except json.JSONDecodeError as exc:
++                        raise ValueError(f"commits.jsonl line {line_number} is invalid JSON: {exc}") from exc
++                    validate_candidate(commit, f"commits.jsonl line {line_number}", require_path=True)
++                    commits.append(commit)
++                candidates = pick_candidates(commits, latest if latest_present else None)
++                if candidates:
++                    validate_manifest(candidates[0])
++                    mode = "resume"
++                elif commits:
++                    raise ValueError("commits.jsonl lists committed checkpoints but latest.json is missing; "
++                                     "the run's store is inconsistent")
++                else:
++                    mode = "claimed_only" if latest_present else "fresh"
++            emit("job.start_mode", mode=mode, store=root,
++                 restart_count=int(os.environ.get("SLURM_RESTART_COUNT", "0")))
++            return mode
++        except Exception as exc:  # noqa: BLE001 - every read failure retries, then holds rather than guessing
++            error = exc
++            if attempt + 1 < tries:
++                time.sleep(wait_s)
++    raise OSError(f"checkpoint store {run_url} did not answer after {tries} tries: {error}") from error
++
++
++def startup_hold(reason: str) -> dict:
++    """Record `job.held` for a job that mainrun.sbatch held (exit 78) before the wrapper started.
++
++    In simple words: a startup check that fails (bad settings, an unreadable store) stops the job before
++    `run()` exists, so nothing said "held" and the Q-02 counter missed it. The sbatch script calls this once,
++    with the same words it writes to the job log and the Slurm comment."""
++    r = lookup("startup_check_failed")
++    return emit("job.held", cause="startup_check_failed", restart_count=int(os.environ.get("SLURM_RESTART_COUNT", "0")),
++                step=None, detail=reason[:300], title=r["title"], you_do=r["you_do"], severity=r["severity"])
++
++
+ def set_comment(text: str) -> None:
+     """Put the plain-words status on the Slurm job, so `squeue` and `scontrol show job` show it."""
+     jid = os.environ.get("SLURM_JOB_ID")
+@@ -300,6 +462,11 @@ def main(argv) -> int:
+     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+     sub = ap.add_subparsers(dest="cmd", required=True)
+     sub.add_parser("run", help="the job wrapper: run -- <srun args> -- <trainer args>")
++    sm = sub.add_parser("start-mode", help="fresh, resume or claimed_only for Team 05's next attempt")
++    sm.add_argument("--remote-root", required=True)
++    sm.add_argument("--run-id", required=True)
++    he = sub.add_parser("hold-event", help="record job.held for a startup check that held the job (mainrun.sbatch)")
++    he.add_argument("--reason", required=True)
+     sub.add_parser("spot-watch", help="watch for the spot warning on this node")
+     d = sub.add_parser("drain", help="take a node out of service; its jobs save and move")
+     d.add_argument("reason")
+@@ -309,6 +476,17 @@ def main(argv) -> int:
+     k.add_argument("--partition", default="gpu")
+     k.add_argument("--spares", type=int, default=1)
+     a = ap.parse_args(argv)
++    if a.cmd == "start-mode":
++        try:
++            print(start_mode(a.remote_root, a.run_id))
++        except Exception as exc:  # noqa: BLE001 - mainrun.sbatch turns this into a held job
++            emit("job.start_mode_failed", detail=f"{type(exc).__name__}: {str(exc)[:300]}")
++            print(f"start-mode: cannot read the checkpoint store: {type(exc).__name__}: {exc}", file=sys.stderr)
++            return 3
++        return 0
++    if a.cmd == "hold-event":
++        startup_hold(a.reason)
++        return 0
+     if a.cmd == "keep-spare":
+         return 0 if keep_spare(a.partition, a.spares)["ok"] else 3
+     if a.cmd == "spot-watch":
+diff --git a/teams/07-infrastructure/support/docs/codes_and_actions.md b/teams/07-infrastructure/support/docs/codes_and_actions.md
+index c26d20103..10aef176e 100644
+--- a/teams/07-infrastructure/support/docs/codes_and_actions.md
++++ b/teams/07-infrastructure/support/docs/codes_and_actions.md
+@@ -42,6 +42,7 @@ Raw trainer exit codes (before the wrapper maps them to 75, or 78 after 3 crashe
+ | `UploadTimeout` | medium | A rank did not finish its S3 upload in time. | save not committed; training continues | check S3 errors and upload throughput (CK-11) | CK-03 |
+ | `FencedError` | medium | A newer attempt of this run claimed latest.json (a higher epoch), so this attempt may not commit. Two attempts were alive at once: usually a node that lost its network, so Slurm started a new job while the old one kept running. | this attempt's commit was refused and it stopped; the pointer and the newer attempt are untouched | nothing for the run; find out why the old attempt was still alive (node network, slurmd) and drain that node if it repeats |  |
+ | `ReshardError` | high | The checkpoint was saved by a data loader that keeps a separate position per rank. At another world size those positions do not map to the new ranks, so data would repeat or be skipped. | restore refused before any step; nothing was lost | resubmit at the saved world size (the job log names it), or fix the loader to keep one global ledger offset (ckpt/loader_contract.py) | CK-06 |
++| `startup_check_failed` | high | mainrun.sbatch stopped the job before any training started: a setting is missing or not allowed, or the checkpoint store could not be read or is in a state the trainer cannot start from. The exact reason is in the job comment and the event detail. | job held (exit 78); nothing was started and nothing was written to the checkpoint store | read the reason in `squeue -o "%.10i %k"` or the job log, fix it, then `scontrol release <id>` | Q-02 |
+ | `crash_ledger_unavailable` | medium | The crash was retried, but the crash count could not be written to the run's S3 folder, so the 3-in-30-min crash-loop cap is not counting. | job requeued as a normal crash | check S3 access from the batch node (the same fault usually also fails checkpoint uploads) | CK-03 |
+ 
+ ## Node drain reasons (`sinfo -R` shows `v5:<names>`)
+diff --git a/teams/07-infrastructure/support/simulation/run_sim.py b/teams/07-infrastructure/support/simulation/run_sim.py
+index c5207c511..a794681bc 100644
+--- a/teams/07-infrastructure/support/simulation/run_sim.py
++++ b/teams/07-infrastructure/support/simulation/run_sim.py
+@@ -35,11 +35,12 @@ STORE = "s3"
+ # Time is compressed: the save interval is 8 s instead of 30 min, so the crash-loop window (3 crashes in 30 min
+ # in production) is compressed to 10 s too; otherwise the drills themselves trip it (found in run 4: the third
+ # kill drill held the main run, which is the cap working as designed).
+-MAIN_ENV = {"RUN_ID": RUN, "STEPS": "100000", "INTERVAL_S": "8", "STEP_SLEEP": "0.05", "WATCHDOG_S": "20",
+-            "CRASHLOOP_WINDOW_S": "10"}
++MAIN_ENV = {"V5_TRAINER": "sim", "V5_SIMULATION": "1", "RUN_ID": RUN, "STEPS": "100000",
++            "INTERVAL_S": "8", "STEP_SLEEP": "0.05", "WATCHDOG_S": "20", "CRASHLOOP_WINDOW_S": "10"}
+ TEAM_ENV = {"STEPS": "100000", "INTERVAL_S": "5", "STEP_SLEEP": "0.05"}
+-# The job scripts default to the cloud nodes (8 GPUs, 8 ranks per node); the Docker nodes have 2 placeholder GPUs.
+-MAIN_ARGS = "--ntasks-per-node=2 --gpus-per-node=2"
++# mainrun.sbatch defaults to the real one-GPU run. The simulation explicitly selects two nodes and two tasks.
++MAIN_ARGS = "--nodes=2 --ntasks-per-node=2 --gpus-per-node=2"
++MAIN_ARGS_1NODE = "--nodes=1 --ntasks-per-node=2 --gpus-per-node=2"
+ TEAM_ARGS = "--ntasks-per-node=1 --gpus-per-node=2"
+ REPEATS = 3
+ 
+@@ -619,7 +620,7 @@ def d_nan_rollback_reshard():
+     t2 = mark("rollback", from_step=lt["step"], cause_class="operator")
+     env = dict(MAIN_ENV, STEPS=str(lt["step"] + 300),
+                TRAIN_EXTRA=f"--from-step {lt['step']} --skip 5 --branch b1")
+-    jid2, err = sbatch("/opt/v5/slurm/mainrun.sbatch", env, f"{MAIN_ARGS} --nodes=1")
++    jid2, err = sbatch("/opt/v5/slurm/mainrun.sbatch", env, MAIN_ARGS_1NODE)
+     if DS:
+         # DeepSpeed: ZeRO pieces are per rank, so a smaller world must be REFUSED (exit 78, ReshardError) until an
+         # operator converts the checkpoint (ds_to_universal.py). Then the rollback runs again at the saved size.
+@@ -649,7 +650,7 @@ def d_nan_rollback_reshard():
+     ctl(f"scancel {jid2}")
+     t4 = mark("rollback", from_step=lt2["step"], cause_class="operator")
+     env = dict(MAIN_ENV, STEPS=str(lt2["step"] + 60), TRAIN_EXTRA=f"--from-step {lt2['step']} --skip 5 --branch b2")
+-    jid3, err = sbatch("/opt/v5/slurm/mainrun.sbatch", env, MAIN_ARGS if DS else f"{MAIN_ARGS} --nodes=1")
++    jid3, err = sbatch("/opt/v5/slurm/mainrun.sbatch", env, MAIN_ARGS if DS else MAIN_ARGS_1NODE)
+     done = wait(lambda: ev_after(t4, "train.exit", code=0), 240, "main run finished")
+     record("main_run_completes", done["committed"], final_step=done["step"], job=jid3)
+ 
+diff --git a/teams/07-infrastructure/support/tests/test_ckpt.py b/teams/07-infrastructure/support/tests/test_ckpt.py
+index 30a6fab9e..3c018c230 100644
+--- a/teams/07-infrastructure/support/tests/test_ckpt.py
++++ b/teams/07-infrastructure/support/tests/test_ckpt.py
+@@ -659,3 +659,21 @@ def test_restore_job(tmp_path, nproc):
+     assert p.stdout.splitlines()[-1].startswith("PASS")  # gloo prints its own lines first
+     res = json.loads((out / "result.json").read_text())
+     assert res["pass"] and [r["step"] for r in res["run_b"]] == list(range(1, 21))
++
++
++def test_t31_restore_candidates_follow_the_shared_rule(tmp_path):
++    """Checkpointer.candidates() and queue/job_queue.py start-mode share ckpt/candidates.py, so they cannot drift."""
++    from ckpt.candidates import pick_candidates
++    ck = Checkpointer("cand", str(tmp_path / "local"), str(tmp_path / "store"), seed=SEED)
++    commits = [{"step": s, "branch": "main", "path": f"main/step_{s:08d}-e1"} for s in (0, 50, 100)]
++    assert ck.candidates() == pick_candidates([], None) == []
++    for c in commits:
++        ck.store.append_line("commits.jsonl", json.dumps(c))
++    assert ck.candidates() == pick_candidates(commits, None) == []                 # history, but no latest.json
++    claim = {"epoch": 1, "path": None, "step": None}
++    ck.store.put_json("latest.json", claim)
++    assert ck.candidates() == pick_candidates(commits, claim) == commits[::-1]
++    latest = dict(commits[1], epoch=2)
++    ck.store.put_json("latest.json", latest)
++    assert ck.candidates() == pick_candidates(commits, latest) == [latest, commits[2], commits[0]]
++    assert ck.candidates(from_step=50) == pick_candidates(commits, latest, 50) == [commits[1]]
+diff --git a/teams/07-infrastructure/support/tests/test_queue.py b/teams/07-infrastructure/support/tests/test_queue.py
+index 2947fb223..a9a013b48 100644
+--- a/teams/07-infrastructure/support/tests/test_queue.py
++++ b/teams/07-infrastructure/support/tests/test_queue.py
+@@ -1,13 +1,18 @@
+ """The queue file (queue/job_queue.py) and the paths the cluster uses (ADR 0002)."""
+ import glob
++import json
+ import os
+ import re
++import subprocess
+ import sys
+ 
++import pytest
++
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ TEAM = os.path.join(HERE, "..", "..")
+ sys.path[:0] = [TEAM, os.path.join(TEAM, "queue")]
+ import job_queue  # noqa: E402
++from ckpt.candidates import pick_candidates  # noqa: E402
+ 
+ 
+ def test_crash_loop_holds_on_the_third_crash(tmp_path, monkeypatch):
+@@ -103,3 +108,360 @@ def test_every_cluster_path_exists():
+             if p not in planned and not os.path.exists(os.path.join(TEAM, p)):
+                 missing.add(f"{os.path.basename(f)}: /opt/v5/{p}")
+     assert not missing, sorted(missing)
++
++
++# ---- Team 05 main-run start mode ---------------------------------------------------------------
++def write_manifest(run_root, path="main/step_0-e1", step=0):
++    target = run_root / path / "MANIFEST.json"
++    target.parent.mkdir(parents=True, exist_ok=True)
++    target.write_text(json.dumps({
++        "step": step, "files": {}, "env": {}, "keys": {}, "world_size": 1,
++        "state_digest": "digest", "probe_loss": {}, "frozen": {}, "tokens": 0, "next_batch": "batch-0",
++    }))
++
++
++def test_start_mode_distinguishes_fresh_commit_and_claim(tmp_path, monkeypatch):
++    monkeypatch.setenv("V5_EVENTS_DIR", str(tmp_path / "events"))
++    root = tmp_path / "store"
++    root.mkdir()
++    assert job_queue.start_mode(str(root), "r1", wait_s=0) == "fresh"
++    assert not (root / "r1").exists()                 # a read-only check must not create the run
++
++    st = job_queue.open_store(str(root / "r1"))
++    st.put_json("latest.json", {"epoch": 1, "path": None, "step": None})
++    assert job_queue.start_mode(str(root), "r1", wait_s=0) == "claimed_only"
++
++    (root / "r1" / "commits.jsonl").write_text(
++        '{"step": 0, "branch": "main", "path": "main/step_0-e1"}\n')
++    write_manifest(root / "r1")
++    assert job_queue.start_mode(str(root), "r1", wait_s=0) == "resume"
++    (root / "r1" / "commits.jsonl").unlink()
++    st.put_json("latest.json", {"epoch": 2, "branch": "main", "path": "main/step_0-e1", "step": 0})
++    assert job_queue.start_mode(str(root), "r1", wait_s=0) == "resume"
++    assert "job.start_mode" in "".join(p.read_text() for p in (tmp_path / "events").glob("*.jsonl"))
++
++
++def test_start_mode_rejects_malformed_commit_history(tmp_path):
++    root = tmp_path / "store"
++    run = root / "r1"
++    run.mkdir(parents=True)
++    (run / "commits.jsonl").write_text("not-json\n")
++    with pytest.raises(OSError, match="invalid JSON"):
++        job_queue.start_mode(str(root), "r1", tries=1, wait_s=0)
++    (run / "commits.jsonl").write_text('{"step": 0, "path": "main/step_0-e1"}\n')
++    with pytest.raises(OSError, match="branch"):
++        job_queue.start_mode(str(root), "r1", tries=1, wait_s=0)
++    (run / "commits.jsonl").write_text(
++        '{"step": 0, "branch": "main", "path": "main/missing"}\n')
++    (run / "latest.json").write_text('{"epoch": 1, "step": 0, "branch": "main", "path": "main/missing"}')
++    with pytest.raises(OSError, match="missing main/missing/MANIFEST.json"):
++        job_queue.start_mode(str(root), "r1", tries=1, wait_s=0)
++    (run / "commits.jsonl").write_text(
++        '{"step": 0, "branch": "main", "path": "../outside"}\n')
++    with pytest.raises(OSError, match="normalized relative"):
++        job_queue.start_mode(str(root), "r1", tries=1, wait_s=0)
++    (run / "commits.jsonl").unlink()
++    (run / "latest.json").write_text('{"epoch": null, "path": null}')
++    with pytest.raises(OSError, match="epoch"):
++        job_queue.start_mode(str(root), "r1", tries=1, wait_s=0)
++
++
++def test_start_mode_holds_commit_history_without_latest(tmp_path):
++    """Restore would find no candidate here (Checkpointer.candidates() needs latest.json), so start-mode must not
++    answer resume: it raises, and mainrun.sbatch holds."""
++    root = tmp_path / "store"
++    run = root / "r1"
++    run.mkdir(parents=True)
++    (run / "commits.jsonl").write_text('{"step": 0, "branch": "main", "path": "main/step_0-e1"}\n')
++    write_manifest(run)
++    with pytest.raises(OSError, match="latest.json is missing"):
++        job_queue.start_mode(str(root), "r1", tries=1, wait_s=0)
++
++
++def test_candidate_rule_is_shared_by_start_mode_and_restore():
++    commits = [{"step": s, "branch": "main", "path": f"main/step_{s}-e1"} for s in (0, 50, 100)]
++    claim = {"epoch": 1, "path": None, "step": None}
++    newest = dict(commits[1], epoch=2)
++    assert pick_candidates(commits, None) == []                                   # no latest.json
++    assert pick_candidates([], None) == []
++    assert pick_candidates([], claim) == []                                       # a claim and nothing committed
++    assert pick_candidates(commits, claim) == commits[::-1]                       # a claim: history, newest first
++    assert pick_candidates(commits, newest) == [newest, commits[2], commits[0]]   # latest.json first, once
++    assert pick_candidates(commits, newest, from_step=50) == [commits[1]]         # rollback ignores latest.json
++    assert pick_candidates(commits, None, from_step=50) == [commits[1]]
++    assert pick_candidates(commits, newest, from_step=7) == []
++
++
++def test_start_mode_fails_closed_without_store(tmp_path):
++    root = tmp_path / "not-mounted"
++    with pytest.raises(OSError, match="does not exist"):
++        job_queue.start_mode(str(root), "r1", tries=1, wait_s=0)
++    assert not root.exists()
++    with pytest.raises(ValueError, match="run ID"):
++        job_queue.start_mode(str(tmp_path), "../other", tries=1, wait_s=0)
++
++
++def test_start_mode_fails_closed_on_s3_error(monkeypatch):
++    class Denied:
++        kind = "s3"
++
++        def list(self, prefix=""):
++            raise PermissionError("AccessDenied")
++
++    monkeypatch.setattr(job_queue, "open_store", lambda url: Denied())
++    monkeypatch.setattr(job_queue.time, "sleep", lambda seconds: None)
++    with pytest.raises(OSError, match="after 3 tries"):
++        job_queue.start_mode("s3://bucket/ckpt", "r1")
++
++
++def test_start_mode_cli_reports_failure(tmp_path, monkeypatch, capsys):
++    monkeypatch.setenv("V5_EVENTS_DIR", str(tmp_path / "events"))
++    monkeypatch.setattr(job_queue.time, "sleep", lambda seconds: None)
++    rc = job_queue.main(["start-mode", "--remote-root", str(tmp_path / "gone"), "--run-id", "r1"])
++    assert rc == 3
++    assert "cannot read the checkpoint store" in capsys.readouterr().err
++
++
++# ---- mainrun.sbatch command construction -------------------------------------------------------
++REQUIRED_ARGS = (
++    "--config=cfg.yaml",
++    "--runtime=runtime.yaml",
++    "--resolution=resolution.yaml",
++    "--tokenizer-release=v1",
++    "--tokenizer=tokenizer.json",
++    "--byte-table=bytes.json",
++    "--train-data=train.jsonl",
++    "--heldout-data=heldout.jsonl",
++    "--heldout-sources=heldout-sources.json",
++    "--heldout-sha256=heldout.sha256",
++    "--heldout-report=heldout-report.json",
++    "--seed=7",
++)
++
++
++def run_mainrun(tmp_path, env=None, args_lines=None):
++    """Run mainrun.sbatch with fake Slurm commands; return process and the fake srun record."""
++    env = dict(env or {})
++    bin_dir = tmp_path / "bin"
++    bin_dir.mkdir(exist_ok=True)
++    scontrol = bin_dir / "scontrol"
++    scontrol.write_text('#!/bin/bash\n[[ "$1 $2" == "show hostnames" ]] && echo node1\nexit 0\n')
++    srun = bin_dir / "srun"
++    record = tmp_path / "srun.json"
++    srun.write_text(
++        f"#!{sys.executable}\nimport json, os, sys\n"
++        f"json.dump({{'argv': sys.argv[1:], 'env': dict(os.environ)}}, open({str(record)!r}, 'w'))\n"
++    )
++    for path in (scontrol, srun):
++        path.chmod(0o755)
++
++    script_text = open(os.path.join(TEAM, "slurm", "mainrun.sbatch")).read()
++    script_text = script_text.replace("/opt/venv/bin/python", sys.executable).replace("/opt/v5", os.path.abspath(TEAM))
++    script = tmp_path / "mainrun.sbatch"
++    script.write_text(script_text)
++
++    trainer_dir = tmp_path / "trainer"
++    trainer_dir.mkdir(exist_ok=True)
++    trainer = trainer_dir / "train_week2.py"
++    trainer.write_text("")
++    args_file = tmp_path / "mainrun.args"
++    lines = REQUIRED_ARGS if args_lines is None else args_lines
++    args_file.write_text("# Team 05 reviewed inputs\n\n" + "\n".join(lines) + "\n")
++    store = tmp_path / "store"
++    store.mkdir(exist_ok=True)
++    out = tmp_path / "out"
++    base = {
++        "PATH": f"{bin_dir}:/usr/bin:/bin",
++        "HOME": str(tmp_path),
++        "RUN_ID": "r1",
++        "SLURM_JOB_ID": "42",
++        "SLURM_RESTART_COUNT": "1",
++        "SLURM_JOB_NODELIST": "node1",
++        "SLURM_NTASKS": "1",
++        "SLURM_NTASKS_PER_NODE": "1",
++        "SLURM_JOB_NUM_NODES": "1",
++        "SLURM_GPUS_ON_NODE": "8",
++        "V5_TRAIN_SCRIPT": str(trainer),
++        "V5_TRAIN_ARGS_FILE": str(args_file),
++        "V5_REMOTE_ROOT": str(store),
++        "V5_OUT_ROOT": str(out),
++        "V5_EVENTS_DIR": str(tmp_path / "events"),
++        "V5_RUNS_DIR": str(tmp_path / "runs"),
++        "V5_DRILL_DIR": str(tmp_path / "must-not-reach-production"),
++        "V5_TEST_CRASH_BEFORE_SEAL": "1",
++        "V5_DEVICE": "cpu",
++        "INTERVAL_S": "8",
++        "WATCHDOG_S": "20",
++    }
++    base.update(env)
++    base = {key: value for key, value in base.items() if value is not None}
++    if record.exists():
++        record.unlink()
++    process = subprocess.run(["bash", str(script)], env=base, capture_output=True, text=True, timeout=60)
++    got = json.loads(record.read_text()) if record.exists() else {"argv": [], "env": {}}
++    return process, got
++
++
++def trainer_args(got):
++    index = next(i for i, arg in enumerate(got["argv"])
++                 if arg.endswith("train_week2.py") or arg.endswith("/support/simulation/trainer/train.py"))
++    return got["argv"][index + 1:]
++
++
++def test_mainrun_defaults_to_team05_fresh_start(tmp_path):
++    process, got = run_mainrun(tmp_path)
++    assert process.returncode == 0, process.stderr
++    args = trainer_args(got)
++    attempt = tmp_path / "out" / "r1" / "42.1"
++    assert args[:len(REQUIRED_ARGS)] == list(REQUIRED_ARGS)
++    assert args[-1] == "--checkpoint-at-start"
++    assert args[args.index("--checkpoint-store") + 1] == str(tmp_path / "store")
++    assert args[args.index("--device") + 1] == "cuda"
++    assert args[args.index("--checkpoint-interval-s") + 1] == "600"
++    assert args[args.index("--watchdog-s") + 1] == "600"
++    assert args[args.index("--out") + 1] == str(attempt / "train")
++    assert not (attempt / "train").exists()
++    assert got["env"]["TORCH_NCCL_DEBUG_INFO_TEMP_FILE"] == str(attempt / "nccl_trace" / "rank_")
++    assert (attempt / "nccl_trace").is_dir()
++    assert "V5_DRILL_DIR" not in got["env"]
++    assert "V5_TEST_CRASH_BEFORE_SEAL" not in got["env"]
++    assert got["env"]["V5_REMOTE_ROOT"] == str(tmp_path / "store")
++    assert "--gpus-per-task=1" in got["argv"]
++    assert not {"--step-sleep", "--drill-dir", "--remote-root", "--local-root", "--steps", "--interval-s"} & set(args)
++
++
++def test_mainrun_resumes_committed_history(tmp_path):
++    run = tmp_path / "store" / "r1"
++    run.mkdir(parents=True)
++    (run / "latest.json").write_text('{"epoch": 2, "path": null, "step": 0}')
++    (run / "commits.jsonl").write_text(
++        '{"step": 0, "branch": "main", "path": "main/step_0-e1"}\n')
++    write_manifest(run)
++    process, got = run_mainrun(tmp_path)
++    assert process.returncode == 0, process.stderr
++    args = trainer_args(got)
++    assert "--resume-committed" in args
++    assert "--checkpoint-at-start" not in args
++
++
++def test_mainrun_holds_claim_without_commit(tmp_path):
++    run = tmp_path / "store" / "r1"
++    run.mkdir(parents=True)
++    (run / "latest.json").write_text('{"epoch": 1, "path": null, "step": null}')
++    process, got = run_mainrun(tmp_path)
++    assert process.returncode == 78 and got["argv"] == []
++    assert "claim but no committed checkpoint" in process.stderr
++    assert "confirm in sacct that the" in process.stderr and "resubmit with a new RUN_ID" in process.stderr
++    assert "nothing was committed" in process.stderr
++    assert "--recover-precommit" not in process.stderr
++
++
++def test_mainrun_rejects_incomplete_or_unsafe_commands(tmp_path):
++    cases = [
++        ({"SLURM_NTASKS": "2"}, None, "requires exactly one task"),
++        ({"SLURM_JOB_NUM_NODES": "2"}, None, "requires exactly one node"),
++        ({"SLURM_GPUS_ON_NODE": "2"}, None, "must allocate all 8 GPUs"),
++        ({"V5_TRAIN_SCRIPT": "/tmp/not-the-trainer.py"}, None, "must name Team 05's train_week2.py"),
++        ({"V5_TRAIN_ARGS_FILE": "/tmp/missing.args"}, None, "readable main-run argument file"),
++        ({"V5_OUT_ROOT": "relative/out"}, None, "must be absolute"),
++        ({}, REQUIRED_ARGS[:-1], "needs explicit values for: --seed"),
++        ({}, REQUIRED_ARGS + ("--seed=8",), "sets --seed more than once"),
++        ({}, REQUIRED_ARGS + ("--seed",), "sets --seed more than once"),
++        ({}, REQUIRED_ARGS + ("--seed=",), "sets --seed more than once"),
++        ({}, REQUIRED_ARGS + ("--out=/tmp/other",), "may not override mainrun.sbatch's --out"),
++        ({}, REQUIRED_ARGS + ("--resume-c",), "may not override mainrun.sbatch's --resume-committed"),
++        ({}, REQUIRED_ARGS + ("--see=8",), "abbreviates reviewed option --seed"),
++        ({}, REQUIRED_ARGS + ("--log=writer:make",), "abbreviates reviewed option --logger-factory"),
++        ({}, REQUIRED_ARGS + ("--unknown=x",), "is not an approved train_week2.py main-run option"),
++        ({}, REQUIRED_ARGS + ("--stop-after=1",), "main runs do not support --stop-after"),
++        ({}, REQUIRED_ARGS + ("--lr",), "--lr requires a non-empty --option=value argument"),
++        ({}, REQUIRED_ARGS + ("--lr=0.1", "--lr=0.2"), "sets --lr more than once"),
++        ({}, REQUIRED_ARGS + ("--consolidate-step-checks=true",), "is a bare switch and does not take a value"),
++        ({}, REQUIRED_ARGS + ("--consolidate-step-checks", "--no-consolidate-step-checks"),
++         "choose only one of --consolidate-step-checks and --no-consolidate-step-checks"),
++        ({"TRAIN_EXTRA": "--config=other.yaml"}, None, "TRAIN_EXTRA is simulation-only"),
++        ({"TRAIN_EXTRA": "--from-step 10 --skip 2 --branch b1"}, None, "TRAIN_EXTRA is simulation-only"),
++        ({"V5_TRAINER": "sim"}, None, "also requires V5_SIMULATION=1"),
++        ({"V5_TRAINER": "other"}, None, "must be week2 or sim"),
++        ({"RUN_ID": "../other"}, None, "RUN_ID must begin with a letter or digit"),
++    ]
++    for index, (env, args, message) in enumerate(cases):
++        case = tmp_path / str(index)
++        case.mkdir()
++        process, got = run_mainrun(case, env, args)
++        assert process.returncode == 78 and got["argv"] == [], (index, process.stderr)
++        assert message in process.stderr, (index, process.stderr)
++
++
++def held_events(tmp_path):
++    return [json.loads(line) for f in sorted((tmp_path / "events").glob("*.jsonl"))
++            for line in f.read_text().splitlines() if '"job.held"' in line]
++
++
++def test_mainrun_startup_hold_sends_job_held_event(tmp_path):
++    """Q-02 counts job.held. A startup check that holds the job (exit 78) must send it, with the reason."""
++    cases = [
++        ("a", {"SLURM_NTASKS": "2"}, "requires exactly one task"),
++        ("b", {"TRAIN_EXTRA": "--from-step 10 --skip 2 --branch b1"}, "TRAIN_EXTRA is simulation-only"),
++        ("c", {"V5_REMOTE_ROOT": str(tmp_path / "not-mounted")}, "cannot determine the start mode"),
++    ]
++    for name, env, message in cases:
++        case = tmp_path / name
++        case.mkdir()
++        process, got = run_mainrun(case, env)
++        assert process.returncode == 78 and got["argv"] == [], (name, process.stderr)
++        events = held_events(case)
++        assert len(events) == 1, (name, events)
++        assert events[0]["cause"] == "startup_check_failed" and events[0]["severity"] == "high"
++        assert message in events[0]["detail"] and events[0]["run_id"] == "r1" and events[0]["job_id"] == "42"
++    claim = tmp_path / "d"
++    claim.mkdir()
++    run = claim / "store" / "r1"
++    run.mkdir(parents=True)
++    (run / "latest.json").write_text('{"epoch": 1, "path": null, "step": null}')
++    process, _ = run_mainrun(claim)
++    assert process.returncode == 78
++    assert "claim but no committed checkpoint" in held_events(claim)[0]["detail"]
++
++
++def test_mainrun_hold_event_failure_keeps_exit_78(tmp_path):
++    not_a_dir = tmp_path / "events-file"
++    not_a_dir.write_text("")
++    process, _ = run_mainrun(tmp_path, {"SLURM_NTASKS": "2", "V5_EVENTS_DIR": str(not_a_dir)})
++    assert process.returncode == 78
++    assert "requires exactly one task" in process.stderr
++
++
++def test_hold_event_cli_records_one_job_held(tmp_path, monkeypatch):
++    monkeypatch.setenv("V5_EVENTS_DIR", str(tmp_path / "events"))
++    assert job_queue.main(["hold-event", "--reason", "V5 test reason"]) == 0
++    events = held_events(tmp_path)
++    assert [e["detail"] for e in events] == ["V5 test reason"]
++    assert job_queue.lookup("startup_check_failed")["alert"] == "Q-02"
++
++
++def test_mainrun_holds_when_store_root_is_missing(tmp_path):
++    missing = tmp_path / "not-mounted"
++    process, got = run_mainrun(tmp_path, {"V5_REMOTE_ROOT": str(missing)})
++    assert process.returncode == 78 and got["argv"] == []
++    assert "cannot determine the start mode" in process.stderr
++    assert not missing.exists()
++
++
++def test_mainrun_simulation_keeps_legacy_flags(tmp_path):
++    process, got = run_mainrun(
++        tmp_path,
++        {"V5_TRAINER": "sim", "V5_SIMULATION": "1",
++         "V5_TRAIN_ARGS_FILE": None, "STEPS": "10", "INTERVAL_S": "8", "STEP_SLEEP": "0.05",
++         "TRAIN_EXTRA": "--from-step 3 --skip 5 --branch b1"},
++    )
++    assert process.returncode == 0, process.stderr
++    args = trainer_args(got)
++    assert args == [
++        "--run-id", "r1", "--remote-root", str(tmp_path / "store"), "--local-root", "/nvme/ckpt",
++        "--steps", "10", "--interval-s", "8", "--watchdog-s", "20", "--step-sleep", "0.05",
++        "--drill-dir", str(tmp_path / "must-not-reach-production"),
++        "--from-step", "3", "--skip", "5", "--branch", "b1",
++    ]
++    assert got["env"]["V5_DRILL_DIR"] == str(tmp_path / "must-not-reach-production")
++    assert "V5_TRAIN_SCRIPT" not in got["env"]

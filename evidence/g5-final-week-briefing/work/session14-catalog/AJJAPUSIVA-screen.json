@@ -1,0 +1,16 @@
+{
+  "login": "AJJAPUSIVA",
+  "contributions": 16,
+  "candidate_repositories": 5,
+  "repositories_screened": [
+    {
+      "repo": "AJJAPUSIVA/ERA_V5_Assignment_14",
+      "error": null,
+      "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_14/tree/main"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

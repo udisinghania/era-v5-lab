@@ -1,0 +1,907 @@
+
+FILE teams/02-data-b/gold/gold_coverage.csv
+pack_id,readers,docs_labelled,docs_with_2_clean_votes,disputed,gold_docs
+ind-te-fw2,3,500,18,0,18
+ind-te-sangraha-s,2,500,5,0,5
+ind-te-sangraha-v,2,200,23,0,23
+
+
+FILE teams/02-data-b/gold/ind-te-fw2_gold.csv
+doc_id,reader_1,reader_2
+16f09c1071f5ad38,ankumar-ai,sandeepkunkunuru
+44be00c2218e4ccb,ankumar-ai,sandeepkunkunuru
+49626812304d5150,ankumar-ai,sandeepkunkunuru
+4b0b3187bbdf731b,ankumar-ai,sandeepkunkunuru
+5a34df03774ff1e8,ankumar-ai,sandeepkunkunuru
+655f1ee7a1855455,ankumar-ai,sandeepkunkunuru
+67f4f373f37ed959,ankumar-ai,sandeepkunkunuru
+a1a061b0acc3d8d6,ankumar-ai,sandeepkunkunuru
+a9b50e4a22b7943e,ankumar-ai,sandeepkunkunuru
+b8ea4c807e2cd0f8,ankumar-ai,sandeepkunkunuru
+c70552094ff4779f,ankumar-ai,sandeepkunkunuru
+ca72a12f5656640f,ankumar-ai,sandeepkunkunuru
+cca46f4776f5b607,ankumar-ai,sandeepkunkunuru
+ce5d37fd95493d93,ankumar-ai,sandeepkunkunuru
+d847afa42c9df584,ankumar-ai,sandeepkunkunuru
+ed10c2a944c1dab3,ankumar-ai,sandeepkunkunuru
+f6e21e76e2a789b0,ankumar-ai,sandeepkunkunuru
+f9bec068836e0051,ankumar-ai,sandeepkunkunuru
+
+
+FILE teams/02-data-b/gold/ind-te-sangraha-s_gold.csv
+doc_id,reader_1,reader_2
+10c38833da843d90,murthyap63-a11y,shankarpandala
+19284c53604dfc22,murthyap63-a11y,shankarpandala
+685f75e6485e4b41,murthyap63-a11y,shankarpandala
+84906b62c9dff33d,murthyap63-a11y,shankarpandala
+e9288995d928919a,murthyap63-a11y,shankarpandala
+
+
+FILE teams/02-data-b/gold/ind-te-sangraha-v_gold.csv
+doc_id,reader_1,reader_2
+0593d691e17a38ae,sreekanthzipsy,vedapragna-cs
+0aab563c8649d2ee,sreekanthzipsy,vedapragna-cs
+1cfaa8ec5b0b0025,sreekanthzipsy,vedapragna-cs
+29b8962d6f9e69d2,sreekanthzipsy,vedapragna-cs
+31a1818985c1dbb4,sreekanthzipsy,vedapragna-cs
+31d7f8070934e90d,sreekanthzipsy,vedapragna-cs
+3994aa2b49821ce7,sreekanthzipsy,vedapragna-cs
+4017288f297fcfda,sreekanthzipsy,vedapragna-cs
+44ce4f17ccf63abb,sreekanthzipsy,vedapragna-cs
+4f8e1a04d3f01d37,sreekanthzipsy,vedapragna-cs
+51e3fc635e9b288f,sreekanthzipsy,vedapragna-cs
+54adc53d3cf77571,sreekanthzipsy,vedapragna-cs
+64c0a39ddd86d456,sreekanthzipsy,vedapragna-cs
+69d160959908a39f,sreekanthzipsy,vedapragna-cs
+85644a4840025b6f,sreekanthzipsy,vedapragna-cs
+932be4cb606b98e9,sreekanthzipsy,vedapragna-cs
+a79a2ed6b823749b,sreekanthzipsy,vedapragna-cs
+ac41b46661a3b460,sreekanthzipsy,vedapragna-cs
+b45b5f0538deb7bf,sreekanthzipsy,vedapragna-cs
+bfcbd413a00c8964,sreekanthzipsy,vedapragna-cs
+c68adcd8864502fc,sreekanthzipsy,vedapragna-cs
+f99f2079e093ee56,sreekanthzipsy,vedapragna-cs
+ff63b445793a1097,sreekanthzipsy,vedapragna-cs
+
+
+FILE teams/02-data-b/gold/telugu_gold.csv
+doc_id,reader_1,reader_2
+16f09c1071f5ad38,ankumar-ai,sandeepkunkunuru
+44be00c2218e4ccb,ankumar-ai,sandeepkunkunuru
+49626812304d5150,ankumar-ai,sandeepkunkunuru
+4b0b3187bbdf731b,ankumar-ai,sandeepkunkunuru
+5a34df03774ff1e8,ankumar-ai,sandeepkunkunuru
+655f1ee7a1855455,ankumar-ai,sandeepkunkunuru
+67f4f373f37ed959,ankumar-ai,sandeepkunkunuru
+a1a061b0acc3d8d6,ankumar-ai,sandeepkunkunuru
+a9b50e4a22b7943e,ankumar-ai,sandeepkunkunuru
+b8ea4c807e2cd0f8,ankumar-ai,sandeepkunkunuru
+c70552094ff4779f,ankumar-ai,sandeepkunkunuru
+ca72a12f5656640f,ankumar-ai,sandeepkunkunuru
+cca46f4776f5b607,ankumar-ai,sandeepkunkunuru
+ce5d37fd95493d93,ankumar-ai,sandeepkunkunuru
+d847afa42c9df584,ankumar-ai,sandeepkunkunuru
+ed10c2a944c1dab3,ankumar-ai,sandeepkunkunuru
+f6e21e76e2a789b0,ankumar-ai,sandeepkunkunuru
+f9bec068836e0051,ankumar-ai,sandeepkunkunuru
+10c38833da843d90,murthyap63-a11y,shankarpandala
+19284c53604dfc22,murthyap63-a11y,shankarpandala
+685f75e6485e4b41,murthyap63-a11y,shankarpandala
+84906b62c9dff33d,murthyap63-a11y,shankarpandala
+e9288995d928919a,murthyap63-a11y,shankarpandala
+0593d691e17a38ae,sreekanthzipsy,vedapragna-cs
+0aab563c8649d2ee,sreekanthzipsy,vedapragna-cs
+1cfaa8ec5b0b0025,sreekanthzipsy,vedapragna-cs
+29b8962d6f9e69d2,sreekanthzipsy,vedapragna-cs
+31a1818985c1dbb4,sreekanthzipsy,vedapragna-cs
+31d7f8070934e90d,sreekanthzipsy,vedapragna-cs
+3994aa2b49821ce7,sreekanthzipsy,vedapragna-cs
+4017288f297fcfda,sreekanthzipsy,vedapragna-cs
+44ce4f17ccf63abb,sreekanthzipsy,vedapragna-cs
+4f8e1a04d3f01d37,sreekanthzipsy,vedapragna-cs
+51e3fc635e9b288f,sreekanthzipsy,vedapragna-cs
+54adc53d3cf77571,sreekanthzipsy,vedapragna-cs
+64c0a39ddd86d456,sreekanthzipsy,vedapragna-cs
+69d160959908a39f,sreekanthzipsy,vedapragna-cs
+85644a4840025b6f,sreekanthzipsy,vedapragna-cs
+932be4cb606b98e9,sreekanthzipsy,vedapragna-cs
+a79a2ed6b823749b,sreekanthzipsy,vedapragna-cs
+ac41b46661a3b460,sreekanthzipsy,vedapragna-cs
+b45b5f0538deb7bf,sreekanthzipsy,vedapragna-cs
+bfcbd413a00c8964,sreekanthzipsy,vedapragna-cs
+c68adcd8864502fc,sreekanthzipsy,vedapragna-cs
+f99f2079e093ee56,sreekanthzipsy,vedapragna-cs
+ff63b445793a1097,sreekanthzipsy,vedapragna-cs
+
+
+FILE teams/02-data-b/README.md
+# Team 02-data-b
+
+Put your work in a **topic folder**: `teams/02-data-b/<topic>/<file>`, for example `teams/02-data-b/harness/run.py`.
+Team documents named in the week plan (for example `benchmarks_v1.md`) may sit directly in the team folder. The team lead decides the topic names. Do not make personal folders. Do not make new folders under `teams/`.
+Open a pull request; the lead reviews and merges it. The pr-guard check must pass.
+
+
+FILE teams/02-data-b/tools/fetch_sheets.py
+#!/usr/bin/env python3
+"""fetch_sheets.py - download the labels.csv of every reader of some packs from the lab's pull requests.
+
+It reads public files with the gh command (run `gh auth login` once). Nothing is posted or changed on GitHub, and no
+token is printed or saved by this script.
+
+Usage
+  python3 fetch_sheets.py --packs ind-te-fw2 ind-te-sangraha-v --out SHEETS_DIR [--repo theschoolofai/era-v5-lab]
+Writes SHEETS_DIR/<pack_id>/<handle>.csv (the layout gold_indic.py reads) and lists what it found. A pull request
+that was closed without merging is a withdrawn reader and is skipped. A folder that is not the author's own GitHub
+handle is skipped (pr-guard rejects it too). If one reader has several pull requests, the newest one is used.
+Exit codes: 0 done, 2 could not run.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+PACK = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
+HANDLE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,38}$")
+
+
+def gh(*args):
+    r = subprocess.run(["gh", *args], capture_output=True, timeout=180)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.decode("utf-8", "replace").strip()[-300:] or f"gh exit {r.returncode}")
+    return r.stdout
+
+
+def jq_filter(packs):
+    """The jq program that keeps only the labels.csv of these packs. Pack ids are checked first (a-z, 0-9, '-'), so no
+    regex escaping is needed: re.escape would write '\\-', which jq does not accept."""
+    keep = "|".join(packs)
+    return ('[.[] | .files = [(.files // [])[] | select(.path | test("^diagnosis/submissions/(' + keep + ')/[^/]+/labels\\\\.csv$"))]'
+            " | select(.files | length > 0) | {number, state, author: .author.login, files: [.files[].path]}]")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Download readers' labels.csv from the lab's pull requests.")
+    ap.add_argument("--packs", required=True, nargs="+")
+    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--repo", default="theschoolofai/era-v5-lab")
+    a = ap.parse_args(argv)
+    if not all(PACK.match(p) for p in a.packs) or not re.match(r"^[\w.-]+/[\w.-]+$", a.repo):
+        print("error: a pack id or the repo name is not valid", file=sys.stderr)
+        return 2
+    jq = jq_filter(a.packs)  # gh filters the list itself: the whole list of pull requests is too long to read in one piece
+    try:
+        prs = json.loads(gh("pr", "list", "-R", a.repo, "--state", "all", "--limit", "1000",
+                            "--json", "number,state,author,files", "--jq", jq) or b"[]")
+    except (RuntimeError, ValueError, FileNotFoundError, subprocess.TimeoutExpired) as e:
+        print(f"error: could not list the pull requests ({e}). Is gh installed and logged in?", file=sys.stderr)
+        return 2
+    newest = {}  # (pack, handle) -> (pr number, path)
+    for pr in sorted(prs, key=lambda p: p["number"]):
+        for path in pr["files"]:
+            _, _, pack, handle, _ = path.split("/")
+            if pr["state"] == "CLOSED":
+                print(f"skip  PR #{pr['number']} {pack}/{handle}: closed without merge")
+            elif handle.lower() != pr["author"].lower() or not HANDLE.match(handle):
+                print(f"skip  PR #{pr['number']} {pack}/{handle}: the folder is not the author's own handle")
+            else:
+                newest[(pack, handle.lower())] = (pr["number"], path)
+    if not newest:
+        print("nothing found for those packs", file=sys.stderr)
+        return 2
+    for (pack, handle), (number, path) in sorted(newest.items()):
+        try:
+            raw = gh("api", "-H", "Accept: application/vnd.github.raw", f"repos/{a.repo}/contents/{path}?ref=refs/pull/{number}/head")
+            raw.decode("utf-8-sig")
+        except (RuntimeError, UnicodeDecodeError, subprocess.TimeoutExpired) as e:
+            print(f"FAIL  PR #{number} {pack}/{handle}: {str(e)[:100]}")
+            continue
+        dest = a.out / pack / f"{handle}.csv"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(raw)
+        lines = raw.count(b"\n")  # not inside the f-string: a backslash there is a syntax error before Python 3.12
+        print(f"saved PR #{number:<4} {pack}/{handle}.csv  {len(raw)} bytes, {lines} lines")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+
+FILE teams/02-data-b/tools/gold_indic.py
+#!/usr/bin/env python3
+"""gold_indic.py - the Data B gold set: the documents that two readers marked clean.
+
+The rule is the one in Data A's build_gold.py (DISEASES.md section 5). A document is gold when at least two
+different readers marked it read=full, verdict=clean with no disease code, and no reader marked it fix or drop.
+What differs: it needs no GitHub token (you give it the sheets), a bad sheet is skipped and reported instead of
+stopping the run, and it also writes one file for the whole language.
+
+Usage
+  python3 gold_indic.py --sheets SHEETS_DIR --out OUT_DIR --lang telugu [--packs ind-te-fw2 ind-te-sangraha-v]
+  SHEETS_DIR/<pack_id>/<handle>.csv is one reader's labels.csv (fetch_sheets.py makes this layout).
+  --packs defaults to every folder in SHEETS_DIR.
+Writes in OUT_DIR: <pack_id>_gold.csv for each pack, <lang>_gold.csv for all of them (columns doc_id,reader_1,
+reader_2: ids and GitHub handles only, never text) and gold_coverage.csv.
+Exit codes: 0 done, 2 could not run.
+"""
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+NEED = ("doc_id", "read", "verdict", "diseases")
+
+
+def read_votes(path, warnings):
+    """{doc_id: 'clean' | 'negative' | 'seen'} for one reader's sheet. A row that cannot be trusted counts for nothing."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        names = [(n or "").strip().lower() for n in (reader.fieldnames or [])]
+        if not set(NEED) <= set(names):
+            raise ValueError(f"the header has no {', '.join(sorted(set(NEED) - set(names)))} column")
+        votes, conflict = {}, set()
+        for row in reader:
+            r = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items() if k is not None}
+            doc, read, verdict = r.get("doc_id"), r.get("read", "").lower(), r.get("verdict", "").lower()
+            if not doc or read not in ("full", "partial") or verdict not in ("clean", "fix", "drop"):
+                continue
+            if verdict == "clean" and read == "full" and not r.get("diseases"):
+                vote = "clean"
+            elif verdict in ("fix", "drop") or r.get("diseases"):
+                vote = "negative"
+            else:
+                vote = "seen"  # clean but only partly read, or clean with a code: not a clean vote, not a dispute
+            if doc in votes and votes[doc] != vote:
+                conflict.add(doc)
+            votes[doc] = vote
+    if conflict:
+        warnings.append(f"{path.parent.name}/{path.name}: {len(conflict)} documents with two different rows: left out")
+        for doc in conflict:
+            del votes[doc]
+    return votes
+
+
+def build_pack(pack_dir, warnings):
+    """(gold rows [(doc_id, reader_1, reader_2)], coverage dict) for one pack."""
+    sheets = {}
+    for path in sorted(pack_dir.glob("*.csv")):
+        try:
+            sheets[path.stem] = read_votes(path, warnings)
+        except (ValueError, OSError, UnicodeDecodeError, csv.Error) as e:
+            warnings.append(f"{pack_dir.name}/{path.name}: skipped, {e}")
+            continue
+        if "clean" not in sheets[path.stem].values() and sheets[path.stem]:
+            warnings.append(f"{pack_dir.name}/{path.name}: no clean vote counts (every clean row is a partial read, or has a code)")
+    docs = sorted({d for v in sheets.values() for d in v})
+    gold, two_clean, disputed = [], 0, 0
+    for d in docs:
+        clean = sorted((h for h, v in sheets.items() if v.get(d) == "clean"), key=str.casefold)
+        if len(clean) < 2:
+            continue
+        two_clean += 1
+        if any(v.get(d) == "negative" for v in sheets.values()):
+            disputed += 1
+            continue
+        gold.append((d, clean[0], clean[1]))
+    cover = {"pack_id": pack_dir.name, "readers": len(sheets), "docs_labelled": len(docs),
+             "docs_with_2_clean_votes": two_clean, "disputed": disputed, "gold_docs": len(gold)}
+    return gold, cover
+
+
+def write_csv(path, header, rows):
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        w.writerows(rows)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Gold set from readers' label sheets (Data B).")
+    ap.add_argument("--sheets", required=True, type=Path)
+    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--lang", required=True, help="name of the language file, e.g. telugu")
+    ap.add_argument("--packs", nargs="+")
+    a = ap.parse_args(argv)
+    if not a.sheets.is_dir():
+        print(f"error: {a.sheets} is not a folder", file=sys.stderr)
+        return 2
+    packs = a.packs or sorted(p.name for p in a.sheets.iterdir() if p.is_dir())
+    missing = [p for p in packs if not (a.sheets / p).is_dir()]
+    if missing or not packs:
+        print(f"error: no sheet folder for {', '.join(missing) or 'any pack'} in {a.sheets}", file=sys.stderr)
+        return 2
+    a.out.mkdir(parents=True, exist_ok=True)
+    warnings, all_rows, coverage = [], [], []
+    for pack in packs:
+        gold, cover = build_pack(a.sheets / pack, warnings)
+        write_csv(a.out / f"{pack}_gold.csv", ("doc_id", "reader_1", "reader_2"), gold)
+        all_rows += gold
+        coverage.append(cover)
+    write_csv(a.out / f"{a.lang}_gold.csv", ("doc_id", "reader_1", "reader_2"), all_rows)
+    write_csv(a.out / "gold_coverage.csv", list(coverage[0]), [list(c.values()) for c in coverage])
+    print(f"{'pack_id':<22}{'readers':>8}{'labelled':>9}{'2 clean':>8}{'disputed':>9}{'gold':>6}")
+    for c in coverage:
+        print(f"{c['pack_id']:<22}{c['readers']:>8}{c['docs_labelled']:>9}{c['docs_with_2_clean_votes']:>8}{c['disputed']:>9}{c['gold_docs']:>6}")
+    print(f"{a.lang}: {len(all_rows)} gold documents in {len(packs)} pack(s) -> {a.out}")
+    for w in warnings:
+        print(f"warning: {w}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+
+FILE teams/02-data-b/tools/harm_test_indic.py
+#!/usr/bin/env python3
+"""harm_test_indic.py - the harm test for Data B (Indic) medicines.
+
+Runs each rule of one medicine.md on the gold documents and reports how many of them the rule changes and drops.
+More than 1% of the gold set fails (DISEASES.md section 4). The medicine.md format and the rule results are the
+same as in Data A's harm_test.py (a rule returns the new text, or True to drop the document), so one file works
+with both tools. What this tool adds, because Indic text needs it:
+
+  - ZWJ (U+200D) and ZWNJ (U+200C): their counts in a changed document must stay the same.
+  - Normal form: a document that is NFC must still be NFC, and a rule must not replace compatibility characters
+    (half-width letters, fractions: what NFKC does).
+  - Several packs of one language are one gold set (Data A's tool takes one pack at a time).
+
+Usage
+  python3 harm_test_indic.py --medicine medicine.md --pack P1.parquet [P2.parquet ...] --gold-dir GOLD_DIR
+                             [--rule all|A6] [--limit 1] [--show N] [--timeout 5] [--md-out FILE]
+  GOLD_DIR/<pack file name without .parquet>_gold.csv must exist for each pack (columns doc_id,reader_1,reader_2).
+  A pack may also be a .jsonl file with doc_id and text.
+Exit codes: 0 pass, 1 fail, 2 could not run.
+
+The code in medicine.md is run as code: read it first. Document text is never printed, only doc_ids.
+"""
+import argparse
+import csv
+import hashlib
+import inspect
+import json
+import re
+import signal
+import sys
+import textwrap
+import unicodedata
+from fractions import Fraction
+from pathlib import Path
+
+ZWJ, ZWNJ = chr(0x200D), chr(0x200C)  # written as numbers: a raw joiner in code is invisible
+SECTION = re.compile(r"\*\*Disease:?\*\*:?[ \t]*`?([A-H][1-9])\b")
+FENCE = re.compile(r"^([ \t]*)```(?:python|py)[ \t]*\n(.*?)^\1```[ \t]*$", re.S | re.M)
+HAS_ALARM = hasattr(signal, "setitimer")  # no per-document time limit on Windows
+
+
+class Fatal(Exception):
+    """The test could not run (exit code 2)."""
+
+
+class Timeout(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- reading medicine.md
+def load_rules(path):
+    """[(code, function or None)] in file order: one entry for each '**Disease:**' section."""
+    src = Path(path).read_text(encoding="utf-8")
+    marks = list(SECTION.finditer(src))
+    if not marks:
+        raise Fatal(f"{path}: no '**Disease:** <code>' line found")
+    rules, seen = [], set()
+    for i, m in enumerate(marks):
+        code = m.group(1)
+        if code in seen:
+            raise Fatal(f"two sections for {code}: keep one section for each code")
+        seen.add(code)
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(src)
+        ns = {"re": re, "__name__": "medicine"}  # re is ready to use, as in Data A's tool
+        for k, fm in enumerate(FENCE.finditer(src, m.start(), end), 1):
+            try:
+                exec(compile(textwrap.dedent(fm.group(2)), f"{code} block {k}", "exec"), ns)
+            except SyntaxError as e:
+                raise Fatal(f"{code} block {k} has a syntax error (line {e.lineno}): complete it or remove it")
+            except Exception as e:  # a block must run on its own
+                raise Fatal(f"{code} block {k} does not run on its own: {type(e).__name__}: {e}")
+        fn = ns.get("medicine_" + code.lower()) or ns.get("cure_" + code.lower())
+        if fn is None:
+            public = [v for k, v in ns.items() if callable(v) and not k.startswith("_") and getattr(v, "__module__", "") == "medicine"]
+            if len(public) > 1:
+                raise Fatal(f"{code}: several public functions; name the main one medicine_{code.lower()} or start the helper names with _")
+            fn = public[0] if public else None
+        if fn is not None and next(iter(inspect.signature(fn).parameters), "") == "doc":
+            raise Fatal(f"{code}: a rule that takes 'doc' needs document metadata; test it with Data A's harm_test.py")
+        rules.append((code, fn))
+    return rules
+
+
+# ---------------------------------------------------------------- one rule on one document
+def classify(text, out):
+    """('keep'|'fix'|'drop', new text). A rule returns the new text, True (drop) or False (keep)."""
+    if isinstance(out, bool):  # bool before str: True is a drop, not a text
+        return ("drop", text) if out else ("keep", text)
+    if isinstance(out, str):
+        return ("fix", out) if out != text else ("keep", text)
+    if isinstance(out, tuple) and len(out) == 2 and out[0] in ("keep", "fix", "drop"):
+        if out[0] == "drop":
+            return "drop", text
+        if not isinstance(out[1], str):
+            raise TypeError("the new text is not a str")
+        return ("fix", out[1]) if out[1] != text else ("keep", text)
+    raise TypeError("a rule must return a str, True or False")
+
+
+def _on_alarm(signum, frame):
+    raise Timeout()
+
+
+def call(fn, text, timeout):
+    if HAS_ALARM:
+        signal.signal(signal.SIGALRM, _on_alarm)
+        signal.setitimer(signal.ITIMER_REAL, timeout)
+    try:
+        return classify(text, fn(text))
+    finally:
+        if HAS_ALARM:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+
+
+def compat_chars(text):
+    """The compatibility characters in text (half-width letters, fractions, ligatures ...): the ones NFKC rewrites."""
+    return {c for c in set(text) if unicodedata.decomposition(c).startswith("<")}
+
+
+def audit(before, after):
+    """Damage that the 1% count does not show. [] when the changed document is fine."""
+    bad = []
+    if before.count(ZWJ) != after.count(ZWJ) or before.count(ZWNJ) != after.count(ZWNJ):
+        bad.append("joiners")
+    if unicodedata.is_normalized("NFC", before) and not unicodedata.is_normalized("NFC", after):
+        bad.append("not NFC")
+    # NFKC replaces compatibility characters. A rule that removes or replaces one does what NFKC does (G4 damage).
+    # This is checked on the characters, so no NFKC call is needed (the kit's Indic guard refuses that call).
+    if any(after.count(c) < before.count(c) for c in compat_chars(before)):
+        bad.append("compatibility characters")
+    return bad
+
+
+def run_rule(name, steps, docs, timeout):
+    """steps: [function] run in order (one rule, or all rules for 'ALL IN ORDER'). docs: [(pack, doc_id, text)]."""
+    res = {"changed": [], "dropped": [], "errors": [], "joiners": [], "form": []}
+    for pack, doc_id, text in docs:
+        cur, verdict = text, "keep"
+        try:
+            for fn in steps:
+                v, cur2 = call(fn, cur, timeout)
+                if v == "drop":
+                    verdict = "drop"
+                    break
+                if v == "fix":
+                    cur, verdict = cur2, "fix"
+        except Timeout:
+            res["errors"].append((pack, doc_id, f"took more than {timeout} s"))
+            continue
+        except Exception as e:  # a crash is a failure, never a pass
+            res["errors"].append((pack, doc_id, f"{type(e).__name__}: {str(e)[:80]}"))
+            continue
+        if verdict == "drop":
+            res["dropped"].append((pack, doc_id))
+        elif verdict == "fix":
+            res["changed"].append((pack, doc_id))
+            bad = audit(text, cur)
+            if "joiners" in bad:
+                res["joiners"].append((pack, doc_id))
+            if "not NFC" in bad or "compatibility characters" in bad:
+                res["form"].append((pack, doc_id))
+    return res
+
+
+def verdict_of(res, n, limit):
+    ok = (not res["errors"] and not res["joiners"] and not res["form"]
+          and Fraction(len(res["changed"]) + len(res["dropped"]), n) * 100 <= limit)
+    return "PASS" if ok else "FAIL"
+
+
+# ---------------------------------------------------------------- reading gold and packs
+def read_gold(path):
+    ids = []
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        if "doc_id" not in (reader.fieldnames or []):
+            raise Fatal(f"{path}: no doc_id column")
+        ids = [r["doc_id"].strip() for r in reader if (r["doc_id"] or "").strip()]
+    if len(ids) != len(set(ids)):
+        raise Fatal(f"{path}: the same doc_id twice")
+    if not ids:
+        raise Fatal(f"{path}: the gold set is empty, so there is nothing to test (an empty set does not pass)")
+    return ids
+
+
+def read_docs(pack_path, ids):
+    p = Path(pack_path)
+    want = set(ids)
+    if p.suffix == ".jsonl":
+        rows = [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+    else:
+        try:
+            import pyarrow.parquet as pq
+        except ImportError:
+            raise Fatal("pyarrow is needed to read a Parquet pack: pip install pyarrow")
+        rows = pq.read_table(p, columns=["doc_id", "text"]).to_pylist()
+    got = {r["doc_id"]: r["text"] for r in rows if r["doc_id"] in want}
+    missing = sorted(want - set(got))
+    if missing:
+        raise Fatal(f"{p.name}: {len(missing)} gold documents are not in the pack (first: {', '.join(missing[:3])})")
+    if not all(isinstance(t, str) for t in got.values()):
+        raise Fatal(f"{p.name}: a gold document has no text")
+    return [(p.stem, i, got[i]) for i in ids]
+
+
+# ---------------------------------------------------------------- main
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Harm test for Data B (Indic) medicines.")
+    ap.add_argument("--medicine", required=True, type=Path)
+    ap.add_argument("--pack", required=True, nargs="+", type=Path)
+    ap.add_argument("--gold-dir", required=True, type=Path)
+    ap.add_argument("--rule", default="all", help="a disease code such as A6, or all (default)")
+    ap.add_argument("--limit", default="1", help="failing limit in percent of the gold set (default 1)")
+    ap.add_argument("--show", type=int, default=0, metavar="N", help="list the first N affected doc_ids of each rule")
+    ap.add_argument("--timeout", type=float, default=5.0, help="seconds for one rule on one document (default 5)")
+    ap.add_argument("--md-out", type=Path, help="write the part-4 text for each rule of medicine.md")
+    a = ap.parse_args(argv)
+    try:
+        limit = Fraction(a.limit)
+        rules = load_rules(a.medicine)
+        docs, per_pack = [], []
+        for pack in a.pack:
+            ids = read_gold(a.gold_dir / f"{pack.stem}_gold.csv")
+            docs += read_docs(pack, ids)
+            per_pack.append(f"{pack.stem} {len(ids)}")
+        if a.rule.lower() != "all" and a.rule.upper() not in {c for c, _ in rules}:
+            raise Fatal(f"no section for {a.rule} in {a.medicine.name}")
+    except (Fatal, OSError, ValueError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    n = len(docs)
+    sha = hashlib.sha256(a.medicine.read_bytes()).hexdigest()[:12]
+    print(f"gold set: {n} documents in {len(a.pack)} pack(s) ({', '.join(per_pack)})   medicine: {a.medicine.name} sha256 {sha}")
+    if not HAS_ALARM:
+        print("warning: no per-document time limit on this system", file=sys.stderr)
+    todo = [(c, [f], f) for c, f in rules if f is not None and a.rule.lower() in ("all", c.lower())]
+    for c, f in rules:
+        if f is None:
+            print(f"note: {c} has no rule in code, so nothing to test")
+    if a.rule.lower() == "all":
+        todo.append(("ALL IN ORDER", [f for _, f in rules if f is not None], None))
+    if not todo:
+        print("error: no rule to test", file=sys.stderr)
+        return 2
+    print(f"{'rule':<14}{'changed':>8}{'dropped':>8}{'percent':>9}  joiners  form   result")
+    worst, blocks = "PASS", []
+    for name, steps, _ in todo:
+        res = run_rule(name, steps, docs, a.timeout)
+        v = verdict_of(res, n, limit)
+        worst = "FAIL" if v == "FAIL" else worst
+        pct = 100 * (len(res["changed"]) + len(res["dropped"])) / n
+        print(f"{name:<14}{len(res['changed']):>8}{len(res['dropped']):>8}{pct:>8.2f}%  "
+              f"{'FAIL' if res['joiners'] else 'ok':<8}{'FAIL' if res['form'] else 'ok':<7}{v}")
+        if v == "FAIL" or a.show:
+            for label, key in (("changed", "changed"), ("dropped", "dropped"), ("joiner count changed", "joiners"),
+                               ("normal form broken", "form")):
+                if res[key] and (a.show or key in ("joiners", "form")):
+                    print(f"    {label}: " + ", ".join(f"{p}:{i}" for p, i in res[key][:a.show or 5]))
+            for p, i, why in res["errors"][:a.show or 5]:
+                print(f"    error: {p}:{i} {why}")
+        blocks.append((name, res, v))
+    print(f"result: {worst}")
+    if a.md_out:
+        lines = []
+        for name, res, v in blocks:
+            ch, dr = len(res["changed"]), len(res["dropped"])
+            lines += [f"## {name}", f"4. **Harm test:** gold set of {n} documents ({', '.join(per_pack)}), medicine.md sha256 {sha}; rule: changed or dropped at most {a.limit}%.",
+                      f"   - Changed {ch} of {n} ({100 * ch / n:.2f}%). Dropped {dr} of {n} ({100 * dr / n:.2f}%). **{v}**",
+                      f"   - ZWJ/ZWNJ audit: {len(res['joiners'])} changed documents with a different count. **{'FAIL' if res['joiners'] else 'PASS'}**",
+                      f"   - Normal-form audit: {len(res['form'])} changed documents left NFC or lost a compatibility character. **{'FAIL' if res['form'] else 'PASS'}**", ""]
+        a.md_out.write_text("\n".join(lines), encoding="utf-8")
+    return 0 if worst == "PASS" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+
+FILE teams/02-data-b/tools/test_tools.py
+"""Tests for harm_test_indic.py, gold_indic.py and fetch_sheets.py (standard library only).
+
+Run:  python3 test_tools.py        (from this folder; no network, no pack data)
+"""
+import csv
+import io
+import json
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fetch_sheets as fs  # noqa: E402
+import gold_indic as gi  # noqa: E402
+import harm_test_indic as ht  # noqa: E402
+
+ZWNJ, ZWJ = chr(0x200C), chr(0x200D)
+FENCE = "```"
+
+
+def medicine(*sections):
+    """A medicine.md with one numbered section per (code, python source) pair, laid out like the real ones."""
+    out = ["# Medicine sheet: test pack (tester)", ""]
+    for k, (code, src) in enumerate(sections, 1):
+        out += [f"## Medicine {k}", "", f"1. **Disease:** {code} (test)", "2. **Medicine:** test", f"   {FENCE}python"]
+        out += ["   " + line for line in src.strip("\n").split("\n")]
+        out += [f"   {FENCE}", "3. **Action:** fix the text.", ""]
+    return "\n".join(out)
+
+
+class HarmTestCase(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def run_tool(self, md, docs_by_pack, gold_ids=None, extra=()):
+        """docs_by_pack: {pack: {doc_id: text}}; gold_ids: {pack: [ids]} (default: all of them)."""
+        (self.tmp / "medicine.md").write_text(md, encoding="utf-8")
+        packs = []
+        for pack, docs in docs_by_pack.items():
+            p = self.tmp / f"{pack}.jsonl"
+            p.write_text("".join(json.dumps({"doc_id": d, "text": t}, ensure_ascii=False) + "\n" for d, t in docs.items()), encoding="utf-8")
+            packs.append(str(p))
+            ids = (gold_ids or {}).get(pack, list(docs))
+            with open(self.tmp / f"{pack}_gold.csv", "w", encoding="utf-8", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["doc_id", "reader_1", "reader_2"])
+                w.writerows([[i, "a", "b"] for i in ids])
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = ht.main(["--medicine", str(self.tmp / "medicine.md"), "--pack", *packs, "--gold-dir", str(self.tmp), *extra])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_rule_that_touches_nothing_passes(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text.replace('()', '')"))
+        code, out, _ = self.run_tool(md, {"p1": {f"d{i}": "ఒక పాఠం" for i in range(5)}})
+        self.assertEqual(code, 0, out)
+        self.assertIn("result: PASS", out)
+
+    def test_limit_is_one_percent_of_the_whole_gold_set(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text.replace('()', '')"))
+        docs = {f"d{i}": "ఒక పాఠం" for i in range(100)}
+        docs["d0"] = "ఒక () పాఠం"
+        self.assertEqual(self.run_tool(md, {"p1": docs})[0], 0)  # 1 of 100 is exactly 1%
+        docs["d1"] = "ఒక () పాఠం"
+        self.assertEqual(self.run_tool(md, {"p1": docs})[0], 1)  # 2 of 100 fails
+
+    def test_one_changed_document_in_a_small_set_fails(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text.replace('()', '')"))
+        docs = {f"d{i}": "ఒక పాఠం" for i in range(46)}
+        docs["d0"] = "ఒక () పాఠం"
+        code, out, _ = self.run_tool(md, {"p1": docs})
+        self.assertEqual(code, 1, out)  # 1 of 46 is 2.2%
+
+    def test_detector_true_drops(self):
+        md = medicine(("D4", "def medicine_d4(text):\n    return 'xx' in text"))
+        docs = {f"d{i}": "ok" for i in range(100)}
+        docs["d0"] = "xx"
+        code, out, _ = self.run_tool(md, {"p1": docs})
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"D4\s+0\s+1\s+1\.00%")
+
+    def test_rule_that_deletes_a_zwnj_fails_the_joiner_audit(self):
+        md = medicine(("A1", f"def medicine_a1(text):\n    return text.replace(chr(0x200C), '')"))
+        docs = {f"d{i}": "ok" for i in range(100)}
+        docs["d0"] = f"క{ZWNJ}ష"
+        code, out, _ = self.run_tool(md, {"p1": docs})
+        self.assertEqual(code, 1, out)
+        self.assertIn("joiner count changed", out)
+
+    def test_rule_that_adds_a_zwj_fails_too(self):
+        md = medicine(("A1", "def medicine_a1(text):\n    return text.replace('x', chr(0x200D))"))
+        docs = {f"d{i}": "ok" for i in range(100)}
+        docs["d0"] = "axb"
+        self.assertEqual(self.run_tool(md, {"p1": docs})[0], 1)
+
+    def test_replacing_a_compatibility_character_fails_the_form_audit(self):
+        docs = {f"d{i}": "ok" for i in range(100)}
+        docs["d0"] = "ｱ"  # a half-width letter: what NFKC would rewrite to the full-width one
+        bad = medicine(("G4", "def medicine_g4(text):\n    return text.replace(chr(0xFF71), chr(0x30A2))"))
+        code, out, _ = self.run_tool(bad, {"p1": docs})
+        self.assertEqual(code, 1)
+        self.assertIn("normal form broken", out)
+        fine = medicine(("A5", "import unicodedata\ndef medicine_a5(text):\n    return unicodedata.normalize('NFC', text)"))
+        self.assertEqual(self.run_tool(fine, {"p1": docs})[0], 0)
+
+    def test_decomposing_an_nfc_document_fails(self):
+        md = medicine(("A5", "import unicodedata\ndef medicine_a5(text):\n    return unicodedata.normalize('NFD', text)"))
+        docs = {f"d{i}": "ok" for i in range(100)}
+        docs["d0"] = "é"  # NFC: one code point
+        self.assertEqual(self.run_tool(md, {"p1": docs})[0], 1)
+
+    def test_several_packs_are_one_gold_set(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text.replace('()', '')"))
+        a = {f"a{i}": "ok" for i in range(60)}
+        b = {f"b{i}": "ok" for i in range(40)}
+        b["b0"] = "x () y"
+        code, out, _ = self.run_tool(md, {"pa": a, "pb": b})
+        self.assertEqual(code, 0, out)  # 1 of 100
+        self.assertIn("gold set: 100 documents in 2 pack(s)", out)
+
+    def test_only_gold_documents_are_tested(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text.replace('()', '')"))
+        docs = {f"d{i}": "ok" for i in range(10)}
+        docs["d9"] = "x () y"  # not in the gold set
+        self.assertEqual(self.run_tool(md, {"p1": docs}, gold_ids={"p1": [f"d{i}" for i in range(9)]})[0], 0)
+
+    def test_gold_document_missing_from_the_pack_is_an_error(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text"))
+        code, _, err = self.run_tool(md, {"p1": {"d0": "ok"}}, gold_ids={"p1": ["d0", "zzz"]})
+        self.assertEqual(code, 2)
+        self.assertIn("not in the pack", err)
+
+    def test_empty_gold_set_is_an_error_not_a_pass(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text"))
+        code, _, err = self.run_tool(md, {"p1": {"d0": "ok"}}, gold_ids={"p1": []})
+        self.assertEqual(code, 2)
+        self.assertIn("empty", err)
+
+    def test_wrong_return_type_and_crash_fail(self):
+        for body in ("return None", "return 5", "raise ValueError('x')"):
+            md = medicine(("G3", f"def medicine_g3(text):\n    {body}"))
+            code, out, _ = self.run_tool(md, {"p1": {f"d{i}": "ok" for i in range(5)}})
+            self.assertEqual(code, 1, body)
+            self.assertIn("error:", out)
+
+    @unittest.skipUnless(ht.HAS_ALARM, "needs SIGALRM")
+    def test_a_rule_that_hangs_is_stopped(self):
+        md = medicine(("G3", "import time\ndef medicine_g3(text):\n    time.sleep(5)\n    return text"))
+        code, out, _ = self.run_tool(md, {"p1": {"d0": "ok"}}, extra=("--timeout", "0.05"))
+        self.assertEqual(code, 1)
+        self.assertIn("took more than", out)
+
+    def test_all_in_order_runs_the_rules_one_after_another(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text.replace('()', 'X')"),
+                      ("B2", "def medicine_b2(text):\n    return text.replace('X', 'Y')"))
+        docs = {f"d{i}": "ok" for i in range(100)}
+        docs["d0"] = "a () b"
+        _, out, _ = self.run_tool(md, {"p1": docs})
+        self.assertRegex(out, r"G3\s+1\s+0")
+        self.assertRegex(out, r"B2\s+0\s+0")  # on its own B2 finds no X
+        self.assertRegex(out, r"ALL IN ORDER\s+1\s+0")
+
+    def test_a_section_without_code_is_reported_not_failed(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text")) + "\n1. **Disease:** D5 (no code)\n2. **Medicine:** none\n"
+        code, out, _ = self.run_tool(md, {"p1": {"d0": "ok"}})
+        self.assertEqual(code, 0)
+        self.assertIn("D5 has no rule in code", out)
+
+    def test_bad_medicine_files_are_refused(self):
+        two = medicine(("G3", "def medicine_g3(text):\n    return text"), ("G3", "def medicine_g3(text):\n    return text"))
+        self.assertEqual(self.run_tool(two, {"p1": {"d0": "ok"}})[0], 2)
+        broken = medicine(("G3", "def medicine_g3(text):\n    return ("))
+        self.assertEqual(self.run_tool(broken, {"p1": {"d0": "ok"}})[0], 2)
+        needs_doc = medicine(("G3", "def medicine_g3(doc):\n    return doc['text']"))
+        self.assertEqual(self.run_tool(needs_doc, {"p1": {"d0": "ok"}})[0], 2)
+        self.assertEqual(self.run_tool("# no sections here", {"p1": {"d0": "ok"}})[0], 2)
+
+    def test_helper_functions_with_underscore_are_not_the_rule(self):
+        md = medicine(("G3", "def _helper(t):\n    return t.replace('()', '')\ndef cleaner(text):\n    return _helper(text)"))
+        docs = {f"d{i}": "ok" for i in range(100)}
+        docs["d0"] = "a () b"
+        self.assertRegex(self.run_tool(md, {"p1": docs})[1], r"G3\s+1\s+0")
+
+    def test_md_out_has_a_part_4_for_each_rule(self):
+        md = medicine(("G3", "def medicine_g3(text):\n    return text"))
+        self.run_tool(md, {"p1": {"d0": "ok"}}, extra=("--md-out", str(self.tmp / "blocks.md")))
+        text = (self.tmp / "blocks.md").read_text(encoding="utf-8")
+        self.assertIn("4. **Harm test:**", text)
+        self.assertIn("ZWJ/ZWNJ audit", text)
+
+
+class GoldCase(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def sheet(self, pack, handle, rows, header="doc_id,read,verdict,diseases,evidence,hex,note"):
+        d = self.tmp / "sheets" / pack
+        d.mkdir(parents=True, exist_ok=True)
+        lines = [header] + [f"{doc},{read},{verdict},{codes},,," for doc, read, verdict, codes in rows]
+        (d / f"{handle}.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def build(self, *packs):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = gi.main(["--sheets", str(self.tmp / "sheets"), "--out", str(self.tmp / "out"), "--lang", "telugu"]
+                           + (["--packs", *packs] if packs else []))
+
+        def rows(name):
+            with open(self.tmp / "out" / name, encoding="utf-8") as f:
+                return list(csv.reader(f))[1:]
+        return code, rows, err.getvalue()
+
+    def test_two_clean_full_readers_make_gold(self):
+        self.sheet("p1", "amy", [("d1", "full", "clean", ""), ("d2", "full", "clean", "")])
+        self.sheet("p1", "bob", [("d1", "full", "clean", ""), ("d2", "full", "fix", "D4")])
+        code, rows, _ = self.build()
+        self.assertEqual((code, rows("p1_gold.csv")), (0, [["d1", "amy", "bob"]]))
+
+    def test_one_dissent_removes_a_document_even_with_two_clean_votes(self):
+        for h, v, c in (("amy", "clean", ""), ("bob", "clean", ""), ("cat", "fix", "D4")):
+            self.sheet("p1", h, [("d1", "full", v, c)])
+        self.assertEqual(self.build()[1]("p1_gold.csv"), [])
+
+    def test_partial_read_and_clean_with_a_code_are_not_clean_votes(self):
+        self.sheet("p1", "amy", [("d1", "full", "clean", ""), ("d2", "full", "clean", "")])
+        self.sheet("p1", "bob", [("d1", "partial", "clean", ""), ("d2", "full", "clean", "A6")])
+        self.assertEqual(self.build()[1]("p1_gold.csv"), [])
+
+    def test_a_sheet_with_a_bad_header_is_skipped_and_reported(self):
+        self.sheet("p1", "amy", [("d1", "full", "clean", "")])
+        self.sheet("p1", "bob", [("d1", "full", "clean", "")])
+        self.sheet("p1", "cat", [("d1", "full", "clean", "")], header="-doc_id,read,verdict,diseases,evidence,hex,note")
+        code, rows, err = self.build()
+        self.assertEqual((code, rows("p1_gold.csv")), (0, [["d1", "amy", "bob"]]))
+        self.assertIn("cat.csv: skipped", err)
+
+    def test_same_document_with_two_different_rows_counts_for_nothing(self):
+        self.sheet("p1", "amy", [("d1", "full", "clean", ""), ("d1", "full", "fix", "D4")])
+        self.sheet("p1", "bob", [("d1", "full", "clean", "")])
+        self.assertEqual(self.build()[1]("p1_gold.csv"), [])
+
+    def test_language_file_joins_the_packs_and_coverage_is_written(self):
+        for pack in ("p1", "p2"):
+            self.sheet(pack, "amy", [(f"{pack}d", "full", "clean", "")])
+            self.sheet(pack, "bob", [(f"{pack}d", "full", "clean", "")])
+        code, rows, _ = self.build()
+        self.assertEqual(sorted(r[0] for r in rows("telugu_gold.csv")), ["p1d", "p2d"])
+        self.assertEqual([r[0] for r in rows("gold_coverage.csv")], ["p1", "p2"])
+
+    def test_unknown_pack_is_an_error(self):
+        self.sheet("p1", "amy", [("d1", "full", "clean", "")])
+        self.assertEqual(self.build("nope")[0], 2)
+
+
+class FetchCase(unittest.TestCase):
+    def test_closed_wrong_folder_and_newest(self):
+        prs = [{"number": 5, "state": "OPEN", "author": "Amy", "files": ["diagnosis/submissions/p1/amy/labels.csv"]},
+               {"number": 9, "state": "MERGED", "author": "amy", "files": ["diagnosis/submissions/p1/amy/labels.csv"]},
+               {"number": 7, "state": "CLOSED", "author": "bob", "files": ["diagnosis/submissions/p1/bob/labels.csv"]},
+               {"number": 8, "state": "OPEN", "author": "cat", "files": ["diagnosis/submissions/p1/dan/labels.csv"]}]
+        calls = []
+
+        def fake_gh(*args):
+            calls.append(args)
+            return json.dumps(prs).encode() if args[0] == "pr" else b"doc_id,read,verdict,diseases,evidence,hex,note\n"
+        tmp = Path(tempfile.mkdtemp())
+        out = io.StringIO()
+        with mock.patch.object(fs, "gh", fake_gh), redirect_stdout(out):
+            code = fs.main(["--packs", "p1", "--out", str(tmp)])
+        self.assertEqual(code, 0)
+        self.assertEqual(sorted(p.name for p in (tmp / "p1").iterdir()), ["amy.csv"])  # bob closed, dan not the author's folder
+        self.assertIn("refs/pull/9/head", calls[-1][-1])  # the newest pull request of amy
+        self.assertIn("closed without merge", out.getvalue())
+
+    def test_jq_filter_text(self):
+        jq = fs.jq_filter(["ind-te-fw2", "ind-te-sangraha-v"])
+        self.assertIn("(ind-te-fw2|ind-te-sangraha-v)", jq)
+        self.assertNotIn("\\-", jq)  # jq rejects an escaped hyphen
+        self.assertIn("labels\\\\.csv", jq)  # one literal backslash before the dot, written as two in jq
+
+    def test_bad_pack_id_is_refused(self):
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(fs.main(["--packs", "p1;rm -rf", "--out", "x"]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

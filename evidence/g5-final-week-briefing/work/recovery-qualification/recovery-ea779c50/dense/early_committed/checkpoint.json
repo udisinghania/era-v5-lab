@@ -1,0 +1,9 @@
+{
+  "file_sha256": "927184377386c97291e783b20fbfd01bb69c7fa049f21c01a1d838a4f5ac285f",
+  "format_version": 1,
+  "identity_sha256": "205d1c02f6289532f832b940bd1d4ceaab73f4be47dfb6a26b9e718b5bcc457d",
+  "payload": "checkpoint-141d8dcc09ade180a9b6d27e8ad195afee5c1d8e309ded75d4be4a783dde8252.pt",
+  "payload_sha256": "141d8dcc09ade180a9b6d27e8ad195afee5c1d8e309ded75d4be4a783dde8252",
+  "stage_id": "dense",
+  "step": 8
+}

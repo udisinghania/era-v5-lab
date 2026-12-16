@@ -1,0 +1,28 @@
+Title: G5: prepare raw-byte and model interfaces for KE2/KAS integration
+
+Current status: groundwork implemented; selected KAS head not implemented. Draft only.
+Base: main c3a32aae2237a8da586cdcd8d2298f750d9e9367, including merged #607 and #706.
+
+This change makes missing/empty vocabulary IDs fail explicitly with VocabHoleError, preserves exact ByteLevel bytes and added-token UTF-8, and rejects overlength tokens without truncation. A precomputed-embedding entry point reuses the normal transformer stack while preserving existing token calls and checkpoint keys.
+
+Tests cover all 256 byte values, synthetic 131072-ID ingestion, the actual frozen p1536 tokenizer/table, independent input/head parameter storage, every current head parameter on AdamW with the merged optimizer, 131072-way scoring, and strict weight reload. The head tests currently exercise the existing dense head; they are reusable interface checks, not KAS parity evidence.
+
+Scope: artifacts.py, new raw_vocab.py, model.py, and four artifact/model-interface test files. No optimizer, config, recipe or trainer-loop implementation changes. #713 still calls the existing embedding/blocks/norm/head interfaces directly; these remain available. TST and optional head SGD stay off for dry run 2 per TSAI; final WSD settings belong to the recipe work.
+
+Validation:
+- Focused artifact/model/optimizer/scoring/checkpoint/telemetry/watchdog suites: 105 passed, 3 skipped.
+- Downloaded the released p1536 tokenizer through G3's documented public link and verified sha256 e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b.
+- Re-ran tokenizer-release tests with that artifact: 7 passed, including the three previously skipped checks.
+- git diff --check and exported patch consistency check pass.
+- CPU environment: Python 3.12, torch 2.5.1+cpu, numpy 2.2.5, tokenizers 0.20.3. No CUDA validation or real Team 9 watcher run claimed.
+
+Completion checklist for the full head integration:
+[ ] Obtain pinned ke2-head source 81cf1c0750635eefaa2838cd32b37056e7bde68b and confirm the codec migration and dropout semantics. Authenticated access still returns 404.
+[ ] Implement selected a10_kas_tokdrop faithfully: untied projections, separate 2048-wide output projection, rank-64 correction, unigram prior and 5% vocabulary dropout, with all output trainable parameters under head.*.
+[ ] Receive the p1536 counts/provenance from G3/Soham, as assigned by TSAI, and settle smoothing/zero-count/special-token policy; wire and hash-bind the prior.
+[ ] Validate logits/gradients against the pinned reference and assert AdamW membership for every actual KAS parameter using merged #706.
+[ ] Validate KAS step-zero and later checkpoint/resume, RNG continuation and deterministic evaluation.
+[ ] Validate Team 9 constructor/loading, head.out_features=131072, watcher scoring and the shared checkpoint probe contract.
+[ ] Complete the integrated dry run 2 smoke and failure/recovery evidence on a pinned revision.
+
+Publication status: prepared locally only. No push or external PR created. Not ready to merge as completed KAS integration.

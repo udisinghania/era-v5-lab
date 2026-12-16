@@ -1,0 +1,537 @@
+.................................................................F...... [ 25%]
+...............................F........................................ [ 51%]
+........................................................................ [ 76%]
+........................FF........................................       [100%]
+================================== FAILURES ===================================
+_ ExpertLoadTests.test_sampled_training_rows_reach_g8_without_changing_model __
+
+self = <test_week2_expert_load.ExpertLoadTests testMethod=test_sampled_training_rows_reach_g8_without_changing_model>
+
+    def test_sampled_training_rows_reach_g8_without_changing_model(self):
+        cfg, byte_rows, _ = fixture()
+        cfg["model"]["ke_max_pos"] = byte_rows.shape[1]
+        cfg["run"].update(batch_size=2, micro_batch_size=1)
+        artifacts = SimpleNamespace(
+            bytes=byte_rows,
+            lengths=np.ones(len(byte_rows), dtype=np.int16),
+            pos_dim=byte_rows.shape[1],
+            bos_id=0,
+            pad_id=1,
+            encode=lambda text: [ord(char) - ord("a") + 2 for char in text],
+            identity=lambda: {},
+            normalize_input=False,
+        )
+        logger_dir = TEAM.parent / "08-monitoring" / "metrics_logger"
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            train = root / "train.jsonl"
+            val = root / "val.jsonl"
+            train.write_text('{"text":"aaaa"}\n{"text":"aaa"}\n', encoding="utf8")
+            val.write_text('{"text":"bbbb"}\n', encoding="utf8")
+            common = [
+                "train_week2.py", "--config", "fixture.yaml",
+                "--tokenizer", "fixture.json", "--byte-table", "fixture.npz",
+                "--train-data", str(train), "--heldout-data", str(val),
+                "--smoke", "--smoke-steps", "4", "--no-checkpoint",
+                "--logger-factory", "g5_adapter:make_writer",
+            ]
+    
+            def run(name, *args):
+                out = root / name
+                run_args = [*common, "--out", str(out), *args]
+                if "--checkpoint-store" in args:
+                    run_args.remove("--no-checkpoint")
+                with patch.object(sys, "argv", run_args):
+                    train_week2.main()
+                return out
+    
+            with (
+                patch.object(train_week2, "load_runtime", return_value=cfg),
+                patch.object(train_week2, "Artifacts", return_value=artifacts),
+                patch.object(sys, "path", [str(logger_dir), str(TEAM.parent / "07-infrastructure"), *sys.path]),
+            ):
+                with patch.object(
+                    LanguageModel, "start_expert_load",
+                    side_effect=AssertionError("Default must not collect telemetry"),
+                ):
+                    plain = run("plain")
+                sampled = run("sampled", "--expert-load-every", "2")
+                sampled_baseline = run(
+                    "sampled-baseline", "--expert-load-every", "2", "--no-consolidate-step-checks"
+                )
+                committed = [
+                    "--checkpoint-store", str(root / "store"), "--run-id", "g5-telemetry-resume",
+                    "--expert-load-every", "2", "--checkpoint-at-start",
+                ]
+>               run("segment", *committed, "--stop-after", "2")
+
+teams\05-architecture\tests\test_week2_expert_load.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+teams\05-architecture\tests\test_week2_expert_load.py:106: in run
+    train_week2.main()
+teams\05-architecture\harness\train_week2.py:656: in main
+    if not save_committed("start"):
+teams\05-architecture\harness\train_week2.py:596: in save_committed
+    saved = checkpointer.save(
+teams\07-infrastructure\ckpt\ckpt.py:628: in save
+    "env": env_manifest(self.config_path, self.code_paths),
+teams\07-infrastructure\ckpt\ckpt.py:385: in env_manifest
+    "nccl": ".".join(map(str, torch.cuda.nccl.version())) if torch.cuda.is_available() else "none",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def version():
+        """
+        Returns the version of the NCCL.
+    
+    
+        This function returns a tuple containing the major, minor, and patch version numbers of the NCCL.
+        The suffix is also included in the tuple if a version suffix exists.
+        Returns:
+            tuple: The version information of the NCCL.
+        """
+>       ver = torch._C._nccl_version()
+E       AttributeError: module 'torch._C' has no attribute '_nccl_version'
+
+..\cuda-test-deps\torch\cuda\nccl.py:45: AttributeError
+---------------------------- Captured stderr call -----------------------------
+metrics_writer: skipping unknown metric 'loss'
+metrics_writer: skipping unknown metric 'mtp_weight'
+metrics_writer: skipping unknown metric 'loss'
+metrics_writer: skipping unknown metric 'mtp_weight'
+metrics_writer: skipping unknown metric 'loss'
+metrics_writer: skipping unknown metric 'mtp_weight'
+metrics_writer: skipping unknown metric 'loss'
+_ ModelIntegration.test_team7_step_zero_and_committed_resume_with_real_kas_head _
+
+self = <test_week2_kas_v2.ModelIntegration testMethod=test_team7_step_zero_and_committed_resume_with_real_kas_head>
+
+    def test_team7_step_zero_and_committed_resume_with_real_kas_head(self):
+        import test_week2_team7_checkpoints as checkpoint_tests
+        for at_start in (False, True):
+            cfg, rows, lengths, _ = self.model()
+            with patch.object(checkpoint_tests, "fixture", side_effect=lambda mtp=False: (copy.deepcopy(cfg), rows, lengths)):
+>               checkpoint_tests.Team7CheckpointTests.check_resume(self, "muon", False, at_start=at_start)
+
+teams\05-architecture\tests\test_week2_kas_v2.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:193: in check_resume
+    first = run("first", *committed, "--stop-after", "3")
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:164: in run
+    train_week2.main()
+teams\05-architecture\harness\train_week2.py:805: in main
+    save_committed("interval")
+teams\05-architecture\harness\train_week2.py:596: in save_committed
+    saved = checkpointer.save(
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:186: in track_save
+    return save(checkpointer, *args, **kwargs)
+teams\07-infrastructure\ckpt\ckpt.py:628: in save
+    "env": env_manifest(self.config_path, self.code_paths),
+teams\07-infrastructure\ckpt\ckpt.py:385: in env_manifest
+    "nccl": ".".join(map(str, torch.cuda.nccl.version())) if torch.cuda.is_available() else "none",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def version():
+        """
+        Returns the version of the NCCL.
+    
+    
+        This function returns a tuple containing the major, minor, and patch version numbers of the NCCL.
+        The suffix is also included in the tuple if a version suffix exists.
+        Returns:
+            tuple: The version information of the NCCL.
+        """
+>       ver = torch._C._nccl_version()
+E       AttributeError: module 'torch._C' has no attribute '_nccl_version'
+
+..\cuda-test-deps\torch\cuda\nccl.py:45: AttributeError
+---------------------------- Captured stderr call -----------------------------
+metrics_writer: skipping unknown metric 'loss'
+metrics_writer: skipping unknown metric 'mtp_weight'
+metrics_writer: skipping unknown metric 'muon_lr'
+metrics_writer: skipping unknown metric 'loss'
+metrics_writer: skipping unknown metric 'mtp_weight'
+metrics_writer: skipping unknown metric 'muon_lr'
+__ Team7CheckpointTests.test_step_zero_commit_preserves_training_and_resumes __
+
+self = <test_week2_team7_checkpoints.Team7CheckpointTests testMethod=test_step_zero_commit_preserves_training_and_resumes>
+optimizer = 'adamw', mtp = False, at_start = True
+
+    def check_resume(self, optimizer, mtp, at_start=False):
+        cfg, byte_rows, _ = fixture(mtp=mtp)
+        cfg["model"].update(ke_max_pos=byte_rows.shape[1], mtp_weight=0.0)
+        cfg["optim"].update(name=optimizer, muon_lr=0.01 if optimizer == "muon" else None)
+        artifacts = SimpleNamespace(
+            bytes=byte_rows,
+            lengths=np.ones(len(byte_rows), dtype=np.int16),
+            pos_dim=byte_rows.shape[1],
+            bos_id=0,
+            pad_id=1,
+            encode=lambda text: [ord(char) - ord("a") + 2 for char in text],
+            identity=lambda: {},
+            normalize_input=False,
+        )
+        team7 = TEAM.parent / "07-infrastructure"
+        g8 = TEAM.parent / "08-monitoring" / "metrics_logger"
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            train = root / "train.jsonl"
+            val = root / "val.jsonl"
+            train.write_text('{"text":"aaaa"}\n{"text":"aaa"}\n', encoding="utf8")
+            val.write_text('{"text":"bbbb"}\n', encoding="utf8")
+            common = [
+                "train_week2.py", "--config", "fixture.yaml",
+                "--tokenizer", "fixture.json", "--byte-table", "fixture.npz",
+                "--train-data", str(train), "--heldout-data", str(val),
+                "--smoke", "--smoke-steps", "5", "--smoke-batch-size", "1",
+                "--logger-factory", "g5_adapter:make_writer",
+            ]
+            store = root / "store"
+            run_store = store / "g5-test"
+            committed = [
+                "--checkpoint-store", str(store), "--run-id", "g5-test",
+            ]
+            if at_start:
+                committed.append("--checkpoint-at-start")
+            if optimizer == "muon":
+                committed.extend(["--checkpoint-interval-s", "600"])
+    
+            def run(name, *args):
+                out = root / name
+                clock = itertools.count(0, 300)
+                with (
+                    patch.object(sys, "argv", [*common, "--out", str(out), *args]),
+                    patch.object(train_week2, "checkpoint_clock", side_effect=lambda: next(clock)),
+                ):
+                    train_week2.main()
+                return out
+    
+            with (
+                patch.object(train_week2, "load_runtime", return_value=cfg),
+                patch.object(train_week2, "Artifacts", return_value=artifacts),
+                patch.object(sys, "path", [str(team7), str(g8), *sys.path]),
+                patch.dict(os.environ, {
+                    "INTERVAL_S": "invalid" if optimizer == "muon" else "600",
+                    "V5_RUNS_DIR": str(root / "exit-notes"),
+                }),
+            ):
+                from ckpt.ckpt import Checkpointer, FencedError
+                from ckpt.store import LocalStore
+    
+                baseline = run("baseline")
+                actions = []
+                save = Checkpointer.save
+                wait = Checkpointer.wait
+    
+                def track_save(checkpointer, *args, **kwargs):
+                    actions.append(kwargs["reason"])
+                    return save(checkpointer, *args, **kwargs)
+    
+                def track_wait(checkpointer):
+                    actions.append("wait")
+                    return wait(checkpointer)
+    
+                with patch.object(Checkpointer, "save", track_save), patch.object(Checkpointer, "wait", track_wait):
+>                   first = run("first", *committed, "--stop-after", "3")
+
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:164: in run
+    train_week2.main()
+teams\05-architecture\harness\train_week2.py:656: in main
+    if not save_committed("start"):
+teams\05-architecture\harness\train_week2.py:596: in save_committed
+    saved = checkpointer.save(
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:186: in track_save
+    return save(checkpointer, *args, **kwargs)
+teams\07-infrastructure\ckpt\ckpt.py:628: in save
+    "schema": SCHEMA, "run_id": self.run_id, "branch": self.branch, "step": step,
+teams\07-infrastructure\ckpt\ckpt.py:385: in env_manifest
+    "nccl": ".".join(map(str, torch.cuda.nccl.version()))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def version():
+        """
+        Returns the version of the NCCL.
+    
+    
+        This function returns a tuple containing the major, minor, and patch version numbers of the NCCL.
+        The suffix is also included in the tuple if a version suffix exists.
+        Returns:
+            tuple: The version information of the NCCL.
+        """
+>       ver = torch._C._nccl_version()
+E       AttributeError: module 'torch._C' has no attribute '_nccl_version'
+
+..\cuda-test-deps\torch\cuda\nccl.py:45: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\udisi\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{46c44285-1bf9-4e2c-8f35-d7af1de37c45}\\Temp\\tmp_7iyj0wc'
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x0000016E2D22FD80>
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\udisi\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{46c44285-1bf9-4e2c-8f35-d7af1de37c45}\\Temp\\tmp_7iyj0wc\\first\\checkpoint-cache\\g5-test\\main\\step_00000000-e1\\__0_0.distcp'
+
+C:\Python312\Lib\shutil.py:633: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+self = <test_week2_team7_checkpoints.Team7CheckpointTests testMethod=test_step_zero_commit_preserves_training_and_resumes>
+
+    def test_step_zero_commit_preserves_training_and_resumes(self):
+        for optimizer, mtp in (("adamw", False), ("muon", False), ("adamw", True)):
+            with self.subTest(optimizer=optimizer, inactive_mtp=mtp):
+>               self.check_resume(optimizer, mtp, at_start=True)
+
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:134: in check_resume
+    with TemporaryDirectory() as temp:
+C:\Python312\Lib\tempfile.py:946: in __exit__
+    self.cleanup()
+C:\Python312\Lib\tempfile.py:950: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Python312\Lib\tempfile.py:930: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Python312\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+C:\Python312\Lib\shutil.py:635: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\udisi\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{46c44285-1bf9-4e2c-8f35-d7af1de37c45}\\Temp\\tmp_7iyj0wc\\first\\checkpoint-cache\\g5-test\\main\\step_00000000-e1\\__0_0.distcp'
+exc = PermissionError(13, 'The process cannot access the file because it is being used by another process')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\udisi\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{46c44285-1bf9-4e2c-8f35-d7af1de37c45}\\Temp\\tmp_7iyj0wc\\first\\checkpoint-cache\\g5-test\\main\\step_00000000-e1\\__0_0.distcp'
+
+C:\Python312\Lib\tempfile.py:905: PermissionError
+---------------------------- Captured stderr call -----------------------------
+metrics_writer: skipping unknown metric 'loss'
+metrics_writer: skipping unknown metric 'mtp_weight'
+metrics_writer: skipping unknown metric 'loss'
+______ Team7CheckpointTests.test_wall_clock_commits_and_bit_equal_resume ______
+
+self = <test_week2_team7_checkpoints.Team7CheckpointTests testMethod=test_wall_clock_commits_and_bit_equal_resume>
+optimizer = 'adamw', mtp = False, at_start = False
+
+    def check_resume(self, optimizer, mtp, at_start=False):
+        cfg, byte_rows, _ = fixture(mtp=mtp)
+        cfg["model"].update(ke_max_pos=byte_rows.shape[1], mtp_weight=0.0)
+        cfg["optim"].update(name=optimizer, muon_lr=0.01 if optimizer == "muon" else None)
+        artifacts = SimpleNamespace(
+            bytes=byte_rows,
+            lengths=np.ones(len(byte_rows), dtype=np.int16),
+            pos_dim=byte_rows.shape[1],
+            bos_id=0,
+            pad_id=1,
+            encode=lambda text: [ord(char) - ord("a") + 2 for char in text],
+            identity=lambda: {},
+            normalize_input=False,
+        )
+        team7 = TEAM.parent / "07-infrastructure"
+        g8 = TEAM.parent / "08-monitoring" / "metrics_logger"
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            train = root / "train.jsonl"
+            val = root / "val.jsonl"
+            train.write_text('{"text":"aaaa"}\n{"text":"aaa"}\n', encoding="utf8")
+            val.write_text('{"text":"bbbb"}\n', encoding="utf8")
+            common = [
+                "train_week2.py", "--config", "fixture.yaml",
+                "--tokenizer", "fixture.json", "--byte-table", "fixture.npz",
+                "--train-data", str(train), "--heldout-data", str(val),
+                "--smoke", "--smoke-steps", "5", "--smoke-batch-size", "1",
+                "--logger-factory", "g5_adapter:make_writer",
+            ]
+            store = root / "store"
+            run_store = store / "g5-test"
+            committed = [
+                "--checkpoint-store", str(store), "--run-id", "g5-test",
+            ]
+            if at_start:
+                committed.append("--checkpoint-at-start")
+            if optimizer == "muon":
+                committed.extend(["--checkpoint-interval-s", "600"])
+    
+            def run(name, *args):
+                out = root / name
+                clock = itertools.count(0, 300)
+                with (
+                    patch.object(sys, "argv", [*common, "--out", str(out), *args]),
+                    patch.object(train_week2, "checkpoint_clock", side_effect=lambda: next(clock)),
+                ):
+                    train_week2.main()
+                return out
+    
+            with (
+                patch.object(train_week2, "load_runtime", return_value=cfg),
+                patch.object(train_week2, "Artifacts", return_value=artifacts),
+                patch.object(sys, "path", [str(team7), str(g8), *sys.path]),
+                patch.dict(os.environ, {
+                    "INTERVAL_S": "invalid" if optimizer == "muon" else "600",
+                    "V5_RUNS_DIR": str(root / "exit-notes"),
+                }),
+            ):
+                from ckpt.ckpt import Checkpointer, FencedError
+                from ckpt.store import LocalStore
+    
+                baseline = run("baseline")
+                actions = []
+                save = Checkpointer.save
+                wait = Checkpointer.wait
+    
+                def track_save(checkpointer, *args, **kwargs):
+                    actions.append(kwargs["reason"])
+                    return save(checkpointer, *args, **kwargs)
+    
+                def track_wait(checkpointer):
+                    actions.append("wait")
+                    return wait(checkpointer)
+    
+                with patch.object(Checkpointer, "save", track_save), patch.object(Checkpointer, "wait", track_wait):
+>                   first = run("first", *committed, "--stop-after", "3")
+
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:164: in run
+    train_week2.main()
+teams\05-architecture\harness\train_week2.py:805: in main
+    save_committed("interval")
+teams\05-architecture\harness\train_week2.py:596: in save_committed
+    saved = checkpointer.save(
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:186: in track_save
+    return save(checkpointer, *args, **kwargs)
+teams\07-infrastructure\ckpt\ckpt.py:628: in save
+    "schema": SCHEMA, "run_id": self.run_id, "branch": self.branch, "step": step,
+teams\07-infrastructure\ckpt\ckpt.py:385: in env_manifest
+    "nccl": ".".join(map(str, torch.cuda.nccl.version()))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def version():
+        """
+        Returns the version of the NCCL.
+    
+    
+        This function returns a tuple containing the major, minor, and patch version numbers of the NCCL.
+        The suffix is also included in the tuple if a version suffix exists.
+        Returns:
+            tuple: The version information of the NCCL.
+        """
+>       ver = torch._C._nccl_version()
+E       AttributeError: module 'torch._C' has no attribute '_nccl_version'
+
+..\cuda-test-deps\torch\cuda\nccl.py:45: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+path = 'C:\\Users\\udisi\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{46c44285-1bf9-4e2c-8f35-d7af1de37c45}\\Temp\\tmp6d9yy_bp'
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x0000016E2D22FC40>
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\udisi\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{46c44285-1bf9-4e2c-8f35-d7af1de37c45}\\Temp\\tmp6d9yy_bp\\first\\checkpoint-cache\\g5-test\\main\\step_00000002-e1\\__0_0.distcp'
+
+C:\Python312\Lib\shutil.py:633: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+self = <test_week2_team7_checkpoints.Team7CheckpointTests testMethod=test_wall_clock_commits_and_bit_equal_resume>
+
+    def test_wall_clock_commits_and_bit_equal_resume(self):
+        for optimizer, mtp in (("adamw", False), ("muon", False), ("adamw", True)):
+            with self.subTest(optimizer=optimizer, inactive_mtp=mtp):
+>               self.check_resume(optimizer, mtp)
+
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+teams\05-architecture\tests\test_week2_team7_checkpoints.py:134: in check_resume
+    with TemporaryDirectory() as temp:
+C:\Python312\Lib\tempfile.py:946: in __exit__
+    self.cleanup()
+C:\Python312\Lib\tempfile.py:950: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Python312\Lib\tempfile.py:930: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Python312\Lib\shutil.py:781: in rmtree
+    return _rmtree_unsafe(path, onexc)
+C:\Python312\Lib\shutil.py:635: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\udisi\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{46c44285-1bf9-4e2c-8f35-d7af1de37c45}\\Temp\\tmp6d9yy_bp\\first\\checkpoint-cache\\g5-test\\main\\step_00000002-e1\\__0_0.distcp'
+exc = PermissionError(13, 'The process cannot access the file because it is being used by another process')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\udisi\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{46c44285-1bf9-4e2c-8f35-d7af1de37c45}\\Temp\\tmp6d9yy_bp\\first\\checkpoint-cache\\g5-test\\main\\step_00000002-e1\\__0_0.distcp'
+
+C:\Python312\Lib\tempfile.py:905: PermissionError
+---------------------------- Captured stderr call -----------------------------
+metrics_writer: skipping unknown metric 'loss'
+metrics_writer: skipping unknown metric 'mtp_weight'
+metrics_writer: skipping unknown metric 'loss'
+metrics_writer: skipping unknown metric 'mtp_weight'
+============================== warnings summary ===============================
+teams/05-architecture/tests/test_week2_kas_v2.py::ModelIntegration::test_team7_step_zero_and_committed_resume_with_real_kas_head
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_step_zero_commit_preserves_training_and_resumes
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_wall_clock_commits_and_bit_equal_resume
+  C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\cuda-test-deps\torch\distributed\checkpoint\state_dict_saver.py:143: UserWarning: torch.distributed is unavailable or uninitialized, assuming the intent is to save in a single process.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 failed, 278 passed, 3 warnings in 311.16s (0:05:11)

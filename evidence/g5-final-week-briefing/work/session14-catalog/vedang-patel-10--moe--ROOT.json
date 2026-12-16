@@ -1,0 +1,31 @@
+{
+  "repo": "vedang-patel-10/moe",
+  "path": "",
+  "url": "https://github.com/vedang-patel-10/moe/tree/main",
+  "branch": "main",
+  "commit": "7b5d78737129ef66f2d8980f7ced1e3f576c7c2b",
+  "items": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "colab_moe_lm.ipynb",
+      "path": "colab_moe_lm.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_lm.py",
+      "path": "moe_lm.py",
+      "contentType": "file"
+    },
+    {
+      "name": "results.json",
+      "path": "results.json",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

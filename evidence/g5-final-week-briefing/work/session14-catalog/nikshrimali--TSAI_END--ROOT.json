@@ -1,0 +1,56 @@
+{
+  "repo": "nikshrimali/TSAI_END",
+  "path": "",
+  "url": "https://github.com/nikshrimali/TSAI_END",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "Capstone",
+      "path": "Capstone",
+      "contentType": "directory"
+    },
+    {
+      "name": "S1-Intro",
+      "path": "S1-Intro",
+      "contentType": "directory"
+    },
+    {
+      "name": "S3-AdvPythonforNLP",
+      "path": "S3-AdvPythonforNLP",
+      "contentType": "directory"
+    },
+    {
+      "name": "S4-RNN's and LSTM",
+      "path": "S4-RNN's and LSTM",
+      "contentType": "directory"
+    },
+    {
+      "name": "S7_HandsOn",
+      "path": "S7_HandsOn",
+      "contentType": "directory"
+    },
+    {
+      "name": "S8_HandsOn2",
+      "path": "S8_HandsOn2",
+      "contentType": "directory"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    },
+    {
+      "name": "PyCodeGen.ipynb",
+      "path": "PyCodeGen.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

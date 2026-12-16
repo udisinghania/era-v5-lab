@@ -1,0 +1,91 @@
+{
+  "repo": "kunal2016/mixture-of-experts",
+  "path": "",
+  "url": "https://github.com/kunal2016/mixture-of-experts/tree/main",
+  "branch": "main",
+  "commit": "c3457b2a6559620bd50616acc5264f236c44291d",
+  "items": [
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "dense.pt",
+      "path": "dense.pt",
+      "contentType": "file"
+    },
+    {
+      "name": "experiments.csv",
+      "path": "experiments.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "experiments.png",
+      "path": "experiments.png",
+      "contentType": "file"
+    },
+    {
+      "name": "main_expert_load.png",
+      "path": "main_expert_load.png",
+      "contentType": "file"
+    },
+    {
+      "name": "main_loss.png",
+      "path": "main_loss.png",
+      "contentType": "file"
+    },
+    {
+      "name": "main_maxvio.png",
+      "path": "main_maxvio.png",
+      "contentType": "file"
+    },
+    {
+      "name": "moe.pt",
+      "path": "moe.pt",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_seeds.ipynb",
+      "path": "moe_seeds.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_upcycling.ipynb",
+      "path": "moe_upcycling.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_upcycling_run.ipynb",
+      "path": "moe_upcycling_run.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "seeds_results.png",
+      "path": "seeds_results.png",
+      "contentType": "file"
+    },
+    {
+      "name": "seeds_runs.csv",
+      "path": "seeds_runs.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "seeds_summary.csv",
+      "path": "seeds_summary.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "seeds_verdicts.csv",
+      "path": "seeds_verdicts.csv",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

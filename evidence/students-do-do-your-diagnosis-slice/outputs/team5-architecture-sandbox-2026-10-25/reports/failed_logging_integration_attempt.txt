@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\team5-architecture-sandbox-2026-10-25\harness\train.py", line 161, in <module>
+    if __name__=='__main__':main()
+  File "C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\team5-architecture-sandbox-2026-10-25\harness\train.py", line 142, in main
+    flush=(step+1)%t['flush_every']==0
+KeyError: 'flush_every'

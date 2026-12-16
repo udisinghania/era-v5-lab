@@ -1,0 +1,42 @@
+[
+  {
+    "case": "dense-cpu-training=True",
+    "loss_gradients_rng_bit_identical": true,
+    "hook_calls": 1
+  },
+  {
+    "case": "kas-cpu-training=True",
+    "loss_gradients_rng_bit_identical": true,
+    "hook_calls": 1
+  },
+  {
+    "case": "kas-cuda-bf16=False-training=True",
+    "loss_gradients_rng_bit_identical": true,
+    "hook_calls": 1
+  },
+  {
+    "case": "kas-cuda-bf16=True-training=True",
+    "loss_gradients_rng_bit_identical": true,
+    "hook_calls": 1
+  },
+  {
+    "case": "dense-cpu-training=False",
+    "loss_gradients_rng_bit_identical": true,
+    "hook_calls": 1
+  },
+  {
+    "case": "kas-cpu-training=False",
+    "loss_gradients_rng_bit_identical": true,
+    "hook_calls": 1
+  },
+  {
+    "case": "kas-cuda-bf16=False-training=False",
+    "loss_gradients_rng_bit_identical": true,
+    "hook_calls": 1
+  },
+  {
+    "case": "kas-cuda-bf16=True-training=False",
+    "loss_gradients_rng_bit_identical": true,
+    "hook_calls": 1
+  }
+]

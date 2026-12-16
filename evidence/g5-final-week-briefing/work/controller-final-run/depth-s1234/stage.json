@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "stage_id": "depth-s1234",
+  "kind": "depth",
+  "parent": {
+    "checkpoint_sha256": "97d3b26e70dd2a547a1bb2e460ca91addfa343ac370612addb46fb7a0600a6fc",
+    "manifest_sha256": "520469252fe1a05fa6d4692d9889aced959591d311b1e6fe4b42a706c2e40e83"
+  },
+  "conversion": {
+    "layer_map": [
+      0,
+      1,
+      1
+    ]
+  }
+}

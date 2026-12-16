@@ -1,0 +1,121 @@
+{
+  "repo": "swatibansal/moe-llm-learnings",
+  "path": "",
+  "url": "https://github.com/swatibansal/moe-llm-learnings/tree/main",
+  "branch": "main",
+  "commit": "c4bda83d770b9bb5f23b3cdc99a6f41ee1863518",
+  "items": [
+    {
+      "name": "data",
+      "path": "data",
+      "contentType": "directory"
+    },
+    {
+      "name": "moe",
+      "path": "moe",
+      "contentType": "directory"
+    },
+    {
+      "name": "runs",
+      "path": "runs",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "CLAUDE.md",
+      "path": "CLAUDE.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "RESULTS.md",
+      "path": "RESULTS.md",
+      "contentType": "file"
+    },
+    {
+      "name": "plot.py",
+      "path": "plot.py",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.lock",
+      "path": "requirements.lock",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "router_analysis.py",
+      "path": "router_analysis.py",
+      "contentType": "file"
+    },
+    {
+      "name": "run_ablation.sh",
+      "path": "run_ablation.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "run_bias.sh",
+      "path": "run_bias.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "run_bias2.sh",
+      "path": "run_bias2.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "run_experiment.sh",
+      "path": "run_experiment.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "run_long.sh",
+      "path": "run_long.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "run_seeds.sh",
+      "path": "run_seeds.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "run_sweep.sh",
+      "path": "run_sweep.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "seeds_report.py",
+      "path": "seeds_report.py",
+      "contentType": "file"
+    },
+    {
+      "name": "sweep_report.py",
+      "path": "sweep_report.py",
+      "contentType": "file"
+    },
+    {
+      "name": "verify.py",
+      "path": "verify.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

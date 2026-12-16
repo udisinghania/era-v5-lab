@@ -1,0 +1,184 @@
+[
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\full_a\\loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\full_b\\loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\full_a\\total_loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\full_b\\total_loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\full_a\\loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\xai_off\\loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\full_a\\total_loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\xai_off\\total_loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\full_a\\loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\resumed\\loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\full_a\\total_loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\cpu_gates\\resumed\\total_loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\full_a\\loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\full_b\\loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\full_a\\total_loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\full_b\\total_loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\full_a\\loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\xai_off\\loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\full_a\\total_loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\xai_off\\total_loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\full_a\\loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\resumed\\loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\full_a\\total_loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\operational_gates\\resumed\\total_loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\slot_a\\loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\slot_b\\loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--no-index",
+      "--",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\slot_a\\total_loss.txt",
+      "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-master-review\\teams\\05-architecture\\evidence\\slot_b\\total_loss.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

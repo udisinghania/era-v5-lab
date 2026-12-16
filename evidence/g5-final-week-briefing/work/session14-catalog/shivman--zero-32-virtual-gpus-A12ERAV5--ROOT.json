@@ -1,0 +1,46 @@
+{
+  "repo": "shivman/zero-32-virtual-gpus-A12ERAV5",
+  "path": "",
+  "url": "https://github.com/shivman/zero-32-virtual-gpus-A12ERAV5/tree/main",
+  "branch": "main",
+  "commit": "26ded688db68c5735c3b8f1e6c93de34d9d7ceb7",
+  "items": [
+    {
+      "name": "figures",
+      "path": "figures",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "_build_notebook.py",
+      "path": "_build_notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "results.json",
+      "path": "results.json",
+      "contentType": "file"
+    },
+    {
+      "name": "session12_zero.ipynb",
+      "path": "session12_zero.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "zero_loop.py",
+      "path": "zero_loop.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

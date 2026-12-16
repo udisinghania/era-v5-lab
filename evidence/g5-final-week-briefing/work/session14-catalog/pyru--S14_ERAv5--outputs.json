@@ -1,0 +1,41 @@
+{
+  "repo": "pyru/S14_ERAv5",
+  "path": "outputs",
+  "url": "https://github.com/pyru/S14_ERAv5/tree/main/outputs",
+  "branch": "main",
+  "commit": "941fb70bebcd5b402ee8e3dacada60cf184ef41b",
+  "items": [
+    {
+      "name": "all_logs.json",
+      "path": "outputs/all_logs.json",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_log.json",
+      "path": "outputs/dense_log.json",
+      "contentType": "file"
+    },
+    {
+      "name": "loss_curves.png",
+      "path": "outputs/loss_curves.png",
+      "contentType": "file"
+    },
+    {
+      "name": "routing.png",
+      "path": "outputs/routing.png",
+      "contentType": "file"
+    },
+    {
+      "name": "summary.json",
+      "path": "outputs/summary.json",
+      "contentType": "file"
+    },
+    {
+      "name": "train_log.txt",
+      "path": "outputs/train_log.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

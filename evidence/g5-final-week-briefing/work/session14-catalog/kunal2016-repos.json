@@ -1,0 +1,23 @@
+{
+  "login": "kunal2016",
+  "contributions": 57,
+  "repositories_checked": 19,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "kunal2016/mixture-of-experts",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/kunal2016/mixture-of-experts"
+    }
+  ],
+  "known": [
+    [
+      "kunal2016/mixture-of-experts",
+      ""
+    ]
+  ]
+}

@@ -1,0 +1,1 @@
+{"run_id": "v5main", "rollback_events": [{"from_path": "v5main/step_500", "step": "500", "tokens": 500000, "branch": "main", "replay_guaranteed": false}]}

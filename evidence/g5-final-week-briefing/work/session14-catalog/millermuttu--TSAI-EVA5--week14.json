@@ -1,0 +1,46 @@
+{
+  "repo": "millermuttu/TSAI-EVA5",
+  "path": "week14",
+  "url": "https://github.com/millermuttu/TSAI-EVA5/tree/master/week14",
+  "branch": "master",
+  "commit": "96136e531bc9a93a6f1cf32ebcc7e7cbbf02abec",
+  "items": [
+    {
+      "name": "1.png",
+      "path": "week14/1.png",
+      "contentType": "file"
+    },
+    {
+      "name": "2.png",
+      "path": "week14/2.png",
+      "contentType": "file"
+    },
+    {
+      "name": "EVA5_session_14.ipynb",
+      "path": "week14/EVA5_session_14.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "week14/README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "evaluate.py",
+      "path": "week14/evaluate.py",
+      "contentType": "file"
+    },
+    {
+      "name": "planercnn_cuda.sh",
+      "path": "week14/planercnn_cuda.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "visualize_utils.py",
+      "path": "week14/visualize_utils.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "Seeion14: RCNN Family: RCNN, Fast-RCNN, FasterRCNN & MaskRCNN\n\n\nObjectives of the session:\n\n\n\n\nTry and understand the MiDaS and planercnn implementation and run them to generate depteh images and planer images for our PPE dataset.\n\n\n\nMiDaS\n\n\nPlaneRCNN\n\n\n\n\n\n\n\n\nLink to the gdrive for PPE dataset with\n\n\n\n\nbounding box annotations\n\n\nDepth images\n\n\nPlaner images \n\n\nGdrive link\n\n\n\n\nRunning MiDas repo to get depth images.\n\n\n\n\nPlace one or more input images in the folder \ninput\n\n\nRun the model: \n\n\npython run.py\n\n\n\n\nsample output\n\n\n\n\nRunning planercnn repo to get planer images\n\n\n\n\nopen the google colab file and select GPU runtime\n\n\nIstall the cuda 8 and and gcc 5, everything is taken care by shell file 'planercnn_cuda.sh'\n\n!bash planercnn_cuda.sh\n\n\nPlace one or more input images in the folder \ninput\n and also place camera.txt file in the same folder\n\n\nRun the evaluate file \n\n\npython evaluate.py --methods=f --suffix=warping_refine --dataset=inference --customDataFolder=input\n\n\n\n\nsample output\n\n\n\n",
+  "error": null
+}

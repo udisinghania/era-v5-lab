@@ -1,0 +1,107 @@
+meta:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  schema_version: g5-week2-plan-1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  status: draft_for_review  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  runnable: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+contracts:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  tokenizer_v0_approved: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  g4_table_verified: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  head_tying_approved: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  shared_harness_ready: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  holdout_decontaminated: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  g8_logger_integrated: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+run:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  seed: 1234  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  device: cuda  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  max_wall_hours: 3.0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  max_devices: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+tokenizer:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  version: v0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  vocab_size: 131072  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  artifact_path: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  sha256: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  special_ids_manifest: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+embedding:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  type: g4_ke2  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  byte_table_path: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  byte_table_sha256: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  char_dim: 256  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  pos_dim: 32  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  raw_codec_dim: 8192  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  normalization: g4_reference_unchanged  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  projection_bias: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+model:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  activation: swiglu  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  norm: rmsnorm  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  norm_eps: 1.0e-06  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  tie_word_embeddings: true  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  mtp_enabled: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+attention:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  mechanism: gqa  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  position_method: rope  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  rope_theta: 10000.0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  qk_head_dim: 64  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  v_head_dim: 64  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  layer_pattern: all_global  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  sliding_window_size: 0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  global_every_n_layers: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+moe:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  top_k: 2  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  num_shared_experts: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  placement: every_layer  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  scoring: softmax  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  renormalize_topk: true  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  dispatch: dropless_reference  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  aux_loss_coeff: 0.01  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  router_z_loss_coeff: 0.001  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  router_dtype: fp32  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+head:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  mode: tied_dense_reference  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  tying_contract: PENDING_G4_G5_APPROVAL  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  ke2_head_contract: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+optimizer:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  type: adamw  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  peak_lr: 0.00031622776601683794  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  betas: [0.9, 0.95]  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  eps: 1.0e-08  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  weight_decay: 0.1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  grad_clip: 1.0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  hybrid_group_contract: Muon eligible internal 2D matrices; AdamW embedding/head/norm/bias; router assignment pending approval  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+scheduler:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  type: warmup_cosine  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  warmup_fraction: 0.1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  min_lr_ratio: 0.1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+data:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  train_manifest: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  token_order_seed: 1234  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  packing: document_boundary_aware  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  padding_excluded_from_loss: true  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  fim_rate: 0.0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+precision:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  compute_dtype: fp32  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  router_dtype: fp32  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  loss_dtype: fp32  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  allow_tf32: false  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+evaluation:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  heldout_manifest: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  heldout_sha256: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  g9_fingerprint_set_id: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  g9_zero_matches_report: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  metric: val/bpb  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  aggregation: sum_nll_nats_div_ln2_div_scored_utf8_bytes  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  exclude_auxiliary_losses: true  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  boundary_policy: PENDING_DATA_OWNER_APPROVAL  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  eval_every_steps: 128  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  eval_at_start_and_end: true  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+logging:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  contract: PENDING_G8_CONFIRMATION  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  metrics: [train/ce_loss, loss/total, val/bpb, val/nll_nats, val/utf8_bytes, perf/step_ms, memory/peak_allocated_bytes]  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  flush_every_steps: 10  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+checkpointing:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  save_every_steps: 256  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  save_optimizer_rng_and_loader: true  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+budget:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  global_input_tokens_per_step: 8192  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  training_input_tokens: 8388608  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  step_count: 1024  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  micro_batch_size: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  world_size: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum

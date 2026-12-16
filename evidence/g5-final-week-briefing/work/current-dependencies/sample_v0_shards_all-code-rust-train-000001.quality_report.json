@@ -1,0 +1,55 @@
+{
+  "shard_id": "code-rust-train-000001",
+  "rows_read": 15032,
+  "docs_in_shard": 15028,
+  "left_out": {
+    "secret": 4,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "986f075fad9d8879",
+      "efe1b4b7e049590e",
+      "d718a1c7d93b7b90",
+      "9621ebfb325f2493"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.135,
+    "median": 0.264,
+    "p99": 0.405,
+    "max": 0.672
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "cb7ea6aaffa12ff3",
+      "n_tokens": 9506,
+      "n_chars": 14148
+    },
+    {
+      "doc_id": "7181afb54c49cb9f",
+      "n_tokens": 1723,
+      "n_chars": 2722
+    },
+    {
+      "doc_id": "26308e8dd6c6775d",
+      "n_tokens": 2427,
+      "n_chars": 3896
+    },
+    {
+      "doc_id": "8288812c7eafc14a",
+      "n_tokens": 8669,
+      "n_chars": 14091
+    },
+    {
+      "doc_id": "bdf7b19821d751e1",
+      "n_tokens": 683,
+      "n_chars": 1122
+    }
+  ]
+}

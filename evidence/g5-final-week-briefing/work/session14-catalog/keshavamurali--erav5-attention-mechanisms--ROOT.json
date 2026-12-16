@@ -1,0 +1,46 @@
+{
+  "repo": "keshavamurali/erav5-attention-mechanisms",
+  "path": "",
+  "url": "https://github.com/keshavamurali/erav5-attention-mechanisms/tree/main",
+  "branch": "main",
+  "commit": "a7db43613120a641ec7a9e7f7ffe0ccccea031b1",
+  "items": [
+    {
+      "name": "assets",
+      "path": "assets",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "build-standalone.py",
+      "path": "build-standalone.py",
+      "contentType": "file"
+    },
+    {
+      "name": "index.html",
+      "path": "index.html",
+      "contentType": "file"
+    },
+    {
+      "name": "netlify.toml",
+      "path": "netlify.toml",
+      "contentType": "file"
+    },
+    {
+      "name": "standalone.html",
+      "path": "standalone.html",
+      "contentType": "file"
+    },
+    {
+      "name": "verify-claims.cjs",
+      "path": "verify-claims.cjs",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,70 @@
+{
+  "verdict": "DO_NOT_PROPOSE_THIS_PYTORCH_CANDIDATE_FOR_ADOPTION",
+  "reference_commit": "7e2c4a0e3369ee52f4534a5ede1314101dc497d3",
+  "configuration_matches_except_research_path": true,
+  "all_runs_match_common_sampler_scored_tokens_and_bytes": true,
+  "common_planned_batches_sha256": "fce89e44f277d98dff8f93ae3750a1c4892c87d973e34fe02d15bc5d7a1493e5",
+  "reference_sources_unchanged": true,
+  "consolidated_checks_enabled_in_both": true,
+  "finite_loss_and_gradient_norm_all_runs": true,
+  "within_variant_repeat": {
+    "dense": {
+      "loss_trace": true,
+      "final_model": true
+    },
+    "bucketed": {
+      "loss_trace": true,
+      "final_model": true
+    }
+  },
+  "real_trainer_checkpoint_resume": {
+    "loss_trace_byte_identical": true,
+    "final_model_sha256_identical": true,
+    "total_loss_trace_byte_identical": true,
+    "split_step": 10,
+    "total_steps": 20,
+    "checkpoint_bytes": 2187272079
+  },
+  "cross_path_max_ce_abs": 0.0025118589401245117,
+  "cross_path_final_val_bpb_abs": 0.00012471201368180473,
+  "cross_path_loss_byte_identical": false,
+  "cross_path_final_model_bitwise": false,
+  "timing": {
+    "median_of_run_medians_ms": {
+      "dense": 854.6643999998196,
+      "bucketed": 1335.2228999992803
+    },
+    "dense_div_bucketed": 0.6400911787839171,
+    "step_time_reduction_percent": -56.227742725631515
+  },
+  "identical_gradient_optimizer_controls": [
+    {
+      "device": "cpu",
+      "optimizer": "adamw",
+      "parameters_and_state_bitwise": true,
+      "includes_zero_gradient_expert_with_existing_momentum": true
+    },
+    {
+      "device": "cpu",
+      "optimizer": "muon",
+      "parameters_and_state_bitwise": true,
+      "includes_zero_gradient_expert_with_existing_momentum": true
+    },
+    {
+      "device": "cuda",
+      "optimizer": "adamw",
+      "parameters_and_state_bitwise": true,
+      "includes_zero_gradient_expert_with_existing_momentum": true
+    },
+    {
+      "device": "cuda",
+      "optimizer": "muon",
+      "parameters_and_state_bitwise": true,
+      "includes_zero_gradient_expert_with_existing_momentum": true
+    }
+  ],
+  "initial_route_profile": {
+    "moe_calls_per_step": 32,
+    "expert_gemm_groups_per_step": 165
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "repository": "https://github.com/theschoolofai/era-v5-lab",
+  "checkout_commit": "837769fc6642643c2085d89b7a8984d36cc3f285",
+  "task": "arc_challenge",
+  "model": "qwen2.5-1.5b",
+  "model_revision": "e5dfabbcffd9b0c7b31d89b82c5a6b72e663f32c",
+  "shots": 25,
+  "metric": "acc_norm",
+  "published_points": 54.01,
+  "pass_tolerance_points": 2.0,
+  "rule_198_present_in_checkout": false,
+  "files": {
+    "teams/09-evaluation/harness_code_indic/run_lm_eval.py": {
+      "sha256": "b81d3e2e1e42b49f25a790255b7fd6ae24ef542ca613bad9f9cfcd73536f655e",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/fetch_weights.py": {
+      "sha256": "0a23204b349ba0f0a74f3c7989932db2dff63e72a6393ef6c1aaf157278f8a12",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/published_scores.json": {
+      "sha256": "f99f14a338ae54e6eaf2e5c1382d71efedca881d51ff6eb932195d0aebcd30b4",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/requirements.txt": {
+      "sha256": "feb37256f1790c490707f586b9f1a8120d3fa29a97a885dfcc7fe28aac547a1a",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/README.md": {
+      "sha256": "fd920c8795a03f486f1307ea5f0a5de92511981ee54d8f9d5ce1a6b25099974c",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Bengali.yaml": {
+      "sha256": "1453eb365cbf479c7d00471a26b81f4c56cfde30fd287c233a4d03cf82e511ad",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_English.yaml": {
+      "sha256": "38f65a83285cb04921b88a33d111a2223b032181d6875b9b6bcf6fb554c79fee",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Gujarati.yaml": {
+      "sha256": "84da8928dcea3a8a3718f7bd5d4c3e815af927b0268c1254fe3f9aaa9a0e0a77",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Hindi.yaml": {
+      "sha256": "7c4ed083e0574525cd402a677a98b5b3f44b1c4e41f4177354103c5eddb6cb4b",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Kannada.yaml": {
+      "sha256": "fdcee284e4abbdd5710f45b8a24a0422a08536a7164110025c743aade79c8b16",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Malayalam.yaml": {
+      "sha256": "7a288db48a43054e877020f6c25823969b310ffc1f91c26d54aa86573e417c51",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Marathi.yaml": {
+      "sha256": "03eb13e0379c0c29af16746bc7b235891b8311da75e19d78a9224e74dda30e92",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Odia.yaml": {
+      "sha256": "0a6f07c041a7e0a502ceb170884fa4988f83764039411ec3cc306d62ce47e241",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Punjabi.yaml": {
+      "sha256": "479ffe98043384c04f0718702a8105e64e647358d504b1a15a00e218b35148da",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Tamil.yaml": {
+      "sha256": "1d52b6dce186445c3618f29da1366ba79e5501ba47d878410f83584a2bb5385f",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/milu_Telugu.yaml": {
+      "sha256": "acdf9884fe905cc0d5b62f36642006bfffc9e38cf30ce99fbde9ad3ac5ed31de",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/NOTICE.md": {
+      "sha256": "cca9cd875ca55868078f0fd1d8057ad93b82c31e0c83b683a279fd8c49aea1d9",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/README.md": {
+      "sha256": "06f5553dace3cf7d093834c76b8d199bba51f9fddb8552d41bc6eee08b11c02d",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/utils_milu.py": {
+      "sha256": "0b77a290bf0ddb282cda89f78d6060ea2c7d785739d939115140520dc7de609c",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/_default_template_yaml": {
+      "sha256": "6526d95a287333c55b3b5ac58b860a7d4b2eb08385ffaa345de3245c5fe46551",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/harness_code_indic/tasks/milu/_milu.yaml": {
+      "sha256": "a8308db37cf69da4e12ab5c0f72f111cb61fe1980983a70ac974d92b59b7de2f",
+      "matches_commit_ignoring_CRLF": true
+    },
+    "teams/09-evaluation/decontam/lab_canary.py": {
+      "sha256": "e8d6f18c4d93b4355e803d34fafdb0abc1e811a19a29fd065e0ecaa49a23e02d",
+      "matches_commit_ignoring_CRLF": true
+    }
+  }
+}

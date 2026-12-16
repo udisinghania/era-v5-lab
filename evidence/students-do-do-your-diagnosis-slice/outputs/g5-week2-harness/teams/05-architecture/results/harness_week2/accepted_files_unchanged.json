@@ -1,0 +1,102 @@
+[
+  {
+    "file": "README.md",
+    "unchanged": true
+  },
+  {
+    "file": "configs/config_v0.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "experiments/plan_v0.md",
+    "unchanged": true
+  },
+  {
+    "file": "experiments/plan_v1.md",
+    "unchanged": true
+  },
+  {
+    "file": "harness/check_config.py",
+    "unchanged": true
+  },
+  {
+    "file": "harness/train.py",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp2_adamw.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp2_muon.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp3_experts_32.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp3_experts_8.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp3_shared_0.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/t1.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/t2.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/t3.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/small/tiny_moe.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp1/lr_1e-2.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp1/lr_1e-3.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp1/lr_1e-4.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp1/lr_3e-3.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "configs/arms/exp1/lr_3e-4.yaml",
+    "unchanged": true
+  },
+  {
+    "file": "experiments/evidence/result.txt",
+    "unchanged": true
+  },
+  {
+    "file": "experiments/evidence/run_a/losses.txt",
+    "unchanged": true
+  },
+  {
+    "file": "experiments/evidence/run_a/metrics.jsonl",
+    "unchanged": true
+  },
+  {
+    "file": "experiments/evidence/run_b/losses.txt",
+    "unchanged": true
+  },
+  {
+    "file": "experiments/evidence/run_b/metrics.jsonl",
+    "unchanged": true
+  }
+]

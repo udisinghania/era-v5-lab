@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-final-week-briefing\work\growth-native-integration\teams\05-architecture\harness\train_week2.py", line 1001, in <module>
+    main()
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-final-week-briefing\work\growth-native-integration\teams\05-architecture\harness\train_week2.py", line 310, in main
+    cfg = load_runtime(args.config, args.runtime)
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-final-week-briefing\work\growth-native-integration\teams\05-architecture\harness\week2\config.py", line 216, in load_runtime
+    _unknown(
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-final-week-briefing\work\growth-native-integration\teams\05-architecture\harness\week2\config.py", line 66, in _unknown
+    raise ValueError(context + ": unsupported fields " + str(sorted(extra)))
+ValueError: lead run: unsupported fields ['eval_every_steps', 'micro_batch_size']

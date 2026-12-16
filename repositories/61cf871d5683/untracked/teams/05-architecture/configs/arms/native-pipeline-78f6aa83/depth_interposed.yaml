@@ -1,0 +1,26 @@
+inherit: ../dryrun2.yaml
+intended:
+  arm: depth_interposed
+  instructor_expert_ffn: 4
+  comparison_final: false
+model:
+  n_embd: 16
+  n_layer: 3
+  n_head: 4
+  n_kv_head: 2
+  block_size: 8
+  attn_pattern:
+  - G
+  - G
+  - G
+  moe:
+    num_experts: 8
+    num_shared: 0
+    top_k: 2
+    ffn_hidden: 4
+optim:
+  warmup_frac: 0.5
+  decay_frac: 0.25
+run:
+  batch_size: 1
+  max_time_min: 5

@@ -1,0 +1,179 @@
+{
+  "model_sha256": "d6f175c4f2f731f0d1a655ecd66febc62c41d4a0b2089387184c47cde64b217e",
+  "optimizer_sha256": "ec3e07e523544acf1c5e268a5cf2c6e894d0039548ccf7cc6629feabc03e0414",
+  "sampler_sha256": "beab080fd8eb8d45639f7a075f32e4674ee127f24a29aab8826888fb693f7780",
+  "rng_sha256": "ed6ef4321a8c5c61e186d5ab0cee6d30ee3c9e3843cee6377c1c3aea57b7f51c",
+  "progress": {
+    "step": 8,
+    "scored_tokens": 82,
+    "cumulative_scored_tokens": 116,
+    "trace": [
+      {
+        "step": 1,
+        "loss_hex": "0x1.b472d80000000p+1",
+        "batch_sha256": "fd565b979655d529fd58cc2a12f2942f7b0097d2b70acd281713208be08f23e5",
+        "lrs": {
+          "muon": 0.0015,
+          "adamw": 0.00025
+        }
+      },
+      {
+        "step": 2,
+        "loss_hex": "0x1.b631d40000000p+1",
+        "batch_sha256": "7d4592b9625f646e1ba25e371f04618a293bf117dc360ac10a4cd78ce3903328",
+        "lrs": {
+          "muon": 0.003,
+          "adamw": 0.0005
+        }
+      },
+      {
+        "step": 3,
+        "loss_hex": "0x1.b7aa0e0000000p+1",
+        "batch_sha256": "a18f14d7ead27bd0fb36c2eb21f1d826867b6854f2be01aef77aeb9d707df38a",
+        "lrs": {
+          "muon": 0.0045000000000000005,
+          "adamw": 0.00075
+        }
+      },
+      {
+        "step": 4,
+        "loss_hex": "0x1.b3d4e60000000p+1",
+        "batch_sha256": "96267056612b320b9f8b4c37f1ce5815a9081db52b11acbb75e361ac14f0ef29",
+        "lrs": {
+          "muon": 0.006,
+          "adamw": 0.001
+        }
+      },
+      {
+        "step": 5,
+        "loss_hex": "0x1.ae39020000000p+1",
+        "batch_sha256": "4b68258dcf7c450c1979c7316d40fe8ab1276a9acc9117df7c4e4795bc2f1f68",
+        "lrs": {
+          "muon": 0.006,
+          "adamw": 0.001
+        }
+      },
+      {
+        "step": 6,
+        "loss_hex": "0x1.abc0d20000000p+1",
+        "batch_sha256": "1b35c80653cd04ab14c9499309df49b625f4d0d2c95d9cad3eff287ca45e4312",
+        "lrs": {
+          "muon": 0.006,
+          "adamw": 0.001
+        }
+      },
+      {
+        "step": 7,
+        "loss_hex": "0x1.a61db00000000p+1",
+        "batch_sha256": "56ae10d859e125b282b83124b775e04ff7174a0b866650f5a54c8f60afe8c342",
+        "lrs": {
+          "muon": 0.003,
+          "adamw": 0.0005
+        }
+      },
+      {
+        "step": 8,
+        "loss_hex": "0x1.b002ca0000000p+1",
+        "batch_sha256": "4f9485ff9473a590d3a24e903f61248610a88c7efd7bf122985bd3b0785628ea",
+        "lrs": {
+          "muon": 0.0,
+          "adamw": 0.0
+        }
+      }
+    ]
+  },
+  "next_batch": {
+    "position": 11,
+    "sha256": "3060004d31f6ffe5dba74e06aaf16f65c0fa1db8ffe438a5d457db4e89341bf9"
+  },
+  "identity_sha256": "87058e905e9254a689b314563cadb123e0d4d54b8e754aced4f814c598da5841",
+  "optimizer_audit": {
+    "policy": "all_2D_Muon_all_1D_AdamW",
+    "layout": {
+      "muon": [
+        [
+          "embedding.projection.weight",
+          "blocks.0.attn.q.weight",
+          "blocks.0.attn.k.weight",
+          "blocks.0.attn.v.weight",
+          "blocks.0.attn.o.weight",
+          "blocks.0.moe.router.weight",
+          "blocks.0.moe.experts.0.gate.weight",
+          "blocks.0.moe.experts.0.up.weight",
+          "blocks.0.moe.experts.0.down.weight",
+          "blocks.0.moe.experts.1.gate.weight",
+          "blocks.0.moe.experts.1.up.weight",
+          "blocks.0.moe.experts.1.down.weight",
+          "blocks.0.moe.experts.2.gate.weight",
+          "blocks.0.moe.experts.2.up.weight",
+          "blocks.0.moe.experts.2.down.weight",
+          "blocks.0.moe.experts.3.gate.weight",
+          "blocks.0.moe.experts.3.up.weight",
+          "blocks.0.moe.experts.3.down.weight",
+          "blocks.0.moe.experts.4.gate.weight",
+          "blocks.0.moe.experts.4.up.weight",
+          "blocks.0.moe.experts.4.down.weight",
+          "blocks.0.moe.experts.5.gate.weight",
+          "blocks.0.moe.experts.5.up.weight",
+          "blocks.0.moe.experts.5.down.weight",
+          "blocks.0.moe.experts.6.gate.weight",
+          "blocks.0.moe.experts.6.up.weight",
+          "blocks.0.moe.experts.6.down.weight",
+          "blocks.0.moe.experts.7.gate.weight",
+          "blocks.0.moe.experts.7.up.weight",
+          "blocks.0.moe.experts.7.down.weight",
+          "blocks.1.attn.q.weight",
+          "blocks.1.attn.k.weight",
+          "blocks.1.attn.v.weight",
+          "blocks.1.attn.o.weight",
+          "blocks.1.moe.router.weight",
+          "blocks.1.moe.experts.0.gate.weight",
+          "blocks.1.moe.experts.0.up.weight",
+          "blocks.1.moe.experts.0.down.weight",
+          "blocks.1.moe.experts.1.gate.weight",
+          "blocks.1.moe.experts.1.up.weight",
+          "blocks.1.moe.experts.1.down.weight",
+          "blocks.1.moe.experts.2.gate.weight",
+          "blocks.1.moe.experts.2.up.weight",
+          "blocks.1.moe.experts.2.down.weight",
+          "blocks.1.moe.experts.3.gate.weight",
+          "blocks.1.moe.experts.3.up.weight",
+          "blocks.1.moe.experts.3.down.weight",
+          "blocks.1.moe.experts.4.gate.weight",
+          "blocks.1.moe.experts.4.up.weight",
+          "blocks.1.moe.experts.4.down.weight",
+          "blocks.1.moe.experts.5.gate.weight",
+          "blocks.1.moe.experts.5.up.weight",
+          "blocks.1.moe.experts.5.down.weight",
+          "blocks.1.moe.experts.6.gate.weight",
+          "blocks.1.moe.experts.6.up.weight",
+          "blocks.1.moe.experts.6.down.weight",
+          "blocks.1.moe.experts.7.gate.weight",
+          "blocks.1.moe.experts.7.up.weight",
+          "blocks.1.moe.experts.7.down.weight",
+          "head.W_out",
+          "head.tok_u",
+          "head.tok_c"
+        ]
+      ],
+      "adamw": [
+        [
+          "blocks.0.n1.weight",
+          "blocks.0.n2.weight",
+          "blocks.1.n1.weight",
+          "blocks.1.n2.weight",
+          "norm.weight",
+          "head.beta",
+          "head.unigram"
+        ]
+      ]
+    },
+    "populated_muon_buffers": 62,
+    "nonzero_muon_buffers": 62
+  },
+  "resume": true,
+  "restored_step": 5,
+  "conversion_executed": false,
+  "stage_bootstrap_executed": false,
+  "reused_payloads": 0
+}

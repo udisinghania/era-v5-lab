@@ -1,0 +1,89 @@
+{
+  "repo": "SomaKorada07/ERA_V5",
+  "path": "",
+  "url": "https://github.com/SomaKorada07/ERA_V5/tree/main",
+  "branch": "main",
+  "commit": "ea10f38a9ef68918c0baebab5ca105432afc9935",
+  "items": [
+    {
+      "name": "Assignment1/neural-proof-webapp",
+      "path": "Assignment1/neural-proof-webapp",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Assignment2",
+      "path": "Assignment2",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment3",
+      "path": "Assignment3",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment4",
+      "path": "Assignment4",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment5",
+      "path": "Assignment5",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment6",
+      "path": "Assignment6",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignment7/kron_v2",
+      "path": "Assignment7/kron_v2",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Assignment8/attention-timeline",
+      "path": "Assignment8/attention-timeline",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Assignment9",
+      "path": "Assignment9",
+      "contentType": "directory"
+    },
+    {
+      "name": "DistributedTraining",
+      "path": "DistributedTraining",
+      "contentType": "directory"
+    },
+    {
+      "name": "DistributedTraining_2",
+      "path": "DistributedTraining_2",
+      "contentType": "directory"
+    },
+    {
+      "name": "MixtureOfExperts",
+      "path": "MixtureOfExperts",
+      "contentType": "directory"
+    },
+    {
+      "name": "Optimizers_LR-Schedules",
+      "path": "Optimizers_LR-Schedules",
+      "contentType": "directory"
+    },
+    {
+      "name": "TheTrainingLoop",
+      "path": "TheTrainingLoop",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,164 @@
+{
+  "config": {
+    "intended": {
+      "arm": "T1",
+      "official_step_time": true,
+      "instructor_expert_ffn": 512,
+      "loaded_expert_ffn": 512,
+      "activation_intended": "SwiGLU",
+      "position_intended": "RoPE",
+      "tied_embeddings_intended": true,
+      "profile": "T1",
+      "lead_intent": {
+        "arm": "T1",
+        "official_step_time": true,
+        "instructor_expert_ffn": 512,
+        "loaded_expert_ffn": 512,
+        "activation_intended": "SwiGLU",
+        "position_intended": "RoPE",
+        "tied_embeddings_intended": true
+      }
+    },
+    "model": {
+      "activation": "swiglu",
+      "position": "rope",
+      "rope_theta": 10000.0,
+      "rotary_fraction": 1.0,
+      "norm_eps": 1e-06,
+      "mtp_weight": 0.0,
+      "moe": {
+        "bias": false,
+        "bias_gamma": 0.0,
+        "num_experts": 4,
+        "top_k": 2,
+        "num_shared": 1,
+        "dispatch": "loop",
+        "ffn_hidden": 24
+      },
+      "embedding": "ke1",
+      "attn_impl": "eager",
+      "mtp": false,
+      "reversible": false,
+      "ce_impl": "torch",
+      "vocab_size": 31,
+      "block_size": 8,
+      "n_layer": 2,
+      "n_head": 4,
+      "n_kv_head": 2,
+      "n_embd": 16,
+      "ke_max_pos": 4
+    },
+    "optim": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "schedule": "constant",
+      "name": "adamw",
+      "lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "run": {
+      "micro_batch_size": 1,
+      "eval_every_steps": 50,
+      "compile": false,
+      "flush_every_steps": 10,
+      "steps": 3,
+      "max_time_min": 30,
+      "seed": 7,
+      "batch_size": 1,
+      "grad_clip": 1.0,
+      "dtype": "bf16"
+    },
+    "approval": {
+      "status": "smoke_only",
+      "reference": "G5 implementation check; NOT an approved experimental baseline"
+    },
+    "evaluation": {
+      "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+      "approved": false
+    },
+    "provenance": {
+      "arm_sources": [
+        {
+          "path": "configs/arms/t1.yaml",
+          "sha256": "706b315400fd98e3b472b64bafb72078cbb4020d79ebf7f8878ea63e73589ca0"
+        }
+      ],
+      "runtime_sha256": "05b7c635c2fa3e08e269631eacca10568d1fd2843f66a02b0b7e7be85751ffd4",
+      "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+      "plan_hash_normalization": "UTF-8 with LF newlines",
+      "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+      "expert_width_source": "intended.instructor_expert_ffn",
+      "lead_explicit_choices": {
+        "model.reversible": false,
+        "model.mtp": false
+      },
+      "g6_inheritance": "not loaded; explicit G5 declarations only"
+    }
+  },
+  "artifacts": {
+    "fixture": "local-launcher-integration"
+  },
+  "train_sha256": "6eb42e9be8f86f8f1474b3e6b694ec97b8668f88404117e909b672a826c77855",
+  "heldout_sha256": "189c59af84a4eb5164ff900e2343bf9ec7a1ea20182abec958ae78364bd77295",
+  "heldout_sources_sha256": "cc2ffb0f9f4c22aa34959eca1d6f3db27e0aedab902572587adf71e292ef4bd5",
+  "heldout_checksum_sha256": "8ba6283e6494f349a88a6b53ceaa1fe42ed0dba5ae783b29585ed816866fbc77",
+  "sources": {
+    "train_week2.py": "9ec5cacca6321f4267ce499fa21e935e549473e9d1333f48e4e6c72e8c2199b7",
+    "artifacts.py": "ad250925f0832f0f8e65dedb4946618783b0ead9f4614ea0ce7a335bd51477ea",
+    "config.py": "3065357c133eb39be578d9ab991bf464ece5b8294d4b17981d1f9822ba938cc9",
+    "data.py": "6e6795daf2f4b9fbd559a5857d02bf4d4751bd16edcbae13b21e132f0f8879b9",
+    "evaluation.py": "145613d4da0ee0d2679678575f99e0f58207754851d8255feb362c17d232e52d",
+    "kas_terms.py": "2a9538a14eb8b6bdd7e0bb0302f1bcc1f76e4447a449511b1bc002474251e831",
+    "kas_v2.py": "142ee90cc37c880cd6615148330f768bb07e1c5fc5d2fdae92920a8b8b116118",
+    "model.py": "e3387366eece4817a62f217b4979adbcb9dd88c995560b1225a461a24abead97",
+    "optim.py": "945f171dfd99c0a78289bd94b8eefdfc11b5fb6aa609e4fb5807a6fcfb4450f1",
+    "precommit.py": "6c4cd2dccaf16b003daf8b915351f75beafaec44df814ccd5fff621a702f524a",
+    "raw_vocab.py": "38a01aebd8bc3ef3b4f674d2028d5db7eb90f3908398a9fa5d41fd39f430b3ac",
+    "scoring.py": "36c2e2478140deedd915affa905530d34f43fb7f8f57944509a1d9f042ade113",
+    "team7_checkpoints.py": "d1c0056393725d1a07f193ca6c1ad73154bd27ee039ea5177127352c5b6fdf15",
+    "tst.py": "b26b7c2d327a7bbb11bf132d790d0fdb2c21532f871a87037c8b850cd8027a50",
+    "unigram.py": "b534db4285bf95788f45a03492829945ea1e9046aebbac308c2a73dc4804e3f1",
+    "watchdog.py": "48166592815d16c9a3c240d5ac6a3a734eed985f5b2a5a853c5dced9446646cd",
+    "__init__.py": "7df6cb65c461da9498d38962670e74f923d01d718a36f244d7e7711a4f34ea26"
+  },
+  "device": "cuda",
+  "torch": "2.5.1",
+  "smoke": true,
+  "consolidate_step_checks": true,
+  "run_id": "chain",
+  "identity_sha256": "b2465e9a33436b7d40c4d0f2accc6314b22db2928de8ad0140325096436f0024",
+  "baseline_commit": "3a2f898b990d253d8422419f31e147ae65ec1747",
+  "parameters": 30144,
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.001,
+    "parameters": 30144,
+    "head_sgd": false
+  },
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "status": "SMOKE_NOT_A_QUALITY_RESULT",
+  "heldout_provenance": {
+    "heldout_sha256": "189c59af84a4eb5164ff900e2343bf9ec7a1ea20182abec958ae78364bd77295",
+    "matches": 0,
+    "fingerprint_set_id": "LOCAL_FIXTURE_ONLY",
+    "scope": "full",
+    "docs_checked": 15
+  },
+  "g8_external_writer": true,
+  "expert_load_every": 0,
+  "token_budget_note": "Input positions include right padding; scored tokens/bytes reported separately",
+  "train_documents": 1,
+  "heldout_documents": 15,
+  "team7_initialization": {
+    "epoch": 1
+  },
+  "team7_checkpoint": {
+    "store": "C:/Users/udisi/Documents/Codex/2026-11-25/g5-harness-review-g7-slurm/work/launcher-chain-q561l9v5/store",
+    "run_id": "chain",
+    "interval_s": 600.0
+  },
+  "watchdog_s": 600.0
+}

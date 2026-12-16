@@ -1,0 +1,53 @@
+{
+  "repo": "revantg/tsai-skills",
+  "path": "",
+  "url": "https://github.com/revantg/tsai-skills/tree/main",
+  "branch": "main",
+  "commit": "2da999bb281f0f8b4121566c0b48c666cb38d5b2",
+  "items": [
+    {
+      "name": ".grok/skills",
+      "path": ".grok/skills",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "scripts",
+      "path": "scripts",
+      "contentType": "directory"
+    },
+    {
+      "name": "skill-dev",
+      "path": "skill-dev",
+      "contentType": "directory"
+    },
+    {
+      "name": "skills/axiom-learning-os",
+      "path": "skills/axiom-learning-os",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "path": "pyproject.toml",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

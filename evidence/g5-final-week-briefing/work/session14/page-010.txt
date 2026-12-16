@@ -1,0 +1,16 @@
+whose chosen outputs re summed with the router's weights.
+An expert is a small feed-forward network with the same shape as all the others
+in its layer. It has no attention and no embeddings of its own, so it cannot
+produce text by itself. A sentence passes through many different experts,
+because the router chooses again for every token and in every layer.
+Our reference model's own configuration shows what an expert is in numbers.
+The configuration file lists a standard feed-forward width of 6,144, and each
+token uses 8 experts of width 768.
+ONE STANDARD FEED-FORWARD NETWORK, 6,144 WIDE
+[ 768 | 768 | 768 | 768 | 768 | 768 | 768 | 768 ]
+WHAT ONE TOKEN USES IN Our reference model
+8 slices of 768, chosen from 128 slices that the layer stores
+. Wht n Expert Is
+8×768=6144
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 10/53

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "torch": "2.5.1",
+  "cuda_tested": true,
+  "checkpoint_code_sha256": "0117d1571c9d5229951a9ddb5f85d3e237b37fda5e420a192eacc722c91ab565",
+  "optimizer_code_sha256": "ae0901cd36f49f7e9f820c019247e3f31dc82c7280b08d6de31feb87951086f2",
+  "checks": {
+    "step_zero": true,
+    "lazy_muon": true,
+    "lazy_adamw": true,
+    "missing_populated_state_rejected": true
+  },
+  "test_log": {
+    "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\outputs\\checkpoint-readiness-local.tests.txt",
+    "sha256": "05839ab38ba9591f0ea335cee06f7ad3c73e77b256f0c7830a7485251406a049"
+  },
+  "command": [
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-muon-shape-grouping-pr\\work\\venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\tests\\test_growth_lazy_checkpoint.py",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\05-architecture\\tests\\test_week2_team7_checkpoints.py",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\07-infrastructure\\support\\tests\\test_ckpt.py::test_t31_scalars_restored_and_checked",
+    "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-scientific-launcher\\teams\\07-infrastructure\\support\\tests\\test_ckpt.py::test_t32_peak_lr_survives_a_restore_in_warmup",
+    "-q"
+  ],
+  "scope": "Single-process CPU and CUDA when available; no multi-node/FSDP correctness claim."
+}

@@ -1,0 +1,78 @@
+{
+  "login": "TharunSivamani",
+  "contributions": 38,
+  "candidate_repositories": 2,
+  "repositories_screened": [
+    {
+      "repo": "TharunSivamani/Dense-to-MoE",
+      "error": null,
+      "url": "https://github.com/TharunSivamani/Dense-to-MoE/tree/main"
+    },
+    {
+      "repo": "TharunSivamani/ERA-V1",
+      "error": null,
+      "url": "https://github.com/TharunSivamani/ERA-V1/tree/main"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "TharunSivamani/Dense-to-MoE",
+      "path": "",
+      "url": "https://github.com/TharunSivamani/Dense-to-MoE/tree/main",
+      "branch": "main",
+      "commit": "14aec6f5ba3c0821aea9c1610130d34555d74ba8",
+      "items": [
+        {
+          "name": "kernels",
+          "path": "kernels",
+          "contentType": "directory"
+        },
+        {
+          "name": "tests",
+          "path": "tests",
+          "contentType": "directory"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "index.html",
+          "path": "index.html",
+          "contentType": "file"
+        },
+        {
+          "name": "moe.loss.jsonl",
+          "path": "moe.loss.jsonl",
+          "contentType": "file"
+        },
+        {
+          "name": "prepare_data.py",
+          "path": "prepare_data.py",
+          "contentType": "file"
+        },
+        {
+          "name": "requirements.txt",
+          "path": "requirements.txt",
+          "contentType": "file"
+        },
+        {
+          "name": "sample.py",
+          "path": "sample.py",
+          "contentType": "file"
+        },
+        {
+          "name": "train.py",
+          "path": "train.py",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

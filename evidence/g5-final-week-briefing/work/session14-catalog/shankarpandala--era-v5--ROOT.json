@@ -1,0 +1,127 @@
+{
+  "repo": "shankarpandala/era-v5",
+  "path": "",
+  "url": "https://github.com/shankarpandala/era-v5/tree/main",
+  "branch": "main",
+  "commit": "bc3bd2bef2b9d12d46e98e9638e7e02a4b753e32",
+  "items": [
+    {
+      "name": ".github/workflows",
+      "path": ".github/workflows",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "assignment-10",
+      "path": "assignment-10",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-11",
+      "path": "assignment-11",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-12",
+      "path": "assignment-12",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-13",
+      "path": "assignment-13",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-5",
+      "path": "assignment-5",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-6",
+      "path": "assignment-6",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-7",
+      "path": "assignment-7",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-8",
+      "path": "assignment-8",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment-9",
+      "path": "assignment-9",
+      "contentType": "directory"
+    },
+    {
+      "name": "data-cleaning",
+      "path": "data-cleaning",
+      "contentType": "directory"
+    },
+    {
+      "name": "data-collection",
+      "path": "data-collection",
+      "contentType": "directory"
+    },
+    {
+      "name": "public",
+      "path": "public",
+      "contentType": "directory"
+    },
+    {
+      "name": "scripts",
+      "path": "scripts",
+      "contentType": "directory"
+    },
+    {
+      "name": "src",
+      "path": "src",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": "tokenizer",
+      "path": "tokenizer",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "index.html",
+      "path": "index.html",
+      "contentType": "file"
+    },
+    {
+      "name": "package-lock.json",
+      "path": "package-lock.json",
+      "contentType": "file"
+    },
+    {
+      "name": "package.json",
+      "path": "package.json",
+      "contentType": "file"
+    },
+    {
+      "name": "vite.config.js",
+      "path": "vite.config.js",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

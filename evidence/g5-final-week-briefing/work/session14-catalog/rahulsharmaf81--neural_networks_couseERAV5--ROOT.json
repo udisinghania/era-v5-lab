@@ -1,0 +1,86 @@
+{
+  "repo": "rahulsharmaf81/neural_networks_couseERAV5",
+  "path": "",
+  "url": "https://github.com/rahulsharmaf81/neural_networks_couseERAV5",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "session10_Assignment",
+      "path": "session10_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session11_Assignment",
+      "path": "session11_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session12_Assignment",
+      "path": "session12_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session13_Assignment",
+      "path": "session13_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session14_Assignment",
+      "path": "session14_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session3_Assignment",
+      "path": "session3_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session4_Assignment",
+      "path": "session4_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session5_Assigment",
+      "path": "session5_Assigment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session6_Assignment",
+      "path": "session6_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session7_Assignment",
+      "path": "session7_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session8_Assigment",
+      "path": "session8_Assigment",
+      "contentType": "directory"
+    },
+    {
+      "name": "session9_Assignmen",
+      "path": "session9_Assignmen",
+      "contentType": "directory"
+    },
+    {
+      "name": "session9_Assignment",
+      "path": "session9_Assignment",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

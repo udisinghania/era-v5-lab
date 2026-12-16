@@ -1,0 +1,97 @@
+{
+  "shard_id": "code-go-train-000000",
+  "rows_read": 56634,
+  "docs_in_shard": 56588,
+  "left_out": {
+    "secret": 46,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "2408d6e3e875ea8f",
+      "f161861f0b1aebb1",
+      "750fcb491048ce71",
+      "c940fba7bd870e18",
+      "3c420eb9668a7362",
+      "318c57363f2c7e9f",
+      "4fee38cbe68f2073",
+      "785f7daecb7a0a3b",
+      "6288c1a19aba8283",
+      "91b5f96bca2026fc",
+      "49d24c6ed9c00c1e",
+      "d82c192e2f01813e",
+      "8cf1b0e0c6007837",
+      "15ad99917e66f10b",
+      "78753539107e58c6",
+      "5106a6ca80fcd590",
+      "5c9418a9a7acac5b",
+      "78977f1692819b0a",
+      "a62d27cab902202f",
+      "71bf7060f7c7cf11",
+      "5ad6b52f74f7306c",
+      "3d9c36981ebd6223",
+      "24bf8a92faf1722d",
+      "b7dfaa2085b8ec80",
+      "76d643576ac38096",
+      "0a81b1f00657f56a",
+      "faffdec433e2e041",
+      "dd8e20711cea59ef",
+      "a35146d3c08dc6ef",
+      "f21e649705ec11bf",
+      "459f0dfebbe7eca8",
+      "e773f2367b9ee42d",
+      "df008eff6321064e",
+      "35c89feda2c1a0d9",
+      "ccd049979ef3cfd7",
+      "ed1e1123c3316409",
+      "f943b8efcd7b9ff8",
+      "8a7752d8de6db2d2",
+      "0c210adc01765702",
+      "ad08f76b3fa5e177",
+      "41f5ecea5368a6f7",
+      "a7427ba7cdeedb5e",
+      "61adf1382eb397bb",
+      "3a1c7848e72d8d53",
+      "17b70b31292b7a4a",
+      "1946c0e538ff25f7"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.131,
+    "median": 0.289,
+    "p99": 0.448,
+    "max": 2.076
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "1e2bf2d018944369",
+      "n_tokens": 1885,
+      "n_chars": 908
+    },
+    {
+      "doc_id": "5dca2192bf3db2da",
+      "n_tokens": 1654,
+      "n_chars": 1716
+    },
+    {
+      "doc_id": "96a40975e9cd4d6e",
+      "n_tokens": 1279,
+      "n_chars": 1447
+    },
+    {
+      "doc_id": "98f815153e03c5b2",
+      "n_tokens": 210,
+      "n_chars": 267
+    },
+    {
+      "doc_id": "297c6a55a64e8813",
+      "n_tokens": 208,
+      "n_chars": 267
+    }
+  ]
+}

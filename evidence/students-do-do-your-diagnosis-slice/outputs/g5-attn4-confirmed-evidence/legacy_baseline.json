@@ -1,0 +1,10 @@
+{
+  "trace_byte_identical": true,
+  "final_weights_identical": true,
+  "losses": [
+    "0x1.dd47a00000000p+1",
+    "0x1.c694c20000000p+1",
+    "0x1.b12c680000000p+1",
+    "0x1.9e7f200000000p+1"
+  ]
+}

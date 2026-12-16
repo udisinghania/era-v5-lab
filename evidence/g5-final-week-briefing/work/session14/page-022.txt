@@ -1,0 +1,31 @@
+Researchers have measured which tokens reach which experts. The result
+surprises most people.
+Most experts specilize by the kind of token, nd only some by the
+subject of the text.
+WHAT THE ROUTER TENDS TO GROUP                     WHAT IT RARELY GROUPS
+punctuation                                        "biology" vs "physics"
+verbs, articles, conjunctions                      "English" vs "French"
+numbers and counting
+names
+code indentation, "self" in Python
+The detail. The strongest measured studies agree on this picture.
+STUDY MODEL FINDING
+ST-MoE,
+2022
+32 experts
+per layer
+Encoder experts specialize in punctuation,
+verbs, names and numbers. Words with the
+same role in two languages, such as "for" and
+"pour", reach the same expert, so there are no
+language experts.
+Mixtral, 2024 Mixtral 8x7B
+arXiv papers, biology papers and philosophy
+papers route almost identically. Python's "self"
+and code indentation always reach the same
+experts. Consecutive tokens share an expert
+24% to 28% of the time in the middle layers,
+against 12.5% by chance.
+. Wht Experts Lern
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 22/53

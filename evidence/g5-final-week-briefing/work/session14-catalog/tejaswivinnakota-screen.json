@@ -1,0 +1,63 @@
+{
+  "login": "tejaswivinnakota",
+  "contributions": 1,
+  "candidate_repositories": 10,
+  "repositories_screened": [
+    {
+      "repo": "tejaswivinnakota/ERAv5_Assignment14",
+      "error": null,
+      "url": "https://github.com/tejaswivinnakota/ERAv5_Assignment14"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "tejaswivinnakota/ERAv5_Assignment14",
+      "path": "",
+      "url": "https://github.com/tejaswivinnakota/ERAv5_Assignment14",
+      "branch": null,
+      "commit": null,
+      "items": [
+        {
+          "name": "figures",
+          "path": "figures",
+          "contentType": "directory"
+        },
+        {
+          "name": "moelab",
+          "path": "moelab",
+          "contentType": "directory"
+        },
+        {
+          "name": "results",
+          "path": "results",
+          "contentType": "directory"
+        },
+        {
+          "name": "tools",
+          "path": "tools",
+          "contentType": "directory"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "assignment14_dense_to_moe.ipynb",
+          "path": "assignment14_dense_to_moe.ipynb",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

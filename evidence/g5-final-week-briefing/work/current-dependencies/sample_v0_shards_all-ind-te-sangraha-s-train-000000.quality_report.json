@@ -1,0 +1,50 @@
+{
+  "shard_id": "ind-te-sangraha-s-train-000000",
+  "rows_read": 4419,
+  "docs_in_shard": 4419,
+  "left_out": {
+    "secret": 0,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.236,
+    "median": 0.329,
+    "p99": 0.476,
+    "max": 0.688
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "32afd07b1f002ad2",
+      "n_tokens": 11,
+      "n_chars": 16
+    },
+    {
+      "doc_id": "869981b69a1a450d",
+      "n_tokens": 14,
+      "n_chars": 21
+    },
+    {
+      "doc_id": "ee25b7f843a596a0",
+      "n_tokens": 8,
+      "n_chars": 12
+    },
+    {
+      "doc_id": "16f5c0240c4d51f0",
+      "n_tokens": 14,
+      "n_chars": 22
+    },
+    {
+      "doc_id": "395d901cba4ad9d3",
+      "n_tokens": 12,
+      "n_chars": 19
+    }
+  ]
+}

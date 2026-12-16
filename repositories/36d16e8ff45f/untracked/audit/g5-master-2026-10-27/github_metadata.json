@@ -1,0 +1,16 @@
+{
+  "pulls?state=all&per_page=100": [],
+  "branches?per_page=100": [
+    {
+      "name": "main",
+      "commit": {
+        "sha": "13bd540944a58b55c936d400d70120f958a38802",
+        "url": "https://api.github.com/repos/udisinghania/ERA_V5_Architecture/commits/13bd540944a58b55c936d400d70120f958a38802"
+      },
+      "protected": false
+    }
+  ],
+  "tags?per_page=100": [],
+  "snapshot_commit": "13bd540944a58b55c936d400d70120f958a38802",
+  "retrieved_utc": "2026-10-27T01:11:42.134860+00:00"
+}

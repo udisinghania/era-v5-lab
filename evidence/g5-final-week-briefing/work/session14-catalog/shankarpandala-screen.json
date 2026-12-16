@@ -1,0 +1,16 @@
+{
+  "login": "shankarpandala",
+  "contributions": 37,
+  "candidate_repositories": 1,
+  "repositories_screened": [
+    {
+      "repo": "shankarpandala/era-v5",
+      "error": null,
+      "url": "https://github.com/shankarpandala/era-v5/tree/main"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

@@ -1,0 +1,88 @@
+{
+  "login": "deepjyotisaha",
+  "contributions": 10,
+  "candidate_repositories": 14,
+  "repositories_screened": [
+    {
+      "repo": "deepjyotisaha/era5s14",
+      "error": null,
+      "url": "https://github.com/deepjyotisaha/era5s14/tree/master"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "deepjyotisaha/era5s14",
+      "path": "",
+      "url": "https://github.com/deepjyotisaha/era5s14/tree/master",
+      "branch": "master",
+      "commit": "5b198624df394d66ec6f47944807efc145f054f3",
+      "items": [
+        {
+          "name": "diagnosis",
+          "path": "diagnosis",
+          "contentType": "directory"
+        },
+        {
+          "name": "docs",
+          "path": "docs",
+          "contentType": "directory"
+        },
+        {
+          "name": "notebooks",
+          "path": "notebooks",
+          "contentType": "directory"
+        },
+        {
+          "name": "outputs",
+          "path": "outputs",
+          "contentType": "directory"
+        },
+        {
+          "name": "tools",
+          "path": "tools",
+          "contentType": "directory"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "assignment_plan.html",
+          "path": "assignment_plan.html",
+          "contentType": "file"
+        },
+        {
+          "name": "notebook_src.py",
+          "path": "notebook_src.py",
+          "contentType": "file"
+        },
+        {
+          "name": "plan_src.html",
+          "path": "plan_src.html",
+          "contentType": "file"
+        },
+        {
+          "name": "session14_results.html",
+          "path": "session14_results.html",
+          "contentType": "file"
+        },
+        {
+          "name": "session14_walkthrough.html",
+          "path": "session14_walkthrough.html",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

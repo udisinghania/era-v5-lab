@@ -1,0 +1,26 @@
+The layout is decided by the two sizes of the model, in a fixed order.
+Step 1. Count the total and the active size. The total sets the training state:
+30.53B parameters at 16 bytes each is 455 GiB. The active size sets the
+compute: 20.1 GFLOP per token.
+Step 2. Set expert parallelism to the number of GPUs in one node. That is 8,
+which places 16 of the 128 experts on each GPU and keeps the all-to-all on
+NVLink.
+Step 3. Divide the dense parts' optimizer state across the data-parallel
+copies. This is ZeRO-1, and for Our reference model it brings the dense parts to
+7.9 GiB per GPU.
+Step 4. Check the training state per GPU. For Our reference model on one
+B200 node it is 61.9 GiB.
+Step 5. Add the activations. One 8,192-token sequence adds about 25.5 GiB.
+Recomputing some activations in the backward pass lowers this at the cost of
+extra compute.
+Step 6. Check the tokens per expert. Each expert should receive a few
+hundred tokens or more per step, or the grouped multiplication wastes the GPU.
+Step 7. Compare the all-to-all time with the compute. Inside a B200 node they
+are 0.050 s and 0.073 s per sequence, so overlapping them matters.
+Step 8. Cross nodes only when the model does not fit. Add a second node
+with EP = 16, or add pipeline parallelism across nodes, and consider limiting
+how many nodes each token may reach.
+Step 9. Measure the step time. The arithmetic gives candidate layouts, and the
+measured throughput chooses between them.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 48/53

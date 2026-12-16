@@ -1,0 +1,61 @@
+{
+  "repo": "Sagar063/Week14_ERAV4_DeepSeekStyle_SmolLM2",
+  "path": "",
+  "url": "https://github.com/Sagar063/Week14_ERAV4_DeepSeekStyle_SmolLM2/tree/main",
+  "branch": "main",
+  "commit": "e84f8fbd9d9a359c4cc90d8ec98cc4f73ab72652",
+  "items": [
+    {
+      "name": "out_deepseek_10k",
+      "path": "out_deepseek_10k",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "SmolLM2_deepseek_config.py",
+      "path": "SmolLM2_deepseek_config.py",
+      "contentType": "file"
+    },
+    {
+      "name": "SmolLM2_deepseek_model.py",
+      "path": "SmolLM2_deepseek_model.py",
+      "contentType": "file"
+    },
+    {
+      "name": "SmolLM2_deepseek_sanity_check.py",
+      "path": "SmolLM2_deepseek_sanity_check.py",
+      "contentType": "file"
+    },
+    {
+      "name": "SmolLM2_deepseek_train.py",
+      "path": "SmolLM2_deepseek_train.py",
+      "contentType": "file"
+    },
+    {
+      "name": "input.txt",
+      "path": "input.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "update_readme.py",
+      "path": "update_readme.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

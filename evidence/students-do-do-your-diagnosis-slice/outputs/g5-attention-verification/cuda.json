@@ -1,0 +1,11 @@
+{
+  "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "scope": "tiny model, two steps per repeated bf16-autocast run; gate uses provisional fixture choices",
+  "repeat_finite_pass": [
+    "baseline",
+    "mqa",
+    "local",
+    "partial",
+    "gate"
+  ]
+}

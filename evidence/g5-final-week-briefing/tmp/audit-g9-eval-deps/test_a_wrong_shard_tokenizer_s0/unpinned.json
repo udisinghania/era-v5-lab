@@ -1,0 +1,12 @@
+{
+ "checkpoint_sha256": "34c56ef2b491de647a2771b30f7d8131345c244a30ddb29478399fd23a5830cd",
+ "dictionary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "encoder_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+ "eos_id": 130822,
+ "native": true,
+ "run_id": "run-a",
+ "schema": "eval-profile/1",
+ "shard_tokenizer_sha256": null,
+ "tokenizer_sha256": "stand-in",
+ "valid_vocab": 131072
+}

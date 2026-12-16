@@ -1,0 +1,34 @@
+{
+  "model_sha256": "759addd5a9eb1d4343c60d9e701b4ca305a340937737f8ff7b82433b5487e215",
+  "cpu_fp32_mean_next_token_nll": 15.263581275939941,
+  "cpu_fp32_mean_next_token_nll_hex": "0x1.e86f420000000p+3",
+  "reference_dtype": "float32",
+  "reference_device": "cpu",
+  "autocast": false,
+  "threads": 1,
+  "torch": "2.5.1+cu124",
+  "logits_shape": [
+    2,
+    32,
+    131072
+  ],
+  "training_step": 3,
+  "scope": "Synthetic three-step export rehearsal, not a quality checkpoint or full Dry Run 2",
+  "saved_checkpoint_probe_bits_by_device": {
+    "cuda:NVIDIA GeForce RTX 3070 Laptop GPU": "402e873040000000"
+  },
+  "probe_note": "The saved training probe used CUDA/bf16; CPU-fp32 reference above is newly computed and is not claimed bit-equal to it.",
+  "router_bias_max_abs_by_layer": {
+    "blocks.0.moe.router_bias": 0.003000000026077032,
+    "blocks.1.moe.router_bias": 0.003000000026077032,
+    "blocks.2.moe.router_bias": 0.003000000026077032,
+    "blocks.3.moe.router_bias": 0.003000000026077032,
+    "blocks.4.moe.router_bias": 0.003000000026077032,
+    "blocks.5.moe.router_bias": 0.003000000026077032,
+    "blocks.6.moe.router_bias": 0.003000000026077032,
+    "blocks.7.moe.router_bias": 0.003000000026077032
+  },
+  "router_bias_active": true,
+  "head_unigram_max_abs": 10.705437660217285,
+  "tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b"
+}

@@ -1,0 +1,36 @@
+# G5 Week 1 experiment plan v0
+
+Status: proposed; TSAI approval is still required by 31 Oct. This document does not claim approval. Production sizes arrive 31 Oct; current written instruction places config freeze on **14 Nov**. Source: instructor Week 1 message and current user's expanded specification. No V4 hyperparameter recipe is inherited.
+
+## Controls and interpretation
+
+All arms pin code/config/tokenizer/data hashes, device and software, use seed 1234 for wiring checks and seeds 1234/1235/1236 for quality comparisons where budget permits. Record total and active parameters, actual tokens and raw UTF-8 bytes. Use identical held-out Code/Indic text, evaluate each domain separately with the same `validation/ce` and `validation/bpb` names plus `domain` labels. This domain-labelled evaluation is a planned extension; current reference emits one aggregate held-out fixture.
+
+Exact empty diff is required **within identical environments**, not CPU-versus-CUDA or different world sizes. Dynamic-batch training need not decrease every individual step. Require decreasing fixed-probe CE and statistically assessed held-out quality. The repeated two-document fixture can satisfy strictly decreasing step losses empirically; it proves wiring/determinism only. No pass bar below should be achieved by training on held-out test sets such as XNLI test.
+
+Hours below are provisional **GPU-hours**, not elapsed hours or guaranteed reservations; 2 GPUs running 1 hour costs 2 GPU-hours. First pilot is deliberately tiny, not a required 100M/1B training campaign. Freeze baseline model dimensions per comparison; report compute/parameter changes rather than claiming that every switch is iso-cost. Use the local RTX or Kaggle T4; no B200 requirement in Week 1.
+
+| Arm | Hypothesis and exact config diff | Primary metric | Secondary metrics | Quantitative pass bar | Estimated GPU-hours |
+|---|---|---|---|---|---|
+| A0 reference/gate | Base YAML + tiny override; standard GQA/SwiGLU MoE, Kronecker v1, Brahmic; two fresh processes, seed 1234 | exact `loss.txt` bytes; `probe/ce` | `train/ce`, all numerical alarms, `validation/bpb` | Empty byte diff; 0 NaN/Inf alarms; final probe CE < initial by >=0.01 nats; report whether every fixture step decreased | 0.10 for pair |
+| A1 routing balance | `moe.aux_coefficient`: 0 vs 0.01 vs 0.03; fixed E/K; isolate `normalize_selected_weights` false/true in a separate pair | `validation/bpb` | `moe/utilization_entropy`, `moe/max_load_violation`, `train/moe_aux_loss`, `train/router_z_loss`, `perf/tokens_per_second` | Choose an arm with BPB <= control*1.01, mean entropy >=0.80 and p95 load violation <=1.0 on a sufficiently populated evaluation window; 0 dropped tokens/NaNs. Failure triggers review, not forced selection | 0.75 |
+| A2 Code + Indic accounting | Same Brahmic tokenizer and raw text; audit token fertility and pilot mixture. No tokenizer substitution. Compare two proposed Code/Indic token-mixture allocations with identical total target tokens | `validation/bpb` per domain | `validation/ce`, `train/raw_utf8_bytes`, `train/valid_tokens` | BPB arithmetic agrees with independently summed NLL/UTF-8 bytes to relative <=1e-6; no train/val overlap; candidate improves macro domain BPB >=1% with neither domain >2% worse | 1.00 |
+| A3 attention/RoPE | `attention.rope_theta`: 10000 vs 1000000; QK norm stays enabled in baseline; evaluate equal 64/128/256 contexts with enough data | `validation/bpb` at longer context | `attention/entropy_per_head`, `stability/grad_norm_preclip`, `perf/tokens_per_second` | Longer-context BPB <= control*1.01; no nonfinite alarms; >=80% control throughput at equal context; do not infer million-token capability | 0.75 |
+| A4 G4 KE2 | Replace reference implementation with reviewed G4 adapter, set delivered layout/output_dim/version and exact artifact/source pin; add executable mode only after implementation | independent output/gradient relative error | `validation/bpb`, `perf/tokens_per_second`, shape checks | Compatible [B,T,H]; correct tokenizer; fp32 output and gradient relative error <=1e-5 with agreed near-zero denominator; intentionally broken shape fails; BPB <= reference*1.01 | 0.50 |
+| A5 explainability overhead | `telemetry.enabled`: false/true; `telemetry.logit_lens`: false/true; same weights/data | `perf/tokens_per_second` | `residual/l2_mean`, `residual/input_output_cosine`, `attention/entropy_per_head`, `logit_lens/ce`, numerical alarms | Telemetry on/off produces identical loss trace; four injected nonfinite cases trigger named alarms; baseline telemetry throughput >=80% off. Report lens overhead separately, no forced lens throughput bar | 0.25 |
+| A6 optimizer allocation | `optimizer.policy`: adamw vs muon_adamw; same initial weights; separate optimizers and no embedding/norm/bias decay | `validation/bpb` | `probe/ce`, `stability/clipped`, `optimizer/adamw_lr`, `optimizer/muon_lr`, throughput | Exactly-once trainable parameter coverage; norm gains retained; no nonfinite alarms; BPB <= control*1.01; do not declare winner on 30-step fixture | 0.75 |
+| A7 normal vs latent | `moe.type`: standard/latent; sweep `latent_size`; state routed/shared widths and resulting parameter changes | `validation/bpb` | `perf/tokens_per_second`, `moe/utilization_entropy` | Candidate BPB <= standard*1.01 with measured >=10% memory OR throughput improvement at a meaningful scale; report negative result if overhead dominates | 1.00 |
+| A8 G8 integration | Replace local metric sink with G8 logger/alarms; retain all canonical names/flush cadence | exact loss trace bytes | event schema, numerical alarm events, throughput | Empty loss diff against local sink; flush at <=10 steps; all required names observed at stated cadence; G8 synthetic 3000-value alarm test passes | 0.25 |
+
+Total provisional budget: **5.35 GPU-hours**. Includes follow-up experiments, not a statement that all are complete. 100M DDP is an optional later scaling check after reference contracts pass and GPU budget is measured.
+
+## Schedule and dependencies
+
+- 26–27 Oct: deliver sourced YAML, strict checker, tiny reference, runnable commands/evidence to G7/G6 and exact metric names to G8. Clearly flag production nulls and reference-only KE2 shape. Receive G4 output shape and record it without pretending the adapter is already implemented.
+- 28–29 Oct: add/review G4 adapter and correctness tests; receive G8 logger/alarms on 29 Oct; measure diagnostic overhead and re-run deterministic pair after changes.
+- 30–31 Oct: TSAI injects/approves actual sizes on 31 Oct; fill all production nulls with sources, confirm actual KE contract, run production checker with **no tiny override**; run reference pair; obtain TSAI plan approval.
+- 1–14 Nov: execute approved measured comparisons, select values from evidence, then config freeze 14 Nov under the latest written schedule.
+
+## Open contracts / non-claims
+
+G4 KE2 equations/output adapter, actual model sizes, G8 alarm calibration and TSAI plan approval remain external dependencies. Midpoint reversibility needs a separate implementation/correctness contract; standard residual is the explicitly named reference control. New kernel/precision/distributed modes must be rejected until implemented and tested. G6's FP64 comparisons and 5% timings are their own gate, not established by this harness.

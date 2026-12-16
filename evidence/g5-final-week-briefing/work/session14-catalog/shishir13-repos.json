@@ -1,0 +1,18 @@
+{
+  "login": "shishir13",
+  "contributions": 13,
+  "repositories_checked": 25,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "shishir13/S5-W6-Training-Data-Execution",
+      "branch": "main",
+      "score": 5,
+      "description": "Complete Training Data Execution System for ERA V5 Session 6 - end-to-end auditable LLM pre-training pipeline with crash recovery, replay verification, andfork divergence proof.",
+      "fork": false,
+      "url": "https://github.com/shishir13/S5-W6-Training-Data-Execution"
+    }
+  ],
+  "known": []
+}

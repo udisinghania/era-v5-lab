@@ -1,0 +1,24 @@
+ 
+A mixture-of-experts model does not have to start from random weights. A
+standard model that already works can be turned into one, and a mixture-of-
+experts model with a few experts can be turned into one with many. This is
+called upcycling.
+STANDARD FEED-FORWARD NETWORK, 6,144 wide
+[ a | b | c | d | e | f | g | h ]      8 slices of 768
+COPY          every expert = the whole network                    experts start
+PARTITION     each expert = some of the slices                    experts start
+DROP          each expert = a copy with half its neurons redrawn  experts start
+Growing keeps wht the smller model lredy lerned, nd the hrd
+prt is mking the copies become different from ech other.
+The detail. Four methods turn a standard model into a mixture-of-experts
+model.
+METHOD HOW THE EXPERTS START MEASURED RESULT
+Sparse
+upcycling,
+every expert is a full copy of
+the feed-forward network,
+beats continuing the standard
+model at 10% to 60% extra
+15. Growing  Mixture-of-ExpertsModel
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 36/53

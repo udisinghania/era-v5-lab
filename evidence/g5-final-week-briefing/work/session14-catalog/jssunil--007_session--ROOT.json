@@ -1,0 +1,107 @@
+{
+  "repo": "jssunil/007_session",
+  "path": "",
+  "url": "https://github.com/jssunil/007_session/tree/main",
+  "branch": "main",
+  "commit": "98591f60c71c847449597c192cf2e67de6493f80",
+  "items": [
+    {
+      "name": "data/tokenizer",
+      "path": "data/tokenizer",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "experiments",
+      "path": "experiments",
+      "contentType": "directory"
+    },
+    {
+      "name": "images",
+      "path": "images",
+      "contentType": "directory"
+    },
+    {
+      "name": "kronecker_v2",
+      "path": "kronecker_v2",
+      "contentType": "directory"
+    },
+    {
+      "name": "results",
+      "path": "results",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "CLAUDE.md",
+      "path": "CLAUDE.md",
+      "contentType": "file"
+    },
+    {
+      "name": "ERA_V5_Session7_Consolidated.md",
+      "path": "ERA_V5_Session7_Consolidated.md",
+      "contentType": "file"
+    },
+    {
+      "name": "FIRST_PRINCIPLES.md",
+      "path": "FIRST_PRINCIPLES.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "SESSION_NOTES.md",
+      "path": "SESSION_NOTES.md",
+      "contentType": "file"
+    },
+    {
+      "name": "SPEC.md",
+      "path": "SPEC.md",
+      "contentType": "file"
+    },
+    {
+      "name": "TASKS.md",
+      "path": "TASKS.md",
+      "contentType": "file"
+    },
+    {
+      "name": "explainer.md",
+      "path": "explainer.md",
+      "contentType": "file"
+    },
+    {
+      "name": "index.html",
+      "path": "index.html",
+      "contentType": "file"
+    },
+    {
+      "name": "interactive_dashboard.html",
+      "path": "interactive_dashboard.html",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "working_memory.md",
+      "path": "working_memory.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

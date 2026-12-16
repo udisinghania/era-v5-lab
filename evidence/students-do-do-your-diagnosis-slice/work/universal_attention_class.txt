@@ -1,0 +1,106 @@
+class Attention(nn.Module):
+    """Reference causal attention with explicit geometry and tensor-only inference caches.
+
+    MLA caches normalized latent KV plus raw shared rotary keys; expanded KV is temporary.
+    Differential mode subtracts two softmax maps, then applies per-head RMS normalization.
+    Learned sink slots are static parameters, not prefix text or per-token cache entries.
+    """
+    def __init__(self,c,layer=0):
+        super().__init__();a=c['attention'];d=c['model']['hidden_size'];eps=c['model']['norm_eps']
+        self.config=c;self.layer=layer;self.kind=a['mechanism'];self.h=a['query_heads'];self.kv=self.h if self.kind in ('mha','mla') else 1 if self.kind=='mqa' else a['kv_heads'];self.hd=a['qk_head_dim'];self.vd=a['v_head_dim'];self.theta=a['rope_theta'];self.cap=a['attn_logit_softcapping'];self.sinks=a['num_sink_tokens'];self.group=a['kv_sharing_group_size'];self.owner=layer%self.group==0
+        self.local=self.kind=='sliding_window_hybrid' and (layer+1)%a['global_attn_every_n_layers']!=0
+        self.rot_dim=a['qk_rope_head_dim'] if self.kind=='mla' else int(self.hd*a['partial_rotary_factor'])
+        self.qnorm=RMSNorm(self.hd,eps) if a['use_qk_norm'] else nn.Identity();self.knorm=RMSNorm(self.hd,eps) if a['use_qk_norm'] and self.owner else nn.Identity()
+        if self.kind=='mla':
+            self.rank=a['kv_lora_rank'];self.nope=a['qk_nope_head_dim'];self.dr=a['qk_rope_head_dim'];rq=a['q_lora_rank']
+            self.q_down=nn.Linear(d,rq,bias=False);self.q_low_norm=RMSNorm(rq,eps);self.q=nn.Linear(rq,self.h*self.hd,bias=False)
+            if self.owner:
+                self.kv_down=nn.Linear(d,self.rank+self.dr,bias=False);self.kv_low_norm=RMSNorm(self.rank,eps);self.kv_up=nn.Linear(self.rank,self.h*(self.nope+self.vd),bias=False)
+        else:
+            self.q=nn.Linear(d,self.h*self.hd,bias=False)
+            if self.owner:self.k=nn.Linear(d,self.kv*self.hd,bias=False);self.v=nn.Linear(d,self.kv*self.vd,bias=False)
+        self.out=nn.Linear(self.h*self.vd,d,bias=False)
+        if self.kind=='diff_attn':
+            self.q2=nn.Linear(d,self.h*self.hd,bias=False)
+            if self.owner:self.k2=nn.Linear(d,self.kv*self.hd,bias=False)
+            self.lambda_q1=nn.Parameter(torch.randn(self.hd)*0.1);self.lambda_k1=nn.Parameter(torch.randn(self.hd)*0.1);self.lambda_q2=nn.Parameter(torch.randn(self.hd)*0.1);self.lambda_k2=nn.Parameter(torch.randn(self.hd)*0.1);self.lambda_init=0.8-0.6*math.exp(-0.3*layer);self.diff_norm=RMSNorm(self.vd,eps)
+        if self.sinks:
+            self.sink_k=nn.Parameter(torch.empty(self.h*self.sinks,self.hd));self.sink_v=nn.Parameter(torch.empty(self.h*self.sinks,self.vd));nn.init.normal_(self.sink_k,std=0.02);nn.init.normal_(self.sink_v,std=0.02)
+            if self.kind=='diff_attn':self.sink_k2=nn.Parameter(torch.randn(self.h*self.sinks,self.hd)*0.02)
+    def rope(self,x,position_ids=None):
+        r=self.rot_dim
+        if not r:return x
+        inv=self.theta**(-torch.arange(0,r,2,device=x.device,dtype=torch.float32)/r)
+        positions=torch.arange(x.shape[-2],device=x.device)[None,:] if position_ids is None else position_ids
+        scaling=self.config['attention']['rope_scaling'];positions=positions.float()/(scaling['factor'] if scaling['type']=='linear' else 1.)
+        angle=positions[:,None,:,None]*inv[None,None,None,:];a,b=x[...,:r:2],x[...,1:r:2]
+        rotated=torch.stack((a*angle.cos()-b*angle.sin(),a*angle.sin()+b*angle.cos()),-1).flatten(-2)
+        return torch.cat((rotated,x[...,r:]),-1)
+    def kv_cache_bytes_per_token(self):
+        elements=self.rank+self.dr if self.kind=='mla' else self.kv*((2 if self.kind=='diff_attn' else 1)*self.hd+self.vd)
+        return elements*next(self.parameters()).element_size()
+    def forward(self,x,valid,telemetry,position_ids=None,document_ids=None,cache=None,use_cache=False,kv_context=None):
+        if use_cache and torch.is_grad_enabled():raise ValueError('KV cache API requires no_grad inference')
+        if cache is not None and not use_cache:raise ValueError('Pass use_cache=True with a KV cache')
+        if use_cache and self.group!=1:raise ValueError('Cross-layer sharing is implemented for full-sequence training; grouped cached decode needs a model-level owner-cache coordinator')
+        b,t,_=x.shape;a=self.config['attention'];past=cache['total_seen'] if cache else 0
+        if cache and (cache['mechanism']!=self.kind or cache['layer']!=self.layer or cache['theta']!=self.theta):raise ValueError('Incompatible attention cache')
+        if position_ids is None:position_ids=torch.arange(past,past+t,device=x.device)[None,:].expand(b,-1)
+        if document_ids is None:document_ids=torch.zeros(b,t,device=x.device,dtype=torch.long)
+        meta={name:torch.cat((cache[name],value),-1) if cache else value for name,value in [('positions',position_ids),('documents',document_ids),('valid',valid)]}
+        q_input=self.q_low_norm(self.q_down(x)) if self.kind=='mla' else x
+        q=self.qnorm(self.q(q_input).view(b,t,self.h,self.hd).transpose(1,2))
+        q=torch.cat((q[...,:self.nope],self.rope(q[...,self.nope:],position_ids)),-1) if self.kind=='mla' else self.rope(q,position_ids)
+        raw={};group_id=self.layer//self.group
+        if not self.owner:
+            if kv_context is None or group_id not in kv_context:raise ValueError('KV-sharing follower requires its owner pack in this forward')
+            pack=kv_context[group_id];k=pack['k'];v=pack['v'];k2=pack.get('k2');meta=pack['meta']
+        elif self.kind=='mla':
+            compressed=self.kv_down(x);latent=self.kv_low_norm(compressed[...,:self.rank]);rotary=compressed[...,self.rank:]
+            if cache:latent=torch.cat((cache['latent'],latent),1);rotary=torch.cat((cache['rope_key'],rotary),1)
+            raw={'latent':latent,'rope_key':rotary};length=latent.shape[1];up=self.kv_up(latent).view(b,length,self.h,self.nope+self.vd).transpose(1,2);content,v=up[...,:self.nope],up[...,self.nope:]
+            k=self.knorm(torch.cat((content,rotary[:,None].expand(-1,self.h,-1,-1)),-1));k=torch.cat((k[...,:self.nope],self.rope(k[...,self.nope:],meta['positions'])),-1);k2=None
+        else:
+            k=self.rope(self.knorm(self.k(x).view(b,t,self.kv,self.hd).transpose(1,2)),position_ids);v=self.v(x).view(b,t,self.kv,self.vd).transpose(1,2);k2=None
+            if self.kind=='diff_attn':k2=self.rope(self.knorm(self.k2(x).view(b,t,self.kv,self.hd).transpose(1,2)),position_ids)
+            if cache:
+                k=torch.cat((cache['k'],k),2);v=torch.cat((cache['v'],v),2)
+                if k2 is not None:k2=torch.cat((cache['k2'],k2),2)
+            raw={'k':k,'v':v}
+            if k2 is not None:raw['k2']=k2
+        if self.owner and kv_context is not None:kv_context[group_id]={'k':k,'v':v,'k2':k2,'meta':meta}
+        repeats=self.h//k.shape[1];k=k.repeat_interleave(repeats,1);v=v.repeat_interleave(repeats,1)
+        if k2 is not None:k2=k2.repeat_interleave(repeats,1)
+        key_indices=torch.arange(past+t-meta['valid'].shape[-1],past+t,device=x.device);query_indices=torch.arange(past,past+t,device=x.device)
+        causal=query_indices[:,None]>=key_indices[None,:];mask=causal[None,None]&meta['valid'][:,None,None,:]&document_ids[:,None,:,None].eq(meta['documents'][:,None,None,:])
+        if self.local:mask=mask & ((query_indices[:,None]-key_indices[None,:])<a['sliding_window_size'])[None,None]
+        fallback=query_indices[:,None].eq(key_indices[None,:]);mask=mask | ((~valid)[:,None,:,None]&fallback[None,None])
+        if self.sinks:
+            k=torch.cat((self.sink_k.view(self.h,self.sinks,self.hd)[None].expand(b,-1,-1,-1),k),2);v=torch.cat((self.sink_v.view(self.h,self.sinks,self.vd)[None].expand(b,-1,-1,-1),v),2)
+            if k2 is not None:k2=torch.cat((self.sink_k2.view(self.h,self.sinks,self.hd)[None].expand(b,-1,-1,-1),k2),2)
+            mask=torch.cat((torch.ones(b,1,t,self.sinks,device=x.device,dtype=torch.bool),mask),-1)
+        denominator=self.hd if self.config['optimizer']['mup_enabled'] else math.sqrt(self.hd)
+        def probabilities(query,key):
+            logits=query.float()@key.float().transpose(-1,-2)/denominator
+            if self.cap>0:logits=self.cap*torch.tanh(logits/self.cap)
+            return logits.masked_fill(~mask,float('-inf')).softmax(-1)
+        p=probabilities(q,k);weights=p
+        if self.kind=='diff_attn':
+            q2=self.rope(self.qnorm(self.q2(x).view(b,t,self.h,self.hd).transpose(1,2)),position_ids);p2=probabilities(q2,k2)
+            lam=(self.lambda_q1*self.lambda_k1).sum().exp()-(self.lambda_q2*self.lambda_k2).sum().exp()+self.lambda_init;weights=p-lam*p2
+        y=weights@v
+        if self.kind=='diff_attn':y=self.diff_norm(y)*(1-self.lambda_init)
+        stats={}
+        if telemetry:
+            stats['attn/qk_norm_scale']=float(q.detach().square().mean().sqrt());stats['attn/kv_cache_bytes_per_token']=self.kv_cache_bytes_per_token();stats['attn/is_local']=self.local
+            ent=-(p*p.clamp_min(1e-30).log()).sum(-1)
+            if self.kind=='diff_attn':ent=(ent-(p2*p2.clamp_min(1e-30).log()).sum(-1))/2
+            stats['attention/entropy_per_head']=((ent*valid[:,None,:]).sum((0,2))/valid.sum()).detach().tolist()
+            if self.sinks:stats['attn/sink_mass']=float((p[...,:self.sinks].sum(-1)*valid[:,None,:]).sum()/(valid.sum()*self.h))
+        output=self.out(y.transpose(1,2).reshape(b,t,self.h*self.vd))
+        if not use_cache:return output,stats
+        if self.local:
+            limit=a['sliding_window_size']
+            raw={key:value[:,-limit:] if self.kind=='mla' else value[:,:,-limit:] for key,value in raw.items()};meta={key:value[:,-limit:] for key,value in meta.items()}
+        result=dict(raw,**meta,total_seen=past+t,mechanism=self.kind,layer=self.layer,theta=self.theta)
+        return output,stats,result

@@ -1,0 +1,56 @@
+{
+  "baseline": {
+    "median_step_ms": 1253.0187499942258,
+    "scored_tokens_per_second": 3124.1060903779517,
+    "peak_gpu_alloc_gib": 7.150478839874268,
+    "backbone_positions": 16384,
+    "final_model_sha256": "7b4d5bc5ba6157eff4ac0f920cc27f30f954aa09ce47b31ae513018d96786dd0",
+    "before_div_after": 1.0,
+    "loss_trace_matches_baseline": true
+  },
+  "checks": {
+    "median_step_ms": 828.384049993474,
+    "scored_tokens_per_second": 4882.912052005131,
+    "peak_gpu_alloc_gib": 6.248349189758301,
+    "backbone_positions": 16384,
+    "final_model_sha256": "7b4d5bc5ba6157eff4ac0f920cc27f30f954aa09ce47b31ae513018d96786dd0",
+    "before_div_after": 1.5126060792745792,
+    "loss_trace_matches_baseline": true
+  },
+  "sparse": {
+    "median_step_ms": 1181.5719500009436,
+    "scored_tokens_per_second": 3305.9051183481542,
+    "peak_gpu_alloc_gib": 7.025892734527588,
+    "backbone_positions": 16384,
+    "final_model_sha256": "a82ddea2205825f0aa94ab35d6593d333e16c184234ce644fa4485eae29496b2",
+    "before_div_after": 1.0604675830305765,
+    "loss_trace_matches_baseline": false
+  },
+  "attention": {
+    "median_step_ms": 1265.3094499837607,
+    "scored_tokens_per_second": 3190.244002588985,
+    "peak_gpu_alloc_gib": 7.117275714874268,
+    "backbone_positions": 16384,
+    "final_model_sha256": "75fbdacb6153255bb7eb2bbb49164f2d91a936c5a817948a7b86062a6e039260",
+    "before_div_after": 0.9902864078113914,
+    "loss_trace_matches_baseline": false
+  },
+  "trim": {
+    "median_step_ms": 1320.7394999917597,
+    "scored_tokens_per_second": 3126.9176935624682,
+    "peak_gpu_alloc_gib": 7.150444507598877,
+    "backbone_positions": 16384,
+    "final_model_sha256": "7b4d5bc5ba6157eff4ac0f920cc27f30f954aa09ce47b31ae513018d96786dd0",
+    "before_div_after": 0.9487251270989046,
+    "loss_trace_matches_baseline": true
+  },
+  "combined": {
+    "median_step_ms": 1073.0076500040013,
+    "scored_tokens_per_second": 3683.108414086011,
+    "peak_gpu_alloc_gib": 6.0684590339660645,
+    "backbone_positions": 16384,
+    "final_model_sha256": "4193520a24ce80873c69c4b883e03b0466ccdc0db7826ad3100d82bb8a2fb235",
+    "before_div_after": 1.1677631096008991,
+    "loss_trace_matches_baseline": false
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "amukka/S14Code",
+  "path": "",
+  "url": "https://github.com/amukka/S14Code/tree/main",
+  "branch": "main",
+  "commit": "18b42262bc8940631971e7dd4e842690131fc0ad",
+  "items": [
+    {
+      "name": ".github",
+      "path": ".github",
+      "contentType": "directory"
+    },
+    {
+      "name": "proofs",
+      "path": "proofs",
+      "contentType": "directory"
+    },
+    {
+      "name": "s13code",
+      "path": "s13code",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".env.example",
+      "path": ".env.example",
+      "contentType": "file"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "path": "pyproject.toml",
+      "contentType": "file"
+    },
+    {
+      "name": "uv.lock",
+      "path": "uv.lock",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

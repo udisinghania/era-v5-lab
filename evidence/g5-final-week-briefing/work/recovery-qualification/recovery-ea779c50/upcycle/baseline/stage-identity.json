@@ -1,0 +1,75 @@
+{
+  "stage_id": "upcycle",
+  "run_id": "recovery-fixture-upcycle-1234",
+  "model_spec": {
+    "n_embd": 16,
+    "n_layer": 2,
+    "n_head": 4,
+    "n_kv_head": 2,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "block_size": 8,
+    "attn_pattern": [
+      "G",
+      "G"
+    ],
+    "head_mode": "kas_v2",
+    "vocab_size": 31,
+    "mtp": false,
+    "moe": {
+      "num_experts": 8,
+      "num_shared": 0,
+      "top_k": 2,
+      "ffn_hidden": 4,
+      "bias": false,
+      "bias_gamma": 0.001
+    }
+  },
+  "schedule": {
+    "total_steps": 8,
+    "optim": {
+      "name": "muon",
+      "muon_lr": 0.006,
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "wsd",
+      "warmup_frac": 0.5,
+      "decay_frac": 0.25,
+      "final_lr_frac": 0.0,
+      "head_sgd": false,
+      "router_on_muon": true
+    }
+  },
+  "artifacts": {
+    "scope": "synthetic_byte_table_and_prior_fixture",
+    "codec_fixture_sha256": "1d77a48ed3fc1e2609dcb9eb91a2036f9ca773613f7a4b4be45d4c198b7cd50f"
+  },
+  "data_sha256": "0b526554533499e384eb55a0b9ef39b9a0643c084cf20f8aef084fd98bf0bc2a",
+  "code_sha256": {
+    "tests\\growth_recovery_fixture.py": "2d852cd4d89908cf5b8a6dea0019b227cae883b17be6515993316d84f110afda",
+    "harness\\week2\\growth_checkpoint.py": "6cc419874d586925b341bfd4944b537b00a39f643ca4f2c18df56f06fb1a5bb0",
+    "harness\\week2\\growth_depth.py": "205a8bd908792b452ae06a5ab089588bb63be347d0f628b4216f02bf3300c77d",
+    "harness\\week2\\growth_experts.py": "cfac5400266ffac7f87a14e5086a03e03d13f11d9b1a5a8a59a013dc7879ccda",
+    "harness\\week2\\growth_native.py": "fbca96e45e66ef66df246d717cdc894b9b7b56c806a5ae51176993daff310d89",
+    "harness\\week2\\growth_optimizer.py": "4003f923d04eb0497ee8c5d290f05a354aa71199df79e5afc3c5e90ef9a43020",
+    "harness\\week2\\growth_reference.py": "b9c4953e26a1014c07ad116e9e9c94e3cbdd7f1325ea76acf54d6f612409dd76",
+    "harness\\week2\\growth_sparse.py": "752457fa02932f8a981164e71762df743d9be833ffbea3fa781220af957ec7e5",
+    "harness\\week2\\growth_study.py": "6d4d2d240e1a0f9a6312516028b79ad6a8eac3aeeef18bbebe87f3b2998cdc93",
+    "harness\\week2\\model.py": "e3387366eece4817a62f217b4979adbcb9dd88c995560b1225a461a24abead97",
+    "harness\\week2\\optim.py": "4c6b5f1bb8aa78cd4ddbf0bb3f72368f77d56b2afd61f39b6ec8df5d5b70a832",
+    "harness\\week2\\data.py": "13185fe5babbaf16a28af3e33076fe7ebbedadc2760782ad2156bdfcfaedddb8",
+    "harness\\week2\\team7_checkpoints.py": "8842f0fbb0c8c96a871207361e51f5d93da246eddceb21db6ffcec1ddbf46aff"
+  },
+  "environment": {
+    "torch": "2.5.1",
+    "device": "cpu",
+    "threads": 1,
+    "deterministic": true
+  },
+  "lineage_sha256": "34cf6df36cd2c9c717a0ab9dc419e2e4e5923cda3cd318c9730d0477c4346623"
+}

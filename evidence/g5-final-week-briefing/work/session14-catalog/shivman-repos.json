@@ -1,0 +1,114 @@
+{
+  "login": "shivman",
+  "contributions": 31,
+  "repositories_checked": 58,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "shivman/linear-to-moe-A14ERAV5",
+      "branch": "main",
+      "score": 14,
+      "description": "ERA V5 Session 14 \u2014 dense linear model converted to an MoE",
+      "fork": false,
+      "url": "https://github.com/shivman/linear-to-moe-A14ERAV5"
+    },
+    {
+      "repo": "shivman/session1-assignment-era-v5",
+      "branch": "main",
+      "score": 5,
+      "description": "Session 1 \u2014 interactive proofs: activations, linear depth, embeddings, and data vs memorization. Static web app.",
+      "fork": false,
+      "url": "https://github.com/shivman/session1-assignment-era-v5"
+    },
+    {
+      "repo": "shivman/reversible-20m-A13ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 13 \u2014 20M reversible LLM, 50M tokens (stored / Euler / midpoint)",
+      "fork": false,
+      "url": "https://github.com/shivman/reversible-20m-A13ERAV5"
+    },
+    {
+      "repo": "shivman/zero-32-virtual-gpus-A12ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 S12 \u2014 32 virtual GPUs, ZeRO-0/1/2/3 by the byte",
+      "fork": false,
+      "url": "https://github.com/shivman/zero-32-virtual-gpus-A12ERAV5"
+    },
+    {
+      "repo": "shivman/adam-by-hand-A11ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "gh repo edit adam-by-hand-A11ERAV5 --description \"ERA V5 Session 11 \u2014 Adam by hand, then ask the schedule the truth.\"",
+      "fork": false,
+      "url": "https://github.com/shivman/adam-by-hand-A11ERAV5"
+    },
+    {
+      "repo": "shivman/truth-telling-loop-A10ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 10 \u2014 a tiny GPT training step that reports its own shapes, grads, accum bug, grad-norm lag, MFU, and 0.1 bits",
+      "fork": false,
+      "url": "https://github.com/shivman/truth-telling-loop-A10ERAV5"
+    },
+    {
+      "repo": "shivman/loss-harness-observable-A9ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 9 \u2014 observable loss harness: next-token shift, pad/boundary masks, untrained PPL, tied vs untied head, chunked CE, t+2, and the wrong-shift trap.",
+      "fork": false,
+      "url": "https://github.com/shivman/loss-harness-observable-A9ERAV5"
+    },
+    {
+      "repo": "shivman/attention-timeline-chronological-A8ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 8 \u2014 interactive chronological timeline of attention mechanisms (launch order), with honest trade-offs, bill compare, and verified paper dates.",
+      "fork": false,
+      "url": "https://github.com/shivman/attention-timeline-chronological-A8ERAV5"
+    },
+    {
+      "repo": "shivman/dynamic-kronecker-length-A7ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 7 \u2014 Problem 3: Dynamic Kronecker length (relative rebinning) with collision/K-ablation/identity/tiny-LM proof",
+      "fork": false,
+      "url": "https://github.com/shivman/dynamic-kronecker-length-A7ERAV5"
+    },
+    {
+      "repo": "shivman/v5-training-data-execution-system-A6ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 6 \u2014 Training Data Execution System: shards\u2192ledgers\u2192checkpoint\u2192crash/resume/replay/fork with evidence bundle",
+      "fork": false,
+      "url": "https://github.com/shivman/v5-training-data-execution-system-A6ERAV5"
+    },
+    {
+      "repo": "shivman/v5-mixture-curriculum-plan-A5ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 5 \u2014 defended mixture & curriculum plan (2T), Indic tiers, floors, anneal reserve, micro-proxy H1",
+      "fork": false,
+      "url": "https://github.com/shivman/v5-mixture-curriculum-plan-A5ERAV5"
+    },
+    {
+      "repo": "shivman/8-36-strategies-FineWeb-Edu-clean-demos-Hindi-probe---A4ERAV5",
+      "branch": "main",
+      "score": 5,
+      "description": "data cleaning widget: 8 pipeline stages, 36 strategies, FineWeb-Edu cleanup + Hindi probe. (ERA V5 Session 4)",
+      "fork": false,
+      "url": "https://github.com/shivman/8-36-strategies-FineWeb-Edu-clean-demos-Hindi-probe---A4ERAV5"
+    },
+    {
+      "repo": "shivman/india-first-40b-data-plan-A3ERA5",
+      "branch": "main",
+      "score": 5,
+      "description": "India-first 40B lab plan: pre/post/RL data, cleaning, eval, fertility \u2192 131k vocab.",
+      "fork": false,
+      "url": "https://github.com/shivman/india-first-40b-data-plan-A3ERA5"
+    }
+  ],
+  "known": []
+}

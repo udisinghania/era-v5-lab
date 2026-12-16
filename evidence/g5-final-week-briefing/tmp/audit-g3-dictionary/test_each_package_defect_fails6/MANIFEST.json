@@ -1,0 +1,32 @@
+{
+ "built_with_encoder_sha256": "f88045b11fb765172cebb7c0cab4eb6e5d8eb6fd4eb9b3b952010834359b1b44",
+ "dictionary_sha256": "15ed30695b37b981ab64040ba150fd2066e2c52c314581018f32d0d695f62e3b",
+ "dictionary_version": "v5p-top1m-indic3-forced6-2026-12-06",
+ "eos_token_id": 130822,
+ "files": {
+  "tables/meta.json": {
+   "bytes": 210,
+   "sha256": "6b0f460beefa3bd68e8c84e2693a87eef3d7a51d8555c4777b7e7ad5548389a0"
+  },
+  "tables/units_bytes.pkl": {
+   "bytes": 1428431,
+   "sha256": "79857193f50694d24754901299951a18c2e4fca01151671b1222198211a1451c"
+  }
+ },
+ "forced_placeholders": [
+  "<EMAIL>",
+  "<PHONE>",
+  "<ADDRESS>",
+  "<NAME>",
+  "<ID>",
+  "<SECRET>",
+  " <EMAIL>",
+  " <PHONE>",
+  " <ADDRESS>",
+  " <NAME>",
+  " <ID>",
+  " <SECRET>"
+ ],
+ "id_space": "dictionary order",
+ "vocab_size": 131149
+}

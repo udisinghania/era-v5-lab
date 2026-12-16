@@ -1,0 +1,36 @@
+{
+  "repo": "maheshsv/erav5-mixture-plan",
+  "path": "",
+  "url": "https://github.com/maheshsv/erav5-mixture-plan",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "scripts",
+      "path": "scripts",
+      "contentType": "directory"
+    },
+    {
+      "name": "ASSIGNMENT.md",
+      "path": "ASSIGNMENT.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "band_stats.json",
+      "path": "band_stats.json",
+      "contentType": "file"
+    },
+    {
+      "name": "mixture.yaml",
+      "path": "mixture.yaml",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

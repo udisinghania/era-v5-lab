@@ -1,0 +1,2455 @@
+
+FILE teams/03-tokenizer/baseline/compare_ref.py
+import json
+
+ref  = json.load(open("reference_outputs/evaluate_fertility_flores.json", encoding="utf-8"))
+mine = json.load(open("evaluate_fertility_flores.json", encoding="utf-8"))
+
+def walk(a, b, path=""):
+    if isinstance(a, dict):
+        for k in a:
+            if k in b:
+                yield from walk(a[k], b[k], f"{path}/{k}")
+            else:
+                print("missing in mine:", f"{path}/{k}")
+    elif isinstance(a, list):
+        for i, (x, y) in enumerate(zip(a, b)):
+            yield from walk(x, y, f"{path}[{i}]")
+    elif isinstance(a, (int, float)) and not isinstance(a, bool) and isinstance(b, (int, float)):
+        yield path, a, b, abs(a - b)
+
+worst = 0
+for path, r, m, d in walk(ref, mine):
+    if "Brahmic" not in path or "time" in path.lower() or "sec" in path.lower():
+        continue
+    flag = "  <-- DIFF > 0.001" if d > 0.001 else ""
+    print(f"{path:60s} ref={r:<12} mine={m:<12} diff={d:.6f}{flag}")
+    worst = max(worst, d)
+
+print("\nLargest difference:", worst)
+print("RESULT:", "PASS (within 0.001)" if worst <= 0.001 else "CHECK THE FLAGGED ROWS")
+
+FILE teams/03-tokenizer/baseline/reproduce.md
+# BrahmicTokenizer-131K baseline reproduction
+
+- Repo: github.com/theschoolofai/BrahmicTokenizer-131K, commit `7dfcf398172c825c6689ad578e8b484ca5f57bc9`
+- Machine: Windows 11, PowerShell, Python venv, `Python 3.12.7`
+- Result: **reproduced exactly.** All 4 verify scripts pass. FLORES-200 fertility matches the reference with a largest difference of 0.000000 (required ≤ 0.001).
+
+## 1. Verify scripts
+
+| Script | Result |
+|---|---|
+| verify_no_cross_script_merges | PASS: 0 cross-script entries in 301,398 merges |
+| verify_max_byte_length | PASS: vocab 131,072 (130,716 normal + 356 special), longest token 32 bytes |
+| verify_kronecker_constraints_unified | PASS: max byte ≤ 32 and 0 cross-script at POS_DIM=32 |
+| verify_sarvam_m_structural_identity | STRUCTURALLY IDENTICAL: vocab, 301,398 merges (same rank order), 356 added tokens |
+
+### 1.1 No cross-script merges
+
+```
+> python verify_no_cross_script_merges.py tokenizer.json
+tokenizer:         tokenizer.json
+merge-rule entries: 301,398
+cross-script:      0
+PASS: no cross-script entries in the merge list.
+```
+
+### 1.2 Max byte length
+
+```
+> python verify_max_byte_length.py tokenizer.json
+tokenizer:           tokenizer.json
+vocab size:          131,072
+  normal:            130,716
+  special:           356
+  byte-fallback:     0
+max_bytes limit:     32
+longest normal token: 32 bytes  (token: 'ĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠĠ')
+tokens > 32 bytes: 0
+PASS: all 130,716 normal tokens are within 32 bytes.
+```
+
+### 1.3 Kronecker constraints
+
+```
+> python verify_kronecker_constraints_unified.py tokenizer.json
+tokenizer:              tokenizer.json
+pre_tokenizer:          ByteLevel
+vocab_size:             131,072
+normal tokens:          131,072
+special tokens:         0
+max byte length:        32  (token='--------------------------------')
+tokens > 32 bytes:      0
+cross-script tokens:    0
+
+KE constraint check (POS_DIM=32):
+  max byte ≤ 32:        PASS
+  0 cross-script:       PASS
+
+RESULT: PASS — tokenizer satisfies both Kronecker constraints at POS_DIM=32.
+```
+
+### 1.4 Structural identity
+
+```
+> python verify_sarvam_m_structural_identity.py tokenizer.json tokenizer.json
+tokenizer A:  tokenizer.json
+tokenizer B:  tokenizer.json
+
+--- Normal-vocab tokens ---
+  |A|:              131,072
+  |B|:              131,072
+  identical:        131,072
+  only in A:        0
+  only in B:        0
+
+--- BPE merges ---
+  |A|:              301,398
+  |B|:              301,398
+  identical (set):  301,398
+  only in A:        0
+  only in B:        0
+  rank order same:  True
+
+--- Added / special tokens ---
+  |A|:              356
+  |B|:              356
+  identical:        356
+  only in A:        0
+  only in B:        0
+
+=== Summary ===
+vocab identical:   True
+merges identical:  True (rank order: True)
+added identical:   True
+
+RESULT: STRUCTURALLY IDENTICAL — vocab, BPE table (content + rank), and added tokens all match.
+```
+
+## 2. FLORES-200 fertility (tokens per word)
+
+Data: FLORES-200 dev+devtest, 2,009 sentences per language, from
+https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz
+
+```
+python evaluate_fertility_flores.py --tokenizers all --languages all
+```
+
+Compared with `reference_outputs/evaluate_fertility_flores.json`.
+Checked with `compare_ref.py` (in this folder). Run it from the BrahmicTokenizer-131K repo root after the fertility script: `python compare_ref.py`.
+
+| Language | Mine | Reference | Diff |
+|---|---|---|---|
+| English (En) | 1.2352 | 1.2352 | 0.0000 |
+| Hindi (Hi) | 1.6429 | 1.6429 | 0.0000 |
+| Bengali (Bn) | 2.3295 | 2.3295 | 0.0000 |
+| Tamil (Ta) | 3.1166 | 3.1166 | 0.0000 |
+| Telugu (Te) | 3.0292 | 3.0292 | 0.0000 |
+| Kannada (Kn) | 3.2734 | 3.2734 | 0.0000 |
+| Malayalam (Ml) | 3.4738 | 3.4738 | 0.0000 |
+| Marathi (Mr) | 2.5723 | 2.5723 | 0.0000 |
+| Gujarati (Gu) | 2.2748 | 2.2748 | 0.0000 |
+| Punjabi (Pa) | 2.5955 | 2.5955 | 0.0000 |
+| Odia (Or) | 4.1287 | 4.1287 | 0.0000 |
+| Assamese (As) | 2.7535 | 2.7535 | 0.0000 |
+| **Mean Brahmic (11)** | **2.8355** | **2.8355** | **0.0000** |
+
+**Result: reproduced. Largest difference 0.000000 (required ≤ 0.001).**
+
+## 3. Notes
+
+- FLORES was extracted to `C:\tmp\flores200_dataset`, because the script reads `/tmp/flores200_dataset`.
+- Comparator tokenizers that did not load: Gemma-3-1B and Llama-3.1-8B (gated on Hugging Face, access not yet granted) and Krutrim-1 (needs torch). They do not affect the BrahmicTokenizer-131K baseline.
+
+## 4. Independent second reproduction (macOS) and harness check
+
+The same reproduction was re-run on 27 Oct 2026 on an Apple Silicon Mac. Environment: Python 3.11.5, tokenizers 0.23.3, transformers 5.21.0, tiktoken 0.14.0, datasets 5.1.0.
+
+- `tokenizer.json` sha256: `01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff`. It matches the baseline line in `../v0/SHA256SUMS`. v0 itself renames reserved slots and has its own sha256; see `../v0/special_slots.md`.
+- FLORES tarball sha256: `b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6`.
+- All 4 verify scripts exit 0 with the same output as sections 1.1–1.4.
+- FLORES-200 fertility matches the table in section 2, with |Δ| = 0.0000 on all 13 columns.
+
+The team harness re-implements the same fertility method. It exits 1 if any column is more than 0.001 from the reference:
+
+```bash
+cd teams/03-tokenizer/harness
+python run_harness.py --tokenizers BrahmicTokenizer-131K --check-reference \
+    --brahmic-dir /path/to/BrahmicTokenizer-131K --flores-dir /path/to/flores200_dataset
+# max |d| = 0.0000 -> PASS   (exit 0)
+```
+
+The harness also loads Gemma-4 and the other comparators without an HF login (pinned revisions, `trust_remote_code=False`).
+The comparator rows are in `../COMPARE.md`.
+
+
+FILE teams/03-tokenizer/COMPARE.md
+# COMPARE: tokenizer comparison (Week 1)
+
+Produced by `harness/run_harness.py --tokenizers all --suites flores,code --check-reference` on 27 Oct 2026.
+HF tokenizers are pinned to the commit in `REGISTRY` (`harness/run_harness.py`), all load with `trust_remote_code=False` and no HF login.
+
+Tokenizer v0 (`v0/`, #107) only renames reserved special slots, so it encodes plain text to the same ids and has the same numbers as the BrahmicTokenizer-131K rows.
+
+**Pass bar:** beat BrahmicTokenizer-131K on mean Indic fertility; at most 2% worse on English (FLORES En fertility), HumanEval and MBPP (tokens / char).
+
+## FLORES-200 fertility (tokens / word, lower is better; Mean = 11 Indic languages)
+
+| Tokenizer | HF repo | En | Hi | Bn | Ta | Te | Kn | Ml | Mr | Gu | Pa | Or | As | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **BrahmicTokenizer-131K** | theschoolofai/BrahmicTokenizer-131K | 1.2352 | 1.6429 | 2.3295 | 3.1166 | 3.0292 | 3.2734 | 3.4738 | 2.5723 | 2.2748 | 2.5955 | 4.1287 | 2.7535 | **2.8355** |
+| o200k_base | tiktoken | 1.2229 | 1.6432 | 2.3330 | 3.1496 | 3.0486 | 3.3039 | 3.4955 | 2.5741 | 2.2901 | 2.7187 | 6.7948 | 2.7624 | 3.1013 |
+| Gemma-4 | google/gemma-4-E4B | 1.2366 | 1.3857 | 1.6764 | 2.3649 | 2.8299 | 3.2606 | 3.3266 | 1.9986 | 2.4006 | 2.8237 | 4.8339 | 2.8158 | 2.7015 |
+| Qwen3.8 | Qwen/Qwen3.8-27B | 1.2530 | 2.1566 | 3.0695 | 4.2182 | 4.6199 | 5.3352 | 5.5795 | 3.3347 | 4.0362 | 4.0662 | 5.4188 | 4.2060 | 4.1855 |
+| Qwen3-8B | Qwen/Qwen3-8B | 1.2572 | 4.7500 | 7.0953 | 9.9963 | 11.3522 | 11.8438 | 13.2906 | 6.6980 | 8.8635 | 7.7576 | 13.5997 | 7.7003 | 9.3588 |
+| DeepSeek-V4 | deepseek-ai/DeepSeek-V4-Flash-Base | 1.2306 | 2.9477 | 2.7854 | 4.9161 | 5.9688 | 6.2065 | 7.9431 | 4.2720 | 4.9805 | 4.6761 | 7.6055 | 3.7633 | 5.0968 |
+| Sarvam-30B | sarvamai/sarvam-30b | 1.2368 | 1.3857 | 1.6765 | 2.3649 | 2.3186 | 2.5618 | 2.9350 | 1.9986 | 1.9340 | 1.6313 | 1.9659 | 2.8159 | 2.1444 |
+| Sarvam-m | sarvamai/sarvam-m | 1.2672 | 1.9405 | 2.9155 | 3.5911 | 3.7030 | 3.8345 | 4.7443 | 3.1445 | 3.6214 | 3.1976 | 18.1782 | 4.7235 | 4.8722 |
+| Sarvam-1 | sarvamai/sarvam-1 | 1.4313 | 1.4039 | 2.0467 | 2.1554 | 2.1321 | 2.4001 | 2.8345 | 1.7765 | 1.8024 | 1.6826 | 2.3251 | 4.7451 | 2.3004 |
+| c0 (`train/train_bpe.py`) | not published | 1.2596 | 1.6310 | 2.2673 | 2.6597 | 2.5954 | 2.7836 | 3.0869 | 2.1067 | 2.1193 | 2.0053 | 2.6162 | 2.3402 | 2.3829 |
+| c0-v0ids (`--special-layout v0`) | not published | 1.2596 | 1.6311 | 2.2675 | 2.6597 | 2.5955 | 2.7836 | 3.0869 | 2.1067 | 2.1194 | 2.0053 | 2.6162 | 2.3405 | 2.3829 |
+
+## Code and math (tokens / char, lower is better)
+
+| Tokenizer | HumanEval | MBPP | GSM8K |
+|---|---|---|---|
+| **BrahmicTokenizer-131K** | 0.2951 | 0.3195 | 0.3010 |
+| o200k_base | 0.2934 | 0.3169 | 0.2995 |
+| Gemma-4 | 0.3340 | 0.3876 | 0.3505 |
+| Qwen3.8 | 0.3170 | 0.3318 | 0.3525 |
+| Qwen3-8B | 0.2980 | 0.3169 | 0.3469 |
+| DeepSeek-V4 | 0.2976 | 0.3265 | 0.3015 |
+| Sarvam-30B | 0.3340 | 0.3876 | 0.3505 |
+| Sarvam-m | 0.3073 | 0.3378 | 0.3508 |
+| Sarvam-1 | 0.3780 | 0.4240 | 0.3805 |
+| c0 (`train/train_bpe.py`) | 0.2979 | 0.3226 | 0.3038 |
+| c0-v0ids (`--special-layout v0`) | 0.2979 | 0.3226 | 0.3038 |
+
+## Cross-checks against the paper's reference outputs
+
+Rows that also appear in `BrahmicTokenizer-131K/reference_outputs/evaluate_fertility_flores.json` match to 4 decimals:
+Brahmic, Qwen3-8B, Sarvam-30B, Sarvam-1. Also identical to 4 decimals:
+
+- DeepSeek-V4 = the reference DeepSeek-R1 row: V4 kept the R1 tokenizer.
+- Gemma-4 = the reference Gemma-3-1B row: same tokenizer.
+- o200k_base Indic columns = the reference GPT-OSS-120B row (GPT-OSS uses o200k).
+
+Sarvam-30B and Gemma-4 tokenize Hindi, Bengali and code identically but differ on Te/Kn/Ml/Gu/Pa/Or, where Sarvam-30B is much better.
+
+## Reading the table
+
+- Two comparators beat BrahmicTokenizer-131K on Indic already: Sarvam-30B (2.14) and Sarvam-1 (2.30). Both are **> 13% worse on code**, so neither passes the bar.
+- **c0 passes the bar, with almost no English margin:**
+  - Indic: −15.96%
+  - HumanEval: +0.95%
+  - MBPP: +0.97%
+  - English: **+1.98% (limit 2.00%)**
+
+  The English loss comes from keeping only the first 114,432 o200k ranks. Pruning the base by English and code token frequency instead of by rank is the main Week 2 change.
+- c0 is the Week 1 pipeline proof, not a release candidate. It is trained on 20 MB of FineWeb-2 per language, and its slot sizes in `train/slots.json` are not tuned.
+
+## Reproduce c0 (about 2 minutes after the download)
+
+```bash
+python train/fetch_corpus.py --out $WORK/corpus --mb 20        # FineWeb-2, never FLORES
+python train/train_bpe.py --corpus $WORK/corpus --out $WORK/c0 --brahmic-dir $BRAHMIC
+#   3 verify scripts PASS + structural diff vs BrahmicTokenizer-131K reported; sha256 a635bc3d601925a80f7792ba73f7aba6867a688a61bb9031481eeed5578173c1
+python harness/run_harness.py --tokenizers BrahmicTokenizer-131K --candidate c0=$WORK/c0/tokenizer.json \
+    --suites flores,code --check-reference --brahmic-dir $BRAHMIC --flores-dir $WORK/flores200_dataset
+```
+
+The build is deterministic: two runs gave the same sha256. Layout, corpus hashes and verify results are in `train/c0_manifest.json`.
+The tokenizer.json (5,674,537 bytes) is not committed because pr-guard rejects files over 5 MiB (5,242,880 bytes).
+
+## c0-v0ids: c0 with tokenizer v0's special ids
+
+`train_bpe.py --special-layout v0 --v0-tokenizer <v0 tokenizer.json>` keeps all 356 v0 special tokens (#107) at their exact ids and strings. This includes the 9 at scattered ids (36, 128512, 128601, 129279, 129411, 129994, 130173, 130174, 130226) and the g10/lang/ctrl slot blocks.
+
+- Normal tokens fill the other 130,716 ids, so the o200k base has 100 fewer tokens than c0. The pass-bar numbers do not change, and no column moves by more than 0.0003.
+- The build checks the v0 file against `v0/SHA256SUMS`.
+- Its added tokens match v0 entry for entry, and a chat-formatted sample gives the same special-token ids as v0.
+- Three verify scripts PASS. The structural diff against v0 reports `added identical: True`.
+- sha256 `7e9bb94cb43e2395b9b250d1c64500a6f66da020aba136b9147f0590bfd5839d`. The layout is in `train/c0_v0ids_manifest.json`; 4 v0 special ids fall inside the Gurmukhi block.
+
+## v1-c1: Dravidian rebalance with the v1 normalizer (#128)
+
+| Tokenizer | En | Hi | Bn | Ta | Te | Kn | Ml | Mr | Gu | Pa | Or | As | Mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BrahmicTokenizer-131K | 1.2352 | 1.6429 | 2.3295 | 3.1166 | 3.0292 | 3.2734 | 3.4738 | 2.5723 | 2.2748 | 2.5955 | 4.1287 | 2.7535 | 2.8355 |
+| c0 | 1.2596 | 1.6310 | 2.2673 | 2.6597 | 2.5954 | 2.7836 | 3.0869 | 2.1067 | 2.1193 | 2.0053 | 2.6162 | 2.3402 | 2.3829 |
+| **v1-c1** | 1.2596 | 1.6284 | 2.2312 | 2.5932 | 2.5562 | 2.7472 | 3.0331 | 2.1067 | 2.2239 | 2.0137 | 2.4844 | 2.2791 | **2.3543** |
+
+Code is the same as c0: HumanEval 0.2979, MBPP 0.3226, GSM8K 0.3038 tokens / char.
+
+The pass bar against BrahmicTokenizer-131K still holds:
+
+| Metric | v1-c1 vs BrahmicTokenizer-131K |
+|---|---|
+| Mean Indic | **−16.97%** (beats it) |
+| English | +1.98% |
+| HumanEval | +0.95% |
+| MBPP | +0.97% |
+
+Every Indic language is better than BrahmicTokenizer-131K.
+
+- **Build:**
+  - `train_bpe.py --slots train/slots_v1.json --special-layout v0 --normalizer v1`
+  - sha256 `7d2cff92053170fdb17b301448964f1770d88df247b2e794256254227f86af44`
+  - Manifest: `train/v1_c1_manifest.json`. The three gating verify scripts PASS, and the structural diff against v0 reports `added identical: True`.
+- **Changes vs c0:**
+  1. The #134 normalizer (`nfc+chillu+nukta-BnPa`) is applied before counting words and written into tokenizer.json. Measured alone, it lowers the mean from 2.3829 to 2.3646. Pa −3.0%, As −2.6% and Bn −1.6% gain the most, because the merges are now learned on normalized text.
+  2. Ta, Te, Kn and Ml use 60 MB of FineWeb-2 each, up from 20 MB.
+  3. Slots: Ta, Te, Kn and Ml get +512 merges in total, plus Odia +256. Gujarati gives up 512 and Gurmukhi 256. Devanagari and the o200k base are unchanged, so English and code do not move.
+- **vs c0:** Ta −2.5%, Te −1.5%, Kn −1.3%, Ml −1.7%, Or −5.0%. The cost is Gu +4.9% (still −2.2% vs BrahmicTokenizer-131K) and Pa +0.4%.
+- **Training text:** no FLORES sentence (40 or more characters) appears verbatim in the training corpus. All 11 languages were checked. No IN22, HumanEval, MBPP or GSM8K text is used.
+- **Other slot splits tried** (same data and normalizer; FLORES mean Indic):
+
+| Split | Mean Indic | Note |
+|---|---|---|
+| c0 slots | 2.3590 | |
+| v1-c1 | 2.3543 | |
+| Greedy per-merge-gain allocation, Devanagari kept at 3,072 | 2.3488 | Dravidian worse than c0, Gu only −0.3% vs v0 |
+| Unconstrained greedy allocation | 2.3391 | **rejected**: Hindi +6.3% vs BrahmicTokenizer-131K |
+
+  These five splits were chosen on FLORES, so the gaps between them are small and somewhat tuned to it. The real limit is the fixed 16,384 merge budget: freeing base slots (o200k pruning by usage) is the next lever.
+- **Reproduce:**
+  1. `fetch_corpus.py --mb 20` (all languages), then `fetch_corpus.py --mb 60 --langs Ta,Te,Kn,Ml` into the same directory.
+  2. Run the build above. Corpus hashes are in the manifest.
+
+
+
+FILE teams/03-tokenizer/harness/run_harness.py
+#!/usr/bin/env python3
+"""
+run_harness.py
+==============
+
+One benchmark for every tokenizer the team compares. It measures:
+
+  flores  FLORES-200 dev+devtest fertility (tokens / whitespace word) on the 11
+          Brahmic languages and English. Same method as the reference script
+          BrahmicTokenizer-131K/evaluate_fertility_flores.py, so the numbers
+          diff 1:1 against reference_outputs/evaluate_fertility_flores.json.
+  code    tokens / char on HumanEval (prompt + canonical_solution), MBPP-sanitized
+          test (code) and GSM8K train (question + "\\n" + answer). Same corpora as
+          BrahmicTokenizer-131K/evaluate_code_math.py.
+
+Pass bar (Week plan): a candidate beats BrahmicTokenizer-131K on mean Indic
+fertility and is at most 2% worse on English fertility, HumanEval and MBPP.
+
+Usage
+-----
+    # Gate 1: the baseline matches the committed reference within 0.001
+    python run_harness.py --tokenizers BrahmicTokenizer-131K \\
+        --brahmic-dir /path/to/BrahmicTokenizer-131K --check-reference
+
+    # Full comparator table
+    python run_harness.py --tokenizers all --suites flores,code --out results.json --md results.md
+
+    # A candidate from train_bpe.py, judged against the pass bar
+    python run_harness.py --tokenizers BrahmicTokenizer-131K,o200k_base \\
+        --candidate mine=/path/to/tokenizer.json --suites flores,code
+
+Data: FLORES-200 under --flores-dir (see baseline/reproduce.md for the
+download). The code suite downloads public datasets through `datasets`.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+
+LANGS = [
+    ("eng_Latn", "En"), ("hin_Deva", "Hi"), ("ben_Beng", "Bn"), ("tam_Taml", "Ta"),
+    ("tel_Telu", "Te"), ("kan_Knda", "Kn"), ("mal_Mlym", "Ml"), ("mar_Deva", "Mr"),
+    ("guj_Gujr", "Gu"), ("pan_Guru", "Pa"), ("ory_Orya", "Or"), ("asm_Beng", "As"),
+]
+INDIC = [lbl for _, lbl in LANGS if lbl != "En"]
+CODE_CORPORA = ["HumanEval", "MBPP", "GSM8K"]
+
+BASELINE = "BrahmicTokenizer-131K"
+PASS_MARGIN = 0.02                       # at most 2% worse
+GUARDED = [("flores", "En"), ("code", "HumanEval"), ("code", "MBPP")]
+REFERENCE_TOL = 0.001
+
+# name -> (kind, source, pinned revision). Revisions pinned 27 Oct 2026 so a
+# re-run months later measures the same tokenizer files.
+REGISTRY = {
+    BASELINE:          ("brahmic",  "tokenizer.json", None),
+    "o200k_base":      ("tiktoken", "o200k_base", None),
+    "Gemma-4":         ("hf", "google/gemma-4-E4B",                 "411aa17b749aa952df1359d2dcea73917a544d9a"),
+    "Qwen3.8":         ("hf", "Qwen/Qwen3.8-27B",                   "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"),
+    "Qwen3-8B":        ("hf", "Qwen/Qwen3-8B",                      "b968826d9c46dd6066d109eabc6255188de91218"),
+    "DeepSeek-V4":     ("hf", "deepseek-ai/DeepSeek-V4-Flash-Base", "8855555deef230a27a21a8d6f294b7b7497759b6"),
+    "Sarvam-30B":      ("hf", "sarvamai/sarvam-30b",                "071ae95e933605ca1104a6b4524a36a98488efa4"),
+    "Sarvam-m":        ("hf", "sarvamai/sarvam-m",                  "01534a53c46f2788e392dbb3d994e0fa8f04d3fd"),
+    "Sarvam-1":        ("hf", "sarvamai/sarvam-1",                  "e9607337286ddf496d4a2562b194e489dcf3feea"),
+}
+
+
+def make_encoder(kind, src, rev):
+    if kind == "local":
+        from tokenizers import Tokenizer
+        t = Tokenizer.from_file(src)
+        return lambda s: t.encode(s).ids
+    if kind == "tiktoken":
+        import tiktoken
+        e = tiktoken.get_encoding(src)
+        return lambda s: e.encode(s, disallowed_special=())
+    if kind == "hf":
+        from transformers import AutoTokenizer
+        # trust_remote_code stays off: every registry entry loads without it.
+        t = AutoTokenizer.from_pretrained(src, revision=rev, trust_remote_code=False)
+        return lambda s: t.encode(s, add_special_tokens=False)
+    raise ValueError(kind)
+
+
+def load_flores(flores_dir):
+    root = Path(flores_dir)
+    if not (root / "dev").is_dir() or not (root / "devtest").is_dir():
+        sys.exit(f"ERROR: {root}/dev and {root}/devtest must exist. See baseline/reproduce.md.")
+    texts = {}
+    for code, lbl in LANGS:
+        lines = ((root / "dev" / f"{code}.dev").read_text(encoding="utf-8").splitlines()
+                 + (root / "devtest" / f"{code}.devtest").read_text(encoding="utf-8").splitlines())
+        texts[lbl] = [line for line in lines if line.strip()]
+    return texts
+
+
+def load_code():
+    from datasets import load_dataset
+    he = load_dataset("openai/openai_humaneval", split="test")
+    mbpp = load_dataset("google-research-datasets/mbpp", "sanitized", split="test")
+    gsm = load_dataset("openai/gsm8k", "main", split="train")
+    return {
+        "HumanEval": [r["prompt"] + r["canonical_solution"] for r in he],
+        "MBPP": [r["code"] for r in mbpp if r["code"]],
+        "GSM8K": [r["question"] + "\n" + r["answer"] for r in gsm],
+    }
+
+
+def run_flores(enc, texts):
+    row = {}
+    for lbl, lines in texts.items():
+        tok = sum(len(enc(line)) for line in lines)
+        words = sum(len(line.split()) for line in lines)
+        row[lbl] = round(tok / max(words, 1), 4)
+    row["Mean"] = round(sum(row[lbl] for lbl in INDIC) / len(INDIC), 4)
+    return row
+
+
+def run_code(enc, corpora):
+    row = {}
+    for name, texts in corpora.items():
+        tok = sum(len(enc(s)) for s in texts)
+        chars = sum(len(s) for s in texts)
+        row[name] = round(tok / max(chars, 1), 4)
+    return row
+
+
+def check_reference(results, reference_path):
+    """Gate 1: every FLORES column of the baseline within REFERENCE_TOL of the reference."""
+    ref = json.loads(Path(reference_path).read_text())[BASELINE]
+    got = results[BASELINE]["flores"]
+    worst = 0.0
+    print(f"\nReference check vs {reference_path} (tolerance {REFERENCE_TOL})")
+    for k in [lbl for _, lbl in LANGS] + ["Mean"]:
+        d = abs(got[k] - ref[k])
+        worst = max(worst, d)
+        print(f"  {k:<4} got={got[k]:.4f} ref={ref[k]:.4f} |d|={d:.4f}")
+    ok = worst <= REFERENCE_TOL
+    print(f"  max |d| = {worst:.4f} -> {'PASS' if ok else 'FAIL'}")
+    return ok
+
+
+def pass_bar(results, name):
+    """Candidate vs baseline: lower mean Indic, and <=2% worse on En / HumanEval / MBPP."""
+    base, cand = results[BASELINE], results[name]
+    checks = [("Indic mean fertility", cand["flores"]["Mean"], base["flores"]["Mean"],
+               cand["flores"]["Mean"] < base["flores"]["Mean"])]
+    for suite, key in GUARDED:
+        if suite in cand and suite in base:
+            limit = base[suite][key] * (1 + PASS_MARGIN)
+            checks.append((f"{key} ({suite})", cand[suite][key], base[suite][key], cand[suite][key] <= limit))
+    print(f"\nPass bar: {name} vs {BASELINE}")
+    for label, c, b, ok in checks:
+        print(f"  {label:<22} {c:.4f} vs {b:.4f} ({(c / b - 1) * 100:+.2f}%)  {'PASS' if ok else 'FAIL'}")
+    ok = all(c[3] for c in checks)
+    print(f"  -> {'PASS' if ok else 'FAIL'}")
+    return ok
+
+
+def to_markdown(results):
+    out = []
+    names = list(results)
+    if any("flores" in r for r in results.values()):
+        cols = [lbl for _, lbl in LANGS] + ["Mean"]
+        out += ["## FLORES-200 fertility (tokens / word, lower is better; Mean = 11 Indic)", "",
+                "| Tokenizer | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
+        for n in names:
+            if "flores" in results[n]:
+                out.append(f"| {n} | " + " | ".join(f"{results[n]['flores'][c]:.4f}" for c in cols) + " |")
+        out.append("")
+    if any("code" in r for r in results.values()):
+        out += ["## Code and math (tokens / char, lower is better)", "",
+                "| Tokenizer | " + " | ".join(CODE_CORPORA) + " |", "|---" * (len(CODE_CORPORA) + 1) + "|"]
+        for n in names:
+            if "code" in results[n]:
+                out.append(f"| {n} | " + " | ".join(f"{results[n]['code'][c]:.4f}" for c in CODE_CORPORA) + " |")
+        out.append("")
+    return "\n".join(out)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--tokenizers", default="all", help=f'"all" or comma list of {list(REGISTRY)}')
+    ap.add_argument("--candidate", action="append", default=[], metavar="NAME=PATH",
+                    help="a local tokenizer.json to evaluate and judge against the pass bar (repeatable)")
+    ap.add_argument("--suites", default="flores", help='comma list of "flores", "code"')
+    ap.add_argument("--brahmic-dir", default="../BrahmicTokenizer-131K",
+                    help="clone of github.com/theschoolofai/BrahmicTokenizer-131K")
+    ap.add_argument("--flores-dir", default="/tmp/flores200_dataset")
+    ap.add_argument("--check-reference", action="store_true",
+                    help=f"exit 1 unless {BASELINE} FLORES fertility is within {REFERENCE_TOL} of the reference")
+    ap.add_argument("--out", help="write results JSON here")
+    ap.add_argument("--md", help="write a markdown table here")
+    args = ap.parse_args()
+
+    brahmic_dir = Path(args.brahmic_dir)
+    names = list(REGISTRY) if args.tokenizers == "all" else [s.strip() for s in args.tokenizers.split(",") if s.strip()]
+    bad = [n for n in names if n not in REGISTRY]
+    if bad:
+        sys.exit(f"ERROR: unknown tokenizers {bad}. Available: {list(REGISTRY)}")
+    jobs = []
+    for n in names:
+        kind, src, rev = REGISTRY[n]
+        if kind == "brahmic":
+            kind, src = "local", str(brahmic_dir / src)
+        jobs.append((n, kind, src, rev))
+    candidates = []
+    for spec in args.candidate:
+        n, _, p = spec.partition("=")
+        if not p:
+            sys.exit(f"ERROR: --candidate expects NAME=PATH, got {spec!r}")
+        jobs.append((n, "local", p, None))
+        candidates.append(n)
+    if (args.check_reference or candidates) and BASELINE not in names:
+        sys.exit(f"ERROR: --check-reference and --candidate need {BASELINE} in --tokenizers.")
+
+    suites = [s.strip() for s in args.suites.split(",")]
+    data = {}
+    if "flores" in suites:
+        data["flores"] = load_flores(args.flores_dir)
+    if "code" in suites:
+        data["code"] = load_code()
+
+    results = {}
+    for n, kind, src, rev in jobs:
+        t0 = time.time()
+        try:
+            enc = make_encoder(kind, src, rev)
+        except Exception as e:  # one gated or missing tokenizer must not stop the table
+            print(f"=== {n}: LOAD FAIL {type(e).__name__}: {e}", flush=True)
+            continue
+        r = {"source": src, "revision": rev}
+        if "flores" in data:
+            r["flores"] = run_flores(enc, data["flores"])
+        if "code" in data:
+            r["code"] = run_code(enc, data["code"])
+        results[n] = r
+        summary = []
+        if "flores" in r:
+            summary.append(f"Indic mean={r['flores']['Mean']:.4f} En={r['flores']['En']:.4f}")
+        if "code" in r:
+            summary.append(" ".join(f"{k}={v:.4f}" for k, v in r["code"].items()))
+        print(f"=== {n}: {'  '.join(summary)}  ({time.time() - t0:.1f}s)", flush=True)
+
+    ok = True
+    if args.check_reference:
+        ok &= check_reference(results, brahmic_dir / "reference_outputs" / "evaluate_fertility_flores.json")
+    for n in candidates:
+        if n in results:
+            ok &= pass_bar(results, n)
+
+    if args.out:
+        Path(args.out).write_text(json.dumps(results, indent=2, ensure_ascii=False))
+        print(f"wrote {args.out}")
+    if args.md:
+        Path(args.md).write_text(to_markdown(results))
+        print(f"wrote {args.md}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+
+FILE teams/03-tokenizer/README.md
+# Team 03-tokenizer
+
+Put your work in a **topic folder**: `teams/03-tokenizer/<topic>/<file>`, for example `teams/03-tokenizer/harness/run.py`.
+Team documents named in the week plan (for example `benchmarks_v1.md`) may sit directly in the team folder. The team lead decides the topic names. Do not make personal folders. Do not make new folders under `teams/`.
+Open a pull request; the lead reviews and merges it. The pr-guard check must pass.
+
+## Status (updated 28 Oct 2026)
+
+Each task is a GitHub issue titled `[G3] ...`. The issue is the source of truth; this table is the index.
+[All G3 issues](https://github.com/theschoolofai/era-v5-lab/issues?q=is%3Aissue+%5BG3%5D+in%3Atitle)
+
+### Open tasks
+
+| Issue | Task | Owner | State |
+|---|---|---|---|
+| #127 | Rebase #126 (`train_bpe.py --special-layout v0`) on main | @sohamniyogi | waiting on rebase |
+| #128 | v1 idea 3: rebalance Dravidian merges in the retrain | @sohamniyogi | in progress |
+| #129 | v1 idea 2: NFC + Malayalam chillu normalizer | **open, claim it on the issue** | unclaimed |
+| #130 | Harness: structural-identity check Sarvam-m vs Tekken | @riyaagrahari | open |
+| #131 | COMPARE.md: v0 results table (TSAI follow-up to #107) | @HariniJasti | open |
+| #132 | Fill `g10_slot_00..63` with the G10 special-token list | @rjvim | waiting on G10 (31 Oct) |
+
+### Done
+
+| PR | What | By |
+|---|---|---|
+| #72 | Baseline reproduced: BrahmicTokenizer-131K, FLORES mean fertility 2.8355 (exact match) | @HariniJasti |
+| #107 | v0: reserved special slots named (G10, lang, ctrl blocks) | @rjvim |
+| #108 | Harness, `train_bpe.py` with fixed script slots, c0 build, COMPARE.md | @sohamniyogi |
+
+### Areas
+
+| Area | Folder | Owner |
+|---|---|---|
+| Baseline and COMPARE.md | `baseline/`, `COMPARE.md` | @HariniJasti |
+| Harness | `harness/` | @riyaagrahari |
+| Training (`train_bpe.py`, c0, v1 retrain) | `train/` | @sohamniyogi |
+| v0 special slots | `v0/` | @rjvim |
+
+### Decisions (do not change without a team note)
+
+- Vocab size stays **131,072**, so G4 can size the embedding now.
+- Ids **130822-131071** are reserved specials: `g10_slot` 130822-130885, `lang_slot` 130886-130917, `ctrl_slot` 130918-130949, `reserved_128..249` 130950-131071. See `v0/special_slots.md`.
+- v1 and later keep every special id. Fill a slot by renaming its string only and keep `special: true`. Never reuse an id a model was trained with.
+- Eval text (FLORES-200, IN22, HumanEval, MBPP, GSM8K) is never used for training.
+- Pass bar (COMPARE.md): beat BrahmicTokenizer-131K on mean Indic fertility, at most 2% worse on English, HumanEval and MBPP.
+
+### Dates (IST)
+
+- **Sat 31 Oct:** G10 sends the final special-token list (#132).
+- **Sat 31 Oct, 23:59:** diagnosis due for everyone (all rows + medicine sheet).
+
+### Keeping this current
+
+- Starting a task: comment on its issue. New task: open a `[G3] ...` issue and add a row here in your next PR.
+- Your PR says `Closes #NNN`. In the same PR, move the row from Open to Done.
+- Blocked: say so on the issue and change State here.
+
+
+FILE teams/03-tokenizer/train/c0_manifest.json
+{
+  "tokenizer": "tokenizer.json",
+  "sha256": "a635bc3d601925a80f7792ba73f7aba6867a688a61bb9031481eeed5578173c1",
+  "vocab_size": 131072,
+  "merges": 130560,
+  "layout": {
+    "base": [
+      0,
+      114432
+    ],
+    "Devanagari": [
+      114432,
+      117504
+    ],
+    "Bengali": [
+      117504,
+      119552
+    ],
+    "Tamil": [
+      119552,
+      121088
+    ],
+    "Telugu": [
+      121088,
+      122880
+    ],
+    "Kannada": [
+      122880,
+      124672
+    ],
+    "Malayalam": [
+      124672,
+      126720
+    ],
+    "Gujarati": [
+      126720,
+      128256
+    ],
+    "Gurmukhi": [
+      128256,
+      129536
+    ],
+    "Oriya": [
+      129536,
+      130816
+    ],
+    "specials": [
+      130816,
+      131072
+    ]
+  },
+  "slots": {
+    "Devanagari": 3072,
+    "Bengali": 2048,
+    "Tamil": 1536,
+    "Telugu": 1792,
+    "Kannada": 1792,
+    "Malayalam": 2048,
+    "Gujarati": 1536,
+    "Gurmukhi": 1280,
+    "Oriya": 1280
+  },
+  "special_tokens": [
+    "<|begin_of_text|>",
+    "<|end_of_text|>",
+    "<|pad|>",
+    "<|unk|>",
+    "<|im_start|>",
+    "<|im_end|>",
+    "<|system|>",
+    "<|user|>",
+    "<|assistant|>",
+    "<|tool_call|>",
+    "<|tool_result|>",
+    "<|think|>",
+    "<|/think|>",
+    "<|fim_prefix|>",
+    "<|fim_middle|>",
+    "<|fim_suffix|>"
+  ],
+  "reserved_special_slots": 240,
+  "base": {
+    "source": "tiktoken o200k_base",
+    "kept": 114432,
+    "dropped": {
+      "over_32_bytes": 130,
+      "cross_script": 22
+    }
+  },
+  "corpus": {
+    "Hi": {
+      "config": "hin_Deva",
+      "file": "Hi.txt",
+      "docs": 3005,
+      "bytes": 20009692,
+      "sha256": "f9a7d43e3b7c48822bfb7a3db914c4d40d07070476f9614e559884b1caa9d2b5"
+    },
+    "Mr": {
+      "config": "mar_Deva",
+      "file": "Mr.txt",
+      "docs": 2365,
+      "bytes": 20008325,
+      "sha256": "a88050d1f29f60ab38b13476c0c68d66181ee931a4863c68ba559ee4eddd6a63"
+    },
+    "Bn": {
+      "config": "ben_Beng",
+      "file": "Bn.txt",
+      "docs": 2559,
+      "bytes": 20005912,
+      "sha256": "e0b4300e27dc38c3adccaea323d79ab6fb8684d4a93da6334cfa546775535512"
+    },
+    "As": {
+      "config": "asm_Beng",
+      "file": "As.txt",
+      "docs": 1957,
+      "bytes": 20014599,
+      "sha256": "e70f690035803f74eef34a635b2af81b97bf1cbb667524a64e3b8a7684fe5ad3"
+    },
+    "Ta": {
+      "config": "tam_Taml",
+      "file": "Ta.txt",
+      "docs": 1956,
+      "bytes": 20037818,
+      "sha256": "6058f42af3fea7e03545073ee9d8b18db639e813538bd4d05ad32c11a5eb394c"
+    },
+    "Te": {
+      "config": "tel_Telu",
+      "file": "Te.txt",
+      "docs": 1874,
+      "bytes": 20005655,
+      "sha256": "4701046f488148c41790164893492ba89810c9ff856d7e96b51c7474f404ef04"
+    },
+    "Kn": {
+      "config": "kan_Knda",
+      "file": "Kn.txt",
+      "docs": 2594,
+      "bytes": 20003484,
+      "sha256": "4e3395e550b4d6e0520cd9f5f85d44f944f8c1cd7573daa4c18c4b752c34513c"
+    },
+    "Ml": {
+      "config": "mal_Mlym",
+      "file": "Ml.txt",
+      "docs": 1876,
+      "bytes": 20003079,
+      "sha256": "41775b98bccb08ff6c0bd5df026b76283fd39bf50269256a052a715f37a5c967"
+    },
+    "Gu": {
+      "config": "guj_Gujr",
+      "file": "Gu.txt",
+      "docs": 2529,
+      "bytes": 20000911,
+      "sha256": "943f95aa574095336246f027e8fdf48a285cae030eae6a17afcc24aaaa1eb254"
+    },
+    "Pa": {
+      "config": "pan_Guru",
+      "file": "Pa.txt",
+      "docs": 2390,
+      "bytes": 20060925,
+      "sha256": "2e3afa28202e7fad167cb3ec48ce82ba85f2363bb56ec353f03c18c39e85c7ac"
+    },
+    "Or": {
+      "config": "ory_Orya",
+      "file": "Or.txt",
+      "docs": 4380,
+      "bytes": 20001012,
+      "sha256": "0135111913bfddf8d720790a2c7f49740f32552099ee7824d69890e57cddfbdf"
+    }
+  },
+  "slots_json_sha256": "bffb8e267f53d71781062591493aa5b84efec4c9ff9fb13509ca4a291902457b",
+  "build_seconds": 71,
+  "verify": {
+    "verify_no_cross_script_merges.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "PASS: no cross-script entries in the merge list."
+      ]
+    },
+    "verify_max_byte_length.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "PASS: all 130,816 normal tokens are within 32 bytes."
+      ]
+    },
+    "verify_kronecker_constraints_unified.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "max byte ≤ 32:        PASS",
+        "0 cross-script:       PASS",
+        "RESULT: PASS — tokenizer satisfies both Kronecker constraints at POS_DIM=32."
+      ]
+    },
+    "verify_sarvam_m_structural_identity.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "identical:        96,066",
+        "identical:        254",
+        "vocab identical:   False",
+        "merges identical:  False (rank order: False)",
+        "added identical:   False",
+        "RESULT: BPE TABLES DIFFER — 35,255 merges only in A, 206,093 only in B, rank-order match = False."
+      ]
+    }
+  },
+  "structural_diff_against": "BrahmicTokenizer-131K/tokenizer.json"
+}
+
+FILE teams/03-tokenizer/train/c0_v0ids_manifest.json
+{
+  "tokenizer": "tokenizer.json",
+  "sha256": "7e9bb94cb43e2395b9b250d1c64500a6f66da020aba136b9147f0590bfd5839d",
+  "vocab_size": 131072,
+  "merges": 130460,
+  "layout": {
+    "base": [
+      0,
+      114333,
+      {
+        "special_ids_inside": [
+          36
+        ]
+      }
+    ],
+    "Devanagari": [
+      114333,
+      117405
+    ],
+    "Bengali": [
+      117405,
+      119453
+    ],
+    "Tamil": [
+      119453,
+      120989
+    ],
+    "Telugu": [
+      120989,
+      122781
+    ],
+    "Kannada": [
+      122781,
+      124573
+    ],
+    "Malayalam": [
+      124573,
+      126621
+    ],
+    "Gujarati": [
+      126621,
+      128157
+    ],
+    "Gurmukhi": [
+      128157,
+      129441,
+      {
+        "special_ids_inside": [
+          128512,
+          128601,
+          129279,
+          129411
+        ]
+      }
+    ],
+    "Oriya": [
+      129441,
+      130725,
+      {
+        "special_ids_inside": [
+          129994,
+          130173,
+          130174,
+          130226
+        ]
+      }
+    ],
+    "specials": {
+      "from": "tokenizer v0",
+      "count": 356,
+      "ids_outside_top_block": [
+        36,
+        128512,
+        128601,
+        129279,
+        129411,
+        129994,
+        130173,
+        130174,
+        130226
+      ]
+    }
+  },
+  "slots": {
+    "Devanagari": 3072,
+    "Bengali": 2048,
+    "Tamil": 1536,
+    "Telugu": 1792,
+    "Kannada": 1792,
+    "Malayalam": 2048,
+    "Gujarati": 1536,
+    "Gurmukhi": 1280,
+    "Oriya": 1280
+  },
+  "special_layout": "v0",
+  "v0_tokenizer_sha256": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5",
+  "special_tokens": 356,
+  "base": {
+    "source": "tiktoken o200k_base",
+    "kept": 114332,
+    "dropped": {
+      "over_32_bytes": 130,
+      "cross_script": 22
+    }
+  },
+  "corpus": {
+    "Hi": {
+      "config": "hin_Deva",
+      "file": "Hi.txt",
+      "docs": 3005,
+      "bytes": 20009692,
+      "sha256": "f9a7d43e3b7c48822bfb7a3db914c4d40d07070476f9614e559884b1caa9d2b5"
+    },
+    "Mr": {
+      "config": "mar_Deva",
+      "file": "Mr.txt",
+      "docs": 2365,
+      "bytes": 20008325,
+      "sha256": "a88050d1f29f60ab38b13476c0c68d66181ee931a4863c68ba559ee4eddd6a63"
+    },
+    "Bn": {
+      "config": "ben_Beng",
+      "file": "Bn.txt",
+      "docs": 2559,
+      "bytes": 20005912,
+      "sha256": "e0b4300e27dc38c3adccaea323d79ab6fb8684d4a93da6334cfa546775535512"
+    },
+    "As": {
+      "config": "asm_Beng",
+      "file": "As.txt",
+      "docs": 1957,
+      "bytes": 20014599,
+      "sha256": "e70f690035803f74eef34a635b2af81b97bf1cbb667524a64e3b8a7684fe5ad3"
+    },
+    "Ta": {
+      "config": "tam_Taml",
+      "file": "Ta.txt",
+      "docs": 1956,
+      "bytes": 20037818,
+      "sha256": "6058f42af3fea7e03545073ee9d8b18db639e813538bd4d05ad32c11a5eb394c"
+    },
+    "Te": {
+      "config": "tel_Telu",
+      "file": "Te.txt",
+      "docs": 1874,
+      "bytes": 20005655,
+      "sha256": "4701046f488148c41790164893492ba89810c9ff856d7e96b51c7474f404ef04"
+    },
+    "Kn": {
+      "config": "kan_Knda",
+      "file": "Kn.txt",
+      "docs": 2594,
+      "bytes": 20003484,
+      "sha256": "4e3395e550b4d6e0520cd9f5f85d44f944f8c1cd7573daa4c18c4b752c34513c"
+    },
+    "Ml": {
+      "config": "mal_Mlym",
+      "file": "Ml.txt",
+      "docs": 1876,
+      "bytes": 20003079,
+      "sha256": "41775b98bccb08ff6c0bd5df026b76283fd39bf50269256a052a715f37a5c967"
+    },
+    "Gu": {
+      "config": "guj_Gujr",
+      "file": "Gu.txt",
+      "docs": 2529,
+      "bytes": 20000911,
+      "sha256": "943f95aa574095336246f027e8fdf48a285cae030eae6a17afcc24aaaa1eb254"
+    },
+    "Pa": {
+      "config": "pan_Guru",
+      "file": "Pa.txt",
+      "docs": 2390,
+      "bytes": 20060925,
+      "sha256": "2e3afa28202e7fad167cb3ec48ce82ba85f2363bb56ec353f03c18c39e85c7ac"
+    },
+    "Or": {
+      "config": "ory_Orya",
+      "file": "Or.txt",
+      "docs": 4380,
+      "bytes": 20001012,
+      "sha256": "0135111913bfddf8d720790a2c7f49740f32552099ee7824d69890e57cddfbdf"
+    }
+  },
+  "slots_json_sha256": "bffb8e267f53d71781062591493aa5b84efec4c9ff9fb13509ca4a291902457b",
+  "build_seconds": 67,
+  "verify": {
+    "verify_no_cross_script_merges.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "PASS: no cross-script entries in the merge list."
+      ]
+    },
+    "verify_max_byte_length.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "PASS: all 130,716 normal tokens are within 32 bytes."
+      ]
+    },
+    "verify_kronecker_constraints_unified.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "max byte ≤ 32:        PASS",
+        "0 cross-script:       PASS",
+        "RESULT: PASS — tokenizer satisfies both Kronecker constraints at POS_DIM=32."
+      ]
+    },
+    "verify_sarvam_m_structural_identity.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "identical:        96,096",
+        "identical:        356",
+        "vocab identical:   False",
+        "merges identical:  False (rank order: False)",
+        "added identical:   True",
+        "RESULT: BPE TABLES DIFFER — 35,227 merges only in A, 206,165 only in B, rank-order match = False."
+      ]
+    }
+  },
+  "structural_diff_against": "/private/tmp/claude-501/-Users-sohamniyogi-Development-personal/d772d489-112c-4b67-af21-31d8dcad206f/scratchpad/v0_tokenizer.json"
+}
+
+FILE teams/03-tokenizer/train/fetch_corpus.py
+#!/usr/bin/env python3
+"""
+fetch_corpus.py
+===============
+
+Streams a fixed-size monolingual sample per Brahmic language from FineWeb-2
+(HuggingFaceFW/fineweb-2, not gated) into <out>/<lang>.txt for train_bpe.py.
+
+The sample is the first N documents of the first train shard, in file order,
+so two runs with the same --mb produce the same bytes. FLORES-200 is the
+evaluation set and is never used here.
+
+Usage
+-----
+    python fetch_corpus.py --out /path/to/corpus --mb 20
+    python fetch_corpus.py --out /path/to/corpus --mb 20 --langs Hi,Or
+
+Do not commit the output. pr-guard rejects data files and files over 5 MB.
+"""
+import argparse
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+
+# Paper label -> FineWeb-2 config. Same 11 languages as the FLORES benchmark.
+LANGS = {
+    "Hi": "hin_Deva", "Bn": "ben_Beng", "Ta": "tam_Taml", "Te": "tel_Telu",
+    "Kn": "kan_Knda", "Ml": "mal_Mlym", "Mr": "mar_Deva", "Gu": "guj_Gujr",
+    "Pa": "pan_Guru", "Or": "ory_Orya", "As": "asm_Beng",
+}
+
+
+def fetch(lang, config, out_dir, budget):
+    from datasets import load_dataset
+
+    path = out_dir / f"{lang}.txt"
+    ds = load_dataset("HuggingFaceFW/fineweb-2", name=config, split="train", streaming=True)
+    h = hashlib.sha256()
+    n_docs = n_bytes = 0
+    with path.open("w", encoding="utf-8") as f:
+        for row in ds:
+            text = row["text"].strip()
+            if not text:
+                continue
+            chunk = text + "\n"
+            f.write(chunk)
+            b = chunk.encode("utf-8")
+            h.update(b)
+            n_docs += 1
+            n_bytes += len(b)
+            if n_bytes >= budget:
+                break
+    return {"config": config, "file": path.name, "docs": n_docs, "bytes": n_bytes, "sha256": h.hexdigest()}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--out", required=True, help="output directory (outside the repo)")
+    ap.add_argument("--mb", type=float, default=20, help="UTF-8 megabytes per language (default 20)")
+    ap.add_argument("--langs", default="all", help='"all" or comma list of labels, e.g. "Hi,Or"')
+    args = ap.parse_args()
+
+    langs = list(LANGS) if args.langs == "all" else [s.strip() for s in args.langs.split(",")]
+    bad = [lang for lang in langs if lang not in LANGS]
+    if bad:
+        sys.exit(f"ERROR: unknown languages {bad}. Available: {list(LANGS)}")
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    budget = int(args.mb * 1_000_000)
+    manifest_path = out_dir / "corpus_manifest.json"
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    for lang in langs:
+        t0 = time.time()
+        manifest[lang] = fetch(lang, LANGS[lang], out_dir, budget)
+        m = manifest[lang]
+        print(f"{lang} ({m['config']}): {m['docs']} docs, {m['bytes'] / 1e6:.1f} MB, "
+              f"sha256 {m['sha256'][:12]}  ({time.time() - t0:.0f}s)", flush=True)
+        manifest_path.write_text(json.dumps(manifest, indent=2))
+    print(f"wrote {manifest_path}")
+
+
+if __name__ == "__main__":
+    main()
+
+
+FILE teams/03-tokenizer/train/slots.json
+{
+  "_comment": "Fixed id layout for train_bpe.py. ids [0, base) = o200k_base prefix; then one contiguous block per Brahmic script in the order below; the top `special_slots` ids are special tokens. base = vocab_size - sum(scripts) - special_slots.",
+  "vocab_size": 131072,
+  "special_slots": 256,
+  "named_specials": [
+    "<|begin_of_text|>", "<|end_of_text|>", "<|pad|>", "<|unk|>",
+    "<|im_start|>", "<|im_end|>", "<|system|>", "<|user|>", "<|assistant|>",
+    "<|tool_call|>", "<|tool_result|>", "<|think|>", "<|/think|>",
+    "<|fim_prefix|>", "<|fim_middle|>", "<|fim_suffix|>"
+  ],
+  "scripts": {
+    "Devanagari": {"slots": 3072, "langs": ["Hi", "Mr"]},
+    "Bengali":    {"slots": 2048, "langs": ["Bn", "As"]},
+    "Tamil":      {"slots": 1536, "langs": ["Ta"]},
+    "Telugu":     {"slots": 1792, "langs": ["Te"]},
+    "Kannada":    {"slots": 1792, "langs": ["Kn"]},
+    "Malayalam":  {"slots": 2048, "langs": ["Ml"]},
+    "Gujarati":   {"slots": 1536, "langs": ["Gu"]},
+    "Gurmukhi":   {"slots": 1280, "langs": ["Pa"]},
+    "Oriya":      {"slots": 1280, "langs": ["Or"]}
+  }
+}
+
+
+FILE teams/03-tokenizer/train/slots_v1.json
+{
+  "_comment": "v1 retrain (#128): Dravidian +512 merges each, Odia +256, funded by Gujarati -512 and Gurmukhi -256; Devanagari and the base unchanged. Use with --special-layout v0 --normalizer v1. Fixed id layout for train_bpe.py. ids [0, base) = o200k_base prefix; then one contiguous block per Brahmic script in the order below; the top `special_slots` ids are special tokens. base = vocab_size - sum(scripts) - special_slots.",
+  "vocab_size": 131072,
+  "special_slots": 256,
+  "named_specials": [
+    "<|begin_of_text|>",
+    "<|end_of_text|>",
+    "<|pad|>",
+    "<|unk|>",
+    "<|im_start|>",
+    "<|im_end|>",
+    "<|system|>",
+    "<|user|>",
+    "<|assistant|>",
+    "<|tool_call|>",
+    "<|tool_result|>",
+    "<|think|>",
+    "<|/think|>",
+    "<|fim_prefix|>",
+    "<|fim_middle|>",
+    "<|fim_suffix|>"
+  ],
+  "scripts": {
+    "Devanagari": {
+      "slots": 3072,
+      "langs": [
+        "Hi",
+        "Mr"
+      ]
+    },
+    "Bengali": {
+      "slots": 2048,
+      "langs": [
+        "Bn",
+        "As"
+      ]
+    },
+    "Tamil": {
+      "slots": 1792,
+      "langs": [
+        "Ta"
+      ]
+    },
+    "Telugu": {
+      "slots": 1920,
+      "langs": [
+        "Te"
+      ]
+    },
+    "Kannada": {
+      "slots": 1920,
+      "langs": [
+        "Kn"
+      ]
+    },
+    "Malayalam": {
+      "slots": 2048,
+      "langs": [
+        "Ml"
+      ]
+    },
+    "Gujarati": {
+      "slots": 1024,
+      "langs": [
+        "Gu"
+      ]
+    },
+    "Gurmukhi": {
+      "slots": 1024,
+      "langs": [
+        "Pa"
+      ]
+    },
+    "Oriya": {
+      "slots": 1536,
+      "langs": [
+        "Or"
+      ]
+    }
+  }
+}
+
+
+FILE teams/03-tokenizer/train/train_bpe.py
+#!/usr/bin/env python3
+"""
+train_bpe.py
+============
+
+Builds a 131,072-id byte-level BPE tokenizer with a fixed id slot per Brahmic
+script, in the BrahmicTokenizer-131K format (HF tokenizer.json, o200k_base
+pre-tokenizer, GPT-2 ByteLevel).
+
+Id layout (from slots.json)
+---------------------------
+    [0, base)                    o200k_base tokens in rank order (English, code, ...)
+    [base, base + slots_1)       new merges for script 1 (e.g. Devanagari)
+    ...                          one contiguous block per script, in slots.json order
+    [vocab - special_slots, vocab)  special tokens: named ones, then <|reserved_N|>
+
+With --special-layout v0 the special ids are tokenizer v0's instead (#107):
+all 356 special entries are copied verbatim from the v0 tokenizer.json, at
+their exact ids (including the 9 outside the top block, e.g. 36 and 128512).
+Normal tokens then fill the remaining 130,716 ids in order, skipping those
+ids, so a script block may contain a special id; the manifest lists them.
+
+Method
+------
+1. Base. Walk o200k_base in rank order. Keep a token only if it is <= 32 bytes,
+   spans at most one script, and both halves of its merge were kept. Stop at
+   `base` tokens. The kept set is closed under its merges, so it is a valid BPE.
+2. Per script. Pre-tokenize the script's corpus with the o200k regex, keep only
+   pre-tokens whose non-Common characters are all in that script, encode them
+   with the base, and continue BPE training on those words for exactly `slots`
+   merges. A merge is allowed only if the result is <= 32 bytes, spans one
+   script, and is not already in the vocab.
+3. Specials fill the top `special_slots` ids, or v0's ids (--special-layout v0).
+
+Steps 1 and 2 enforce the four verify-script properties by construction:
+no cross-script merges, no normal token > 32 bytes. With --brahmic-dir the
+script runs the four verify scripts on the output as a final gate. The
+structural-identity script compares the output with --compare-to (default:
+the BrahmicTokenizer-131K tokenizer.json), not with itself; it reports the
+vocab / merge / special deltas and does not fail on a difference.
+
+Usage
+-----
+    python train_bpe.py --corpus /path/to/corpus --out /path/to/out \\
+        --brahmic-dir /path/to/BrahmicTokenizer-131K
+
+    # Same merges, but tokenizer v0's special ids (build v0 with v0/build_v0.py)
+    python train_bpe.py --corpus /path/to/corpus --out /path/to/out \\
+        --special-layout v0 --v0-tokenizer /path/to/v0_tokenizer.json \\
+        --brahmic-dir /path/to/BrahmicTokenizer-131K
+
+    # v1 retrain (#128): v0 ids, #134 normalizer applied before counting words
+    python train_bpe.py --corpus /path/to/corpus --out /path/to/out --slots slots_v1.json \\
+        --special-layout v0 --v0-tokenizer /path/to/v0_tokenizer.json --normalizer v1 \\
+        --brahmic-dir /path/to/BrahmicTokenizer-131K
+
+Writes <out>/tokenizer.json and <out>/manifest.json (sha256, slot table,
+corpus hashes, verify results). Exit 1 if a verify script fails.
+"""
+import argparse
+import hashlib
+import heapq
+import json
+import subprocess
+import sys
+import time
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+
+MAX_BYTES = 32
+
+# Script ranges and name prefixes: the union of the classifiers in
+# verify_no_cross_script_merges.py and verify_kronecker_constraints_unified.py,
+# so a token we accept is accepted by both.
+INDIC_RANGES = {
+    "Devanagari": (0x0900, 0x097F), "Bengali": (0x0980, 0x09FF), "Gurmukhi": (0x0A00, 0x0A7F),
+    "Gujarati": (0x0A80, 0x0AFF), "Oriya": (0x0B00, 0x0B7F), "Tamil": (0x0B80, 0x0BFF),
+    "Telugu": (0x0C00, 0x0C7F), "Kannada": (0x0C80, 0x0CFF), "Malayalam": (0x0D00, 0x0D7F),
+    "Sinhala": (0x0D80, 0x0DFF), "Arabic": (0x0600, 0x06FF),
+}
+NAME_PREFIXES = [("LATIN", "Latin"), ("CJK", "CJK"), ("HIRAGANA", "CJK"), ("KATAKANA", "CJK"),
+                 ("HANGUL", "CJK"), ("CYRILLIC", "Cyrillic"), ("THAI", "Thai"), ("ARABIC", "Arabic"),
+                 ("SINHALA", "Sinhala"), ("HEBREW", "Hebrew"), ("GREEK", "Greek")]
+
+
+def script_of_char(ch):
+    cp = ord(ch)
+    for s, (lo, hi) in INDIC_RANGES.items():
+        if lo <= cp <= hi:
+            return s
+    name = unicodedata.name(ch, "")
+    for prefix, s in NAME_PREFIXES:
+        if name.startswith(prefix):
+            return s
+    return None
+
+
+def scripts_of(b):
+    """Non-Common scripts in a byte string, decoded the way the verify scripts decode it."""
+    return {s for ch in b.decode("utf-8", errors="replace") if (s := script_of_char(ch)) is not None}
+
+
+def gpt2_byte_map():
+    bs = list(range(ord("!"), ord("~") + 1)) + list(range(ord("¡"), ord("¬") + 1)) + list(range(ord("®"), ord("ÿ") + 1))
+    cs = bs[:]
+    n = 0
+    for b in range(256):
+        if b not in bs:
+            bs.append(b)
+            cs.append(256 + n)
+            n += 1
+    return {b: chr(c) for b, c in zip(bs, cs)}
+
+
+B2U = gpt2_byte_map()
+U2B = {u: b for b, u in B2U.items()}
+
+
+def to_unicode(b):
+    return "".join(B2U[x] for x in b)
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def o200k_split(ranks, token, rank):
+    """The two parts o200k_base merges into `token`: BPE on its bytes using ranks < rank."""
+    parts = [bytes([x]) for x in token]
+    while len(parts) > 2:
+        best = None
+        for i in range(len(parts) - 1):
+            r = ranks.get(parts[i] + parts[i + 1])
+            if r is not None and r < rank and (best is None or r < best[0]):
+                best = (r, i)
+        if best is None:
+            break
+        i = best[1]
+        parts = parts[:i] + [parts[i] + parts[i + 1]] + parts[i + 2:]
+    return parts
+
+
+def build_base(size):
+    """Step 1: the first `size` admissible o200k_base tokens and their merges."""
+    import tiktoken
+    ranks = tiktoken.get_encoding("o200k_base")._mergeable_ranks
+    vocab, merges = {}, []          # bytes -> id, [(left bytes, right bytes)]
+    dropped = Counter()
+    for token, rank in sorted(ranks.items(), key=lambda kv: kv[1]):
+        if len(vocab) == size:
+            break
+        if len(token) == 1:
+            vocab[token] = len(vocab)
+            continue
+        if len(token) > MAX_BYTES:
+            dropped["over_32_bytes"] += 1
+            continue
+        if len(scripts_of(token)) > 1:
+            dropped["cross_script"] += 1
+            continue
+        parts = o200k_split(ranks, token, rank)
+        if len(parts) != 2 or parts[0] not in vocab or parts[1] not in vocab:
+            dropped["parent_dropped"] += 1
+            continue
+        vocab[token] = len(vocab)
+        merges.append((parts[0], parts[1]))
+    if len(vocab) != size or sum(len(t) == 1 for t in vocab) != 256:
+        sys.exit(f"ERROR: base has {len(vocab)} tokens, wanted {size} including all 256 bytes.")
+    return vocab, merges, dict(dropped)
+
+
+def tokenizer_json(vocab, merges, specials, pattern, normalizer=None):
+    """vocab: unicode-string -> id; merges: [(a, b)] unicode strings;
+    specials: [(id, content)] or full added_tokens entries (dicts, copied as-is)."""
+    return {
+        "version": "1.0",
+        "truncation": None,
+        "padding": None,
+        "added_tokens": [s if isinstance(s, dict) else
+                         {"id": s[0], "content": s[1], "single_word": False, "lstrip": False, "rstrip": False,
+                          "normalized": False, "special": True} for s in specials],
+        "normalizer": normalizer,
+        "pre_tokenizer": {"type": "Sequence", "pretokenizers": [
+            {"type": "Split", "pattern": {"Regex": pattern}, "behavior": "Isolated", "invert": False},
+            {"type": "ByteLevel", "add_prefix_space": False, "trim_offsets": True, "use_regex": False}]},
+        "post_processor": {"type": "ByteLevel", "add_prefix_space": True, "trim_offsets": False, "use_regex": True},
+        "decoder": {"type": "ByteLevel", "add_prefix_space": True, "trim_offsets": True, "use_regex": True},
+        "model": {"type": "BPE", "dropout": None, "unk_token": None, "continuing_subword_prefix": None,
+                  "end_of_word_suffix": None, "fuse_unk": False, "byte_fallback": False, "ignore_merges": True,
+                  "vocab": vocab, "merges": [[a, b] for a, b in merges]},
+    }
+
+
+def load_normalizer(name):
+    """The v1 normalizer from #134 (NFC + atomic chillu + Bn/Pa nukta re-join), or None."""
+    if name == "none":
+        return None
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "v1"))
+    from normalizer_experiment_v2 import VARIANTS
+    return VARIANTS["nfc+chillu+nukta-BnPa"]
+
+
+def normalizer_json(norm):
+    from tokenizers import Tokenizer, models
+    t = Tokenizer(models.BPE())
+    t.normalizer = norm
+    return json.loads(t.to_str())["normalizer"]
+
+
+def word_counts(paths, script, pattern, norm=None):
+    """Pre-token byte strings from the corpus whose non-Common characters are all in `script`."""
+    from tokenizers import Regex, pre_tokenizers
+    split = pre_tokenizers.Split(Regex(pattern), behavior="isolated")
+    counts = Counter()
+    for p in paths:
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                if norm is not None:
+                    line = norm.normalize_str(line)  # count words as the tokenizer will see them
+                counts.update(piece for piece, _ in split.pre_tokenize_str(line))
+    keep = Counter()
+    for piece, c in counts.items():
+        if {script_of_char(ch) for ch in piece} - {None} == {script}:
+            keep[piece.encode("utf-8")] = c
+    return keep
+
+
+def learn_merges(words, freqs, id_bytes, vocab_bytes, script, n_merges, first_id):
+    """Step 2: continue BPE on `words` (lists of ids) for exactly n_merges new tokens."""
+    pair_count = defaultdict(int)
+    pair_words = defaultdict(set)
+    for wi, w in enumerate(words):
+        for a, b in zip(w, w[1:]):
+            pair_count[(a, b)] += freqs[wi]
+            pair_words[(a, b)].add(wi)
+    heap = [(-c, a, b) for (a, b), c in pair_count.items()]
+    heapq.heapify(heap)
+    banned = set()
+    merges = []
+    next_id = first_id
+    while len(merges) < n_merges:
+        if not heap:
+            sys.exit(f"ERROR: {script} ran out of pairs after {len(merges)} merges; "
+                     f"lower its slots or add corpus.")
+        negc, a, b = heapq.heappop(heap)
+        if -negc != pair_count.get((a, b), 0) or (a, b) in banned or -negc <= 0:
+            continue
+        new = id_bytes[a] + id_bytes[b]
+        if len(new) > MAX_BYTES or new in vocab_bytes or scripts_of(new) - {script}:
+            banned.add((a, b))
+            continue
+        nid = next_id
+        next_id += 1
+        id_bytes[nid] = new
+        vocab_bytes.add(new)
+        merges.append((a, b, nid, -negc))           # count = corpus frequency when merged
+        touched = set()
+        for wi in pair_words.pop((a, b)):
+            w = words[wi]
+            if len(w) < 2:
+                continue
+            out, i, hit = [], 0, False
+            while i < len(w):
+                if i + 1 < len(w) and w[i] == a and w[i + 1] == b:
+                    out.append(nid)
+                    i += 2
+                    hit = True
+                else:
+                    out.append(w[i])
+                    i += 1
+            if not hit:
+                continue
+            f = freqs[wi]
+            for p in zip(w, w[1:]):
+                pair_count[p] -= f
+                touched.add(p)
+            for p in zip(out, out[1:]):
+                pair_count[p] += f
+                pair_words[p].add(wi)
+                touched.add(p)
+            words[wi] = out
+        pair_count.pop((a, b), None)
+        for p in touched:
+            c = pair_count.get(p, 0)
+            if c > 0:
+                heapq.heappush(heap, (-c, p[0], p[1]))
+    return merges
+
+
+def run_verify(brahmic_dir, tok_path, compare_to):
+    """Run the four reviewer scripts; the structural diff is against `compare_to`, not the output itself."""
+    cmds = [
+        ["verify_no_cross_script_merges.py", tok_path],
+        ["verify_max_byte_length.py", tok_path],
+        ["verify_kronecker_constraints_unified.py", tok_path],
+        ["verify_sarvam_m_structural_identity.py", tok_path, compare_to],
+    ]
+    results = {}
+    for cmd in cmds:
+        p = subprocess.run([sys.executable, str(Path(brahmic_dir) / cmd[0]), *map(str, cmd[1:])],
+                           capture_output=True, text=True)
+        out = p.stdout + p.stderr
+        # verify_kronecker exits 0 even on a failed constraint, so read its RESULT line too.
+        ok = p.returncode == 0 and "RESULT: FAIL" not in out and "FAIL:" not in out
+        results[cmd[0]] = {"exit": p.returncode, "pass": ok,
+                           "summary": [ln.strip() for ln in out.splitlines()
+                                       if any(k in ln for k in ("PASS", "FAIL", "RESULT", " identical:"))]}
+        label = "REPORTED" if ok and cmd[0].startswith("verify_sarvam") else ("PASS" if ok else "FAIL")
+        print(f"  {cmd[0]:<42} exit={p.returncode}  {label}", flush=True)
+        if not ok:
+            print(out[-2000:], flush=True)
+    return results
+
+
+def load_v0_specials(path):
+    """Tokenizer v0's added_tokens, after checking the file against v0/SHA256SUMS (#107)."""
+    sha = sha256_file(path)
+    sums = Path(__file__).resolve().parent.parent / "v0" / "SHA256SUMS"
+    want = [ln.split()[0] for ln in sums.read_text().splitlines() if ln.endswith("v0/tokenizer.json")] if sums.exists() else []
+    if not want:
+        sys.exit(f"ERROR: no v0/tokenizer.json line in {sums}; cannot check the v0 file.")
+    if sha != want[0]:
+        sys.exit(f"ERROR: {path} sha256 {sha} is not tokenizer v0 ({want[0]}). Build it with v0/build_v0.py.")
+    t = json.loads(Path(path).read_text(encoding="utf-8"))
+    return t["added_tokens"], sha
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--corpus", required=True, help="directory with <lang>.txt from fetch_corpus.py")
+    ap.add_argument("--out", required=True, help="output directory (outside the repo; tokenizer.json > 5 MB)")
+    ap.add_argument("--slots", default=str(Path(__file__).with_name("slots.json")))
+    ap.add_argument("--brahmic-dir", help="clone of BrahmicTokenizer-131K; runs its four verify scripts on the output")
+    ap.add_argument("--compare-to", help="tokenizer.json for the structural diff (default: <brahmic-dir>/tokenizer.json)")
+    ap.add_argument("--normalizer", choices=["none", "v1"], default="none",
+                    help="v1: #134 normalizer (v1/normalizer_experiment_v2.py, nfc+chillu+nukta-BnPa), "
+                         "applied before counting words and written into tokenizer.json")
+    ap.add_argument("--special-layout", choices=["own", "v0"], default="own",
+                    help="own: specials in the top special_slots ids (slots.json); v0: tokenizer v0's exact special ids")
+    ap.add_argument("--v0-tokenizer", help="tokenizer v0 tokenizer.json (from v0/build_v0.py), for --special-layout v0")
+    args = ap.parse_args()
+
+    import tiktoken
+    t_start = time.time()
+    cfg = json.loads(Path(args.slots).read_text())
+    corpus = Path(args.corpus)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    pattern = tiktoken.get_encoding("o200k_base")._pat_str
+    norm = load_normalizer(args.normalizer)
+
+    vocab_size, n_special = cfg["vocab_size"], cfg["special_slots"]
+    scripts = cfg["scripts"]
+    if args.special_layout == "v0":
+        if not args.v0_tokenizer:
+            sys.exit("ERROR: --special-layout v0 needs --v0-tokenizer.")
+        specials, v0_sha = load_v0_specials(args.v0_tokenizer)
+        n_special = len(specials)
+    else:
+        names = cfg["named_specials"] + [f"<|reserved_{i}|>" for i in range(n_special - len(cfg["named_specials"]))]
+        specials = [(vocab_size - n_special + i, c) for i, c in enumerate(names)]
+    special_ids = {s["id"] if isinstance(s, dict) else s[0] for s in specials}
+    # The build works on dense ids 0..n_normal-1; real_id maps them past the special ids.
+    real_id = [i for i in range(vocab_size) if i not in special_ids]
+    base_size = len(real_id) - sum(s["slots"] for s in scripts.values())
+    print(f"layout: base={base_size}  scripts={sum(s['slots'] for s in scripts.values())}  "
+          f"specials={n_special} ({args.special_layout})  total={vocab_size}", flush=True)
+
+    t0 = time.time()
+    base_vocab, base_merges, dropped = build_base(base_size)
+    print(f"base: {len(base_vocab)} o200k tokens, {len(base_merges)} merges, dropped {dropped} "
+          f"({time.time() - t0:.0f}s)", flush=True)
+
+    # Encoder for the base alone, used to segment each script's words before step 2.
+    from tokenizers import Tokenizer
+    base_json = tokenizer_json({to_unicode(b): i for b, i in base_vocab.items()},
+                               [(to_unicode(a), to_unicode(b)) for a, b in base_merges], [], pattern)
+    base_json["pre_tokenizer"] = {"type": "ByteLevel", "add_prefix_space": False, "trim_offsets": True, "use_regex": False}
+    base_tok = Tokenizer.from_str(json.dumps(base_json))
+
+    id_bytes = {i: b for b, i in base_vocab.items()}
+    vocab_bytes = set(base_vocab)
+    all_merges = [(base_vocab[a], base_vocab[b]) for a, b in base_merges]
+    def block(lo, hi):
+        """Real id range of dense ids [lo, hi), plus any special ids that fall inside it."""
+        b = [real_id[lo], real_id[hi - 1] + 1]
+        inside = sorted(i for i in special_ids if b[0] <= i < b[1])
+        return b + [{"special_ids_inside": inside}] if inside else b
+
+    layout = {"base": block(0, base_size)}
+    last_count = {}
+    corpus_manifest_path = corpus / "corpus_manifest.json"
+    corpus_manifest = json.loads(corpus_manifest_path.read_text()) if corpus_manifest_path.exists() else {}
+    next_id = base_size
+    for script, spec in scripts.items():
+        t0 = time.time()
+        paths = [corpus / f"{lang}.txt" for lang in spec["langs"]]
+        missing = [str(p) for p in paths if not p.exists()]
+        if missing:
+            sys.exit(f"ERROR: missing corpus files {missing}. Run fetch_corpus.py first.")
+        counts = word_counts(paths, script, pattern, norm)
+        items = sorted(counts.items())                      # fixed order -> deterministic ties
+        encs = base_tok.encode_batch([b.decode("utf-8") for b, _ in items], add_special_tokens=False)
+        words = [e.ids for e in encs]
+        freqs = [c for _, c in items]
+        merges = learn_merges(words, freqs, id_bytes, vocab_bytes, script, spec["slots"], next_id)
+        all_merges.extend((a, b) for a, b, *_ in merges)
+        last_count[script] = {"last_merge_count": merges[-1][3], "words": sum(freqs)}
+        layout[script] = block(next_id, next_id + spec["slots"])
+        print(f"{script}: {len(items)} unique words, {sum(freqs)} occurrences -> ids "
+              f"[{layout[script][0]}, {layout[script][1]})  ({time.time() - t0:.0f}s)", flush=True)
+        next_id += spec["slots"]
+
+    assert next_id == len(real_id)
+    if args.special_layout == "v0":
+        top = vocab_size - sum(1 for i in special_ids if i >= real_id[-1])
+        layout["specials"] = {"from": "tokenizer v0", "count": n_special,
+                              "ids_outside_top_block": sorted(i for i in special_ids if i < top)}
+    else:
+        layout["specials"] = [next_id, next_id + n_special]
+
+    vocab = {to_unicode(b): real_id[i] for i, b in id_bytes.items()}
+    for s in specials:
+        c, i = (s["content"], s["id"]) if isinstance(s, dict) else (s[1], s[0])
+        if c in vocab:
+            sys.exit(f"ERROR: special {c!r} is also a normal token string.")
+        vocab[c] = i
+    assert len(vocab) == vocab_size and sorted(vocab.values()) == list(range(vocab_size))
+    merges_u = [(to_unicode(id_bytes[a]), to_unicode(id_bytes[b])) for a, b in all_merges]
+    tok_path = out / "tokenizer.json"
+    tok_json = tokenizer_json(vocab, merges_u, specials, pattern, normalizer_json(norm) if norm else None)
+    tok_path.write_text(json.dumps(tok_json, ensure_ascii=False), encoding="utf-8")
+
+    # Load back through the real library and round-trip a mixed sample.
+    tok = Tokenizer.from_file(str(tok_path))
+    sample = ["भारत एक देश है", "আমার সোনার বাংলা", "def f(x):\n    return x ** 2  # ok", "ଓଡ଼ିଆ ଭାଷା", "Hello, world!"]
+    for lang in ("Hi", "Ta", "Or"):
+        with open(corpus / f"{lang}.txt", encoding="utf-8") as f:
+            sample.append(f.readline())
+    for s in sample:
+        if tok.decode(tok.encode(s).ids) != (norm.normalize_str(s) if norm else s):
+            sys.exit(f"ERROR: round-trip failed on {s[:60]!r}")
+    assert tok.get_vocab_size() == vocab_size
+
+    sha = sha256_file(tok_path)
+    manifest = {
+        "tokenizer": "tokenizer.json",
+        "sha256": sha,
+        "vocab_size": vocab_size,
+        "merges": len(merges_u),
+        "layout": layout,
+        "slots": {s: v["slots"] for s, v in scripts.items()},
+        "special_layout": args.special_layout,
+        **({"special_tokens": names[:len(cfg["named_specials"])],
+            "reserved_special_slots": n_special - len(cfg["named_specials"])}
+           if args.special_layout == "own" else {"v0_tokenizer_sha256": v0_sha, "special_tokens": n_special}),
+        "base": {"source": "tiktoken o200k_base", "kept": base_size, "dropped": dropped},
+        "corpus": {lang: corpus_manifest.get(lang) for spec in scripts.values() for lang in spec["langs"]},
+        "normalizer": args.normalizer,
+        "slots_json_sha256": sha256_file(args.slots),
+        "slot_saturation": last_count,
+        "build_seconds": round(time.time() - t_start),
+    }
+    print(f"wrote {tok_path}  sha256={sha}", flush=True)
+
+    ok = True
+    if args.brahmic_dir:
+        print("verify scripts:", flush=True)
+        compare_to = args.compare_to or str(Path(args.brahmic_dir) / "tokenizer.json")
+        manifest["verify"] = run_verify(args.brahmic_dir, tok_path, compare_to)
+        manifest["structural_diff_against"] = args.compare_to or "BrahmicTokenizer-131K/tokenizer.json"
+        ok = all(v["pass"] for v in manifest["verify"].values())
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
+    print(f"wrote {out / 'manifest.json'}  ({manifest['build_seconds']}s)")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+
+FILE teams/03-tokenizer/train/v1_c1_manifest.json
+{
+  "tokenizer": "tokenizer.json",
+  "sha256": "7d2cff92053170fdb17b301448964f1770d88df247b2e794256254227f86af44",
+  "vocab_size": 131072,
+  "merges": 130460,
+  "layout": {
+    "base": [
+      0,
+      114333,
+      {
+        "special_ids_inside": [
+          36
+        ]
+      }
+    ],
+    "Devanagari": [
+      114333,
+      117405
+    ],
+    "Bengali": [
+      117405,
+      119453
+    ],
+    "Tamil": [
+      119453,
+      121245
+    ],
+    "Telugu": [
+      121245,
+      123165
+    ],
+    "Kannada": [
+      123165,
+      125085
+    ],
+    "Malayalam": [
+      125085,
+      127133
+    ],
+    "Gujarati": [
+      127133,
+      128157
+    ],
+    "Gurmukhi": [
+      128157,
+      129183,
+      {
+        "special_ids_inside": [
+          128512,
+          128601
+        ]
+      }
+    ],
+    "Oriya": [
+      129183,
+      130725,
+      {
+        "special_ids_inside": [
+          129279,
+          129411,
+          129994,
+          130173,
+          130174,
+          130226
+        ]
+      }
+    ],
+    "specials": {
+      "from": "tokenizer v0",
+      "count": 356,
+      "ids_outside_top_block": [
+        36,
+        128512,
+        128601,
+        129279,
+        129411,
+        129994,
+        130173,
+        130174,
+        130226
+      ]
+    }
+  },
+  "slots": {
+    "Devanagari": 3072,
+    "Bengali": 2048,
+    "Tamil": 1792,
+    "Telugu": 1920,
+    "Kannada": 1920,
+    "Malayalam": 2048,
+    "Gujarati": 1024,
+    "Gurmukhi": 1024,
+    "Oriya": 1536
+  },
+  "special_layout": "v0",
+  "v0_tokenizer_sha256": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5",
+  "special_tokens": 356,
+  "base": {
+    "source": "tiktoken o200k_base",
+    "kept": 114332,
+    "dropped": {
+      "over_32_bytes": 130,
+      "cross_script": 22
+    }
+  },
+  "corpus": {
+    "Hi": {
+      "config": "hin_Deva",
+      "file": "Hi.txt",
+      "docs": 3005,
+      "bytes": 20009692,
+      "sha256": "f9a7d43e3b7c48822bfb7a3db914c4d40d07070476f9614e559884b1caa9d2b5"
+    },
+    "Mr": {
+      "config": "mar_Deva",
+      "file": "Mr.txt",
+      "docs": 2365,
+      "bytes": 20008325,
+      "sha256": "a88050d1f29f60ab38b13476c0c68d66181ee931a4863c68ba559ee4eddd6a63"
+    },
+    "Bn": {
+      "config": "ben_Beng",
+      "file": "Bn.txt",
+      "docs": 2559,
+      "bytes": 20005912,
+      "sha256": "e0b4300e27dc38c3adccaea323d79ab6fb8684d4a93da6334cfa546775535512"
+    },
+    "As": {
+      "config": "asm_Beng",
+      "file": "As.txt",
+      "docs": 1957,
+      "bytes": 20014599,
+      "sha256": "e70f690035803f74eef34a635b2af81b97bf1cbb667524a64e3b8a7684fe5ad3"
+    },
+    "Ta": {
+      "config": "tam_Taml",
+      "file": "Ta.txt",
+      "docs": 6004,
+      "bytes": 60009562,
+      "sha256": "7a6833efc3a544d16f90970a3af833c735e1332ab359248ab2da18ee55896221"
+    },
+    "Te": {
+      "config": "tel_Telu",
+      "file": "Te.txt",
+      "docs": 6325,
+      "bytes": 60006628,
+      "sha256": "ad33037ec2ffae002b160f9da71e3c0611a3430d9ef58cee8b4cca44f17c8d7f"
+    },
+    "Kn": {
+      "config": "kan_Knda",
+      "file": "Kn.txt",
+      "docs": 8165,
+      "bytes": 60000221,
+      "sha256": "8d7d649451a755d582f1f1bdb76406e2c31287e502ff020b8226efa980734f13"
+    },
+    "Ml": {
+      "config": "mal_Mlym",
+      "file": "Ml.txt",
+      "docs": 6561,
+      "bytes": 60010343,
+      "sha256": "b5f8785268ef1431b456f172a4fe957ace886f3a16803ff71484e1cc4c9ab1e5"
+    },
+    "Gu": {
+      "config": "guj_Gujr",
+      "file": "Gu.txt",
+      "docs": 2529,
+      "bytes": 20000911,
+      "sha256": "943f95aa574095336246f027e8fdf48a285cae030eae6a17afcc24aaaa1eb254"
+    },
+    "Pa": {
+      "config": "pan_Guru",
+      "file": "Pa.txt",
+      "docs": 2390,
+      "bytes": 20060925,
+      "sha256": "2e3afa28202e7fad167cb3ec48ce82ba85f2363bb56ec353f03c18c39e85c7ac"
+    },
+    "Or": {
+      "config": "ory_Orya",
+      "file": "Or.txt",
+      "docs": 4380,
+      "bytes": 20001012,
+      "sha256": "0135111913bfddf8d720790a2c7f49740f32552099ee7824d69890e57cddfbdf"
+    }
+  },
+  "normalizer": "v1",
+  "slots_json_sha256": "da0e1df79d64bc62d6fb9d81203dbc19e0915150d0da283fcbff52978949a606",
+  "slot_saturation": {
+    "Devanagari": {
+      "last_merge_count": 168,
+      "words": 2678689
+    },
+    "Bengali": {
+      "last_merge_count": 351,
+      "words": 2371595
+    },
+    "Tamil": {
+      "last_merge_count": 552,
+      "words": 2377356
+    },
+    "Telugu": {
+      "last_merge_count": 632,
+      "words": 2780704
+    },
+    "Kannada": {
+      "last_merge_count": 607,
+      "words": 2671959
+    },
+    "Malayalam": {
+      "last_merge_count": 480,
+      "words": 2128226
+    },
+    "Gujarati": {
+      "last_merge_count": 295,
+      "words": 1308807
+    },
+    "Gurmukhi": {
+      "last_merge_count": 491,
+      "words": 1526620
+    },
+    "Oriya": {
+      "last_merge_count": 432,
+      "words": 1121777
+    }
+  },
+  "build_seconds": 130,
+  "verify": {
+    "verify_no_cross_script_merges.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "PASS: no cross-script entries in the merge list."
+      ]
+    },
+    "verify_max_byte_length.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "PASS: all 130,716 normal tokens are within 32 bytes."
+      ]
+    },
+    "verify_kronecker_constraints_unified.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "max byte ≤ 32:        PASS",
+        "0 cross-script:       PASS",
+        "RESULT: PASS — tokenizer satisfies both Kronecker constraints at POS_DIM=32."
+      ]
+    },
+    "verify_sarvam_m_structural_identity.py": {
+      "exit": 0,
+      "pass": true,
+      "summary": [
+        "identical:        96,172",
+        "identical:        356",
+        "vocab identical:   False",
+        "merges identical:  False (rank order: False)",
+        "added identical:   True",
+        "RESULT: BPE TABLES DIFFER — 35,153 merges only in A, 206,091 only in B, rank-order match = False."
+      ]
+    }
+  },
+  "structural_diff_against": "/private/tmp/claude-501/-Users-sohamniyogi-Development-personal/d772d489-112c-4b67-af21-31d8dcad206f/scratchpad/v0_tokenizer.json"
+}
+
+FILE teams/03-tokenizer/v0/build_v0.py
+"""Build tokenizer v0 from BrahmicTokenizer-131K.
+
+v0 = BrahmicTokenizer-131K with its 250 generic reserved slots (ids 130822-131071)
+split into named blocks. Vocab size, merges, normal tokens and every token id stay the
+same. Only the strings of 128 reserved specials change. See special_slots.md.
+
+Usage:
+    python build_v0.py <path/to/BrahmicTokenizer-131K/tokenizer.json> <out/tokenizer.json>
+"""
+import hashlib
+import json
+import sys
+
+BASELINE_SHA256 = "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff"
+FIRST_RESERVED_ID = 130822  # id of <|reserved_0|>
+
+# (prefix, count). Blocks are laid out in order from FIRST_RESERVED_ID.
+BLOCKS = [
+    ("g10_slot", 64),   # 130822-130885: G10 special-token list (31 Oct)
+    ("lang_slot", 32),  # 130886-130917: language / script tags
+    ("ctrl_slot", 32),  # 130918-130949: data, eval and training control
+]
+# The last 122 slots (130950-131071) keep their names <|reserved_128|> .. <|reserved_249|>.
+
+
+def slot_map():
+    m, i = {}, 0
+    for prefix, count in BLOCKS:
+        for k in range(count):
+            m[f"<|reserved_{i}|>"] = f"<|{prefix}_{k:02d}|>"
+            i += 1
+    return m
+
+
+def main(src, dst):
+    raw = open(src, "rb").read()
+    sha = hashlib.sha256(raw).hexdigest()
+    if sha != BASELINE_SHA256:
+        sys.exit(f"baseline sha256 mismatch: {sha}")
+    t = json.loads(raw.decode("utf-8"))
+    m = slot_map()
+
+    renamed = 0
+    for a in t["added_tokens"]:
+        if a["content"] in m:
+            old = a["content"]
+            assert a["id"] == FIRST_RESERVED_ID + int(old[len("<|reserved_"):-2]), old
+            assert a["special"], old
+            a["content"] = m[old]
+            renamed += 1
+    assert renamed == len(m), renamed
+
+    vocab = t["model"]["vocab"]
+    t["model"]["vocab"] = {m.get(k, k): v for k, v in vocab.items()}
+    assert len(t["model"]["vocab"]) == len(vocab) == 131072
+    assert len({a["content"] for a in t["added_tokens"]}) == len(t["added_tokens"]) == 356
+
+    # Same serialisation as the baseline file (json.dumps defaults, ensure_ascii=False).
+    out = json.dumps(t, ensure_ascii=False).encode("utf-8")
+    open(dst, "wb").write(out)
+    print(f"renamed {renamed} reserved slots")
+    print(f"sha256 {hashlib.sha256(out).hexdigest()}  {dst}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
+
+
+FILE teams/03-tokenizer/v0/special_slots.md
+# Tokenizer v0: reserved special slots
+
+v0 is BrahmicTokenizer-131K with its 250 generic reserved slots split into named blocks.
+Nothing else changes: vocab 131,072, merges 301,398 (same rank order), 356 specials,
+every token id the same, and plain text encodes to the same ids as the baseline.
+
+The vocab is already full at 131,072, so v0 does not add new ids. It renames
+`<|reserved_0|>` .. `<|reserved_127|>` in place. G4 can size the embedding now (131,072)
+and it will not change when G10 sends the final list on 31 Oct.
+
+## Slot map
+
+| Ids | Count | Tokens | Owner / use |
+|---|---|---|---|
+| 0 .. 130,715 | 130,716 | normal BPE tokens | unchanged (id 36 is `<\|end_of_text\|>`) |
+| 130,725 .. 130,821 | 97 | named specials (`<\|begin_of_text\|>`, `<\|im_start\|>`, `<think>`, FIM, tool, vision ...) | unchanged from baseline |
+| 130,822 .. 130,885 | 64 | `<\|g10_slot_00\|>` .. `<\|g10_slot_63\|>` | G10 special-token list (31 Oct) |
+| 130,886 .. 130,917 | 32 | `<\|lang_slot_00\|>` .. `<\|lang_slot_31\|>` | language / script tags (Brahmic scripts, English, code) |
+| 130,918 .. 130,949 | 32 | `<\|ctrl_slot_00\|>` .. `<\|ctrl_slot_31\|>` | data, eval and training control |
+| 130,950 .. 131,071 | 122 | `<\|reserved_128\|>` .. `<\|reserved_249\|>` | unassigned, kept for later |
+
+Other named specials sit outside the main block at ids 36, 128512, 128601, 129279, 129411,
+129994, 130173, 130174 and 130226 (baseline layout, unchanged).
+
+Rules for filling a slot (v1): rename the string only, keep the id, keep `special: true`.
+Never reuse an id that a model has been trained with.
+
+## Build and check
+
+```bash
+git clone https://github.com/theschoolofai/BrahmicTokenizer-131K   # commit 7dfcf398172c825c6689ad578e8b484ca5f57bc9
+cd BrahmicTokenizer-131K
+python /path/to/era-v5-lab/teams/03-tokenizer/v0/build_v0.py tokenizer.json v0_tokenizer.json
+sha256sum tokenizer.json v0_tokenizer.json   # compare with v0/SHA256SUMS
+V=v0_tokenizer.json
+python verify_no_cross_script_merges.py        $V && \
+python verify_max_byte_length.py               $V && \
+python verify_kronecker_constraints_unified.py $V && \
+python verify_sarvam_m_structural_identity.py  $V $V
+python verify_sarvam_m_structural_identity.py tokenizer.json $V   # base vs v0
+```
+
+The tokenizer.json is 7.7 MB and the repo limit is 5 MB, so it is not committed here.
+Build it with the script; the sha256 in `SHA256SUMS` proves it is the same file.
+
+## Results (27 Oct 2026)
+
+| Check | Baseline | v0 |
+|---|---|---|
+| verify_no_cross_script_merges | PASS (301,398 merges, 0 cross-script) | PASS |
+| verify_max_byte_length | PASS (130,716 normal, 356 special, 0 > 32 B) | PASS |
+| verify_kronecker_constraints_unified | PASS | PASS |
+| verify_sarvam_m_structural_identity (self) | PASS | PASS |
+| base vs v0 identity | - | BPE table identical; only 128 special strings differ |
+| encode equal on Hindi, Odia, Bengali, Tamil, Telugu, English, code | - | yes |
+| each new slot encodes as one token at its id | - | yes |
+
+
+FILE teams/03-tokenizer/v1/normalizer.md
+# v1 idea 2: Unicode normalizer (no retrain)
+
+Owner: Harini Jasti · Date: 29 Oct 2026 · Base: BrahmicTokenizer-131K, commit `7dfcf398172c825c6689ad578e8b484ca5f57bc9`
+
+## Summary
+
+BrahmicTokenizer-131K has no normalizer (`"normalizer": null`), so the same word written in two Unicode forms is cut into different pieces. This change adds a normalizer only:
+
+```
+NFC  →  old-style Malayalam chillu → atomic chillu  →  re-join nukta letters (Bengali, Gurmukhi)
+```
+
+- Vocab, merges (content and rank) and all 356 special/added tokens are unchanged, so it can ship before any retrain and does not affect the v0 reserved ids.
+- **Recommended variant: `nfc+chillu+nukta-BnPa`.** It meets both expectations of the spec and makes no language worse on clean text.
+
+| Expectation | Result |
+|---|---|
+| About −5% tokens on Malayalam | **−6.6%** on Malayalam written with old-style chillus (3.7125 → 3.4672). −0.19% on clean FLORES, which is already mostly atomic. |
+| Robustness on NFD Bn/Ta/Or | **Confirmed.** NFD text costs +2.93% mean today (Kn +10.8%, Bn +4.3%, Ml +3.9%, As +3.9%, Ta +2.9%, Or +1.3%). With the normalizer the penalty is 0. |
+| No regression | Clean FLORES mean **−0.13%**; no language worse. English and code are unchanged (NFC is identity on ASCII). |
+
+## The rules
+
+1. **NFC**: canonical composition, so decomposed (NFD) input becomes the standard form.
+2. **Chillu**: consonant + virama (U+0D4D) + ZWJ (U+200D) → atomic chillu, for ണ ന ര ല ള ക → ൺ ൻ ർ ൽ ൾ ൿ (U+0D7A–U+0D7F).
+3. **Nukta re-join (Bengali, Gurmukhi only)**: NFC splits composition-excluded letters into letter + nukta (ড় ঢ় য়, ਲ਼ ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼). The tokenizer learned the one-character forms, so they are joined back after NFC.
+
+Why rule 3 is needed: plain NFC (the spec as written) makes clean Bengali **+0.87%**, Assamese **+0.38%** and Punjabi **+0.18%** worse. Re-joining for Devanagari and Odia as well was tested and rejected, because those scripts prefer the split form (Hi +0.16%, Or +0.04%).
+
+## Method
+
+- Data: FLORES-200 dev+devtest, 2,009 sentences per language, 12 languages, in three forms:
+  - **A. clean**: as published
+  - **B. NFD**: the same text decomposed
+  - **C. old chillu**: Malayalam rewritten with old-style chillus
+- Fertility = tokens / whitespace words of the clean text (the same word count for every form), no BOS/EOS. Mean Brahmic = mean of the 11 Indic languages.
+- Round trip: `decode(encode(x)) == normalize(x)`.
+- Script: `normalizer_experiment_v2.py` (in this folder), run from the BrahmicTokenizer-131K repo root:
+
+```
+python normalizer_experiment_v2.py --out C:/tmp/v1_norm_final --save nfc+chillu+nukta-BnPa
+```
+
+## Results
+
+### A. Clean FLORES (fertility, % vs baseline)
+
+| Lang | baseline | chillu | nfc+chillu | nfc+chillu+nukta | **nfc+chillu+nukta-BnPa** |
+|---|---|---|---|---|---|
+| En | 1.2352 | +0.00% | +0.00% | +0.00% | **+0.00%** |
+| Hi | 1.6429 | +0.00% | −0.06% | +0.16% | **−0.06%** |
+| Bn | 2.3295 | +0.00% | +0.87% | −1.01% | **−1.01%** |
+| Ta | 3.1166 | +0.00% | −0.00% | −0.00% | **−0.00%** |
+| Te | 3.0292 | +0.00% | −0.01% | −0.01% | **−0.01%** |
+| Kn | 3.2734 | +0.00% | −0.03% | −0.03% | **−0.03%** |
+| Ml | 3.4738 | −0.17% | −0.19% | −0.19% | **−0.19%** |
+| Mr | 2.5723 | +0.00% | +0.00% | +0.00% | **+0.00%** |
+| Gu | 2.2748 | +0.00% | +0.00% | +0.00% | **+0.00%** |
+| Pa | 2.5955 | +0.00% | +0.18% | −0.11% | **−0.11%** |
+| Or | 4.1287 | +0.00% | −0.10% | +0.04% | **−0.10%** |
+| As | 2.7535 | +0.00% | +0.38% | −0.08% | **−0.08%** |
+| **Mean Brahmic** | **2.8355** | −0.02% | +0.07% | −0.10% | **−0.13% (2.8317)** |
+
+### B. NFD input (fertility, % vs baseline on clean text)
+
+| Lang | no normalizer | **nfc+chillu+nukta-BnPa** |
+|---|---|---|
+| En | +0.07% | **+0.00%** |
+| Hi | −0.06% | **−0.06%** |
+| Bn | +4.25% | **−1.01%** |
+| Ta | +2.93% | **−0.00%** |
+| Te | +1.99% | **−0.01%** |
+| Kn | +10.84% | **−0.03%** |
+| Ml | +3.94% | **−0.19%** |
+| Mr | +0.23% | **+0.00%** |
+| Gu | +0.00% | **+0.00%** |
+| Pa | +0.18% | **−0.11%** |
+| Or | +1.26% | **−0.10%** |
+| As | +3.94% | **−0.08%** |
+| **Mean Brahmic** | **+2.93%** | **−0.13%** |
+
+### C. Malayalam with old-style chillus
+
+| | no normalizer | chillu (any variant) |
+|---|---|---|
+| Ml fertility | 3.7125 (+6.87% vs clean) | 3.4672 (**−6.6%**) |
+
+### D. Round trip
+
+0 failures in every language for every variant.
+
+## Verify scripts on the recommended tokenizer
+
+| Script | Result |
+|---|---|
+| verify_no_cross_script_merges | PASS (0 of 301,398) |
+| verify_max_byte_length | PASS (131,072 vocab, longest 32 bytes) |
+| verify_kronecker_constraints_unified | PASS |
+| verify_sarvam_m_structural_identity (original vs normalized) | STRUCTURALLY IDENTICAL: vocab, merges (same rank) and 356 added tokens |
+
+sha256 of the normalized `tokenizer.json` (built on the base tokenizer): `07c1441dc91a70e17a10846a690ca541fd6472b0b8a482011b31d26c385c8d01`
+
+The file itself is not committed (over the 5 MB limit). To apply the same normalizer to the v0 tokenizer, run the script with `--tokenizer <path to v0 tokenizer.json>`. Ids, merges and reserved slots are untouched, so the result is v0 plus the normalizer.
+
+## Notes and limits
+
+- The normalizer changes text before tokenization, so decode returns the normalized text (for example, an old-style chillu comes back atomic). Data and training pipelines should tokenize through the same `tokenizer.json`, so the change applies consistently.
+- Gains on real web text depend on how often it uses NFD or old-style chillus. A follow-up is to count these forms in the FineWeb-2 sample used by `train/fetch_corpus.py`.
+
+
+FILE teams/03-tokenizer/v1/normalizer_experiment_v2.py
+"""
+G3 Tokenizer, v1 idea 2 (round 2): NFC + old-chillu -> atomic chillu, without the nukta penalty.
+
+Round 1 showed plain NFC makes clean Bengali/Assamese/Punjabi WORSE, because NFC
+splits "nukta" letters (ড় য় ਸ਼ ...) into letter + dot, and the tokenizer learned
+the one-character forms. Fix tested here: after NFC, join those letters back
+("keep-nukta"). NFC still fixes everything else (NFD input, split vowel signs).
+
+Variants
+  baseline              no normalizer (today)
+  chillu                old-style Malayalam chillu -> atomic chillu
+  nfc+chillu            the spec as written
+  nfc+chillu+nukta      spec + re-join nukta letters in all 4 affected scripts
+  nfc+chillu+nukta-BnPa spec + re-join only for Bengali and Gurmukhi
+
+Inputs (FLORES-200 dev+devtest)
+  clean      the text as published
+  NFD        the same text in decomposed Unicode (how some keyboards/sites store it)
+  old-chillu Malayalam only, rewritten with old-style chillus (consonant+virama+ZWJ)
+
+Fertility = tokens / whitespace words of the ORIGINAL clean text, so all inputs
+are compared on the same word count. Round trip: decode(encode(x)) == normalize(x).
+
+Run from the BrahmicTokenizer-131K repo root:
+    python normalizer_experiment_v2.py --out C:/tmp/v1_norm2 --save nfc+chillu+nukta
+"""
+import argparse
+import hashlib
+import os
+import statistics
+import unicodedata as ud
+
+from tokenizers import Tokenizer, normalizers
+
+LANGS = [
+    ("En", "eng_Latn"), ("Hi", "hin_Deva"), ("Bn", "ben_Beng"), ("Ta", "tam_Taml"),
+    ("Te", "tel_Telu"), ("Kn", "kan_Knda"), ("Ml", "mal_Mlym"), ("Mr", "mar_Deva"),
+    ("Gu", "guj_Gujr"), ("Pa", "pan_Guru"), ("Or", "ory_Orya"), ("As", "asm_Beng"),
+]
+INDIC = [s for s, _ in LANGS if s != "En"]
+
+VIRAMA, ZWJ = "\u0D4D", "\u200D"
+CHILLU = {"\u0D23": "\u0D7A", "\u0D28": "\u0D7B", "\u0D30": "\u0D7C",
+          "\u0D32": "\u0D7D", "\u0D33": "\u0D7E", "\u0D15": "\u0D7F"}
+
+SCRIPT_RANGES = {"Deva": (0x0900, 0x097F), "Beng": (0x0980, 0x09FF),
+                 "Guru": (0x0A00, 0x0A7F), "Orya": (0x0B00, 0x0B7F)}
+
+
+def nukta_letters(scripts):
+    """One-character letters that NFC splits apart (Unicode composition exclusions)."""
+    out = []
+    for sc in scripts:
+        lo, hi = SCRIPT_RANGES[sc]
+        for cp in range(lo, hi + 1):
+            c = chr(cp)
+            if ud.normalize("NFC", c) != c:
+                out.append(c)
+    return out
+
+
+def chillu_rules():
+    return [normalizers.Replace(c + VIRAMA + ZWJ, a) for c, a in CHILLU.items()]
+
+
+def rejoin_rules(scripts):
+    return [normalizers.Replace(ud.normalize("NFD", c), c) for c in nukta_letters(scripts)]
+
+
+VARIANTS = {
+    "baseline": None,
+    "chillu": normalizers.Sequence(chillu_rules()),
+    "nfc+chillu": normalizers.Sequence([normalizers.NFC()] + chillu_rules()),
+    "nfc+chillu+nukta": normalizers.Sequence(
+        [normalizers.NFC()] + chillu_rules() + rejoin_rules(["Deva", "Beng", "Guru", "Orya"])),
+    "nfc+chillu+nukta-BnPa": normalizers.Sequence(
+        [normalizers.NFC()] + chillu_rules() + rejoin_rules(["Beng", "Guru"])),
+}
+
+
+def to_old_chillu(s):
+    for c, a in CHILLU.items():
+        s = s.replace(a, c + VIRAMA + ZWJ)
+    return s
+
+
+def load_flores(root):
+    data = {}
+    for short, code in LANGS:
+        lines = []
+        for split in ("dev", "devtest"):
+            with open(os.path.join(root, split, f"{code}.{split}"), encoding="utf-8") as f:
+                lines += [l.rstrip("\n") for l in f]
+        data[short] = lines
+    return data
+
+
+def fertility(tok, lines, words):
+    return sum(len(tok.encode(l, add_special_tokens=False).ids) for l in lines) / words
+
+
+def rt_fail(tok, norm, lines):
+    bad = 0
+    for l in lines:
+        target = norm.normalize_str(l) if norm else l
+        bad += tok.decode(tok.encode(l, add_special_tokens=False).ids, skip_special_tokens=False) != target
+    return bad
+
+
+def pct(new, old):
+    return f"{new:.4f} ({100 * (new / old - 1):+.2f}%)"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tokenizer", default="tokenizer.json")
+    ap.add_argument("--flores", default="/tmp/flores200_dataset")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--save", default="nfc+chillu+nukta", choices=[k for k in VARIANTS if k != "baseline"])
+    a = ap.parse_args()
+
+    clean = load_flores(a.flores)
+    words = {s: sum(len(l.split()) for l in lines) for s, lines in clean.items()}
+    nfd = {s: [ud.normalize("NFD", l) for l in lines] for s, lines in clean.items()}
+    old_ml = [to_old_chillu(l) for l in clean["Ml"]]
+
+    tok = Tokenizer.from_file(a.tokenizer)
+    R = {}
+    for name, norm in VARIANTS.items():
+        tok.normalizer = norm
+        R[name] = {
+            "clean": {s: fertility(tok, clean[s], words[s]) for s in clean},
+            "nfd": {s: fertility(tok, nfd[s], words[s]) for s in clean},
+            "old_ml": fertility(tok, old_ml, words["Ml"]),
+            "rt": {s: rt_fail(tok, norm, clean[s]) for s in clean},
+        }
+        print(f"done: {name}")
+
+    names = list(VARIANTS)
+    for key, title in (("clean", "A. Clean FLORES (as published)"),
+                       ("nfd", "B. Same text in NFD (decomposed) Unicode")):
+        base = R["baseline"][key]
+        print(f"\n## {title}: fertility, % vs baseline on clean text\n")
+        print("| Lang | " + " | ".join(names) + " |")
+        print("|---|" + "---|" * len(names))
+        ref = R["baseline"]["clean"]
+        for s, _ in LANGS:
+            print(f"| {s} | " + " | ".join(pct(R[n][key][s], ref[s]) for n in names) + " |")
+        mref = statistics.mean(ref[s] for s in INDIC)
+        print("| **Mean Brahmic** | " + " | ".join(
+            "**" + pct(statistics.mean(R[n][key][s] for s in INDIC), mref) + "**" for n in names) + " |")
+
+    ref = R["baseline"]["clean"]["Ml"]
+    print("\n## C. Malayalam written with old-style chillus: fertility, % vs baseline on clean text\n")
+    print("| | " + " | ".join(names) + " |")
+    print("|---|" + "---|" * len(names))
+    print("| Ml (old chillu) | " + " | ".join(pct(R[n]["old_ml"], ref) for n in names) + " |")
+
+    print("\n## D. Round-trip failures on clean text (of 2,009 lines per language)\n")
+    print("| Lang | " + " | ".join(names[1:]) + " |")
+    print("|---|" + "---|" * (len(names) - 1))
+    for s, _ in LANGS:
+        print(f"| {s} | " + " | ".join(str(R[n]["rt"][s]) for n in names[1:]) + " |")
+
+    os.makedirs(a.out, exist_ok=True)
+    tok.normalizer = VARIANTS[a.save]
+    path = os.path.join(a.out, "tokenizer.json")
+    tok.save(path)
+    print(f"\nSaved '{a.save}' to {path}")
+    print("sha256 ", hashlib.sha256(open(path, "rb").read()).hexdigest())
+
+
+if __name__ == "__main__":
+    main()

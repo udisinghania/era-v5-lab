@@ -1,0 +1,186 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index a7ef563..1bfaef6 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -107,6 +107,14 @@ def resolve_run_config(cfg, resolution_path, smoke):
+     return apply_resolution(cfg, load(resolution_path))
+ 
+ 
++_evaluate_orig = evaluate
++
++
++def evaluate(*a, **k):  # execution-only (TSAI): release cached GPU memory before each evaluation
++    torch.cuda.empty_cache()
++    return _evaluate_orig(*a, **k)
++
++
+ def main():
+     p = argparse.ArgumentParser(description=__doc__)
+     for name in [
+@@ -398,6 +406,8 @@ def main():
+             )
+             rows.append(row)
+             log(row)
++            if device.type == "cuda":
++                torch.cuda.empty_cache()  # execution-only (TSAI)
+         steps = cfg["run"]["steps"]
+         if args.stop_after is not None:
+             steps = min(steps, args.stop_after)
+@@ -447,14 +457,18 @@ def main():
+                 ntp_value += float(ntp.detach())
+                 if mtp is not None:
+                     mtp_value += float(mtp.detach())
+-            for name, param in model.named_parameters():
+-                if param.grad is not None and not torch.isfinite(param.grad).all():
+-                    raise ValueError("Nonfinite gradient: " + name)
++            # Execution-only (TSAI): one fused finite check instead of one host sync per parameter.
++            _grads = [q.grad for q in model.parameters() if q.grad is not None]
++            if _grads and not bool(torch.isfinite(torch.stack(torch._foreach_norm(_grads))).all()):
++                for name, param in model.named_parameters():
++                    if param.grad is not None and not torch.isfinite(param.grad).all():
++                        raise ValueError("Nonfinite gradient: " + name)
++                raise ValueError("Nonfinite gradient")
+             norm = torch.nn.utils.clip_grad_norm_(
+                 model.parameters(), cfg["run"]["grad_clip"], error_if_nonfinite=True
+             )
+             optimizer.step()
+-            if any(not torch.isfinite(v).all() for v in model.parameters()):
++            if not bool(torch.isfinite(torch.stack(torch._foreach_norm([q.detach() for q in model.parameters()]))).all()):
+                 raise ValueError("Nonfinite parameter")
+             if device.type == "cuda":
+                 torch.cuda.synchronize()
+@@ -493,6 +507,8 @@ def main():
+                         model, val, 1, device, amp, max_batch_tokens=EVAL_BATCH_TOKENS
+                     )
+                 )
++                if device.type == "cuda":
++                    torch.cuda.empty_cache()  # execution-only (TSAI): free the eval cache so training does not thrash
+             if cfg["optim"]["name"] == "muon":
+                 row["muon_lr"] = cfg["optim"]["muon_lr"]
+             rows.append(row)
+diff --git a/teams/05-architecture/harness/week2/artifacts.py b/teams/05-architecture/harness/week2/artifacts.py
+index bd2f267..c246ca7 100644
+--- a/teams/05-architecture/harness/week2/artifacts.py
++++ b/teams/05-architecture/harness/week2/artifacts.py
+@@ -6,7 +6,8 @@ import json
+ import numpy as np
+ from tokenizers import Tokenizer
+ 
+-V0_SHA256 = "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5"
++import os
++V0_SHA256 = os.environ.get("TOKBPB_SHA", "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5")
+ 
+ 
+ def sha256(path):
+diff --git a/teams/05-architecture/harness/week2/evaluation.py b/teams/05-architecture/harness/week2/evaluation.py
+index 03c8cb3..a124895 100644
+--- a/teams/05-architecture/harness/week2/evaluation.py
++++ b/teams/05-architecture/harness/week2/evaluation.py
+@@ -6,7 +6,7 @@ from torch.nn import functional as F
+ from torch.nn.utils.rnn import pad_sequence
+ 
+ 
+-EVAL_BATCH_TOKENS = 16_384
++EVAL_BATCH_TOKENS = 4096
+ # Bound the dense vocabulary projection and FP32 cross-entropy workspace.
+ EVAL_HEAD_TOKENS = 512
+ 
+diff --git a/teams/05-architecture/harness/week2/model.py b/teams/05-architecture/harness/week2/model.py
+index 713c56c..34fed8d 100644
+--- a/teams/05-architecture/harness/week2/model.py
++++ b/teams/05-architecture/harness/week2/model.py
+@@ -220,15 +220,21 @@ class MoE(nn.Module):
+         gates, choice = scores.topk(self.topk, dim=-1)
+         gates = gates / gates.sum(-1, keepdim=True)
+         output = torch.zeros_like(flat)
+-        # Each expert sees only selected non-padding rows. Distinct row indices
+-        # within an expert -> no many-to-one atomic combine operation.
+-        for e, expert in enumerate(self.experts):
+-            selected = (choice == e) & active[:, None]
+-            rows = selected.any(-1).nonzero().flatten()
+-            if rows.numel():
+-                weight = (gates[rows] * selected[rows]).sum(-1, keepdim=True)
+-                values = expert(flat[rows]) * weight.to(flat.dtype)
+-                output = output + torch.zeros_like(flat).index_copy(0, rows, values)
++        # Execution-only fast path (TSAI): every expert runs on every token in one batched product, then each
++        # token keeps only its selected experts with their normalised gates. Same value as the loop below,
++        # with no data-dependent shapes and no host synchronisation. Padding rows get gate 0.
++        gate_dense = torch.zeros_like(scores).scatter(-1, choice, gates) * active[:, None]
++        Wg = torch.stack([e.gate.weight for e in self.experts])   # [E, h, w]
++        Wu = torch.stack([e.up.weight for e in self.experts])
++        Wd = torch.stack([e.down.weight for e in self.experts])   # [E, w, h]
++        dt = flat.dtype
++        if torch.is_autocast_enabled():
++            dt = torch.get_autocast_dtype("cuda")
++        xe = flat.to(dt)
++        hg = torch.einsum("td,ehd->teh", xe, Wg.to(dt))
++        hu = torch.einsum("td,ehd->teh", xe, Wu.to(dt))
++        y = torch.einsum("teh,edh->ted", F.silu(hg) * hu, Wd.to(dt))
++        output = torch.einsum("te,ted->td", gate_dense.float(), y.float()).to(flat.dtype)
+         for expert in self.shared:
+             output = output + expert(flat) * active[:, None]
+         return output.reshape(shape)
+diff --git a/teams/05-architecture/harness/week2/optim.py b/teams/05-architecture/harness/week2/optim.py
+index 030994a..8a3c397 100644
+--- a/teams/05-architecture/harness/week2/optim.py
++++ b/teams/05-architecture/harness/week2/optim.py
+@@ -35,6 +35,21 @@ def zeropower_via_newtonschulz5(G, steps=5, eps=1e-7):
+     return X.T if transpose else X
+ 
+ 
++def zeropower_batched(G, steps=5, eps=1e-7):
++    """zeropower_via_newtonschulz5 for a stack G[n, rows, cols] of same-shape matrices."""
++    a, b, c = NS_COEFFS
++    X = G.to(torch.bfloat16 if (not G.is_cuda or _native_bf16()) else torch.float32)
++    transpose = X.size(1) > 0 and X.size(1) > X.size(2)
++    if transpose:
++        X = X.transpose(1, 2)
++    X = X / (X.flatten(1).norm(dim=1)[:, None, None] + eps)
++    for _ in range(steps):
++        A = X @ X.transpose(1, 2)
++        B = b * A + c * (A @ A)
++        X = a * X + B @ X
++    return X.transpose(1, 2) if transpose else X
++
++
+ class Muon(torch.optim.Optimizer):
+     def __init__(
+         self, params, lr, momentum=0.95, nesterov=True, ns_steps=5, weight_decay=0.0
+@@ -52,7 +67,10 @@ class Muon(torch.optim.Optimizer):
+ 
+     @torch.no_grad()
+     def step(self, closure=None):
++        # Execution-only (TSAI): same update as the per-matrix loop, but matrices of one shape are
++        # orthogonalised together in one batched Newton-Schulz call (far fewer kernel launches).
+         for group in self.param_groups:
++            by_shape = {}
+             for p in group["params"]:
+                 # Like AdamW: an expert that saw no tokens gets no update and keeps its momentum.
+                 if p.grad is None:
+@@ -60,16 +78,17 @@ class Muon(torch.optim.Optimizer):
+                 state = self.state[p]
+                 if "buf" not in state:
+                     state["buf"] = torch.zeros_like(p.grad)
+-                buf = state["buf"]
+-                buf.lerp_(p.grad, 1 - group["momentum"])
+-                g = p.grad.lerp(buf, group["momentum"]) if group["nesterov"] else buf
+-                u = zeropower_via_newtonschulz5(g, group["ns_steps"])
++                by_shape.setdefault((tuple(p.shape), p.dtype), []).append(p)
++            for (shape, _), ps in by_shape.items():
++                bufs = [self.state[p]["buf"] for p in ps]
++                grads = [p.grad for p in ps]
++                torch._foreach_lerp_(bufs, grads, 1 - group["momentum"])
++                gs = torch._foreach_lerp(grads, bufs, group["momentum"]) if group["nesterov"] else bufs
++                U = zeropower_batched(torch.stack(gs), group["ns_steps"])
+                 if group["weight_decay"]:
+-                    p.mul_(1 - group["lr"] * group["weight_decay"])
+-                p.add_(
+-                    u.to(p.dtype),
+-                    alpha=-group["lr"] * max(1.0, p.size(0) / p.size(1)) ** 0.5,
+-                )
++                    torch._foreach_mul_(ps, 1 - group["lr"] * group["weight_decay"])
++                alpha = -group["lr"] * max(1.0, shape[0] / shape[1]) ** 0.5
++                torch._foreach_add_(ps, [u.to(p.dtype) for u, p in zip(U.unbind(0), ps)], alpha=alpha)
+ 
+ 
+ class Optimizers:

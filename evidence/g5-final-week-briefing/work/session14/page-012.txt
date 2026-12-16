@@ -1,0 +1,40 @@
+A model improves when it has more parameters, and it gets more expensive
+when each token uses more of them. A mixture-of-experts model raises the
+first number and keeps the second one small.
+Cpcity grows with the totl prmeters, nd cost per token grows
+with the ctive prmeters.
+The detail. The measured gains are large.
+STUDY COMPARISON RESULT
+Switch
+Transformer,
+Google, 2021
+64 experts against a standard
+model with the same work per
+token
+same quality 7 times
+faster
+Krajewski and
+colleagues, 2024
+a mixture-of-experts model
+tuned for  operations
+matches a standard model
+given 20 times the
+compute
+Ling team, 2025 0.85B active out of 17.5B total
+matches a 6.1B standard
+model at over 7 times less
+compute
+Kimi K2, 2025 48 experts per active expert
+against 8
+same loss at 1.69 times
+fewer operations
+There is also a theory result. Chen and colleagues proved in 2022 that on data
+made of separate clusters, a single network of a given kind reaches at most
+87.5% accuracy, while a mixture of such networks trained by gradient descent
+reaches nearly 100%. In their analysis the router learns to recognize the
+clusters, and each expert learns at least one of them.
+The costs are real as well.
+5. Why Mixture-of-Experts
+1020
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 12/53

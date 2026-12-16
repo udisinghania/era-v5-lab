@@ -1,0 +1,3697 @@
+[
+  {
+    "key": "meta",
+    "line": 2,
+    "value": {
+      "schema_version": 1,
+      "profile": "production_open",
+      "target": "general_purpose"
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "meta.schema_version",
+    "line": 3,
+    "value": 1,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Schema version, enforced; not an architecture switch.",
+    "literal_evidence": [
+      "check_config.py:44,141"
+    ]
+  },
+  {
+    "key": "meta.profile",
+    "line": 4,
+    "value": "production_open",
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Validator profile and fixture/research gate.",
+    "literal_evidence": [
+      "check_config.py:44,69,141",
+      "train.py:54"
+    ]
+  },
+  {
+    "key": "meta.target",
+    "line": 5,
+    "value": "general_purpose",
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "descriptive_metadata",
+    "notes": "Descriptive metadata; no domain-specific behavior (intentionally).",
+    "literal_evidence": []
+  },
+  {
+    "key": "tokenizer",
+    "line": 6,
+    "value": {
+      "identifier": "theschoolofai/BrahmicTokenizer-131K",
+      "sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+      "vocab_size": 131072,
+      "pad_multiple": 128,
+      "padded_vocab_size": 131072,
+      "bos_id": 130725,
+      "eos_id": 36,
+      "pad_id": 130726
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "tokenizer.identifier",
+    "line": 7,
+    "value": "theschoolofai/BrahmicTokenizer-131K",
+    "source": "BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification",
+    "pending": false,
+    "status": "descriptive_metadata",
+    "notes": "Artifact label only; SHA256 is authoritative at runtime.",
+    "literal_evidence": []
+  },
+  {
+    "key": "tokenizer.sha256",
+    "line": 8,
+    "value": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+    "source": "BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:312",
+      "input_utils.py:49,52,117,122",
+      "train.py:37"
+    ]
+  },
+  {
+    "key": "tokenizer.vocab_size",
+    "line": 9,
+    "value": 131072,
+    "source": "BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:61,62,265,266,268,314",
+      "model.py:232,251,265,295"
+    ]
+  },
+  {
+    "key": "tokenizer.pad_multiple",
+    "line": 10,
+    "value": 128,
+    "source": "BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Alignment validation only; padded_vocab_size controls actual head width.",
+    "literal_evidence": [
+      "check_config.py:60,61,264,266"
+    ]
+  },
+  {
+    "key": "tokenizer.padded_vocab_size",
+    "line": 11,
+    "value": 131072,
+    "source": "BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:61,265,266",
+      "model.py:238"
+    ]
+  },
+  {
+    "key": "tokenizer.bos_id",
+    "line": 12,
+    "value": 130725,
+    "source": "BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:62,267,311",
+      "model.py:280"
+    ]
+  },
+  {
+    "key": "tokenizer.eos_id",
+    "line": 13,
+    "value": 36,
+    "source": "BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:62,267,311",
+      "model.py:280"
+    ]
+  },
+  {
+    "key": "tokenizer.pad_id",
+    "line": 14,
+    "value": 130726,
+    "source": "BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:62,267,311",
+      "model.py:277"
+    ]
+  },
+  {
+    "key": "embedding",
+    "line": 15,
+    "value": {
+      "type": "kronecker",
+      "ke2_variance_norm": true,
+      "ke2_embed_scale": 1.0,
+      "ke2_projection_adapter": "linear_if_needed",
+      "output_scale": 1.0,
+      "implementation": "reference_v1",
+      "codec_mode": "dynamic",
+      "char_dim": 256,
+      "length_normalize": true,
+      "z_normalize": true,
+      "projection_init": "normal",
+      "pos_dim": 32,
+      "output_dim": null,
+      "ke2": {
+        "status": "pending_g4",
+        "layout": "batch_sequence_hidden",
+        "output_dim": null,
+        "adapter": "none"
+      }
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "embedding.type",
+    "line": 16,
+    "value": "kronecker",
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Only kronecker accepted; enforced fixed capability.",
+    "literal_evidence": [
+      "check_config.py:68,86,146,159,192,193,229",
+      "model.py:51,152",
+      "optimizers.py:67",
+      "input_utils.py:11"
+    ]
+  },
+  {
+    "key": "embedding.ke2_variance_norm",
+    "line": 17,
+    "value": true,
+    "source": "User variance guard; per-token output second-moment normalization, not a claimed G4 factor formula",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:187",
+      "model.py:390"
+    ]
+  },
+  {
+    "key": "embedding.ke2_embed_scale",
+    "line": 18,
+    "value": 1.0,
+    "source": "G5 explicit scale after lookup normalization",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:187",
+      "model.py:392"
+    ]
+  },
+  {
+    "key": "embedding.ke2_projection_adapter",
+    "line": 19,
+    "value": "linear_if_needed",
+    "source": "User G4 interface fallback; actual KE2 module pending",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:65,187,273",
+      "model.py:385"
+    ]
+  },
+  {
+    "key": "embedding.output_scale",
+    "line": 20,
+    "value": 1.0,
+    "source": "G5 explicit Kronecker output scaling control; compare 1 vs sqrt(hidden_size) independently",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:63,319",
+      "model.py:254,281"
+    ]
+  },
+  {
+    "key": "embedding.implementation",
+    "line": 21,
+    "value": "reference_v1",
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Only vendored reference_v1 accepted; not a G4 module loader.",
+    "literal_evidence": [
+      "check_config.py:68,308"
+    ]
+  },
+  {
+    "key": "embedding.codec_mode",
+    "line": 22,
+    "value": "dynamic",
+    "source": "Vendored KroneckerEmbedding reference_v1 constructor; explicit existing behavior",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:310",
+      "model.py:236"
+    ]
+  },
+  {
+    "key": "embedding.char_dim",
+    "line": 23,
+    "value": 256,
+    "source": "Kronecker byte-alphabet contract; fixed byte alphabet, not a tunable vocabulary",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:310",
+      "model.py:236"
+    ]
+  },
+  {
+    "key": "embedding.length_normalize",
+    "line": 24,
+    "value": true,
+    "source": "Vendored KroneckerEmbedding reference_v1 constructor; explicit existing behavior",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "model.py:236"
+    ]
+  },
+  {
+    "key": "embedding.z_normalize",
+    "line": 25,
+    "value": true,
+    "source": "Vendored KroneckerEmbedding reference_v1 constructor; explicit existing behavior",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "model.py:236"
+    ]
+  },
+  {
+    "key": "embedding.projection_init",
+    "line": 26,
+    "value": "normal",
+    "source": "Vendored KroneckerEmbedding reference_v1 constructor; normal std=1/sqrt(codec width)",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:310",
+      "model.py:236"
+    ]
+  },
+  {
+    "key": "embedding.pos_dim",
+    "line": 27,
+    "value": 32,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:307",
+      "model.py:232"
+    ]
+  },
+  {
+    "key": "embedding.output_dim",
+    "line": 28,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "validated_contract_or_alias",
+    "notes": "Validator alias for post-adapter model width; runtime uses model.hidden_size.",
+    "literal_evidence": [
+      "check_config.py:64,65,271,272,273,338",
+      "model.py:236,237"
+    ]
+  },
+  {
+    "key": "embedding.ke2",
+    "line": 29,
+    "value": {
+      "status": "pending_g4",
+      "layout": "batch_sequence_hidden",
+      "output_dim": null,
+      "adapter": "none"
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "embedding.ke2.status",
+    "line": 30,
+    "value": "pending_g4",
+    "source": "G4-KE2-spec due 27 Oct; pending, not inferred",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:67,69,309,382",
+      "model.py:234",
+      "train.py:184,186"
+    ]
+  },
+  {
+    "key": "embedding.ke2.layout",
+    "line": 31,
+    "value": "batch_sequence_hidden",
+    "source": "G4-KE2-spec due 27 Oct; pending, not inferred",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Only batch_sequence_hidden supported; enforced interface.",
+    "literal_evidence": [
+      "check_config.py:66,308"
+    ]
+  },
+  {
+    "key": "embedding.ke2.output_dim",
+    "line": 32,
+    "value": null,
+    "source": "G4-KE2-spec due 27 Oct; pending, not inferred",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:64,65,271,272,273,338",
+      "model.py:236,237"
+    ]
+  },
+  {
+    "key": "embedding.ke2.adapter",
+    "line": 33,
+    "value": "none",
+    "source": "G4-KE2-spec due 27 Oct; pending, not inferred",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Legacy alias fixed to none; actual projection is ke2_projection_adapter.",
+    "literal_evidence": [
+      "check_config.py:66,308"
+    ]
+  },
+  {
+    "key": "model",
+    "line": 34,
+    "value": {
+      "init_std": 0.02,
+      "d_ff": null,
+      "ffn_multiple_of": 32,
+      "residual_init_scale_mode": "none",
+      "hidden_size": null,
+      "num_layers": null,
+      "norm_eps": 1e-06,
+      "norm_type": "rmsnorm",
+      "norm_placement": "pre_norm",
+      "norm_gain": true,
+      "residual": "standard"
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "model.init_std",
+    "line": 35,
+    "value": 0.02,
+    "source": "G5-Week1-reference-baseline; existing normal initialization exposed for controlled ablation",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:303",
+      "model.py:44,45,242"
+    ]
+  },
+  {
+    "key": "model.d_ff",
+    "line": 36,
+    "value": null,
+    "source": "TSAI dense FFN width pending 31 Oct; separate from routed expert width",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:210",
+      "model.py:395"
+    ]
+  },
+  {
+    "key": "model.ffn_multiple_of",
+    "line": 37,
+    "value": 32,
+    "source": "G5 explicit FFN alignment control",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "FFN alignment constraint only; concrete FFN widths instantiate layers.",
+    "literal_evidence": [
+      "check_config.py:209,211"
+    ]
+  },
+  {
+    "key": "model.residual_init_scale_mode",
+    "line": 38,
+    "value": "none",
+    "source": "G5 control; depth_scaled applies 1/sqrt(2*num_layers) to residual output matrices",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:208",
+      "model.py:243"
+    ]
+  },
+  {
+    "key": "model.hidden_size",
+    "line": 39,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,64,65,271,272,273,301,302",
+      "model.py:25,152,213,232,258,395",
+      "optimizers.py:38"
+    ]
+  },
+  {
+    "key": "model.num_layers",
+    "line": 40,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,183,221,287,288",
+      "model.py:238,243"
+    ]
+  },
+  {
+    "key": "model.norm_eps",
+    "line": 41,
+    "value": 1e-06,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:71,158",
+      "model.py:25,213,238,384"
+    ]
+  },
+  {
+    "key": "model.norm_type",
+    "line": 42,
+    "value": "rmsnorm",
+    "source": "G5 normalization variant; instructor accepted pre-norm placement, not a mandated norm type",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Only RMSNorm implemented; validator-enforced capability.",
+    "literal_evidence": [
+      "check_config.py:81,144"
+    ]
+  },
+  {
+    "key": "model.norm_placement",
+    "line": 43,
+    "value": "pre_norm",
+    "source": "Instructor G6 accepted pre-norm architecture clarification",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "pre_norm/peri_norm changes block normalization.",
+    "literal_evidence": [
+      "check_config.py:81,144,207",
+      "model.py:213"
+    ]
+  },
+  {
+    "key": "model.norm_gain",
+    "line": 44,
+    "value": true,
+    "source": "Instructor G6 clarification: Muon internal matrices; AdamW embedding/head/norm/bias; retain gains",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must remain true; gain parameters retained.",
+    "literal_evidence": [
+      "check_config.py:51,83,144"
+    ]
+  },
+  {
+    "key": "model.residual",
+    "line": 45,
+    "value": "standard",
+    "source": "G5 executable residual baseline; reversible target/settings are in reversibility, pending G6 equations",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Only standard executable; midpoint is pending in reversibility.",
+    "literal_evidence": [
+      "check_config.py:80,140"
+    ]
+  },
+  {
+    "key": "reversibility",
+    "line": 46,
+    "value": {
+      "enabled": false,
+      "method": "midpoint",
+      "contract_status": "pending_equations",
+      "equations_ref": "pending_g6_midpoint_contract",
+      "segment_layers": 1,
+      "preserve_rng_state": true,
+      "count_router_updates_once": true,
+      "reconstruction_dtype": "float32",
+      "reconstruction_rtol": 1e-05,
+      "reconstruction_atol": 1e-06,
+      "gradient_rtol": 1e-05,
+      "gradient_atol": 1e-06
+    },
+    "source": "Instructor accepted G6 midpoint direction; G5 explicit pending implementation contract",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "reversibility.enabled",
+    "line": 47,
+    "value": false,
+    "source": "G5 safe executable default; no approved midpoint equations or inverse/backward implementation delivered",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:105,114,118,122,281,283,330,342",
+      "model.py:230,313,350,365",
+      "input_utils.py:202,216",
+      "train.py:68,75,76,132",
+      "monitoring.py:14"
+    ]
+  },
+  {
+    "key": "reversibility.method",
+    "line": 48,
+    "value": "midpoint",
+    "source": "Instructor G6 architecture clarification accepted midpoint; target, not an implemented runtime",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:282,283"
+    ]
+  },
+  {
+    "key": "reversibility.contract_status",
+    "line": 49,
+    "value": "pending_equations",
+    "source": "G5/G6 midpoint equations and state-reconstruction contract not yet supplied",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:284"
+    ]
+  },
+  {
+    "key": "reversibility.equations_ref",
+    "line": 50,
+    "value": "pending_g6_midpoint_contract",
+    "source": "G5 explicit placeholder; do not infer midpoint equations from another reversible method",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:285"
+    ]
+  },
+  {
+    "key": "reversibility.segment_layers",
+    "line": 51,
+    "value": 1,
+    "source": "G5 provisional segment boundary unit for future memory/recompute experiments, not a TSAI size decision",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:286,287,288"
+    ]
+  },
+  {
+    "key": "reversibility.preserve_rng_state",
+    "line": 52,
+    "value": true,
+    "source": "G5 same-seed reconstruction/recompute requirement; G6 to validate replay contract",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:289"
+    ]
+  },
+  {
+    "key": "reversibility.count_router_updates_once",
+    "line": 53,
+    "value": true,
+    "source": "G5 MoE controller invariant; backward recomputation must not duplicate routing counts or bias updates",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:290"
+    ]
+  },
+  {
+    "key": "reversibility.reconstruction_dtype",
+    "line": 54,
+    "value": "float32",
+    "source": "G5 FP32 reference contract; lower precision needs separate reconstruction/error measurements",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:291"
+    ]
+  },
+  {
+    "key": "reversibility.reconstruction_rtol",
+    "line": 55,
+    "value": 1e-05,
+    "source": "G5 provisional reconstruction acceptance bar inspired by G6 FP32 correctness tolerance",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:292"
+    ]
+  },
+  {
+    "key": "reversibility.reconstruction_atol",
+    "line": 56,
+    "value": 1e-06,
+    "source": "G5 provisional near-zero reconstruction tolerance, requires G6 approval",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:292"
+    ]
+  },
+  {
+    "key": "reversibility.gradient_rtol",
+    "line": 57,
+    "value": 1e-05,
+    "source": "G5 provisional explicit-backward versus ordinary-autograd comparison bar",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:292"
+    ]
+  },
+  {
+    "key": "reversibility.gradient_atol",
+    "line": 58,
+    "value": 1e-06,
+    "source": "G5 provisional near-zero gradient comparison tolerance, requires G6 approval",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Pending reconstruction/backward contract; validated, no reversible computation.",
+    "literal_evidence": [
+      "check_config.py:292"
+    ]
+  },
+  {
+    "key": "attention",
+    "line": 59,
+    "value": {
+      "diff_lambda_init_base": 0.8,
+      "diff_lambda_decay_scale": 0.6,
+      "diff_lambda_decay_rate": 0.3,
+      "diff_lambda_param_std": 0.1,
+      "v_head_dim": null,
+      "kv_lora_rank": null,
+      "q_lora_rank": null,
+      "qk_nope_head_dim": null,
+      "qk_rope_head_dim": null,
+      "sliding_window_size": null,
+      "global_attn_every_n_layers": 2,
+      "num_sink_tokens": 0,
+      "kv_sharing_group_size": 1,
+      "partial_rotary_factor": 1.0,
+      "rope_scaling": {
+        "type": "none",
+        "factor": 1.0,
+        "original_max_position_embeddings": null
+      },
+      "mechanism": "gqa",
+      "query_heads": null,
+      "kv_heads": null,
+      "qk_head_dim": null,
+      "rope_theta": 1000000.0,
+      "use_qk_norm": true,
+      "attn_logit_softcapping": 0.0,
+      "qk_norm": true,
+      "dropout": 0.0,
+      "bias": false
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "attention.diff_lambda_init_base",
+    "line": 60,
+    "value": 0.8,
+    "source": "G5 differential-attention reference depth schedule, exposed from existing implementation",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:305",
+      "model.py:42"
+    ]
+  },
+  {
+    "key": "attention.diff_lambda_decay_scale",
+    "line": 61,
+    "value": 0.6,
+    "source": "G5 differential-attention reference depth schedule",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:304,305",
+      "model.py:42"
+    ]
+  },
+  {
+    "key": "attention.diff_lambda_decay_rate",
+    "line": 62,
+    "value": 0.3,
+    "source": "G5 differential-attention reference depth schedule",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:304",
+      "model.py:42"
+    ]
+  },
+  {
+    "key": "attention.diff_lambda_param_std",
+    "line": 63,
+    "value": 0.1,
+    "source": "G5 differential-attention reference initialization",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:304",
+      "model.py:42"
+    ]
+  },
+  {
+    "key": "attention.v_head_dim",
+    "line": 64,
+    "value": null,
+    "source": "TSAI independent value-channel geometry pending 31 Oct",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:216",
+      "model.py:26"
+    ]
+  },
+  {
+    "key": "attention.kv_lora_rank",
+    "line": 65,
+    "value": null,
+    "source": "G5 MLA rank sizing pending; DeepSeek-V2 https://arxiv.org/abs/2405.04434",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:216,224",
+      "model.py:31"
+    ]
+  },
+  {
+    "key": "attention.q_lora_rank",
+    "line": 66,
+    "value": null,
+    "source": "G5 MLA query bottleneck sizing pending",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:216,224",
+      "model.py:31"
+    ]
+  },
+  {
+    "key": "attention.qk_nope_head_dim",
+    "line": 67,
+    "value": null,
+    "source": "G5 MLA nonrotary QK channels pending",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:224,225,226,335",
+      "model.py:31"
+    ]
+  },
+  {
+    "key": "attention.qk_rope_head_dim",
+    "line": 68,
+    "value": null,
+    "source": "G5 MLA shared rotary-key channels pending",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:216,224,226",
+      "model.py:28,31"
+    ]
+  },
+  {
+    "key": "attention.sliding_window_size",
+    "line": 69,
+    "value": null,
+    "source": "TSAI/G5 context budget pending; Gemma-3 hybrid inspiration",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:216",
+      "model.py:91,121"
+    ]
+  },
+  {
+    "key": "attention.global_attn_every_n_layers",
+    "line": 70,
+    "value": 2,
+    "source": "G5 tiny local/global interleave control, not copied production ratio",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:218",
+      "model.py:27"
+    ]
+  },
+  {
+    "key": "attention.num_sink_tokens",
+    "line": 71,
+    "value": 0,
+    "source": "G5 disabled learned null-KV slots by default; optional trainable per-head sink vectors",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:219",
+      "model.py:26"
+    ]
+  },
+  {
+    "key": "attention.kv_sharing_group_size",
+    "line": 72,
+    "value": 1,
+    "source": "G5 no cross-layer KV reuse in control; >1 reuses owner KV within layer groups",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:220,221,337",
+      "model.py:26"
+    ]
+  },
+  {
+    "key": "attention.partial_rotary_factor",
+    "line": 73,
+    "value": 1.0,
+    "source": "G5 full-RoPE reference; MLA uses its explicit rotary dimension",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:57,222,228",
+      "model.py:28"
+    ]
+  },
+  {
+    "key": "attention.rope_scaling",
+    "line": 74,
+    "value": {
+      "type": "none",
+      "factor": 1.0,
+      "original_max_position_embeddings": null
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "attention.rope_scaling.type",
+    "line": 75,
+    "value": "none",
+    "source": "G5 supported reference variants none/linear; other methods rejected",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:68,86,146,159,192,193,229",
+      "model.py:51,152",
+      "optimizers.py:67",
+      "input_utils.py:11"
+    ]
+  },
+  {
+    "key": "attention.rope_scaling.factor",
+    "line": 76,
+    "value": 1.0,
+    "source": "G5 linear position interpolation control",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:229",
+      "model.py:51",
+      "optimizers.py:80"
+    ]
+  },
+  {
+    "key": "attention.rope_scaling.original_max_position_embeddings",
+    "line": 77,
+    "value": null,
+    "source": "TSAI context sizing pending",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:230",
+      "model.py:113"
+    ]
+  },
+  {
+    "key": "attention.mechanism",
+    "line": 78,
+    "value": "gqa",
+    "source": "Instructor G6 accepted architecture clarification",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:56,57,84,145,203,204,205,206",
+      "model.py:26,62"
+    ]
+  },
+  {
+    "key": "attention.query_heads",
+    "line": 79,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,56,204,206,301,302",
+      "model.py:26"
+    ]
+  },
+  {
+    "key": "attention.kv_heads",
+    "line": 80,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,56,204,205,206",
+      "model.py:26"
+    ]
+  },
+  {
+    "key": "attention.qk_head_dim",
+    "line": 81,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,55,57,216,226,227,228",
+      "model.py:26"
+    ]
+  },
+  {
+    "key": "attention.rope_theta",
+    "line": 82,
+    "value": 1000000.0,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:85,109,145,170,172",
+      "model.py:26",
+      "input_utils.py:202",
+      "train.py:76,129,154"
+    ]
+  },
+  {
+    "key": "attention.use_qk_norm",
+    "line": 83,
+    "value": true,
+    "source": "User RMSNorm Q/K before RoPE requirement; alias must match qk_norm",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:185",
+      "model.py:29"
+    ]
+  },
+  {
+    "key": "attention.attn_logit_softcapping",
+    "line": 84,
+    "value": 0.0,
+    "source": "G5 disabled control; positive C applies C*tanh(logits/C)",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:186",
+      "model.py:26"
+    ]
+  },
+  {
+    "key": "attention.qk_norm",
+    "line": 85,
+    "value": true,
+    "source": "Session 15 V5 decisions; current user specification",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Validated alias of use_qk_norm, not a second toggle.",
+    "literal_evidence": [
+      "check_config.py:51,185"
+    ]
+  },
+  {
+    "key": "attention.dropout",
+    "line": 86,
+    "value": 0.0,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must be zero for this reference; no dropout runtime implemented.",
+    "literal_evidence": [
+      "check_config.py:84,145"
+    ]
+  },
+  {
+    "key": "attention.bias",
+    "line": 87,
+    "value": false,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must be false; no ignored arbitrary attention biases.",
+    "literal_evidence": [
+      "check_config.py:51,84,145",
+      "model.py:334"
+    ]
+  },
+  {
+    "key": "moe",
+    "line": 88,
+    "value": {
+      "dispatch_impl": "dense_reference",
+      "aux_loss_scope": "batch",
+      "moe_layer_freq": 1,
+      "n_group": 1,
+      "topk_group": 1,
+      "activation": "swiglu",
+      "scoring_func": "softmax",
+      "type": "standard",
+      "num_shared_experts": null,
+      "first_k_dense_replace": 0,
+      "router_balance_mode": "switch_aux_loss",
+      "bias_update_rate": 0.001,
+      "train_capacity_factor": 1.25,
+      "eval_capacity_factor": 2.0,
+      "dropless_moe": true,
+      "num_experts": null,
+      "num_experts_per_tok": null,
+      "shared_experts": null,
+      "moe_intermediate_size": null,
+      "shared_intermediate_size": null,
+      "latent_size": null,
+      "norm_topk_prob": true,
+      "routed_scaling_factor": 1.0,
+      "aux_coefficient": 0.01,
+      "router_z_coefficient": 0.001,
+      "dropless": true
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "moe.dispatch_impl",
+    "line": 89,
+    "value": "dense_reference",
+    "source": "Udit fixed-order baseline; optional slot_reference adapted from Deepjyoti Saha model.py at 9367082",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:274",
+      "model.py:176"
+    ]
+  },
+  {
+    "key": "moe.aux_loss_scope",
+    "line": 90,
+    "value": "batch",
+    "source": "G5 control; sequence alternative adapted from Deepjyoti Saha and Revant Gupta",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:275",
+      "model.py:187"
+    ]
+  },
+  {
+    "key": "moe.moe_layer_freq",
+    "line": 91,
+    "value": 1,
+    "source": "G5 uniform MoE control; routed once per this many layers after dense prefix",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:212",
+      "model.py:213"
+    ]
+  },
+  {
+    "key": "moe.n_group",
+    "line": 92,
+    "value": 1,
+    "source": "G5 expert grouping control; selection-only group filtering",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:214,215",
+      "model.py:160"
+    ]
+  },
+  {
+    "key": "moe.topk_group",
+    "line": 93,
+    "value": 1,
+    "source": "G5 all groups available in default single-group topology",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:214,215",
+      "model.py:162"
+    ]
+  },
+  {
+    "key": "moe.activation",
+    "line": 94,
+    "value": "swiglu",
+    "source": "Current user architecture requirement; G5 reference expert implementation",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Only SwiGLU accepted; expert activation is fixed, not an arbitrary runtime selector.",
+    "literal_evidence": [
+      "check_config.py:82,146"
+    ]
+  },
+  {
+    "key": "moe.scoring_func",
+    "line": 95,
+    "value": "softmax",
+    "source": "G5 explicit router reference hypothesis, not production selection",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:82,146,213",
+      "model.py:160,186"
+    ]
+  },
+  {
+    "key": "moe.type",
+    "line": 96,
+    "value": "standard",
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:68,86,146,159,192,193,229",
+      "model.py:51,152",
+      "optimizers.py:67",
+      "input_utils.py:11"
+    ]
+  },
+  {
+    "key": "moe.num_shared_experts",
+    "line": 97,
+    "value": null,
+    "source": "TSAI production sizes; alias of shared_experts",
+    "pending": true,
+    "status": "validated_contract_or_alias",
+    "notes": "Validated alias of shared_experts; change both in overrides.",
+    "literal_evidence": [
+      "check_config.py:181"
+    ]
+  },
+  {
+    "key": "moe.first_k_dense_replace",
+    "line": 98,
+    "value": 0,
+    "source": "User dense-prefix ablation; zero preserves uniform MoE control",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:182,183",
+      "model.py:213"
+    ]
+  },
+  {
+    "key": "moe.router_balance_mode",
+    "line": 99,
+    "value": "switch_aux_loss",
+    "source": "User routing alternatives; default preserves reference",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:179",
+      "model.py:160,195,209"
+    ]
+  },
+  {
+    "key": "moe.bias_update_rate",
+    "line": 100,
+    "value": 0.001,
+    "source": "DeepSeek-V3 inspired selection-only controller hypothesis https://arxiv.org/abs/2412.19437",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:180",
+      "model.py:209"
+    ]
+  },
+  {
+    "key": "moe.train_capacity_factor",
+    "line": 101,
+    "value": 1.25,
+    "source": "G5 optional finite capacity; inactive while dropless_moe is true",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:180",
+      "model.py:171"
+    ]
+  },
+  {
+    "key": "moe.eval_capacity_factor",
+    "line": 102,
+    "value": 2.0,
+    "source": "G5 optional evaluation capacity; inactive while dropless_moe is true",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:180",
+      "model.py:171"
+    ]
+  },
+  {
+    "key": "moe.dropless_moe",
+    "line": 103,
+    "value": true,
+    "source": "User dropless reference requirement; alias must match dropless",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:184",
+      "model.py:170"
+    ]
+  },
+  {
+    "key": "moe.num_experts",
+    "line": 104,
+    "value": null,
+    "source": "TSAI full-scale size injection 31 Oct; G6 benchmark topology is provided only in tiny override",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,58,215,269,270,297,298",
+      "model.py:153,154,156"
+    ]
+  },
+  {
+    "key": "moe.num_experts_per_tok",
+    "line": 105,
+    "value": null,
+    "source": "TSAI full-scale size injection 31 Oct; G6 benchmark topology is provided only in tiny override",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,58,215,269,270",
+      "model.py:153",
+      "train.py:142"
+    ]
+  },
+  {
+    "key": "moe.shared_experts",
+    "line": 106,
+    "value": null,
+    "source": "TSAI full-scale size injection 31 Oct; G6 benchmark topology is provided only in tiny override",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:59,181",
+      "model.py:156"
+    ]
+  },
+  {
+    "key": "moe.moe_intermediate_size",
+    "line": 107,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,210",
+      "model.py:156"
+    ]
+  },
+  {
+    "key": "moe.shared_intermediate_size",
+    "line": 108,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,210",
+      "model.py:156"
+    ]
+  },
+  {
+    "key": "moe.latent_size",
+    "line": 109,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52",
+      "model.py:152"
+    ]
+  },
+  {
+    "key": "moe.norm_topk_prob",
+    "line": 110,
+    "value": true,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:51,213",
+      "model.py:153"
+    ]
+  },
+  {
+    "key": "moe.routed_scaling_factor",
+    "line": 111,
+    "value": 1.0,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:87,147,213",
+      "model.py:153"
+    ]
+  },
+  {
+    "key": "moe.aux_coefficient",
+    "line": 112,
+    "value": 0.01,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:88,147",
+      "input_utils.py:202"
+    ]
+  },
+  {
+    "key": "moe.router_z_coefficient",
+    "line": 113,
+    "value": 0.001,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:88,147",
+      "train.py:137"
+    ]
+  },
+  {
+    "key": "moe.dropless",
+    "line": 114,
+    "value": true,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Validated alias of dropless_moe; change both in overrides.",
+    "literal_evidence": [
+      "check_config.py:51,87,184"
+    ]
+  },
+  {
+    "key": "output",
+    "line": 115,
+    "value": {
+      "factorized_chunk_vocab": 2048,
+      "final_logit_softcapping": 0.0,
+      "loss_chunk_tokens": 16,
+      "logit_z_coefficient": 0.0001
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "output.factorized_chunk_vocab",
+    "line": 116,
+    "value": 2048,
+    "source": "G5 bounded byte-codec projection construction chunk",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:188",
+      "model.py:251"
+    ]
+  },
+  {
+    "key": "output.final_logit_softcapping",
+    "line": 117,
+    "value": 0.0,
+    "source": "G5 disabled control; positive cap is experimental",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:186",
+      "model.py:259"
+    ]
+  },
+  {
+    "key": "output.loss_chunk_tokens",
+    "line": 118,
+    "value": 16,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:89,148",
+      "model.py:265,295"
+    ]
+  },
+  {
+    "key": "output.logit_z_coefficient",
+    "line": 119,
+    "value": 0.0001,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:89,148",
+      "train.py:137"
+    ]
+  },
+  {
+    "key": "optimizer",
+    "line": 120,
+    "value": {
+      "router_lr_mult": 1.0,
+      "ke2_lr_mult": 1.0,
+      "ke2_wd": 0.0,
+      "mup_enabled": false,
+      "mup_base_width": 96,
+      "mup_attention_scaling": "inverse_head_dim",
+      "mup_output_mult": 1.0,
+      "optimizer_type": "muon_adamw_hybrid",
+      "adamw": {
+        "learning_rate": 0.0003,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "eps": 1e-08,
+        "weight_decay": 0.01
+      },
+      "muon": {
+        "learning_rate": 0.002,
+        "momentum": 0.95,
+        "nesterov": true,
+        "ns_steps": 5,
+        "eps": 1e-07,
+        "weight_decay": 0.0
+      },
+      "embedding_weight_decay": 0.0
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "optimizer.router_lr_mult",
+    "line": 121,
+    "value": 1.0,
+    "source": "User separate FP32 no-decay router parameter role",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:191",
+      "optimizers.py:49"
+    ]
+  },
+  {
+    "key": "optimizer.ke2_lr_mult",
+    "line": 122,
+    "value": 1.0,
+    "source": "User separate Kronecker parameter role",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:191",
+      "optimizers.py:50"
+    ]
+  },
+  {
+    "key": "optimizer.ke2_wd",
+    "line": 123,
+    "value": 0.0,
+    "source": "User independent Kronecker decay experiment",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:72,149,191",
+      "optimizers.py:51"
+    ]
+  },
+  {
+    "key": "optimizer.mup_enabled",
+    "line": 124,
+    "value": false,
+    "source": "User requested transfer hooks; disabled until coordinate/width tests justify use",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:189",
+      "model.py:97,241,258",
+      "optimizers.py:38"
+    ]
+  },
+  {
+    "key": "optimizer.mup_base_width",
+    "line": 125,
+    "value": 96,
+    "source": "G5 tiny width anchor; not universal production muP base shapes",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:189",
+      "model.py:241,258",
+      "optimizers.py:38"
+    ]
+  },
+  {
+    "key": "optimizer.mup_attention_scaling",
+    "line": 126,
+    "value": "inverse_head_dim",
+    "source": "muP-inspired attention control https://github.com/microsoft/mup",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Only inverse_head_dim accepted; mup_enabled activates that fixed scaling rule.",
+    "literal_evidence": [
+      "check_config.py:190"
+    ]
+  },
+  {
+    "key": "optimizer.mup_output_mult",
+    "line": 127,
+    "value": 1.0,
+    "source": "G5 explicit readout multiplier",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:190",
+      "model.py:258"
+    ]
+  },
+  {
+    "key": "optimizer.optimizer_type",
+    "line": 128,
+    "value": "muon_adamw_hybrid",
+    "source": "Instructor G6 clarification: Muon internal matrices; AdamW embedding/head/norm/bias; retain gains",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:73,159",
+      "optimizers.py:46",
+      "train.py:154"
+    ]
+  },
+  {
+    "key": "optimizer.adamw",
+    "line": 129,
+    "value": {
+      "learning_rate": 0.0003,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "eps": 1e-08,
+      "weight_decay": 0.01
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "optimizer.adamw.learning_rate",
+    "line": 130,
+    "value": 0.0003,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:79,150",
+      "optimizers.py:11,52",
+      "train.py:154,155"
+    ]
+  },
+  {
+    "key": "optimizer.adamw.beta1",
+    "line": 131,
+    "value": 0.9,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:78,151",
+      "optimizers.py:59"
+    ]
+  },
+  {
+    "key": "optimizer.adamw.beta2",
+    "line": 132,
+    "value": 0.999,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:78,151",
+      "optimizers.py:59"
+    ]
+  },
+  {
+    "key": "optimizer.adamw.eps",
+    "line": 133,
+    "value": 1e-08,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:75,158",
+      "optimizers.py:11,25,59"
+    ]
+  },
+  {
+    "key": "optimizer.adamw.weight_decay",
+    "line": 134,
+    "value": 0.01,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:77,150",
+      "optimizers.py:11,31,51"
+    ]
+  },
+  {
+    "key": "optimizer.muon",
+    "line": 135,
+    "value": {
+      "learning_rate": 0.002,
+      "momentum": 0.95,
+      "nesterov": true,
+      "ns_steps": 5,
+      "eps": 1e-07,
+      "weight_decay": 0.0
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "optimizer.muon.learning_rate",
+    "line": 136,
+    "value": 0.002,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:79,150",
+      "optimizers.py:11,52",
+      "train.py:154,155"
+    ]
+  },
+  {
+    "key": "optimizer.muon.momentum",
+    "line": 137,
+    "value": 0.95,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:76,151",
+      "optimizers.py:11,20,21,22"
+    ]
+  },
+  {
+    "key": "optimizer.muon.nesterov",
+    "line": 138,
+    "value": true,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:51",
+      "optimizers.py:11,22"
+    ]
+  },
+  {
+    "key": "optimizer.muon.ns_steps",
+    "line": 139,
+    "value": 5,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:76,151",
+      "optimizers.py:11,26"
+    ]
+  },
+  {
+    "key": "optimizer.muon.eps",
+    "line": 140,
+    "value": 1e-07,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:75,158",
+      "optimizers.py:11,25,59"
+    ]
+  },
+  {
+    "key": "optimizer.muon.weight_decay",
+    "line": 141,
+    "value": 0.0,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:77,150",
+      "optimizers.py:11,31,51"
+    ]
+  },
+  {
+    "key": "optimizer.embedding_weight_decay",
+    "line": 142,
+    "value": 0.0,
+    "source": "Session 15 V5 decisions; current user specification",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Validated alias of ke2_wd; change both in overrides.",
+    "literal_evidence": [
+      "check_config.py:72,149"
+    ]
+  },
+  {
+    "key": "training",
+    "line": 143,
+    "value": {
+      "seed": 1234,
+      "steps": 30,
+      "sequence_length": null,
+      "batch_size": 2,
+      "gradient_clip": 1.0,
+      "warmup_steps": 3,
+      "flush_every": 10
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "training.seed",
+    "line": 144,
+    "value": 1234,
+    "source": "Instructor 31 Oct empty-diff gate, seed 1234",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:143,306",
+      "model.py:365",
+      "train.py:32"
+    ]
+  },
+  {
+    "key": "training.steps",
+    "line": 145,
+    "value": 30,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,90,142,143,193",
+      "optimizers.py:69,71",
+      "input_utils.py:203,217",
+      "train.py:122,160,183"
+    ]
+  },
+  {
+    "key": "training.sequence_length",
+    "line": 146,
+    "value": null,
+    "source": "TSAI size injection 31 Oct; null is deliberately reported until resolved",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,111,279",
+      "input_utils.py:202",
+      "train.py:64"
+    ]
+  },
+  {
+    "key": "training.batch_size",
+    "line": 147,
+    "value": 2,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,142",
+      "train.py:64"
+    ]
+  },
+  {
+    "key": "training.gradient_clip",
+    "line": 148,
+    "value": 1.0,
+    "source": "Session 15 V5 decisions; current user specification",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:90,143",
+      "train.py:145,154"
+    ]
+  },
+  {
+    "key": "training.warmup_steps",
+    "line": 149,
+    "value": 3,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:90,143,193,343,344",
+      "optimizers.py:66",
+      "monitoring.py:15"
+    ]
+  },
+  {
+    "key": "training.flush_every",
+    "line": 150,
+    "value": 10,
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:91,142",
+      "train.py:178"
+    ]
+  },
+  {
+    "key": "data",
+    "line": 151,
+    "value": {
+      "dataset_path": "fixture",
+      "validation_dataset_path": "auto_split",
+      "slice_documents": 64,
+      "mode": "deterministic_slice",
+      "bpb_denominator": "exact_scored_token_bytes",
+      "document_attention": "isolated",
+      "loss_normalization": "valid_tokens"
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "data.dataset_path",
+    "line": 152,
+    "value": "fixture",
+    "source": "G5 portable default; --data-path overrides without hardcoded domains",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "train.py:52"
+    ]
+  },
+  {
+    "key": "data.validation_dataset_path",
+    "line": 153,
+    "value": "auto_split",
+    "source": "G5 document-hash split unless explicit held-out path provided",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "train.py:52"
+    ]
+  },
+  {
+    "key": "data.slice_documents",
+    "line": 154,
+    "value": 64,
+    "source": "G5 bounded deterministic quick-verification slice; full mode uses every document",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:123,332",
+      "train.py:52"
+    ]
+  },
+  {
+    "key": "data.mode",
+    "line": 155,
+    "value": "deterministic_slice",
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:93,332",
+      "train.py:59,61,67"
+    ]
+  },
+  {
+    "key": "data.bpb_denominator",
+    "line": 156,
+    "value": "exact_scored_token_bytes",
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Fixed exact_scored_token_bytes accounting, enforced.",
+    "literal_evidence": [
+      "check_config.py:94,333"
+    ]
+  },
+  {
+    "key": "data.document_attention",
+    "line": 157,
+    "value": "isolated",
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Fixed isolated document windows, enforced.",
+    "literal_evidence": [
+      "check_config.py:94,333"
+    ]
+  },
+  {
+    "key": "data.loss_normalization",
+    "line": 158,
+    "value": "valid_tokens",
+    "source": "G5-Week1-reference-baseline (26 Oct); provisional local control, not a TSAI-approved production choice",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Fixed valid_tokens summed objective, enforced.",
+    "literal_evidence": [
+      "check_config.py:94,333"
+    ]
+  },
+  {
+    "key": "distributed",
+    "line": 162,
+    "value": {
+      "dp_size": null,
+      "ep_size": null,
+      "tp_size": null,
+      "cp_size": null,
+      "activation_checkpointing": false,
+      "zero_stage": 0,
+      "moe_sharding_strategy": "expert_data_parallel",
+      "zero3_shard_dense_params": true,
+      "keep_router_in_fp32_under_zero": true,
+      "stage3_param_persistence_threshold": null,
+      "reduce_bucket_size_elements": null,
+      "stage3_prefetch_bucket_size_elements": null,
+      "overlap_comm": false
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "distributed.dp_size",
+    "line": 163,
+    "value": null,
+    "source": "G7 production data-parallel topology pending",
+    "pending": true,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:233,385",
+      "train.py:34"
+    ]
+  },
+  {
+    "key": "distributed.ep_size",
+    "line": 164,
+    "value": null,
+    "source": "G7 production expert-parallel topology pending",
+    "pending": true,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:233,297,298,385",
+      "train.py:34"
+    ]
+  },
+  {
+    "key": "distributed.tp_size",
+    "line": 165,
+    "value": null,
+    "source": "G7 production tensor-parallel topology pending",
+    "pending": true,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:233,385",
+      "train.py:34"
+    ]
+  },
+  {
+    "key": "distributed.cp_size",
+    "line": 166,
+    "value": null,
+    "source": "G7 production context-parallel topology pending",
+    "pending": true,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:233,385",
+      "train.py:34"
+    ]
+  },
+  {
+    "key": "distributed.activation_checkpointing",
+    "line": 167,
+    "value": false,
+    "source": "G5 selective expert-FFN rematerialization control; no controller side effects",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:235",
+      "model.py:156,395"
+    ]
+  },
+  {
+    "key": "distributed.zero_stage",
+    "line": 168,
+    "value": 0,
+    "source": "G5-Week1-single-process-baseline; categorical policy, not an open size; stage 3 requires G6/G7 integration",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:96,99,104,153,154,155,156,339",
+      "train.py:33"
+    ]
+  },
+  {
+    "key": "distributed.moe_sharding_strategy",
+    "line": 169,
+    "value": "expert_data_parallel",
+    "source": "Current user requested distributed architecture contract",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:97,152"
+    ]
+  },
+  {
+    "key": "distributed.zero3_shard_dense_params",
+    "line": 170,
+    "value": true,
+    "source": "Current user ZeRO-3 dense parameter contract",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:98,101,155"
+    ]
+  },
+  {
+    "key": "distributed.keep_router_in_fp32_under_zero",
+    "line": 171,
+    "value": true,
+    "source": "Current user stability requirement; router scores remain FP32",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:98,100,155"
+    ]
+  },
+  {
+    "key": "distributed.stage3_param_persistence_threshold",
+    "line": 172,
+    "value": null,
+    "source": "G5/G7 production size and memory tuning pending",
+    "pending": true,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:102,317"
+    ]
+  },
+  {
+    "key": "distributed.reduce_bucket_size_elements",
+    "line": 173,
+    "value": null,
+    "source": "G5/G7 production size and memory tuning pending; unit elements",
+    "pending": true,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:102,317,340"
+    ]
+  },
+  {
+    "key": "distributed.stage3_prefetch_bucket_size_elements",
+    "line": 174,
+    "value": null,
+    "source": "G5/G7 production size and memory tuning pending; unit elements",
+    "pending": true,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:102,317,340"
+    ]
+  },
+  {
+    "key": "distributed.overlap_comm",
+    "line": 175,
+    "value": false,
+    "source": "G5 deterministic reference default; measure overlap separately",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Distributed contract/guard only; CLI runtime rejects nontrivial topology or ZeRO-3. No collectives or sharding.",
+    "literal_evidence": [
+      "check_config.py:98,104,156"
+    ]
+  },
+  {
+    "key": "data_curriculum",
+    "line": 176,
+    "value": {
+      "packing_mode": "document_isolated",
+      "fim_rate": 0.0,
+      "stage_rng_seed_stride": 1000,
+      "global_tokens_per_step": null,
+      "enforce_token_batch_invariance": true,
+      "transition_ramp_steps": 2,
+      "transition_curve": "cosine",
+      "reset_position_ids_on_eos": true,
+      "intra_document_causal_mask": true,
+      "weighting_mode": "static",
+      "min_domain_weight": 0.05,
+      "online_weight_lr": 0.1,
+      "domain_labels": [
+        "slice_0"
+      ],
+      "reference_losses": [
+        0.0
+      ],
+      "enabled": true,
+      "stage_1_warmup": {
+        "mixture_weights": [
+          1.0
+        ],
+        "router_temperature": 1.0,
+        "step_fraction": 0.1,
+        "seq_len": null,
+        "rope_theta": 10000.0,
+        "moe_aux_loss_coeff": 0.03
+      },
+      "stage_2_main": {
+        "mixture_weights": [
+          1.0
+        ],
+        "router_temperature": 1.0,
+        "step_fraction": 0.7,
+        "seq_len": null,
+        "rope_theta": 100000.0,
+        "moe_aux_loss_coeff": 0.01
+      },
+      "stage_3_anneal": {
+        "mixture_weights": [
+          1.0
+        ],
+        "router_temperature": 1.0,
+        "step_fraction": 0.2,
+        "seq_len": null,
+        "rope_theta": 1000000.0,
+        "moe_aux_loss_coeff": 0.001
+      }
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "data_curriculum.packing_mode",
+    "line": 177,
+    "value": "document_isolated",
+    "source": "G5 implemented byte-accounted document-isolated windows",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Only document_isolated supported; no general bin packing.",
+    "literal_evidence": [
+      "check_config.py:236"
+    ]
+  },
+  {
+    "key": "data_curriculum.fim_rate",
+    "line": 178,
+    "value": 0.0,
+    "source": "G5 disabled FIM until tokenizer marker/data contract is supplied; positive rates explicitly rejected",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Only zero accepted; FIM markers/transforms unimplemented.",
+    "literal_evidence": [
+      "check_config.py:237"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_rng_seed_stride",
+    "line": 179,
+    "value": 1000,
+    "source": "G5 private sampler seed offset per curriculum stage",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:238",
+      "train.py:97,128"
+    ]
+  },
+  {
+    "key": "data_curriculum.global_tokens_per_step",
+    "line": 180,
+    "value": null,
+    "source": "TSAI/G5 token budget pending; counts VALID target tokens, not padded slots",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:135",
+      "train.py:134"
+    ]
+  },
+  {
+    "key": "data_curriculum.enforce_token_batch_invariance",
+    "line": 181,
+    "value": true,
+    "source": "User constant valid tokens per optimizer update",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must be true; runtime trims final targets to exact VALID-token budget.",
+    "literal_evidence": [
+      "check_config.py:134"
+    ]
+  },
+  {
+    "key": "data_curriculum.transition_ramp_steps",
+    "line": 182,
+    "value": 2,
+    "source": "G5 short reference interpolation; production duration requires measurement",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:137",
+      "input_utils.py:218"
+    ]
+  },
+  {
+    "key": "data_curriculum.transition_curve",
+    "line": 183,
+    "value": "cosine",
+    "source": "User smooth cosine/linear transition requirement",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:137",
+      "input_utils.py:219"
+    ]
+  },
+  {
+    "key": "data_curriculum.reset_position_ids_on_eos",
+    "line": 184,
+    "value": true,
+    "source": "User boundary hygiene; document-isolated batching is stronger than packed leakage control",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must be true; boundary_metadata always resets positions.",
+    "literal_evidence": [
+      "check_config.py:138"
+    ]
+  },
+  {
+    "key": "data_curriculum.intra_document_causal_mask",
+    "line": 185,
+    "value": true,
+    "source": "User no cross-document attention requirement",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must be true; document equality mask always active.",
+    "literal_evidence": [
+      "check_config.py:138"
+    ]
+  },
+  {
+    "key": "data_curriculum.weighting_mode",
+    "line": 186,
+    "value": "static",
+    "source": "User static vs online_excess_loss hook; not a full DoReMi reproduction",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:139,313",
+      "input_utils.py:225,233",
+      "train.py:169"
+    ]
+  },
+  {
+    "key": "data_curriculum.min_domain_weight",
+    "line": 187,
+    "value": 0.05,
+    "source": "G5 floor prevents configured slice starvation",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:166",
+      "input_utils.py:226"
+    ]
+  },
+  {
+    "key": "data_curriculum.online_weight_lr",
+    "line": 188,
+    "value": 0.1,
+    "source": "G5 exponentiated excess-loss update hypothesis",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:167",
+      "input_utils.py:236"
+    ]
+  },
+  {
+    "key": "data_curriculum.domain_labels",
+    "line": 189,
+    "value": [
+      "slice_0"
+    ],
+    "source": "G5 arbitrary replaceable slice IDs; no semantic domains required",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:165",
+      "input_utils.py:234",
+      "train.py:51"
+    ]
+  },
+  {
+    "key": "data_curriculum.reference_losses",
+    "line": 190,
+    "value": [
+      0.0
+    ],
+    "source": "G5 explicit per-slice reference; online mode requires meaningful calibrated baselines",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:167,313",
+      "train.py:175"
+    ]
+  },
+  {
+    "key": "data_curriculum.enabled",
+    "line": 191,
+    "value": true,
+    "source": "Current user requested domain-agnostic three-stage curriculum",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:105,114,118,122,281,283,330,342",
+      "model.py:230,313,350,365",
+      "input_utils.py:202,216",
+      "train.py:68,75,76,132",
+      "monitoring.py:14"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_1_warmup",
+    "line": 192,
+    "value": {
+      "mixture_weights": [
+        1.0
+      ],
+      "router_temperature": 1.0,
+      "step_fraction": 0.1,
+      "seq_len": null,
+      "rope_theta": 10000.0,
+      "moe_aux_loss_coeff": 0.03
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "data_curriculum.stage_1_warmup.mixture_weights",
+    "line": 193,
+    "value": [
+      1.0
+    ],
+    "source": "G5 one-slice control; order matches data_curriculum.domain_labels",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:177",
+      "input_utils.py:223,224,225,226,227,236",
+      "train.py:136,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_1_warmup.router_temperature",
+    "line": 194,
+    "value": 1.0,
+    "source": "G5 unbiased softmax temperature control",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:178",
+      "input_utils.py:221,224",
+      "train.py:75,131,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_1_warmup.step_fraction",
+    "line": 195,
+    "value": 0.1,
+    "source": "G5 provisional schedule, not TSAI-approved recipe",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:107,170,175,193",
+      "optimizers.py:69",
+      "input_utils.py:205,217"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_1_warmup.seq_len",
+    "line": 196,
+    "value": null,
+    "source": "TSAI production sizes due 31 Oct",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:109,171,276",
+      "train.py:97,128,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_1_warmup.rope_theta",
+    "line": 197,
+    "value": 10000.0,
+    "source": "G5 schedule hypothesis; must be validated on fixed evaluation contexts",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:85,109,145,170,172",
+      "model.py:26",
+      "input_utils.py:202",
+      "train.py:76,129,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_1_warmup.moe_aux_loss_coeff",
+    "line": 198,
+    "value": 0.03,
+    "source": "G5 initial routing-balancing hypothesis",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:109,170,173",
+      "input_utils.py:221",
+      "train.py:137,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_2_main",
+    "line": 199,
+    "value": {
+      "mixture_weights": [
+        1.0
+      ],
+      "router_temperature": 1.0,
+      "step_fraction": 0.7,
+      "seq_len": null,
+      "rope_theta": 100000.0,
+      "moe_aux_loss_coeff": 0.01
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "data_curriculum.stage_2_main.mixture_weights",
+    "line": 200,
+    "value": [
+      1.0
+    ],
+    "source": "G5 one-slice control; order matches data_curriculum.domain_labels",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:177",
+      "input_utils.py:223,224,225,226,227,236",
+      "train.py:136,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_2_main.router_temperature",
+    "line": 201,
+    "value": 1.0,
+    "source": "G5 unbiased softmax temperature control",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:178",
+      "input_utils.py:221,224",
+      "train.py:75,131,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_2_main.step_fraction",
+    "line": 202,
+    "value": 0.7,
+    "source": "G5 provisional schedule",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:107,170,175,193",
+      "optimizers.py:69",
+      "input_utils.py:205,217"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_2_main.seq_len",
+    "line": 203,
+    "value": null,
+    "source": "TSAI production sizes due 31 Oct",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:109,171,276",
+      "train.py:97,128,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_2_main.rope_theta",
+    "line": 204,
+    "value": 100000.0,
+    "source": "G5 schedule hypothesis",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:85,109,145,170,172",
+      "model.py:26",
+      "input_utils.py:202",
+      "train.py:76,129,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_2_main.moe_aux_loss_coeff",
+    "line": 205,
+    "value": 0.01,
+    "source": "G5 main-stage balancing hypothesis",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:109,170,173",
+      "input_utils.py:221",
+      "train.py:137,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_3_anneal",
+    "line": 206,
+    "value": {
+      "mixture_weights": [
+        1.0
+      ],
+      "router_temperature": 1.0,
+      "step_fraction": 0.2,
+      "seq_len": null,
+      "rope_theta": 1000000.0,
+      "moe_aux_loss_coeff": 0.001
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "data_curriculum.stage_3_anneal.mixture_weights",
+    "line": 207,
+    "value": [
+      1.0
+    ],
+    "source": "G5 one-slice control; order matches data_curriculum.domain_labels",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:177",
+      "input_utils.py:223,224,225,226,227,236",
+      "train.py:136,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_3_anneal.router_temperature",
+    "line": 208,
+    "value": 1.0,
+    "source": "G5 unbiased softmax temperature control",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:178",
+      "input_utils.py:221,224",
+      "train.py:75,131,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_3_anneal.step_fraction",
+    "line": 209,
+    "value": 0.2,
+    "source": "G5 provisional schedule",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:107,170,175,193",
+      "optimizers.py:69",
+      "input_utils.py:205,217"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_3_anneal.seq_len",
+    "line": 210,
+    "value": null,
+    "source": "TSAI production sizes due 31 Oct",
+    "pending": true,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:109,171,276",
+      "train.py:97,128,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_3_anneal.rope_theta",
+    "line": 211,
+    "value": 1000000.0,
+    "source": "G5 schedule hypothesis; high theta is not proof of long-context capability",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:85,109,145,170,172",
+      "model.py:26",
+      "input_utils.py:202",
+      "train.py:76,129,154"
+    ]
+  },
+  {
+    "key": "data_curriculum.stage_3_anneal.moe_aux_loss_coeff",
+    "line": 212,
+    "value": 0.001,
+    "source": "G5 annealed balancing hypothesis",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:109,170,173",
+      "input_utils.py:221",
+      "train.py:137,154"
+    ]
+  },
+  {
+    "key": "explainability",
+    "line": 213,
+    "value": {
+      "enabled": true,
+      "track_perplexity_and_bpb": true,
+      "track_residual_cosine_sim": true,
+      "track_attention_entropy": true,
+      "track_moe_router_metrics": true,
+      "enable_logit_lens": true,
+      "sae_tap_points": [
+        "resid_mid",
+        "mlp_out",
+        "moe_router_logits"
+      ],
+      "logit_lens_every_steps": 10,
+      "tap_every_steps": 10,
+      "sae_probe": {
+        "enabled": false,
+        "kind": "random_topk_reference",
+        "weights_path": "none",
+        "seed": 1729,
+        "feature_count": 64,
+        "top_k": 8,
+        "dead_feature_window": 100,
+        "dead_feature_fraction_threshold": 0.95
+      }
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "explainability.enabled",
+    "line": 214,
+    "value": true,
+    "source": "Current user native XAI contract",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:105,114,118,122,281,283,330,342",
+      "model.py:230,313,350,365",
+      "input_utils.py:202,216",
+      "train.py:68,75,76,132",
+      "monitoring.py:14"
+    ]
+  },
+  {
+    "key": "explainability.track_perplexity_and_bpb",
+    "line": 215,
+    "value": true,
+    "source": "Current user first-class exact CE-derived metrics requirement",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must be true; mandatory metric policy, not a disable switch.",
+    "literal_evidence": [
+      "check_config.py:114,115,322"
+    ]
+  },
+  {
+    "key": "explainability.track_residual_cosine_sim",
+    "line": 216,
+    "value": true,
+    "source": "Current user residual input-output diagnostic",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:114",
+      "model.py:304"
+    ]
+  },
+  {
+    "key": "explainability.track_attention_entropy",
+    "line": 217,
+    "value": true,
+    "source": "Current user per-head Shannon entropy diagnostic",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:114",
+      "model.py:305"
+    ]
+  },
+  {
+    "key": "explainability.track_moe_router_metrics",
+    "line": 218,
+    "value": true,
+    "source": "Current user expert utilization and router stability diagnostics",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:114",
+      "model.py:306"
+    ]
+  },
+  {
+    "key": "explainability.enable_logit_lens",
+    "line": 219,
+    "value": true,
+    "source": "Current user intermediate final-norm/head readout requirement",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:114",
+      "train.py:132"
+    ]
+  },
+  {
+    "key": "explainability.sae_tap_points",
+    "line": 220,
+    "value": [
+      "resid_mid",
+      "mlp_out",
+      "moe_router_logits"
+    ],
+    "source": "Current user native detached activation interface",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:117,325",
+      "model.py:350"
+    ]
+  },
+  {
+    "key": "explainability.logit_lens_every_steps",
+    "line": 221,
+    "value": 10,
+    "source": "G5 independent lens overhead cadence",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:92,323",
+      "train.py:132"
+    ]
+  },
+  {
+    "key": "explainability.tap_every_steps",
+    "line": 222,
+    "value": 10,
+    "source": "G5 overhead-limited native hook cadence",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:116,323",
+      "train.py:132"
+    ]
+  },
+  {
+    "key": "explainability.sae_probe",
+    "line": 223,
+    "value": {
+      "enabled": false,
+      "kind": "random_topk_reference",
+      "weights_path": "none",
+      "seed": 1729,
+      "feature_count": 64,
+      "top_k": 8,
+      "dead_feature_window": 100,
+      "dead_feature_fraction_threshold": 0.95
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "explainability.sae_probe.enabled",
+    "line": 224,
+    "value": false,
+    "source": "G5 no invented trained SAE; probe must be deliberately enabled",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:105,114,118,122,281,283,330,342",
+      "model.py:230,313,350,365",
+      "input_utils.py:202,216",
+      "train.py:68,75,76,132",
+      "monitoring.py:14"
+    ]
+  },
+  {
+    "key": "explainability.sae_probe.kind",
+    "line": 225,
+    "value": "random_topk_reference",
+    "source": "G5 optional untrained diagnostic baseline, not learned interpretable features",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:119,122,327,330",
+      "model.py:365",
+      "train.py:68"
+    ]
+  },
+  {
+    "key": "explainability.sae_probe.weights_path",
+    "line": 226,
+    "value": "none",
+    "source": "G5 optional trained Top-K SAE checkpoint; none means no external artifact",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:122,331",
+      "model.py:365",
+      "train.py:68"
+    ]
+  },
+  {
+    "key": "explainability.sae_probe.seed",
+    "line": 227,
+    "value": 1729,
+    "source": "G5 isolated Top-K reference probe RNG; effective seed adds tap width",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:143,306",
+      "model.py:365",
+      "train.py:32"
+    ]
+  },
+  {
+    "key": "explainability.sae_probe.feature_count",
+    "line": 228,
+    "value": 64,
+    "source": "G5 low-cost reference probe width",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:120,328",
+      "model.py:365"
+    ]
+  },
+  {
+    "key": "explainability.sae_probe.top_k",
+    "line": 229,
+    "value": 8,
+    "source": "G5 optional sparse reconstruction diagnostic",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:52,120,328",
+      "model.py:365"
+    ]
+  },
+  {
+    "key": "explainability.sae_probe.dead_feature_window",
+    "line": 230,
+    "value": 100,
+    "source": "G5 provisional per-tap observation window, not training-step count",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:121,329",
+      "model.py:369,372"
+    ]
+  },
+  {
+    "key": "explainability.sae_probe.dead_feature_fraction_threshold",
+    "line": 231,
+    "value": 0.95,
+    "source": "G5 provisional alarm bar requiring calibration",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:121,329",
+      "model.py:372"
+    ]
+  },
+  {
+    "key": "embeddings_ke2",
+    "line": 233,
+    "value": {
+      "lm_head_mode": "untied_dense",
+      "mtp_num_heads": 0,
+      "mtp_loss_weight": 0.1
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "embeddings_ke2.lm_head_mode",
+    "line": 234,
+    "value": "untied_dense",
+    "source": "G5 supported untied dense, dynamically tied KE lookup and chunked factorized KE head; correctness paths",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:231",
+      "model.py:238,251"
+    ]
+  },
+  {
+    "key": "embeddings_ke2.mtp_num_heads",
+    "line": 235,
+    "value": 0,
+    "source": "G5 optional direct future-token auxiliary transforms with shared final vocabulary readout",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:232",
+      "model.py:238"
+    ]
+  },
+  {
+    "key": "embeddings_ke2.mtp_loss_weight",
+    "line": 236,
+    "value": 0.1,
+    "source": "G5 experimental auxiliary coefficient; inactive at zero heads",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:232",
+      "train.py:137"
+    ]
+  },
+  {
+    "key": "scheduler",
+    "line": 237,
+    "value": {
+      "type": "wsd",
+      "min_lr_ratio": 0.1,
+      "decay_style": "cosine"
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "scheduler.type",
+    "line": 238,
+    "value": "wsd",
+    "source": "User WSD requirement, coupled to curriculum stage fractions",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:68,86,146,159,192,193,229",
+      "model.py:51,152",
+      "optimizers.py:67",
+      "input_utils.py:11"
+    ]
+  },
+  {
+    "key": "scheduler.min_lr_ratio",
+    "line": 239,
+    "value": 0.1,
+    "source": "G5 floor hypothesis",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:192",
+      "optimizers.py:73"
+    ]
+  },
+  {
+    "key": "scheduler.decay_style",
+    "line": 240,
+    "value": "cosine",
+    "source": "G5 supported cosine/sqrt_1_minus_t annealing",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:192",
+      "optimizers.py:72"
+    ]
+  },
+  {
+    "key": "precision",
+    "line": 241,
+    "value": {
+      "param_dtype": "float32",
+      "compute_dtype": "float32",
+      "grad_reduce_dtype": "float32",
+      "router_dtype": "float32",
+      "loss_dtype": "float32",
+      "allow_tf32": false
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "precision.param_dtype",
+    "line": 242,
+    "value": "float32",
+    "source": "G5 deterministic reference only; lower precision requires separate implementation/verification",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Fixed float32 capability enforced by validator; no dtype conversion runtime.",
+    "literal_evidence": [
+      "check_config.py:239"
+    ]
+  },
+  {
+    "key": "precision.compute_dtype",
+    "line": 243,
+    "value": "float32",
+    "source": "G5 deterministic reference",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Fixed float32 capability enforced by validator; no dtype conversion runtime.",
+    "literal_evidence": [
+      "check_config.py:70,140,239"
+    ]
+  },
+  {
+    "key": "precision.grad_reduce_dtype",
+    "line": 244,
+    "value": "float32",
+    "source": "G5 distributed precision contract, no distributed runtime claimed",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Fixed float32 capability enforced by validator; no dtype conversion runtime.",
+    "literal_evidence": [
+      "check_config.py:239"
+    ]
+  },
+  {
+    "key": "precision.router_dtype",
+    "line": 245,
+    "value": "float32",
+    "source": "Instructor/user router stability contract",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Fixed float32 capability enforced by validator; no dtype conversion runtime.",
+    "literal_evidence": [
+      "check_config.py:239"
+    ]
+  },
+  {
+    "key": "precision.loss_dtype",
+    "line": 246,
+    "value": "float32",
+    "source": "User FP32 logits/loss requirement",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Fixed float32 capability enforced by validator; no dtype conversion runtime.",
+    "literal_evidence": [
+      "check_config.py:239"
+    ]
+  },
+  {
+    "key": "precision.allow_tf32",
+    "line": 247,
+    "value": false,
+    "source": "G5 exact same-environment reference",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:239",
+      "train.py:44"
+    ]
+  },
+  {
+    "key": "checkpointing",
+    "line": 248,
+    "value": {
+      "save_every_steps": 0,
+      "keep_last_n": 1,
+      "save_optimizer_state": true,
+      "save_rng_and_dataloader_state": true
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "checkpointing.save_every_steps",
+    "line": 249,
+    "value": 0,
+    "source": "G5 periodic saves disabled by default; stop-after still saves",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:194,240",
+      "train.py:180"
+    ]
+  },
+  {
+    "key": "checkpointing.keep_last_n",
+    "line": 250,
+    "value": 1,
+    "source": "G5 checkpoint retention default",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:240",
+      "train.py:118"
+    ]
+  },
+  {
+    "key": "checkpointing.save_optimizer_state",
+    "line": 251,
+    "value": true,
+    "source": "User exact resume contract",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:241",
+      "train.py:107,108"
+    ]
+  },
+  {
+    "key": "checkpointing.save_rng_and_dataloader_state",
+    "line": 252,
+    "value": true,
+    "source": "User exact resume contract",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:241",
+      "train.py:107,109"
+    ]
+  },
+  {
+    "key": "evaluation",
+    "line": 253,
+    "value": {
+      "eval_every_steps": 5,
+      "eval_batches": 32,
+      "exclude_aux_loss_from_val": true,
+      "compute_token_ppl": true,
+      "compute_bpb": true
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "evaluation.eval_every_steps",
+    "line": 254,
+    "value": 5,
+    "source": "G5 held-out cadence; tiny overrides to every update",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:242",
+      "train.py:160"
+    ]
+  },
+  {
+    "key": "evaluation.eval_batches",
+    "line": 255,
+    "value": 32,
+    "source": "G5 fixed capped held-out/probe sample",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:242",
+      "train.py:64"
+    ]
+  },
+  {
+    "key": "evaluation.exclude_aux_loss_from_val",
+    "line": 256,
+    "value": true,
+    "source": "User CE-only PPL/BPB validation contract",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must be true; validation always CE-only.",
+    "literal_evidence": [
+      "check_config.py:243"
+    ]
+  },
+  {
+    "key": "evaluation.compute_token_ppl",
+    "line": 257,
+    "value": true,
+    "source": "User required first-class token perplexity",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must be true; mandatory PPL output.",
+    "literal_evidence": [
+      "check_config.py:243"
+    ]
+  },
+  {
+    "key": "evaluation.compute_bpb",
+    "line": 258,
+    "value": true,
+    "source": "User exact text-byte accounting contract",
+    "pending": false,
+    "status": "validated_contract_or_alias",
+    "notes": "Must be true; mandatory exact byte accounting.",
+    "literal_evidence": [
+      "check_config.py:243"
+    ]
+  },
+  {
+    "key": "monitoring",
+    "line": 260,
+    "value": {
+      "enabled": true,
+      "history_window": 100,
+      "warmup_steps": 10,
+      "spike_sigma": 7.0,
+      "ema_alpha": 0.97,
+      "ema_z_threshold": 2.5,
+      "max_attn_logit": 100.0,
+      "max_load_violation": 1.0,
+      "imbalance_patience": 100
+    },
+    "source": "G5 master schema grouping of the sourced settings below",
+    "pending": false,
+    "status": "grouping",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": []
+  },
+  {
+    "key": "monitoring.enabled",
+    "line": 261,
+    "value": true,
+    "source": "Revant Gupta train.py monitoring concept at 9aa4fcf; deterministic master implementation",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:105,114,118,122,281,283,330,342",
+      "model.py:230,313,350,365",
+      "input_utils.py:202,216",
+      "train.py:68,75,76,132",
+      "monitoring.py:14"
+    ]
+  },
+  {
+    "key": "monitoring.history_window",
+    "line": 262,
+    "value": 100,
+    "source": "G5 tiny-reference monitoring window, provisional and not a calibrated production threshold",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:343,344",
+      "monitoring.py:33"
+    ]
+  },
+  {
+    "key": "monitoring.warmup_steps",
+    "line": 263,
+    "value": 10,
+    "source": "Revant Gupta EMA_WARMUP prevents early zero-variance z-score artifacts",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:90,143,193,343,344",
+      "optimizers.py:66",
+      "monitoring.py:15"
+    ]
+  },
+  {
+    "key": "monitoring.spike_sigma",
+    "line": 264,
+    "value": 7.0,
+    "source": "Revant Gupta safety.spike_sigma; warning threshold requires G8 calibration",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:345",
+      "monitoring.py:29"
+    ]
+  },
+  {
+    "key": "monitoring.ema_alpha",
+    "line": 265,
+    "value": 0.97,
+    "source": "Revant Gupta safety.ema_alpha reference hypothesis",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:345",
+      "monitoring.py:21"
+    ]
+  },
+  {
+    "key": "monitoring.ema_z_threshold",
+    "line": 266,
+    "value": 2.5,
+    "source": "Revant Gupta reference threshold, reported as warning after warmup only",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:345",
+      "monitoring.py:30"
+    ]
+  },
+  {
+    "key": "monitoring.max_attn_logit",
+    "line": 267,
+    "value": 100.0,
+    "source": "Revant Gupta plan stability diagnostic, provisional magnitude bar",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:345",
+      "monitoring.py:31"
+    ]
+  },
+  {
+    "key": "monitoring.max_load_violation",
+    "line": 268,
+    "value": 1.0,
+    "source": "Revant Gupta MaxVio diagnostic; evaluated with patience rather than single-step failure",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:345",
+      "monitoring.py:26"
+    ]
+  },
+  {
+    "key": "monitoring.imbalance_patience",
+    "line": 269,
+    "value": 100,
+    "source": "G5 short-run sustained-imbalance warning window; G8 to calibrate",
+    "pending": false,
+    "status": "runtime_control",
+    "notes": "See runtime key/loop evidence; values may be inactive for the selected mechanism or disabled probe.",
+    "literal_evidence": [
+      "check_config.py:343",
+      "monitoring.py:32"
+    ]
+  }
+]

@@ -1,0 +1,543 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 1bfaef6..449f184 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -9,6 +9,7 @@ from contextlib import nullcontext
+ import hashlib
+ import importlib
+ import json
++import math
+ from pathlib import Path
+ import random
+ import time
+@@ -46,6 +47,23 @@ def scored_ntp_loss(model, ids, targets):
+     return token_nll(model.head(hidden[scored]), targets[scored]).sum()
+ 
+ 
++def checked_step_losses(micro_losses, grad_norm):
++    """Check losses and the pre-clip gradient norm with one device readback."""
++    values = torch.cat((torch.stack(micro_losses).flatten(), grad_norm.reshape(1)))
++    *losses, norm = values.tolist()
++    if not all(map(math.isfinite, losses)):
++        raise ValueError("Nonfinite training objective or MTP component")
++    if not math.isfinite(norm):
++        raise ValueError("Nonfinite gradient norm")
++    return tuple(sum(losses[i::3]) for i in range(3))
++
++
++def microbatch_widths(valid, micro_batch_size):
++    """Find the longest live prefix per microbatch in the right-padded CPU batch."""
++    row_widths = valid.sum(dim=1)
++    return [max(1, int(rows.max())) for rows in row_widths.split(micro_batch_size)]
++
++
+ def model_hash(model):
+     h = hashlib.sha256()
+     for name, value in sorted(model.state_dict().items()):
+@@ -154,6 +172,23 @@ def main():
+     )
+     p.add_argument("--seed", type=int)
+     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
++    p.add_argument(
++        "--sparse-experts", action="store_true",
++        help="Batch the selected top-k expert routes",
++    )
++    p.add_argument(
++        "--global-attention", choices=["eager", "sdpa", "flash"], default="eager",
++        help="Choose global GQA implementation; flash requires FlashAttention",
++    )
++    p.add_argument(
++        "--trim-padding", action="store_true",
++        help="Crop training microbatches to the longest real window",
++    )
++    p.add_argument(
++        "--consolidate-step-checks",
++        action="store_true",
++        help="Check microbatch losses and the pre-clip gradient norm together before updating",
++    )
+     p.add_argument(
+         "--smoke",
+         action="store_true",
+@@ -176,6 +211,8 @@ def main():
+         "--resume", type=Path, help="Only load your own trusted harness checkpoint"
+     )
+     args = p.parse_args()
++    if args.global_attention == "flash" and args.device != "cuda":
++        p.error("FlashAttention requires CUDA")
+     started = time.perf_counter()
+     if args.out.exists() and any(args.out.iterdir()):
+         p.error("Use a fresh output directory")
+@@ -299,7 +336,10 @@ def main():
+             p.error(
+                 "Heldout report must bind this file/document count to full-set zero matches"
+             )
+-    model = LanguageModel(cfg["model"], artifacts.bytes, artifacts.lengths).to(device)
++    model = LanguageModel(
++        cfg["model"], artifacts.bytes, artifacts.lengths,
++        sparse_experts=args.sparse_experts, global_attention=args.global_attention,
++    ).to(device)
+     # Use the optimizer selected by the resolved arm configuration.
+     optimizer = build_optimizer(model, cfg["optim"])
+     stream = BatchStream(train, cfg["run"]["batch_size"], seed)
+@@ -328,6 +368,10 @@ def main():
+         "device": str(device),
+         "torch": torch.__version__,
+         "smoke": args.smoke,
++        "consolidate_step_checks": args.consolidate_step_checks,
++        "expert_dispatch": "sparse" if args.sparse_experts else "gate2_dense",
++        "global_attention": args.global_attention,
++        "trim_training_padding": args.trim_padding,
+     }
+     # Resume checks bind the checkpoint to the resolved inputs and source hashes.
+     identity_hash = hashlib.sha256(
+@@ -421,17 +465,30 @@ def main():
+                 break
+             if device.type == "cuda":
+                 torch.cuda.synchronize()
++                torch.cuda.reset_peak_memory_stats(device)
+             tick = time.perf_counter()
+-            x, y, lengths = stream.next(device)
++            x, y, lengths = stream.next("cpu" if args.trim_padding else device)
+             optimizer.zero_grad(set_to_none=True)
+-            count = int((y != -100).sum())
+-            mtp_count = int((y[:, 1:] != -100).sum())
++            input_positions = x.numel()
++            valid = y != -100
++            count = int(valid.sum())
++            mtp_count = int(valid[:, 1:].sum())
+             total = 0.0
+             ntp_value = 0.0
+             mtp_value = 0.0
++            micro_losses = []
+             micro = cfg["run"]["micro_batch_size"]
+-            for start in range(0, len(x), micro):
+-                tx, ty = x[start : start + micro], y[start : start + micro]
++            if args.trim_padding:
++                widths = microbatch_widths(valid, micro)
++                # Only the CPU data path changes; targets and sampling order are fixed.
++                batch_width = max(widths)
++                x, y = x[:, :batch_width].to(device), y[:, :batch_width].to(device)
++            else:
++                widths = [x.shape[1]] * ((len(x) + micro - 1) // micro)
++            backbone_positions = 0
++            for start, width in zip(range(0, len(x), micro), widths):
++                tx, ty = x[start : start + micro, :width], y[start : start + micro, :width]
++                backbone_positions += tx.numel()
+                 # Normalize each microbatch by the full batch target count.
+                 with amp():
+                     mtp = None
+@@ -448,25 +505,36 @@ def main():
+                         if mtp is None or cfg["model"]["mtp_weight"] == 0
+                         else ntp + cfg["model"]["mtp_weight"] * mtp
+                     )
+-                if not torch.isfinite(loss):
+-                    raise ValueError("Nonfinite training objective")
+-                if mtp is not None and not torch.isfinite(mtp):
+-                    raise ValueError("Nonfinite MTP component")
+-                loss.backward()
+-                total += float(loss.detach())
+-                ntp_value += float(ntp.detach())
+-                if mtp is not None:
+-                    mtp_value += float(mtp.detach())
+-            # Execution-only (TSAI): one fused finite check instead of one host sync per parameter.
+-            _grads = [q.grad for q in model.parameters() if q.grad is not None]
+-            if _grads and not bool(torch.isfinite(torch.stack(torch._foreach_norm(_grads))).all()):
+-                for name, param in model.named_parameters():
+-                    if param.grad is not None and not torch.isfinite(param.grad).all():
+-                        raise ValueError("Nonfinite gradient: " + name)
+-                raise ValueError("Nonfinite gradient")
++                if args.consolidate_step_checks:
++                    mtp_log = mtp.detach() if mtp is not None else ntp.new_zeros(())
++                    micro_losses.append(
++                        torch.stack((loss.detach(), ntp.detach(), mtp_log))
++                    )
++                    loss.backward()
++                else:
++                    if not torch.isfinite(loss):
++                        raise ValueError("Nonfinite training objective")
++                    if mtp is not None and not torch.isfinite(mtp):
++                        raise ValueError("Nonfinite MTP component")
++                    loss.backward()
++                    total += float(loss.detach())
++                    ntp_value += float(ntp.detach())
++                    if mtp is not None:
++                        mtp_value += float(mtp.detach())
++            if not args.consolidate_step_checks:
++                # TSAI checks all gradients together before clipping.
++                grads = [q.grad for q in model.parameters() if q.grad is not None]
++                if grads and not bool(torch.isfinite(torch.stack(torch._foreach_norm(grads))).all()):
++                    for name, param in model.named_parameters():
++                        if param.grad is not None and not torch.isfinite(param.grad).all():
++                            raise ValueError("Nonfinite gradient: " + name)
++                    raise ValueError("Nonfinite gradient")
+             norm = torch.nn.utils.clip_grad_norm_(
+-                model.parameters(), cfg["run"]["grad_clip"], error_if_nonfinite=True
++                model.parameters(), cfg["run"]["grad_clip"],
++                error_if_nonfinite=not args.consolidate_step_checks,
+             )
++            if args.consolidate_step_checks:
++                total, ntp_value, mtp_value = checked_step_losses(micro_losses, norm)
+             optimizer.step()
+             if not bool(torch.isfinite(torch.stack(torch._foreach_norm([q.detach() for q in model.parameters()]))).all()):
+                 raise ValueError("Nonfinite parameter")
+@@ -488,10 +556,16 @@ def main():
+                 "gradient_norm": float(norm),
+                 "gradient_clipping_applied": float(norm) > cfg["run"]["grad_clip"],
+                 "train/scored_tokens": count,
+-                "train/input_positions": x.numel(),
++                "train/input_positions": input_positions,
+                 "train/utf8_bytes": int(lengths.sum()),
++                "perf/backbone_positions": backbone_positions,
++                "perf/scored_tokens_per_second": count / (ms / 1000),
++                "perf/peak_gpu_alloc_gib": (
++                    torch.cuda.max_memory_allocated(device) / 1024**3
++                    if device.type == "cuda" else 0.0
++                ),
+                 "perf/step_ms": ms,
+-                "tokens_per_second": x.numel() / (ms / 1000),
++                "tokens_per_second": input_positions / (ms / 1000),
+                 "gpu_alloc_gb": (
+                     torch.cuda.memory_allocated() / 1024**3
+                     if device.type == "cuda"
+diff --git a/teams/05-architecture/harness/week2/model.py b/teams/05-architecture/harness/week2/model.py
+index 34fed8d..582c0b9 100644
+--- a/teams/05-architecture/harness/week2/model.py
++++ b/teams/05-architecture/harness/week2/model.py
+@@ -4,10 +4,12 @@ Dense untied output head per TSAI review; Kronecker projection is input-only.
+ No fused kernels, reversible layers or expert parallelism are claimed.
+ """
+ 
++from contextlib import nullcontext
+ import math
+ import torch
+ from torch import nn
+ from torch.nn import functional as F
++from torch.nn.attention import SDPBackend, sdpa_kernel
+ 
+ 
+ def codec(rows, lengths):
+@@ -85,7 +87,7 @@ class RMSNorm(nn.Module):
+ 
+ 
+ class GQA(nn.Module):
+-    def __init__(self, m, layer_index=0):
++    def __init__(self, m, layer_index=0, *, global_attention="eager"):
+         super().__init__()
+         w = m["n_embd"]
+         self.nh = m["n_head"]
+@@ -100,6 +102,7 @@ class GQA(nn.Module):
+         self.rotary_dim = 2 * math.floor(m.get("rotary_fraction", 1.0) * self.d / 2)
+         pattern = m.get("attn_pattern", ["G"] * m["n_layer"])
+         self.local = pattern[layer_index] == "L"
++        self.attention_backend = "eager" if self.local else global_attention
+         self.window = m.get("attn_window") if self.local else None
+         self.sink = (
+             nn.Parameter(torch.zeros(self.nh, dtype=torch.float32))
+@@ -154,18 +157,37 @@ class GQA(nn.Module):
+         q = self.rotary(self.q(x).view(b, t, self.nh, self.d).transpose(1, 2))
+         k = self.rotary(
+             self.k(x).view(b, t, self.nkv, self.d).transpose(1, 2)
+-        ).repeat_interleave(self.nh // self.nkv, dim=1)
+-        v = (
+-            self.v(x)
+-            .view(b, t, self.nkv, self.d)
+-            .transpose(1, 2)
+-            .repeat_interleave(self.nh // self.nkv, dim=1)
+         )
++        v = self.v(x).view(b, t, self.nkv, self.d).transpose(1, 2)
++        if self.attention_backend == "eager":
++            heads = self.eager_attention(q, k, v)
++        else:
++            backend = (
++                sdpa_kernel(SDPBackend.FLASH_ATTENTION)
++                if self.attention_backend == "flash" else nullcontext()
++            )
++            with backend:
++                heads = F.scaled_dot_product_attention(
++                    q, k, v, is_causal=True, enable_gqa=self.nh != self.nkv
++                )
++        out = heads.transpose(1, 2).reshape(b, t, w)
++        # Apply the channel gate before mixing heads with the output projection.
++        if self.gate is not None:
++            gate_input = x if self.gate_input == "normalized" else residual
++            if gate_input is None:
++                raise ValueError("Residual gate input requires the pre-norm residual")
++            out = out * torch.sigmoid(self.gate(gate_input))
++        return self.o(out)
++
++    def eager_attention(self, q, k, v):
++        b, _, t, _ = q.shape
++        k = k.repeat_interleave(self.nh // self.nkv, dim=1)
++        v = v.repeat_interleave(self.nh // self.nkv, dim=1)
+         logits = q.float() @ k.float().transpose(-2, -1) / math.sqrt(self.d)
+-        mask = torch.ones(t, t, dtype=torch.bool, device=x.device).tril()
++        mask = torch.ones(t, t, dtype=torch.bool, device=q.device).tril()
+         # Intersect the causal mask with the local window on local layers.
+         if self.local:
+-            positions = torch.arange(t, device=x.device)
++            positions = torch.arange(t, device=q.device)
+             mask = mask & ((positions[:, None] - positions[None, :]) < self.window)
+         logits = logits.masked_fill(~mask, float("-inf"))
+         # A disabled (-inf) sink takes the exact legacy softmax path. This also
+@@ -175,14 +197,7 @@ class GQA(nn.Module):
+             a = torch.cat((logits, sink), dim=-1).softmax(-1)[..., :t].to(v.dtype)
+         else:
+             a = logits.softmax(-1).to(v.dtype)
+-        out = (a @ v).transpose(1, 2).reshape(b, t, w)
+-        # Apply the channel gate before mixing heads with the output projection.
+-        if self.gate is not None:
+-            gate_input = x if self.gate_input == "normalized" else residual
+-            if gate_input is None:
+-                raise ValueError("Residual gate input requires the pre-norm residual")
+-            out = out * torch.sigmoid(self.gate(gate_input))
+-        return self.o(out)
++        return a @ v
+ 
+ 
+ class SwiGLU(nn.Module):
+@@ -197,12 +212,13 @@ class SwiGLU(nn.Module):
+ 
+ 
+ class MoE(nn.Module):
+-    def __init__(self, m):
++    def __init__(self, m, *, sparse_experts=False):
+         super().__init__()
+         w = m["n_embd"]
+         h = m["moe"]["ffn_hidden"]
+         cfg = m["moe"]
+         self.topk = cfg["top_k"]
++        self.sparse_experts = sparse_experts
+         self.router = nn.Linear(w, cfg["num_experts"], bias=False)
+         self.experts = nn.ModuleList(
+             SwiGLU(w, h, cfg["bias"]) for _ in range(cfg["num_experts"])
+@@ -219,7 +235,15 @@ class MoE(nn.Module):
+             scores = F.linear(flat.float(), self.router.weight.float()).softmax(-1)
+         gates, choice = scores.topk(self.topk, dim=-1)
+         gates = gates / gates.sum(-1, keepdim=True)
+-        output = torch.zeros_like(flat)
++        if self.sparse_experts:
++            output = self.routed_experts(flat, active, choice, gates)
++        else:
++            output = self.dense_experts(flat, active, choice, gates, scores)
++        for expert in self.shared:
++            output = output + expert(flat) * active[:, None]
++        return output.reshape(shape)
++
++    def dense_experts(self, flat, active, choice, gates, scores):
+         # Execution-only fast path (TSAI): every expert runs on every token in one batched product, then each
+         # token keeps only its selected experts with their normalised gates. Same value as the loop below,
+         # with no data-dependent shapes and no host synchronisation. Padding rows get gate 0.
+@@ -234,19 +258,48 @@ class MoE(nn.Module):
+         hg = torch.einsum("td,ehd->teh", xe, Wg.to(dt))
+         hu = torch.einsum("td,ehd->teh", xe, Wu.to(dt))
+         y = torch.einsum("teh,edh->ted", F.silu(hg) * hu, Wd.to(dt))
+-        output = torch.einsum("te,ted->td", gate_dense.float(), y.float()).to(flat.dtype)
+-        for expert in self.shared:
+-            output = output + expert(flat) * active[:, None]
+-        return output.reshape(shape)
++        return torch.einsum("te,ted->td", gate_dense.float(), y.float()).to(flat.dtype)
++
++    def routed_experts(self, flat, active, choice, gates):
++        """Group live top-k routes into padded, batched expert projections."""
++        n_experts = len(self.experts)
++        routes = choice.masked_fill(~active[:, None], n_experts).flatten()
++        sorted_experts, order = torch.sort(routes, stable=True)
++        offsets = torch.searchsorted(
++            sorted_experts, torch.arange(n_experts + 1, device=flat.device)
++        )
++        counts = offsets.diff()
++        # bmm needs a common width. This is the only capacity readback.
++        capacity = max(int(counts.max()), 1)
++        rows = torch.arange(capacity, device=flat.device)
++        live = rows < counts[:, None]
++        sorted_rows = (offsets[:-1, None] + rows).masked_fill(~live, 0)
++        packed = flat[order[sorted_rows] // self.topk].masked_fill(~live[..., None], 0)
++
++        def project(x, name):
++            layers = [getattr(expert, name) for expert in self.experts]
++            weight = torch.stack([layer.weight for layer in layers])
++            return torch.bmm(x, weight.transpose(1, 2))
++
++        # Include idle matrices in the graph, matching Gate 2's zero gradients
++        # and optimizer behavior without a host-side activity mask.
++        output = project(F.silu(project(packed, "gate")) * project(packed, "up"), "down")
++        group = sorted_experts.clamp_max(n_experts - 1)
++        row = torch.arange(order.numel(), device=flat.device) - offsets[group]
++        sorted_slots = (group * capacity + row).masked_fill(sorted_experts == n_experts, 0)
++        slots = torch.empty_like(order).index_copy(0, order, sorted_slots)
++        selected = output.flatten(0, 1)[slots].reshape(flat.size(0), self.topk, -1)
++        selected = selected.float().masked_fill(~active[:, None, None], 0)
++        return (selected * gates.unsqueeze(-1)).sum(1).to(flat.dtype)
+ 
+ 
+ class Block(nn.Module):
+-    def __init__(self, m, layer_index=0):
++    def __init__(self, m, layer_index=0, *, sparse_experts=False, global_attention="eager"):
+         super().__init__()
+         self.n1 = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.n2 = RMSNorm(m["n_embd"], m["norm_eps"])
+-        self.attn = GQA(m, layer_index)
+-        self.moe = MoE(m)
++        self.attn = GQA(m, layer_index, global_attention=global_attention)
++        self.moe = MoE(m, sparse_experts=sparse_experts)
+ 
+     def forward(self, x, valid):
+         # Normalize before attention, then add its output to the residual stream.
+@@ -256,11 +309,14 @@ class Block(nn.Module):
+ 
+ 
+ class LanguageModel(nn.Module):
+-    def __init__(self, m, rows, lengths):
++    def __init__(self, m, rows, lengths, *, sparse_experts=False, global_attention="eager"):
+         super().__init__()
+         self.spec = m
+         self.embedding = KE2(rows, lengths, m["n_embd"])
+-        self.blocks = nn.ModuleList(Block(m, i) for i in range(m["n_layer"]))
++        self.blocks = nn.ModuleList(
++            Block(m, i, sparse_experts=sparse_experts, global_attention=global_attention)
++            for i in range(m["n_layer"])
++        )
+         self.norm = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.mtp_head = (
+             nn.Linear(m["n_embd"], m["vocab_size"], bias=False) if m["mtp"] else None
+diff --git a/teams/05-architecture/tests/test_week2_gate2_variants.py b/teams/05-architecture/tests/test_week2_gate2_variants.py
+new file mode 100644
+index 0000000..1b19acb
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_gate2_variants.py
+@@ -0,0 +1,109 @@
++from copy import deepcopy
++import unittest
++
++import torch
++
++from test_week2_model import fixture
++from train_week2 import microbatch_widths
++from week2.evaluation import token_nll
++from week2.model import GQA, LanguageModel, MoE
++from week2.optim import Muon
++
++
++class SparseExpertsTests(unittest.TestCase):
++    def test_outputs_gradients_and_idle_updates_match_gate2(self):
++        torch.manual_seed(1234)
++        cfg, _, _ = fixture()
++        dense = MoE(cfg["model"])
++        sparse = MoE(cfg["model"], sparse_experts=True)
++        with torch.no_grad():
++            # Positive first coordinates route to experts 2 and 3, negative to 0 and 1.
++            dense.router.weight.zero_()
++            dense.router.weight[:, 0] = torch.arange(len(dense.experts))
++        sparse.load_state_dict(dense.state_dict())
++        optimizers = [Muon(layer.parameters(), lr=0.01) for layer in (dense, sparse)]
++        for direction, valid in (
++            (-1, [True, True, False]),
++            (1, [True, False, True]),
++            (1, [False, False, False]),
++        ):
++            for optimizer in optimizers:
++                optimizer.zero_grad(set_to_none=True)
++            x = torch.ones(1, 3, 16) * direction
++            dense_in = x.clone().requires_grad_()
++            sparse_in = x.clone().requires_grad_()
++            mask = torch.tensor([valid])
++            a, b = dense(dense_in, mask), sparse(sparse_in, mask)
++            torch.testing.assert_close(a, b, atol=2e-6, rtol=2e-5)
++            a.sum().backward()
++            b.sum().backward()
++            torch.testing.assert_close(dense_in.grad, sparse_in.grad, atol=2e-6, rtol=2e-5)
++            for left, right in zip(dense.parameters(), sparse.parameters()):
++                self.assertIsNotNone(left.grad)
++                self.assertIsNotNone(right.grad)
++                torch.testing.assert_close(left.grad, right.grad, atol=2e-6, rtol=2e-5)
++            for optimizer in optimizers:
++                optimizer.step()
++            for left, right in zip(dense.parameters(), sparse.parameters()):
++                torch.testing.assert_close(left, right, atol=4e-4, rtol=2e-3)
++            # Restore identical weights and state inputs for the next targeted case.
++            sparse.load_state_dict(dense.state_dict())
++            optimizers[1].load_state_dict(deepcopy(optimizers[0].state_dict()))
++
++
++class AttentionVariantsTests(unittest.TestCase):
++    def test_global_sdpa_matches_eager_gqa(self):
++        torch.manual_seed(1234)
++        cfg, _, _ = fixture()
++        m = cfg["model"]
++        eager, sdpa = GQA(m), GQA(m, global_attention="sdpa")
++        sdpa.load_state_dict(eager.state_dict())
++        a = torch.randn(2, 8, 16, requires_grad=True)
++        b = a.detach().clone().requires_grad_()
++        expected, actual = eager(a), sdpa(b)
++        torch.testing.assert_close(actual, expected, rtol=1e-5, atol=1e-6)
++        actual.square().sum().backward()
++        expected.square().sum().backward()
++        torch.testing.assert_close(b.grad, a.grad, rtol=2e-5, atol=2e-6)
++        for left, right in zip(eager.parameters(), sdpa.parameters()):
++            torch.testing.assert_close(right.grad, left.grad, rtol=2e-5, atol=2e-6)
++
++    def test_sdpa_leaves_local_attention_with_sink_on_eager(self):
++        cfg, _, _ = fixture()
++        m = cfg["model"]
++        m.update(attn_pattern=["L", "G"], attn_window=4, attn_sink=True)
++        layer = GQA(m, global_attention="sdpa")
++        self.assertEqual(layer.attention_backend, "eager")
++        self.assertIsNotNone(layer.sink)
++
++
++class TrimPaddingTests(unittest.TestCase):
++    def test_keeps_microbatch_order_and_handles_partial_batch(self):
++        lengths = torch.tensor([2, 4, 1, 0, 3])
++        self.assertEqual(microbatch_widths(torch.arange(8) < lengths[:, None], 2), [4, 1, 3])
++
++    def test_cropping_preserves_ntp_and_mtp_losses_and_gradients(self):
++        torch.manual_seed(1234)
++        cfg, rows, lengths = fixture(mtp=True)
++        model = LanguageModel(cfg["model"], rows, lengths)
++        trimmed = deepcopy(model)
++        ids = torch.arange(16).reshape(2, 8)
++        valid = torch.arange(8) < torch.tensor([[2], [5]])
++        targets = ids.masked_fill(~valid, -100)
++        [width] = microbatch_widths(valid, 2)
++
++        def losses(lm, x, y):
++            ntp_logits, mtp_logits = lm(x, y != -100, return_mtp=True)
++            return (
++                token_nll(ntp_logits, y).sum(),
++                token_nll(mtp_logits[:, :-1], y[:, 1:]).sum(),
++            )
++
++        full = losses(model, ids, targets)
++        cropped = losses(trimmed, ids[:, :width], targets[:, :width])
++        for left, right in zip(full, cropped):
++            torch.testing.assert_close(right, left)
++        sum(full).backward()
++        sum(cropped).backward()
++        for left, right in zip(model.parameters(), trimmed.parameters()):
++            torch.testing.assert_close(right.grad, left.grad, rtol=3e-5, atol=4e-6)
+diff --git a/teams/05-architecture/tests/test_week2_step_checks.py b/teams/05-architecture/tests/test_week2_step_checks.py
+new file mode 100644
+index 0000000..3ab5bdc
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_step_checks.py
+@@ -0,0 +1,20 @@
++from pathlib import Path
++import sys
++import unittest
++
++import torch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
++from train_week2 import checked_step_losses
++
++
++class ConsolidatedChecksTests(unittest.TestCase):
++    def test_metrics_are_summed_in_microbatch_order(self):
++        rows = [torch.tensor([3.0, 2.0, 1.0]), torch.tensor([6.0, 4.0, 2.0])]
++        self.assertEqual(checked_step_losses(rows, torch.tensor(1.0)), (9.0, 6.0, 3.0))
++
++    def test_rejects_nonfinite_losses_or_preclip_norm(self):
++        with self.assertRaisesRegex(ValueError, "objective or MTP"):
++            checked_step_losses([torch.tensor([1.0, 1.0, float("nan")])], torch.tensor(1.0))
++        with self.assertRaisesRegex(ValueError, "gradient norm"):
++            checked_step_losses([torch.tensor([1.0, 1.0, 0.0])], torch.tensor(float("inf")))

@@ -1,0 +1,9 @@
+apart from the experts. Its active size is 8B while reading a prompt and 16B
+while generating, because reading a prompt runs only the lower 20 of its 40
+layers.
+Kimi K2's report measured the effect of the ratio directly. It defines sparsity as
+total experts divided by active experts. At the same active size, a sparsity of 48
+reached a validation loss of 1.5 with 1.69 times fewer operations than a sparsity
+of 8.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 15/53

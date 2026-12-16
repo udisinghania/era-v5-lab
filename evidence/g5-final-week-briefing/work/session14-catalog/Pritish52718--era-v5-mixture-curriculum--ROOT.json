@@ -1,0 +1,31 @@
+{
+  "repo": "Pritish52718/era-v5-mixture-curriculum",
+  "path": "",
+  "url": "https://github.com/Pritish52718/era-v5-mixture-curriculum/tree/main",
+  "branch": "main",
+  "commit": "8bce7590aa9362609fcd23018f31128480c79e7f",
+  "items": [
+    {
+      "name": "data",
+      "path": "data",
+      "contentType": "directory"
+    },
+    {
+      "name": "scripts",
+      "path": "scripts",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

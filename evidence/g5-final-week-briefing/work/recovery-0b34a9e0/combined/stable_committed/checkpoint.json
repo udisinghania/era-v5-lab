@@ -1,0 +1,9 @@
+{
+  "file_sha256": "459d4d511f67ac9b65c482da17028c446ec6ead1682a7e833931d0bc81cba8f4",
+  "format_version": 1,
+  "identity_sha256": "16f04970eee7d8a11aff9cfec947f702c1aa5a09b0ed6a292091885e4e9c3260",
+  "payload": "checkpoint-134ee5a3527af28006003169c987bcc90408bebc92443de078a20ed11f367501.pt",
+  "payload_sha256": "134ee5a3527af28006003169c987bcc90408bebc92443de078a20ed11f367501",
+  "stage_id": "combined",
+  "step": 8
+}

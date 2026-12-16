@@ -1,0 +1,38 @@
+G5 KE2/KAS integration handoff — 24 Nov 2026 (IST)
+
+Source: coordination update supplied in this conversation on 24 Nov. Merge and
+run status below was reported in that update, not independently rechecked here.
+
+Completed
+- TSAI approved and merged G4's public integration contract #765 and Udit's
+  model/head integration #717 in theschoolofai/era-v5-lab.
+- The integration wires the shared 2048-wide codec and untied KAS head against
+  #765's public contract and fixtures.
+- #717 reports 21 focused CPU tests passed with G4's fixture available.
+- #740, #749 and #750 also merged. Their detailed scope is not recorded here.
+
+Outstanding validation
+- CUDA/bf16 training.
+- Full Team 9 watcher/scoring against an integrated KAS checkpoint.
+- Export checks with Team 12.
+- These checks remain required before claiming full runtime/export validation.
+
+Dry Run 2
+- TSAI approved the 41 previously cleared sample-v0 shards while corpus-v1 is
+  reworked.
+- Run start is UNVERIFIED. Do not report the job as started or completed without
+  new evidence.
+
+Next work
+- Read current main and preserve user/local edits before any further changes.
+- Treat #765 and #717 as merged dependencies, not outstanding merge blockers.
+- Coordinate the outstanding GPU, watcher/scoring and export checks with the
+  respective owners; record pinned code, artifacts and actual results.
+- Do not equate the focused CPU pass with GPU, full scoring or export validation.
+
+Links
+https://github.com/theschoolofai/era-v5-lab/pull/765
+https://github.com/theschoolofai/era-v5-lab/pull/717
+https://github.com/theschoolofai/era-v5-lab/pull/740
+https://github.com/theschoolofai/era-v5-lab/pull/749
+https://github.com/theschoolofai/era-v5-lab/pull/750

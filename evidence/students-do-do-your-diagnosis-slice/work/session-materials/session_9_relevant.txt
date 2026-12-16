@@ -1,0 +1,213 @@
+=== PDF PAGE 2 ===
+snity check.
+Session 8 focused on attention, but the hidden state came from a full transformer
+block, not attention alone. Section 2 showed us residual stream, FFN, SwiGLU,
+RMSNorm and pre-norm, just enough for the output head to have a proper upstream
+object.
+Later, when we talk about fused and chunked cross-entropy, the word kernel appears.
+Section 9 explains just enough GPU vocabulary for that implementation discussion.
+Sessions 10 to 13 will go deeper.
+The session is broad, but it is not random. Every section answers one of two
+questions:
+Two questions: Wht number is the model optimizing? Wht does V5 hve to
+py to compute tht number?
+Attention is one part of a transformer layer. Here is how it looks assembled:
+x
+RMSNorm attention
++
+RMSNorm FFN
++ out
+2. The rest of the block
+8/23/26, 6:51 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 3/63
+
+=== PDF PAGE 15 ===
+For  one-hot trget, cross-entropy nd KL divergence re the sme number.
+Hold on to that. Distillation, the RLHF penalty, DPO and GRPO are all the same KL with
+something other than a one-hot in the first slot. Section 22 is the table.
+Differentiate the loss with respect to the logits and almost everything cancels:
+What you predicted, minus what was true. Nothing else.
+On our five numbers, with Chennai correct:
+The correct token is pushed up by 1 - 0.134 = 0.866. Every wrong token is pushed
+down by exactly its own probability. Confident mistakes are punished hardest.
+Now add the gradient up:
+It is zero, and it is always zero. Softmax sums to one, the one-hot sums to one, so the
+difference sums to nothing.
+The grdient cn move logit mss round. It cn never move the whole vector
+up or down together.
+That unwatched direction is what Section 11 is about.
+One more consequence, for Section 8. Look at the gradient again: every one of the
+five entries is non-zero. At our real vocabulary that is 131,072 rows receiving a
+gradient on every single token.
+The grdient
+ =∂z∂L softmax(z)−onehot(y)
+  
+softmax(z)
+onehot(y)
+∇ Lz
+=[+0.598,+0.220,+0.134,+0.030,+0.018]
+=[0,0,1,0,0]
+=[+0.598,+0.220,−0.866,+0.030,+0.018]
+  =∑i ∂z 
+i
+∂L 0.598+0.220−0.866+0.030+0.018=0
+8/23/26, 6:51 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 16/63
+
+=== PDF PAGE 29 ===
+ 
+APPROACH PEAK LOGIT
+MEMORY
+LOSS
+CHANGES? NEEDS
+Chunked chunk·V no recompute in backward
+Vocabulary
+parallel B·T·V / N no N devices and a
+collective
+Crry this forwrd: implementtion cn chnge memory by orders of
+mgnitude without chnging the objective. V5 should specify both the loss nd
+how it is computed.
+8/23/26, 6:51 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 30/63
+
+=== PDF PAGE 30 ===
+The sme loss, computed two wys. Drop the chunk size nd wtch pek
+memory fll from 1 GiB to 25 MiB. The two losses gree to every deciml
+shown.
+The head is also where a training run can quietly go wrong.
+Look again at the loss written the numerically sane way:
+Only the difference between logits matters to the probabilities.
+And Section 5 showed exactly why nothing stops the whole vector drifting: the cross-
+entropy gradient sums to zero, so it can never push the logits up or down as a group.
+That degree of freedom is unconstrained by the loss.
+So log Z goes for a walk. The numbers get large, bf16 starts losing precision, and a
+run that looked healthy produces a NaN some thousands of steps later.
+This is not  mysterious instbility. It is  direction the cross-entropy loss does
+not directly control, nd ech fix below dds  different kind of control.
+11. Stbility t the hed
+L=−z +y
+ 
+logZ
+ log  exp(z )
+j
+∑ j
+8/23/26, 6:51 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 31/63
+
+=== PDF PAGE 31 ===
+Three fixes, in the order the field found them.
+z-loss. Add a small penalty on the normaliser itself:
+It pins log Z near zero. Used in OLMo and Chameleon. Costs one hyperparameter.
+Logit soft-capping. Squash the logits through a bounded function before the softmax:
+WITH BECOMES
+logit 10 9.6
+logit 60 28.9
+logit 600 30.0, the ceiling
+Gemma 2 uses c = 30 on the final logits and c = 50 on attention logits.
+Hard ceiling, guaranteed. It also distorts the distribution near the cap, and it costs a
+hyperparameter you have to pick.
+Output embedding centering. Subtract the mean from the output embedding rows, so
+the head cannot express a uniform shift in the first place. No hyperparameter to tune.
+Now be careful here, because the widget below caught me writing something loose.
+Centering pins the mean logit to zero. It does not pin log Z. Once the mean is fixed,
+log Z is governed by how far the logits spread, and centering says nothing about
+spread.
+In the widget's run, centering drives the mean logit to -5.07e-16 and leaves log Z
+at 52.17, which is higher than the plain run's 46.42.
+These three fixes do not do the sme job.
+z-loss attacks the normaliser directly. Soft-capping bounds the logits, so it bounds
+log Z with them. Centering removes the uniform component and leaves the spread
+L  =total L  +cross-entropy λ(logZ)2
+z←ctanh  (cz)
+C=30
+8/23/26, 6:51 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 32/63
+
+=== PDF PAGE 36 ===
+ 
+It composes with continuous batching and prefix caching, and needs nothing extra
+resident in memory. Speculative decoding needs a second model in VRAM.
+By 2026, MTP-style heads are no longer just a curiosity. They appear in serious
+frontier-style architecture discussions because they connect training signal density
+with inference draft-and-verify speedups. It belongs in V5's design discussion rather
+than in a list of interesting papers.
+The cost is honest but not small for us: k heads means k times the head
+parameters, and our head is 536.9M. Four dense heads would be 2.1B parameters.
+That number argues for a factored head even harder than Section 8 did.
+Crry this forwrd: MTP is not "free tokens." It is extr supervision nd  drft-
+nd-verify pth whose vlue depends on cceptnce rte nd hed cost.
+8/23/26, 6:51 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 37/63
+
+=== PDF PAGE 52 ===
+One prompt, two completions, one preference, three routes to the sme
+updte. Spend the time on the DPO tb. log Z is on  slider, both rewrd
+vlues move s you drg it, nd the loss does not chnge by  single digit. Tht
+is the cncelltion hppening in front of you. The GRPO tb shows the
+dvntges summing to zero, which is why no vlue network is needed.
+DPO opened a design space and a dozen variants followed. They differ in what they
+assume and what they need, and they are all the same shape.
+This section is a map, not a derivation. The purpose is to recognize the family names
+when they appear in papers and training plans.
+METHOD WHAT IT CHANGES NEEDS
+PAIRS?
+NEEDS A
+REFERENCE
+MODEL?
+DPO the baseline yes yes
+IPO replaces the sigmoid objective to stop
+overfitting to deterministic preferences yes yes
+KTO works from single thumbs-up or thumbs-
+down labels, no pairing needed no yes
+20. The rest of the preference fmily
+8/23/26, 6:51 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 53/63
+
+=== PDF PAGE 57 ===
+ 
+One KL divergence with  swppble first rgument. Chnge wht you
+compre ginst nd the loss chnges its nme: cross-entropy, lbel
+smoothing, distilltion, the RLHF penlty.
+8/23/26, 6:51 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 58/63
+
+=== PDF PAGE 58 ===
+Session 7 factored the front door and won 93.75%. Session 9 has shown that the back
+door is still a dense 536.9M matrix, and that the standard escape is unavailable to us
+because there is nothing to tie to.
+What the evidence already settles:
+The full-vocabulary softmax stays exact. The field tried approximating it and went
+the other way. We use fused or chunked cross-entropy, and it changes nothing
+about what the model learns.
+The logits tensor should not be materialised at our target context. 64 GiB at 256K
+is an implementation design problem, not a tuning problem.
+MTP is a design decision, not an experiment. Three of the four reference
+architectures ship it.
+What is genuinely open:
+QUESTION WHAT WOULD SETTLE IT
+A factored output head. Kronecker-
+style, low-rank, or pay the 536.9M.
+A matched-quality ablation at proxy scale. This is
+ours to run and nobody has run it for a byte-codec
+input side.
+MTP head count. Each head is
+another 536.9M dense, or another
+factored head.
+Acceptance rate against parameter cost at our
+width.
+Chunk size for the fused loss. A memory-against-throughput sweep on the actual
+cluster.
+Head stability: z-loss, soft-cap, or
+centering.
+Cheap to test at proxy scale, and worth doing
+before the real run rather than after a NaN.
+The alignment path: DPO for cost,
+GRPO for reasoning, or both in
+sequence.
+What V5 is actually for, which is a Session 18
+conversation informed by today.
+The prcticl summry: we now hve  mp of the min losses in the pipeline,
+nd one rchitecturl hole remins t the very lst lyer. Tht is  good plce
+2. Wht V5 hs to decide
+8/23/26, 6:51 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms9mhq4k7p2v9x3t6bd/lesson 59/63

@@ -1,0 +1,33 @@
+{
+  "scope": "Authored English/code/Hindi text; parity only, not official held-out data or a quality evaluation.",
+  "results": [
+    {
+      "case_id": "english",
+      "target_count": 11,
+      "max_abs_logit_difference": 0.0,
+      "logit_rmse": 0.0,
+      "top1_agreement": 1.0,
+      "mean_nll": 7.47408710826527,
+      "mean_nll_difference": 0.0
+    },
+    {
+      "case_id": "python",
+      "target_count": 12,
+      "max_abs_logit_difference": 0.0,
+      "logit_rmse": 0.0,
+      "top1_agreement": 1.0,
+      "mean_nll": 7.632546742757161,
+      "mean_nll_difference": 0.0
+    },
+    {
+      "case_id": "hindi",
+      "target_count": 10,
+      "max_abs_logit_difference": 0.0,
+      "logit_rmse": 0.0,
+      "top1_agreement": 1.0,
+      "mean_nll": 8.372198486328125,
+      "mean_nll_difference": 0.0
+    }
+  ],
+  "acceptance_note": "Apply agreed G12 tolerances. This does not establish held-out quality or Gate 4 acceptance."
+}

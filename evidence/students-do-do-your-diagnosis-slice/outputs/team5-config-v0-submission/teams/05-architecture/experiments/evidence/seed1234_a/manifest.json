@@ -1,0 +1,78 @@
+{
+  "config": {
+    "model": {
+      "embedding": "kronecker",
+      "vocab_size": 131072,
+      "pos_dim": 32,
+      "hidden_size": 96,
+      "layers": 2,
+      "heads": 3,
+      "experts": 2,
+      "top_k": 1,
+      "intermediate_size": 192,
+      "context_length": 64,
+      "rope_theta": 10000.0,
+      "norm_eps": 1e-05
+    },
+    "training": {
+      "seed": 1234,
+      "global_batch": 4,
+      "micro_batch": 1,
+      "steps": 50,
+      "learning_rate": 0.0003,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "eps": 1e-08,
+      "weight_decay": 0.01,
+      "gradient_clip": 0.5,
+      "router_aux_coefficient": 0.01,
+      "precision": "fp32",
+      "schedule": "constant",
+      "eval_every": 10,
+      "eval_windows": 32,
+      "flush_every": 10
+    },
+    "tokenizer": {
+      "identifier": "theschoolofai/BrahmicTokenizer-131K"
+    }
+  },
+  "backend": "plain",
+  "world_size": 1,
+  "device": "cuda",
+  "precision": "fp32",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "torch_version": "2.5.1",
+  "cuda_version": "12.1",
+  "python_version": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:40:08) [MSC v.1938 64 bit (AMD64)]",
+  "tokenizer_sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+  "dataset_manifest_sha256": "9a8435c44deda0f07d6ac26f9beb952b67aaf1d14fa5304bd22622ff3381e176",
+  "source_hashes": {
+    "check_config.py": "3653fd1ac8072bb553186f8ea1fabb94d711ac0481d1806550a55d90d9af25f9",
+    "common.py": "e04250d9e7de1fc5898b2bb22aa09a0126c520a578543bb57f2c1d07aa251111",
+    "compare_runs.py": "b6defd66a077992520578826ffb507ec24cc165fd0a537410bac645b3d94f8be",
+    "data.py": "e97cfa2246639b8b12a912a3db4d70e01e1d13c9f4d812d68746d5fc0dc57f8c",
+    "model.py": "b38120d215223b47ed05dda26a748d2d6f8cb6d624d4fcc3fbfb374e5407189f",
+    "train.py": "c3b486f0225f6ec1ff77bfda9b524ba8c81cc059c5888a5b2447a7bb8c007a40",
+    "vendor\\kronecker_embeddings\\__init__.py": "49cccd4d77955a534f672973f2d8ba515bd2c70e21c5db0b82f2a6cf0e88b056",
+    "vendor\\kronecker_embeddings\\_version.py": "e71bcdfe06fad6729eab94c44797527dc02b4cfdc355ab1918dfcc42ae5d3690",
+    "vendor\\kronecker_embeddings\\codec.py": "d9613ac99f437ee8d309450eef3d3b43e729d1cbb780d835bf3a9b36353e516a",
+    "vendor\\kronecker_embeddings\\embedding.py": "623bd6a169cb7dd3f3ac13f8f741da69ae76471901ca5ebcc26a5cfc8beddb0b",
+    "vendor\\kronecker_embeddings\\tokenizer_utils.py": "76a1a39391093207b8f043a9a8a542982c8eb60b04e1f3900675b40ef0e43bbd"
+  },
+  "commit": null,
+  "working_tree_dirty": null,
+  "parameters": {
+    "kronecker": 786432,
+    "output_head": 12582912,
+    "attention": 73728,
+    "experts": 221184,
+    "routers": 384,
+    "norms": 480,
+    "total": 13665120
+  },
+  "effective_global_batch": 4,
+  "gradient_accumulation": 4,
+  "fixed_validation": "First eval_windows document windows from the separate validation split; token-weighted cross-entropy",
+  "clock": "Per optimizer step; includes transfers and reductions, excludes setup/evaluation/checkpoint writes",
+  "status": "TRAINING_REQUESTED"
+}

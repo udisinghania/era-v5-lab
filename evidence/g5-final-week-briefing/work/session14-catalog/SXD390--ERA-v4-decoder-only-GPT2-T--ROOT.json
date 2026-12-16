@@ -1,0 +1,51 @@
+{
+  "repo": "SXD390/ERA-v4-decoder-only-GPT2-T",
+  "path": "",
+  "url": "https://github.com/SXD390/ERA-v4-decoder-only-GPT2-T",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "hf_space",
+      "path": "hf_space",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "Decoder_only_GPT2_style_transformer.py",
+      "path": "Decoder_only_GPT2_style_transformer.py",
+      "contentType": "file"
+    },
+    {
+      "name": "Generate_Sample_OutPuts.py",
+      "path": "Generate_Sample_OutPuts.py",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "Terminal_Logs.log",
+      "path": "Terminal_Logs.log",
+      "contentType": "file"
+    },
+    {
+      "name": "input.txt",
+      "path": "input.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "outputs.md",
+      "path": "outputs.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

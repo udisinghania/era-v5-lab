@@ -1,0 +1,81 @@
+{
+  "repo": "millermuttu/TSAI-EVA5",
+  "path": "",
+  "url": "https://github.com/millermuttu/TSAI-EVA5/tree/master",
+  "branch": "master",
+  "commit": "96136e531bc9a93a6f1cf32ebcc7e7cbbf02abec",
+  "items": [
+    {
+      "name": "Week1",
+      "path": "Week1",
+      "contentType": "directory"
+    },
+    {
+      "name": "Week4",
+      "path": "Week4",
+      "contentType": "directory"
+    },
+    {
+      "name": "Week5",
+      "path": "Week5",
+      "contentType": "directory"
+    },
+    {
+      "name": "modulerized_code",
+      "path": "modulerized_code",
+      "contentType": "directory"
+    },
+    {
+      "name": "week10",
+      "path": "week10",
+      "contentType": "directory"
+    },
+    {
+      "name": "week11",
+      "path": "week11",
+      "contentType": "directory"
+    },
+    {
+      "name": "week12",
+      "path": "week12",
+      "contentType": "directory"
+    },
+    {
+      "name": "week13",
+      "path": "week13",
+      "contentType": "directory"
+    },
+    {
+      "name": "week14",
+      "path": "week14",
+      "contentType": "directory"
+    },
+    {
+      "name": "week6",
+      "path": "week6",
+      "contentType": "directory"
+    },
+    {
+      "name": "week7",
+      "path": "week7",
+      "contentType": "directory"
+    },
+    {
+      "name": "week8",
+      "path": "week8",
+      "contentType": "directory"
+    },
+    {
+      "name": "week9",
+      "path": "week9",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

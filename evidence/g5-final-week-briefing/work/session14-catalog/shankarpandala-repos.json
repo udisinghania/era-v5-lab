@@ -1,0 +1,18 @@
+{
+  "login": "shankarpandala",
+  "contributions": 37,
+  "repositories_checked": 93,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "shankarpandala/era-v5",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA-V5 LLM engineering assignments covering tokenization, data preparation, transformer internals, embeddings, and reproducible model-training systems.",
+      "fork": false,
+      "url": "https://github.com/shankarpandala/era-v5"
+    }
+  ],
+  "known": []
+}

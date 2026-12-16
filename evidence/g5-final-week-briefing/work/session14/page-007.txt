@@ -1,0 +1,33 @@
+The router, also called the gate, is a single matrix of size . It gives
+every token one score for each expert.
+Top-k means keeping the  highest scores. Our reference model keeps the top
+8, so .
+A routed expert is chosen by the router. A shared expert is used by every
+token without being chosen. Our reference model has 128 routed experts and
+no shared expert.
+Total parameters are every weight the model stores. Active parameters are the
+weights one token uses. Our reference model has 30.53B total and 3.35B
+active.
+The load of an expert is the share of tokens the router sends to it. With 128
+experts and 8 picks per token, a perfectly even load is  of
+tokens for each expert.
+The capacity of an expert is the most tokens it is allowed to process in one
+batch. A token that arrives after its expert is full is dropped, which means it
+skips that expert.
+A GPU is one accelerator card. This session uses two NVIDIA GPUs. The H100
+holds 80 GB, which is 74.5 GiB. The B200 holds 180 GB, which is 167.6 GiB. A
+node is one machine holding eight GPUs of the same kind.
+NVLink connects the GPUs inside a node. It carries about 450 GB per second in
+each direction for each H100 and about 900 GB per second for each B200.
+Each GPU also has one network card that carries 50 GB per second in each
+direction to other nodes.
+Data parallelism gives every GPU a copy of the model and different data.
+ZeRO-1 divides the optimizer state, 12 of the 16 bytes per weight, across those
+copies. Tensor parallelism divides each weight matrix across GPUs. Pipeline
+parallelism divides the model by layers.
+2048×128
+k
+k=8
+8/128=6.25%
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 7/53

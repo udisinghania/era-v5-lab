@@ -1,0 +1,52 @@
+{
+  "recorded_date_IST": "2026-11-28",
+  "authority": "G9 lead reply supplied by user for #897",
+  "heldout": {
+    "status": "FINAL",
+    "path": "teams/05-architecture/heldout_v1/data/heldout_v1.jsonl",
+    "documents": 1059,
+    "slices": 15,
+    "sha256": "21c6e4b2df8dae9d69e254f4a00fc934d2a3c70f0675065a03724299d94312bb",
+    "sources_path": "teams/05-architecture/heldout_v1/data/heldout_v1_sources.jsonl",
+    "sources_sha256": "95585a25bdccb077130432d49b6427c5ff5f756d5b43b9c7033803326f65e0d6",
+    "slice_manifest": "teams/05-architecture/heldout_v1/data/heldout_manifest.json",
+    "checksums": "teams/05-architecture/heldout_v1/data/SHA256SUMS",
+    "local_file_hash_verification": "PASS"
+  },
+  "approved_fingerprints": {
+    "version": "v2",
+    "set_sha256": "2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a",
+    "path": "teams/09-evaluation/fingerprints/v2",
+    "status": "APPROVED; pin explicitly for reproducibility"
+  },
+  "commands": {
+    "training": "python teams/09-evaluation/decontam/decontam_check.py SELECTED_TRAIN.jsonl --id-field id --text-field text --fingerprints teams/09-evaluation/fingerprints/v2",
+    "heldout": "python teams/09-evaluation/decontam/decontam_check.py teams/05-architecture/heldout_v1/data/heldout_v1.jsonl --id-field id --text-field text --fingerprints teams/09-evaluation/fingerprints/v2 --exclude heldout_g5_v1"
+  },
+  "owner_reported_checks": {
+    "date": "2026-11-28",
+    "heldout_documents_checked": 1059,
+    "v2_flagged": 0,
+    "v3_flagged": 0,
+    "source": "G9 lead report; checker was not rerun in this update",
+    "v3_abbreviated_set_sha256": "2a235987...0557e90"
+  },
+  "provisional_math_audit": {
+    "status": "Supplementary explicit opt-in audit; do not change the approved baseline silently",
+    "pr": 909,
+    "math_enabled_verified_commit": "baa55c148a5e454d389fa5034c27cd0147a74910",
+    "math_enabled_set_sha256": "876f3b866e5ef3fcb7632735d791bd484dfa5f17fa0799408602c9d79c91061a",
+    "revision_note": "G9 lead reported a different abbreviated v3 hash. The two results must not be treated as the same fingerprint revision or as interchangeable MATH clearance."
+  },
+  "resolved": [
+    "Final heldout identity and source mapping",
+    "Approved fingerprint version for baseline clearance",
+    "Protected-set self-exclusion rule"
+  ],
+  "remaining": [
+    "Selected training-pool full-set v2 receipt and provenance",
+    "Supplementary MATH coverage/exclusions for any selected AoPS-derived pool, tied to an explicit revision",
+    "Quality-mode growth/checkpoint orchestration; no new dependency on waiting for v3 merge"
+  ],
+  "scope": "Updates planning/evidence only. Existing sealed preflight bundle and its checksum are unchanged; this contract supersedes earlier provisional fingerprint-gate wording."
+}

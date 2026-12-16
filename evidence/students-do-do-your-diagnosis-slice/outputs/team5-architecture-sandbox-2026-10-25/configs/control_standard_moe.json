@@ -1,0 +1,853 @@
+{
+  "_sources": {
+    "USER": {
+      "authority": "User request",
+      "reference": "This chat, 25 Oct 2026: separate experiment; Brahmic and Kronecker; seed twice."
+    },
+    "INSTRUCTOR": {
+      "authority": "Instructor requirement supplied by user",
+      "reference": "This chat: seed 1234, sources; final sizes 31 Oct. Does NOT approve sandbox architecture."
+    },
+    "TEAM5": {
+      "authority": "Team 5 engineering hypothesis",
+      "reference": "New sandbox, 25 Oct 2026; not a V4 recipe or TSAI approval."
+    },
+    "LATENT": {
+      "authority": "NVIDIA paper, 26 Jan 2026",
+      "reference": "https://arxiv.org/html/2601.18089v1#S3"
+    },
+    "REV": {
+      "authority": "Reformer paper, 13 Jan 2020",
+      "reference": "https://arxiv.org/abs/2001.04451"
+    },
+    "GQA": {
+      "authority": "GQA paper, 22 May 2023",
+      "reference": "https://arxiv.org/abs/2305.13245"
+    },
+    "GATE": {
+      "authority": "Gated Attention paper, 10 May 2025",
+      "reference": "https://arxiv.org/abs/2505.06708"
+    },
+    "ROPE": {
+      "authority": "RoFormer paper, 20 Apr 2021",
+      "reference": "https://arxiv.org/abs/2104.09864"
+    },
+    "SWITCH": {
+      "authority": "Switch paper; top-k extension is our hypothesis",
+      "reference": "https://arxiv.org/abs/2101.03961"
+    },
+    "TORCH": {
+      "authority": "Installed PyTorch 2.5.1 source",
+      "reference": "https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py"
+    },
+    "KE": {
+      "authority": "Supplied reference, not incoming G4 KE2",
+      "reference": "https://github.com/theschoolofai/kronecker-embeddings"
+    },
+    "TOKENIZER": {
+      "authority": "Audited local artifact",
+      "reference": "D:/github_repos/BrahmicTokenizer-131K/tokenizer.json"
+    },
+    "DATA": {
+      "authority": "Audited research dataset; Indic includes CC-BY-NC-4.0",
+      "reference": "outputs/team5-pilot-data-v0/manifest.json"
+    },
+    "S8": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session-8.pdf",
+      "pdf_pages": "1-7,29-31,60-62",
+      "sha256": "e2090f0049954abc38389f77c887b2b7d790299c63086aa0baa06ed7b5ee6eec"
+    },
+    "S9": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session-9.pdf",
+      "pdf_pages": "12-15,29-30,58",
+      "sha256": "bfa20b0a800d7d89d24dd040fb042df12f9266277efd789a7490496aef12986c"
+    },
+    "S10": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 10.pdf",
+      "pdf_pages": "16,37-39",
+      "sha256": "3d4d6a3ced7cf1b685c92e7f3eb2d9ad686b73006feeb41f06219a821e80a736"
+    },
+    "S11": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 11.pdf",
+      "pdf_pages": "17-18,25-29,36",
+      "sha256": "8e3a88156ed0345d24eefbbe37fd440a8e6c5fc5a7e6faa6370a50fd5620d65f"
+    },
+    "S12": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 12.pdf",
+      "pdf_pages": "13-17",
+      "sha256": "7dbeb0044c1dae9689638851814271227725eb905946ee99a43a0415f3a75726"
+    },
+    "S13": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 13.pdf",
+      "pdf_pages": "59-65",
+      "sha256": "3d6cd64da0201b61ab390fc014a2b96ad7e34cac0ce9f79e068fdf7ce39db9f2"
+    },
+    "S14": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 14.pdf",
+      "pdf_pages": "6-9,23-24,51-52",
+      "sha256": "4d6a32dad993ad5623ae21438707d27ef408287efdc3a360f1937e4f7bbdcc8a"
+    }
+  },
+  "experiment": {
+    "name": {
+      "default": "tiny_standard_reversible",
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Isolate MoE structure."
+      }
+    },
+    "as_of": {
+      "default": "2026-10-25",
+      "source": {
+        "ids": [
+          "USER"
+        ],
+        "reason": "Research cutoff."
+      }
+    },
+    "status": {
+      "default": "research_sandbox",
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Not approved production architecture."
+      }
+    }
+  },
+  "model": {
+    "embedding": {
+      "default": "kronecker",
+      "source": {
+        "ids": [
+          "USER",
+          "KE"
+        ],
+        "reason": "Only input embedding implementation."
+      }
+    },
+    "embedding_mode": {
+      "default": "dynamic",
+      "source": {
+        "ids": [
+          "KE",
+          "TEAM5"
+        ],
+        "reason": "Avoid full cached codec."
+      }
+    },
+    "token_byte_mapping": {
+      "default": "exact_bytelevel",
+      "source": {
+        "ids": [
+          "TOKENIZER",
+          "TEAM5"
+        ],
+        "reason": "Exact bytes, not lossy single-token decode."
+      }
+    },
+    "vocab_size": {
+      "default": 131072,
+      "source": {
+        "ids": [
+          "TOKENIZER"
+        ],
+        "reason": "Measured reference artifact; not final TSAI sizing."
+      }
+    },
+    "pos_dim": {
+      "default": 32,
+      "source": {
+        "ids": [
+          "TOKENIZER",
+          "KE"
+        ],
+        "reason": "Audited max token bytes; not incoming KE2."
+      }
+    },
+    "hidden_size": {
+      "default": 96,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Cheap smoke-test width."
+      }
+    },
+    "layers": {
+      "default": 2,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Multi-block test."
+      }
+    },
+    "heads": {
+      "default": 3,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Head dimension 32."
+      }
+    },
+    "kv_heads": {
+      "default": 1,
+      "source": {
+        "ids": [
+          "GQA",
+          "TEAM5"
+        ],
+        "reason": "Share K/V across 3 query heads."
+      }
+    },
+    "experts": {
+      "default": 2,
+      "source": {
+        "ids": [
+          "TEAM5",
+          "LATENT"
+        ],
+        "reason": "Full-width MoE proxy control; not exactly matched total parameters/FLOPs."
+      }
+    },
+    "top_k": {
+      "default": 1,
+      "source": {
+        "ids": [
+          "TEAM5",
+          "LATENT"
+        ],
+        "reason": "Full-width MoE proxy control; not exactly matched total parameters/FLOPs."
+      }
+    },
+    "intermediate_size": {
+      "default": 192,
+      "source": {
+        "ids": [
+          "LATENT",
+          "TEAM5"
+        ],
+        "reason": "Keep intermediate width fixed."
+      }
+    },
+    "context_length": {
+      "default": 64,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Short test, not long-context evaluation."
+      }
+    },
+    "attention_type": {
+      "default": "causal_softmax",
+      "source": {
+        "ids": [
+          "S8",
+          "TEAM5"
+        ],
+        "reason": "Reference attention; not GDN/MLA/DSA."
+      }
+    },
+    "position_encoding": {
+      "default": "rope",
+      "source": {
+        "ids": [
+          "S8",
+          "ROPE"
+        ],
+        "reason": "Rotary Q/K positions."
+      }
+    },
+    "rope_theta": {
+      "default": 10000.0,
+      "source": {
+        "ids": [
+          "ROPE",
+          "TEAM5"
+        ],
+        "reason": "Untuned reference base."
+      }
+    },
+    "attention_bias": {
+      "default": false,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Simple bias-free control."
+      }
+    },
+    "attention_dropout": {
+      "default": 0.0,
+      "source": {
+        "ids": [
+          "REV",
+          "TEAM5"
+        ],
+        "reason": "Deterministic reconstruction without RNG replay."
+      }
+    },
+    "attention_gate": {
+      "default": "headwise_sigmoid",
+      "source": {
+        "ids": [
+          "GATE",
+          "TEAM5"
+        ],
+        "reason": "One query-dependent sigmoid gate per head after SDPA."
+      }
+    },
+    "normalization": {
+      "default": "rmsnorm",
+      "source": {
+        "ids": [
+          "S9",
+          "TEAM5"
+        ],
+        "reason": "Explicit reference normalization."
+      }
+    },
+    "norm_position": {
+      "default": "pre_norm",
+      "source": {
+        "ids": [
+          "S9",
+          "TEAM5"
+        ],
+        "reason": "Normalize inputs to F/G."
+      }
+    },
+    "norm_eps": {
+      "default": 1e-05,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Provisional stability setting."
+      }
+    },
+    "expert_activation": {
+      "default": "swiglu",
+      "source": {
+        "ids": [
+          "S9",
+          "S14",
+          "TEAM5"
+        ],
+        "reason": "Gated SiLU experts."
+      }
+    },
+    "mlp_bias": {
+      "default": false,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Bias-free expert matrices."
+      }
+    },
+    "moe_type": {
+      "default": "standard",
+      "source": {
+        "ids": [
+          "TEAM5",
+          "LATENT"
+        ],
+        "reason": "Full-width MoE proxy control; not exactly matched total parameters/FLOPs."
+      }
+    },
+    "latent_dim": {
+      "default": 96,
+      "source": {
+        "ids": [
+          "TEAM5",
+          "LATENT"
+        ],
+        "reason": "Full-width MoE proxy control; not exactly matched total parameters/FLOPs."
+      }
+    },
+    "shared_experts": {
+      "default": 1,
+      "source": {
+        "ids": [
+          "LATENT",
+          "TEAM5"
+        ],
+        "reason": "One full-width shared expert, fixed across MoE arms."
+      }
+    },
+    "router_type": {
+      "default": "linear",
+      "source": {
+        "ids": [
+          "LATENT",
+          "S14",
+          "TEAM5"
+        ],
+        "reason": "Scores from ORIGINAL hidden state, per paper section 3."
+      }
+    },
+    "router_precision": {
+      "default": "fp32",
+      "source": {
+        "ids": [
+          "S14",
+          "TEAM5"
+        ],
+        "reason": "FP32 reference routing."
+      }
+    },
+    "router_weighting": {
+      "default": "selected_softmax_probability",
+      "source": {
+        "ids": [
+          "LATENT",
+          "TEAM5"
+        ],
+        "reason": "Preserve original selected probabilities; no top-k renormalization."
+      }
+    },
+    "token_dropping": {
+      "default": false,
+      "source": {
+        "ids": [
+          "S14",
+          "TEAM5"
+        ],
+        "reason": "Every valid selected assignment processed; no capacity cap."
+      }
+    },
+    "residual_type": {
+      "default": "reversible",
+      "source": {
+        "ids": [
+          "S13",
+          "REV",
+          "TEAM5"
+        ],
+        "reason": "Two full-width streams: y1=x1+F(x2), y2=x2+G(y1)."
+      }
+    },
+    "reversible_backward": {
+      "default": "reconstruct",
+      "source": {
+        "ids": [
+          "S13",
+          "REV",
+          "TEAM5"
+        ],
+        "reason": "Save final pair and reconstruct states in custom backward."
+      }
+    },
+    "reversible_merge": {
+      "default": "mean",
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Duplicate input, average output streams; experimental composition."
+      }
+    },
+    "output_head_type": {
+      "default": "dense_linear",
+      "source": {
+        "ids": [
+          "S9",
+          "TEAM5"
+        ],
+        "reason": "Full vocabulary classifier, not factorized output."
+      }
+    },
+    "tie_word_embeddings": {
+      "default": false,
+      "source": {
+        "ids": [
+          "S9",
+          "KE"
+        ],
+        "reason": "Input projection has incompatible shape for direct tying."
+      }
+    },
+    "logit_chunk_tokens": {
+      "default": 32,
+      "source": {
+        "ids": [
+          "S9",
+          "TEAM5"
+        ],
+        "reason": "Exact token-axis chunk CE with recomputation checkpointing."
+      }
+    },
+    "init_std": {
+      "default": 0.02,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Explicit matrix initialization; no inherited recipe."
+      }
+    }
+  },
+  "training": {
+    "seed": {
+      "default": 1234,
+      "source": {
+        "ids": [
+          "INSTRUCTOR"
+        ],
+        "reason": "Exact reproducibility gate seed."
+      }
+    },
+    "global_batch": {
+      "default": 4,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Future 1/2/4-rank divisibility."
+      }
+    },
+    "micro_batch": {
+      "default": 1,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Low-memory control."
+      }
+    },
+    "steps": {
+      "default": 50,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Engineering proof, not pretraining."
+      }
+    },
+    "optimizer": {
+      "default": "adamw",
+      "source": {
+        "ids": [
+          "S11",
+          "TORCH",
+          "TEAM5"
+        ],
+        "reason": "Reference; no superiority claim over Muon."
+      }
+    },
+    "learning_rate": {
+      "default": 0.0003,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Provisional peak."
+      }
+    },
+    "beta1": {
+      "default": 0.9,
+      "source": {
+        "ids": [
+          "TORCH"
+        ],
+        "reason": "AdamW constructor default."
+      }
+    },
+    "beta2": {
+      "default": 0.999,
+      "source": {
+        "ids": [
+          "TORCH"
+        ],
+        "reason": "AdamW constructor default."
+      }
+    },
+    "eps": {
+      "default": 1e-08,
+      "source": {
+        "ids": [
+          "TORCH"
+        ],
+        "reason": "AdamW constructor default."
+      }
+    },
+    "weight_decay": {
+      "default": 0.01,
+      "source": {
+        "ids": [
+          "TORCH",
+          "TEAM5"
+        ],
+        "reason": "Reference with explicit groups."
+      }
+    },
+    "weight_decay_exclude": {
+      "default": [
+        "norm",
+        "bias"
+      ],
+      "source": {
+        "ids": [
+          "S11"
+        ],
+        "reason": "Exclude norms/biases from decay."
+      }
+    },
+    "gradient_clip": {
+      "default": 0.5,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Log pre-clip norm and clipping."
+      }
+    },
+    "router_aux_coefficient": {
+      "default": 0.01,
+      "source": {
+        "ids": [
+          "SWITCH",
+          "S14",
+          "TEAM5"
+        ],
+        "reason": "Provisional top-k extension of balancing loss."
+      }
+    },
+    "precision": {
+      "default": "fp32",
+      "source": {
+        "ids": [
+          "REV",
+          "TEAM5"
+        ],
+        "reason": "Reconstruction/repro control before mixed precision."
+      }
+    },
+    "schedule": {
+      "default": "warmup_stable_decay",
+      "source": {
+        "ids": [
+          "S11",
+          "TEAM5"
+        ],
+        "reason": "Short WSD demonstration."
+      }
+    },
+    "warmup_steps": {
+      "default": 5,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Demonstration, not prescribed fraction."
+      }
+    },
+    "decay_steps": {
+      "default": 10,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Last 10 updates linearly decay."
+      }
+    },
+    "min_lr_ratio": {
+      "default": 0.1,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Final rate is 10 percent of peak."
+      }
+    },
+    "eval_every": {
+      "default": 10,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Five evaluation intervals."
+      }
+    },
+    "eval_windows": {
+      "default": 32,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Fixed tiny held-out subset."
+      }
+    },
+    "deterministic": {
+      "default": true,
+      "source": {
+        "ids": [
+          "INSTRUCTOR",
+          "TEAM5"
+        ],
+        "reason": "Same setup only, not cross-hardware guarantee."
+      }
+    },
+    "attention_backend": {
+      "default": "math",
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Reference SDPA kernel."
+      }
+    },
+    "backend": {
+      "default": "plain",
+      "source": {
+        "ids": [
+          "S12",
+          "TEAM5"
+        ],
+        "reason": "Local 1 GPU; DDP later, no expert parallelism."
+      }
+    }
+  },
+  "data": {
+    "objective": {
+      "default": "next_token_prediction",
+      "source": {
+        "ids": [
+          "S9"
+        ],
+        "reason": "Next-token labels."
+      }
+    },
+    "loss_reduction": {
+      "default": "valid_token_mean",
+      "source": {
+        "ids": [
+          "S10"
+        ],
+        "reason": "Global valid-target denominator."
+      }
+    },
+    "ignore_index": {
+      "default": -100,
+      "source": {
+        "ids": [
+          "S10",
+          "TEAM5"
+        ],
+        "reason": "Ignore padding."
+      }
+    },
+    "document_bounded": {
+      "default": true,
+      "source": {
+        "ids": [
+          "DATA",
+          "TEAM5"
+        ],
+        "reason": "Never cross document boundaries."
+      }
+    },
+    "eos_token_id": {
+      "default": 36,
+      "source": {
+        "ids": [
+          "TOKENIZER"
+        ],
+        "reason": "Pinned artifact."
+      }
+    },
+    "pad_token_id": {
+      "default": 130726,
+      "source": {
+        "ids": [
+          "TOKENIZER"
+        ],
+        "reason": "Pinned artifact."
+      }
+    }
+  },
+  "logging": {
+    "flush_every": {
+      "default": 10,
+      "source": {
+        "ids": [
+          "INSTRUCTOR",
+          "TEAM5"
+        ],
+        "reason": "G8 requested interval, not G8 integration."
+      }
+    },
+    "gradient_norm": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S10",
+          "S11"
+        ],
+        "reason": "Before clipping."
+      }
+    },
+    "update_weight_ratio": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S11",
+          "TEAM5"
+        ],
+        "reason": "Per parameter: actual update norm / previous weight norm."
+      }
+    },
+    "router_counts": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S14"
+        ],
+        "reason": "Valid assignments, sum equals k times valid tokens."
+      }
+    },
+    "finite_checks": {
+      "default": true,
+      "source": {
+        "ids": [
+          "S10"
+        ],
+        "reason": "Fail on nonfinite loss/gradients/parameters."
+      }
+    }
+  },
+  "tokenizer": {
+    "identifier": {
+      "default": "theschoolofai/BrahmicTokenizer-131K",
+      "source": {
+        "ids": [
+          "USER",
+          "TOKENIZER"
+        ],
+        "reason": "Requested tokenizer."
+      }
+    },
+    "sha256": {
+      "default": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+      "source": {
+        "ids": [
+          "TOKENIZER"
+        ],
+        "reason": "Verify against dataset and actual file."
+      }
+    }
+  }
+}

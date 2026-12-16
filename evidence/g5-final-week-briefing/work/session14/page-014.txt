@@ -1,0 +1,29 @@
+COST SET BY OUR REFERENCE
+MODEL
+weights stored total parameters 30.53B
+gradients and optimizer
+state total parameters 30.53B
+activations kept for the
+backward pass
+active width, which is top-k
+times expert width
+Compute follows the ctive prmeters, nd memory follows the totl.
+The detail. The ratio of total to active parameters has grown quickly.
+MODEL TOTAL ACTIVE TOTAL ÷
+ACTIVE
+Mixtral 8x7B, 2023 47B 13B 3.6
+Our reference model (Qwen3-30B-A3B
+shape), 2025 30.5B 3.3B 9.1
+DeepSeek-V3, 2024 671B 37B 18.1
+MiMo-V2.6-Flash, 2026 310B 15B 20.7
+gpt-oss-120b, 2025 116.8B 5.1B 22.8
+MiMo-V2.6-Pro, 2026 1.02T 42B 24.3
+Kimi K2, 2025 1.04T 32.6B 31.9
+DeepSeek-V4-Pro, 2026 1.6T 49B 32.7
+DeepSeek-V4.1-Flash, 2026 552B 16B 34.5
+DeepSeek-V4.1-Flash also carries 196B parameters of Engram, a separate
+lookup memory addressed by short sequences of tokens. Engram is added into
+the model at two layers and never passes through the router, so it is counted
+8×768
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 14/53

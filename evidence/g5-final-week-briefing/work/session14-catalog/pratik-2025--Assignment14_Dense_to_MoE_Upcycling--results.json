@@ -1,0 +1,46 @@
+{
+  "repo": "pratik-2025/Assignment14_Dense_to_MoE_Upcycling",
+  "path": "results",
+  "url": "https://github.com/pratik-2025/Assignment14_Dense_to_MoE_Upcycling/tree/main/results",
+  "branch": "main",
+  "commit": "62d229e08837edc90d66c07596092f9ba20b2dee",
+  "items": [
+    {
+      "name": "A_dense_cont.json",
+      "path": "results/A_dense_cont.json",
+      "contentType": "file"
+    },
+    {
+      "name": "B_moe_drop.json",
+      "path": "results/B_moe_drop.json",
+      "contentType": "file"
+    },
+    {
+      "name": "C_moe_scratch.json",
+      "path": "results/C_moe_scratch.json",
+      "contentType": "file"
+    },
+    {
+      "name": "D_moe_clone.json",
+      "path": "results/D_moe_clone.json",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_phase.json",
+      "path": "results/dense_phase.json",
+      "contentType": "file"
+    },
+    {
+      "name": "summary.json",
+      "path": "results/summary.json",
+      "contentType": "file"
+    },
+    {
+      "name": "summary_table.md",
+      "path": "results/summary_table.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

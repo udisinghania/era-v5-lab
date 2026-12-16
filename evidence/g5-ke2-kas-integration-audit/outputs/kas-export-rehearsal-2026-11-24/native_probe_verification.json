@@ -1,0 +1,15 @@
+{
+  "reference": "native CPU float32, eval, one thread, no autocast",
+  "shape": [
+    2,
+    32,
+    131072
+  ],
+  "max_abs_logit_difference": 0.0,
+  "max_difference_relative_to_position_max": 0.0,
+  "logit_rmse": 0.0,
+  "top1_agreement": 1.0,
+  "mean_next_token_nll": 15.263581275939941,
+  "mean_next_token_nll_difference": 0.0,
+  "acceptance_note": "Compare with agreed G12 export tolerances. CPU-fp32 and CUDA-bf16 are different numeric references."
+}

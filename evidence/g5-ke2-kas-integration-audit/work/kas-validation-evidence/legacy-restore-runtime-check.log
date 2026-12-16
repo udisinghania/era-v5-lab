@@ -1,0 +1,4 @@
+usage: restore_test.py [-h] [--nproc NPROC] [--device {cpu,cuda}]
+                       [--steps STEPS] [--save-at SAVE_AT] [--stop-at STOP_AT]
+                       [--out OUT] [--config CONFIG] [--tiny TINY]
+restore_test.py: error: needs torch 2.14.1 or newer (DDP init_sync / forward_sync_buffers), found 2.5.1+cu124

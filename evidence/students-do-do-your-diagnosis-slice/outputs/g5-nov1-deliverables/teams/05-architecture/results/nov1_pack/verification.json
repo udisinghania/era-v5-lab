@@ -1,0 +1,25 @@
+{
+  "scope": "planning only, no training or scientific results",
+  "checks": [
+    {
+      "check": "specification_check",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "check": "unit_tests",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "check": "reject_runnable_claim",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "pass": true
+    }
+  ],
+  "placement_size_extension_violations": [],
+  "note": "Not a full GitHub pr-guard or live-main integration run"
+}

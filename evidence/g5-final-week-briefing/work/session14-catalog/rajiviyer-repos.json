@@ -1,0 +1,66 @@
+{
+  "login": "rajiviyer",
+  "contributions": 12,
+  "repositories_checked": 39,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "rajiviyer/era-v5-session11-optimizers-learning-rate-schedules",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rajiviyer/era-v5-session11-optimizers-learning-rate-schedules"
+    },
+    {
+      "repo": "rajiviyer/era-v5-session10-training-loop",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rajiviyer/era-v5-session10-training-loop"
+    },
+    {
+      "repo": "rajiviyer/era-v5-session09-lm-loss-harness",
+      "branch": "master",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rajiviyer/era-v5-session09-lm-loss-harness"
+    },
+    {
+      "repo": "rajiviyer/era-v5-session08-modern-attention-variants",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rajiviyer/era-v5-session08-modern-attention-variants"
+    },
+    {
+      "repo": "rajiviyer/era-v5-session07-fourier-embedding-research",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rajiviyer/era-v5-session07-fourier-embedding-research"
+    },
+    {
+      "repo": "rajiviyer/era-v5-session06-training-data-system",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rajiviyer/era-v5-session06-training-data-system"
+    },
+    {
+      "repo": "rajiviyer/era-v5-session05-mixture-plan",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/rajiviyer/era-v5-session05-mixture-plan"
+    }
+  ],
+  "known": []
+}

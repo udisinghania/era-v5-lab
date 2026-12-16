@@ -1,0 +1,83 @@
+{
+  "shard_id": "ind-hi-hplt-train-000000",
+  "rows_read": 8418,
+  "docs_in_shard": 8386,
+  "left_out": {
+    "secret": 32,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "2feab336ca37534f",
+      "dc400f3f268a89f6",
+      "ebda8a1534390528",
+      "dabf750e9191d4b8",
+      "626366421e30f5fe",
+      "46ed364e620e300e",
+      "8d817269390c2047",
+      "c243f4d66ca4ed23",
+      "c2729a2b78103c82",
+      "af3d64ebfdff2a0f",
+      "521bd3241b2f90f3",
+      "1fc990c50d745a82",
+      "6d9719e9d3a760ff",
+      "f64f6b3dc0389b51",
+      "478d47d0c5839432",
+      "b18da22e24e6b70c",
+      "f90d1877353b0ec8",
+      "79048661e58d6799",
+      "d083d5f342bb908e",
+      "4ce717e745ad4c86",
+      "355aad0ba41b693e",
+      "0bd799a9612a1716",
+      "5f2022efe92f8ad2",
+      "babb0289261c2eaf",
+      "22b684c02929a33d",
+      "95d824d44e4de2da",
+      "0aa6365de271b599",
+      "d22c1d27df772f40",
+      "048908fa77c04dab",
+      "e1874efe4bf3bd74",
+      "e27aa5b7bf3df004",
+      "326ebbf437b45cc6"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.221,
+    "median": 0.294,
+    "p99": 0.365,
+    "max": 0.446
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "f6ccd45b20045421",
+      "n_tokens": 228,
+      "n_chars": 511
+    },
+    {
+      "doc_id": "515a5ca6db499787",
+      "n_tokens": 416,
+      "n_chars": 940
+    },
+    {
+      "doc_id": "e3b0bcc9c32662a8",
+      "n_tokens": 792,
+      "n_chars": 1905
+    },
+    {
+      "doc_id": "0588428196715fb0",
+      "n_tokens": 240,
+      "n_chars": 579
+    },
+    {
+      "doc_id": "87f526b0ca0ca44a",
+      "n_tokens": 288,
+      "n_chars": 699
+    }
+  ]
+}

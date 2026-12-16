@@ -1,0 +1,13 @@
+test_completed_result_never_overwritten (test_multigpu_safety.SafetyTests.test_completed_result_never_overwritten) ... ok
+test_full_aggregate_accepted (test_multigpu_safety.SafetyTests.test_full_aggregate_accepted) ... ok
+test_half_dataset_rejected (test_multigpu_safety.SafetyTests.test_half_dataset_rejected) ... ok
+test_main_writes_unmodified_global_metrics (test_multigpu_safety.SafetyTests.test_main_writes_unmodified_global_metrics) ... ok
+test_no_result_rejected (test_multigpu_safety.SafetyTests.test_no_result_rejected) ... ok
+test_nonfinite_rejected (test_multigpu_safety.SafetyTests.test_nonfinite_rejected) ... ok
+test_nonmain_does_not_write (test_multigpu_safety.SafetyTests.test_nonmain_does_not_write) ... ok
+test_wrong_shots_rejected (test_multigpu_safety.SafetyTests.test_wrong_shots_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+OK

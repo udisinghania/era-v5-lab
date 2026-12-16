@@ -1,0 +1,80 @@
+{
+  "tool": "reconcile_shards.py",
+  "code_sha256": "6f4b61a1887ac35f0c0f49b8beb9b2a7d310ba58955d7ed727298d5763729287",
+  "inputs": {
+    "ledger_files": {
+      "heldout/code-go.parquet": "f77f0f1c816a6af524a2f8432083f9d54e3e90332ec582b77dd6342d5934c08d",
+      "train/code-go.parquet": "f4b156ccd086f26f0140edb556fde7e1aef0cef567c3077762a073452023b654",
+      "train/en-dclm.parquet": "139eeec6a3a6905fa29d120c70db8923568f65fc96a77ed2594ef23f33e37ede"
+    },
+    "shard_files": {
+      "shards_summary.json": "2c9b6014c962c1da2eae5bb477aca4c0b3edfa611db7b8c6d1bd329eaa690553",
+      "code-go-train-000000.docs.parquet": "9bb4318d9e119673ef476a248fe4e4631a438c50e0869ad33a86e5b3cd804674",
+      "code-go-train-000000.json": "1741e9976c52b2e231dbc9bf552178ef50d3d048ad0628f929d6b85ccae1a601",
+      "code-go-train-000000.quality_report.json": "aae2ab83109486bf2ee931e8dc6d911021b184392cb29df49ba7f38745186c2e",
+      "code-go-train-000001.docs.parquet": "ee0950a1df3af1b0eb6fc52309936bd055c6da013c17e506380b2d439c28c043",
+      "code-go-train-000001.json": "71dc1952543b456384d250df9d8cebaa3847ab5186a24948f60de532cfd1a8be",
+      "code-go-train-000001.quality_report.json": "0c8220a1b1472bb62cdafe3bc0ffe7979283947c617b47919f0f3c9d9e498829"
+    }
+  },
+  "packs": [
+    "code-go",
+    "en-dclm"
+  ],
+  "ledger_rows": 13,
+  "kept": 9,
+  "in_shards": 6,
+  "totals": {
+    "in_shard": 6,
+    "missing": 2,
+    "not_sharded": 1
+  },
+  "by_pack": {
+    "code-go": {
+      "heldout": {
+        "not_sharded": 1
+      },
+      "train": {
+        "in_shard": 6
+      }
+    },
+    "en-dclm": {
+      "train": {
+        "missing": 2
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "every document in a shard is a kept document at its ledger position",
+      "ok": true,
+      "detail": "0 shard row(s) at no kept ledger position, 0 with another doc_id"
+    },
+    {
+      "check": "no document is in two shards",
+      "ok": true,
+      "detail": "0 position(s) in more than one shard"
+    },
+    {
+      "check": "every document the writer left out is a kept document of that part, and none is also in a shard",
+      "ok": true,
+      "detail": "0 left-out doc_id(s) not kept there, 0 both left out and in a shard"
+    },
+    {
+      "check": "each shard manifest's doc_count = its docs.parquet rows",
+      "ok": true,
+      "detail": "0 shard(s) differ, e.g. "
+    },
+    {
+      "check": "every kept document of a selected pack is in a shard or left out for a stated reason",
+      "ok": false,
+      "detail": "{'missing': 2}"
+    },
+    {
+      "check": "every selected pack holds kept documents in the ledger",
+      "ok": true,
+      "detail": "all present"
+    }
+  ],
+  "ok": false
+}

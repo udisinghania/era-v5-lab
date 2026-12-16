@@ -1,0 +1,42 @@
+ 
+                   │    128 scores, keep top 8     │
+                   └──────────────┬───────────────┘
+            ┌──────────┬──────────┼──────────┬──────────┐
+            ▼           ▼           ▼           ▼           ▼
+         expert 3   expert 17  expert 40   ...     expert 121      (8 chosen)
+            │           │           │           │           │
+          × 0.21     × 0.16     × 0.14      ...       × 0.09       (router weig
+            └──────────┴──────────┼──────────┴──────────┘
+                                  ▼
+                        sum of the 8 outputs
+                                  │
+                                  ▼
+                          next layer
+The router weights of the chosen experts add up to one. The output is their
+weighted sum.
+The router picks the experts, nd its scores decide how much ech
+chosen expert counts.
+The detail. Write  for the token's vector,  for expert , and  for the weight
+the router gives it. With  the set of chosen experts,
+Each expert is a SwiGLU feed-forward network with its own three matrices.
+Here  and  are , and  is . When a
+model has shared experts, their outputs are added to the sum with no router
+weight. In Our reference model every one of the 48 layers is a mixture-of-
+experts layer. Some models keep their first one to three layers as standard
+feed-forward layers, because routing in the first layer settles more slowly.
+Crry this forwrd:  mixture-of-experts lyer keeps ttention nd
+replces the feed-forwrd network with  router nd mny experts,
+x E 
+i i g 
+i
+T
+y=  g E (x)∑i∈T i i
+E (x)=i W  (SiLU(W  x)⊙idown igate W  x)iup
+W  
+i
+gate W  
+i
+up 768×2048 W  
+idown 2048×768
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 9/53

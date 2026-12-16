@@ -1,0 +1,103 @@
+{
+  "login": "pyru",
+  "contributions": 40,
+  "repositories_checked": 44,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "pyru/S14_ERAv5",
+      "branch": "main",
+      "score": 18,
+      "description": "S14_ERAv5",
+      "fork": false,
+      "url": "https://github.com/pyru/S14_ERAv5"
+    },
+    {
+      "repo": "pyru/S14Code",
+      "branch": "main",
+      "score": 13,
+      "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+      "fork": true,
+      "url": "https://github.com/pyru/S14Code"
+    },
+    {
+      "repo": "pyru/S13_ERAv5",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/pyru/S13_ERAv5"
+    },
+    {
+      "repo": "pyru/S11_ERAv5",
+      "branch": "main",
+      "score": 5,
+      "description": "S11_ERAv5",
+      "fork": false,
+      "url": "https://github.com/pyru/S11_ERAv5"
+    },
+    {
+      "repo": "pyru/glassbox-gpt",
+      "branch": "main",
+      "score": 5,
+      "description": "S#10_ERAv5",
+      "fork": false,
+      "url": "https://github.com/pyru/glassbox-gpt"
+    },
+    {
+      "repo": "pyru/S-9_ERAv5",
+      "branch": "main",
+      "score": 5,
+      "description": "S#9_ERAv5",
+      "fork": false,
+      "url": "https://github.com/pyru/S-9_ERAv5"
+    },
+    {
+      "repo": "pyru/S-8_ERAv5",
+      "branch": "main",
+      "score": 5,
+      "description": "Modern Attention Variants",
+      "fork": false,
+      "url": "https://github.com/pyru/S-8_ERAv5"
+    },
+    {
+      "repo": "pyru/S7_ERAv5",
+      "branch": "main",
+      "score": 5,
+      "description": "Advancing Kronecker Embeddings Through Experimentation",
+      "fork": false,
+      "url": "https://github.com/pyru/S7_ERAv5"
+    },
+    {
+      "repo": "pyru/S-6_ERAv5",
+      "branch": "main",
+      "score": 5,
+      "description": "Training Data Execution System",
+      "fork": false,
+      "url": "https://github.com/pyru/S-6_ERAv5"
+    },
+    {
+      "repo": "pyru/S-5_ERAv5",
+      "branch": "main",
+      "score": 5,
+      "description": "Design defensible V5 mixture",
+      "fork": false,
+      "url": "https://github.com/pyru/S-5_ERAv5"
+    },
+    {
+      "repo": "pyru/TSAI",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/pyru/TSAI"
+    }
+  ],
+  "known": [
+    [
+      "pyru/S14_ERAv5",
+      ""
+    ]
+  ]
+}

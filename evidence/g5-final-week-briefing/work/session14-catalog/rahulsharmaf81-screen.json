@@ -1,0 +1,68 @@
+{
+  "login": "rahulsharmaf81",
+  "contributions": 1,
+  "candidate_repositories": 1,
+  "repositories_screened": [
+    {
+      "repo": "rahulsharmaf81/neural_networks_couseERAV5",
+      "error": null,
+      "url": "https://github.com/rahulsharmaf81/neural_networks_couseERAV5"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "rahulsharmaf81/neural_networks_couseERAV5",
+      "path": "session14_Assignment",
+      "url": "https://github.com/rahulsharmaf81/neural_networks_couseERAV5/tree/HEAD/session14_Assignment",
+      "branch": "bf077f415af5ec48cc1b77f0b44ed24b0aec4dac",
+      "commit": "bf077f415af5ec48cc1b77f0b44ed24b0aec4dac",
+      "items": [
+        {
+          "name": "plots",
+          "path": "session14_Assignment/plots",
+          "contentType": "directory"
+        },
+        {
+          "name": "README.md",
+          "path": "session14_Assignment/README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "generate_notebook.py",
+          "path": "session14_Assignment/generate_notebook.py",
+          "contentType": "file"
+        },
+        {
+          "name": "model.py",
+          "path": "session14_Assignment/model.py",
+          "contentType": "file"
+        },
+        {
+          "name": "session14_moe_upcycling.ipynb",
+          "path": "session14_Assignment/session14_moe_upcycling.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "test_moe.py",
+          "path": "session14_Assignment/test_moe.py",
+          "contentType": "file"
+        },
+        {
+          "name": "train.py",
+          "path": "session14_Assignment/train.py",
+          "contentType": "file"
+        },
+        {
+          "name": "training.log",
+          "path": "session14_Assignment/training.log",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "Session 14: Converting a Dense Linear Model to a Mixture of Experts (MoE)\n\n\n\n\nThis repository contains the complete implementation, mathematical derivation, training pipeline, and full step-by-step logs for \nSession 14: Training a Dense Linear Model and Converting it into a Mixture of Experts (MoE)\n via \nSparse Upcycling\n, demonstrating continued training and dramatic loss reduction.\n\n\n\n\n1. Executive Summary & Problem Statement\n\n\nTraining massive dense networks is computationally wasteful because 100% of the model's parameters are computed for every single token. \nMixture of Experts (MoE)\n replaces dense linear layers with an ensemble of \n$E$\n specialized expert networks, dynamically routing each token to only a sparse subset (Top-$K$) of experts (\n$K \\ll E$\n).\n\n\nInstead of training an MoE from scratch (which can be unstable and compute-intensive), we perform \nSparse Upcycling\n (Komatsuzaki et al., 2022):\n\n\n\n\n\n\nPhase 1 (Dense Training):\n Train a standard Dense Linear Transformer model until convergence.\n\n\n\n\nPhase 2 (Sparse Upcycling):\n Convert the dense linear/MLP layers into an MoE with \n$E=4$\n experts and Top-$K=2$ routing. Each expert's weights are initialized directly from the pre-trained dense checkpoint with a small symmetry-breaking perturbation \n$\\epsilon \\sim \\mathcal{N}(0, 0.01^2)$\n.\n\n\n\n\nPhase 3 (MoE Continual Training):\n Continue training the upcycled MoE model on the data, demonstrating that \nthe model continues to train stably and drives the loss significantly lower\n.\n\n\n\n\n\n\n2. Mathematical Formulation of Sparse Upcycling & Routing\n\n\nA. Dense Linear Layer (Pre-Conversion)\n\n\nEach dense feed-forward block computes:\n\n$$y = W_2 \\cdot \\text{GELU}(W_1 x)$$\n\nwhere \n$W_1 \\in \\mathbb{R}^{d_{\\text{ff}} \\times d_{\\text{model}}}$\n and \n$W_2 \\in \\mathbb{R}^{d_{\\text{model}} \\times d_{\\text{ff}}}$\n.\n\n\nB. MoE Layer with Top-$K$ Gating\n\n\nAfter upcycling, the layer contains \n$E$\n independent experts ${\\text{Expert}_1, \\dots, \\text{Expert}\nE}$ and a learned router matrix $W_g \\in \\mathbb{R}^{d\n{\\text{model}} \\times E}$:\n\n\n\n\n\n\nRouter Logits & Probabilities:\n\n\n$$H(x) = x \\cdot W_g$$\n\n\n$$P(x) = \\text{Softmax}(H(x))$$\n\n\n\n\n\n\nTop-$K$ Selection (\n$K=2$\n):\n\n\n$$\\mathcal{T} = \\text{TopK}(P(x), K)$$\n\nNormalized gating weights:\n\n$$G_i(x) = \\frac{P_i(x)}{\\sum_{j \\in \\mathcal{T}} P_j(x)} \\quad \\text{for } i \\in \\mathcal{T}$$\n\n\n\n\n\n\nMoE Output:\n\n\n$$y = \\sum_{i \\in \\mathcal{T}} G_i(x) \\cdot \\text{Expert}_i(x)$$\n\n\n\n\n\n\nC. Auxiliary Load Balancing Loss (\n$\\mathcal{L}_{\\text{aux}}$\n)\n\n\nTo prevent \nrouter collapse\n (where the gating network routes all tokens to only 1 or 2 popular experts, leaving the others untrained), we incorporate the Switch Transformer / Mixtral load-balancing loss:\n$$\\mathcal{L}\n{\\text{aux}} = \\alpha \\cdot E \\sum\n{e=1}^E f_e \\cdot P_e$$\nwhere:\n\n\n\n\n\n\n$f_e = \\frac{\\text{Tokens routed to expert } e}{N \\cdot K}$\n is the dispatch fraction.\n\n\n\n\n$P_e = \\frac{1}{N} \\sum_{x} P_e(x)$\n is the average routing probability.\n\n\n\n\n$\\alpha = 0.01$\n is the auxiliary loss multiplier.\n\n\n\n\nTotal training loss:\n$$\\mathcal{L}\n{\\text{total}} = \\mathcal{L}\n{\\text{task}} + \\mathcal{L}_{\\text{aux}}$$\n\n\n\n\n3. Architecture Specifications & Parameter Expansion\n\n\n\n\n\n\n\n\nSpecification\n\n\nDense Model (Phase 1)\n\n\nUpcycled MoE Model (Phase 2 & 3)\n\n\n\n\n\n\n\n\n\n\nBase Architecture\n\n\n4-Layer Causal Transformer\n\n\n4-Layer Transformer with MoE MLP\n\n\n\n\n\n\nHidden Dim (\n$d_{\\text{model}}$\n)\n\n\n128\n\n\n128\n\n\n\n\n\n\nFFN Dim (\n$d_{\\text{ff}}$\n)\n\n\n512\n\n\n512 per expert\n\n\n\n\n\n\nAttention Heads\n\n\n4 (head dim = 32)\n\n\n4 (head dim = 32)\n\n\n\n\n\n\nExperts per Layer (\n$E$\n)\n\n\n1 (Dense)\n\n\n4 Experts\n\n\n\n\n\n\nActive Experts (\n$K$\n)\n\n\n1\n\n\nTop-2 Routing\n\n\n\n\n\n\nTotal Parameters\n\n\n\n\n829,696\n (~0.83M)\n\n\n\n\n2,404,608\n (~2.40M, \n2.90\u00d7 Capacity\n)\n\n\n\n\n\n\nActive Params / Token\n\n\n829,696\n\n\n\n\n1,353,728\n (Only ~56% of total weights computed!)\n\n\n\n\n\n\n\n\n\n\n4. Empirical Training Results & Loss Reduction\n\n\nBoth models were trained on a character-level sequence corpus with batch size 16 and sequence length 64.\n\n\nStep-by-Step Training Progress\n\n\n\n\n\n\n\n\nStep\n\n\nPhase\n\n\nTask Loss\n\n\nAux Loss\n\n\nTotal Loss\n\n\nPerplexity\n\n\nNotes\n\n\n\n\n\n\n\n\n\n\n1\n\n\nDense\n\n\n108.1648\n\n\n0.0000\n\n\n108.1648\n\n\n108.16\n\n\nInitial dense random state\n\n\n\n\n\n\n40\n\n\nDense\n\n\n2.8426\n\n\n0.0000\n\n\n2.8426\n\n\n17.16\n\n\nRapid early convergence\n\n\n\n\n\n\n100\n\n\nDense\n\n\n1.9923\n\n\n0.0000\n\n\n1.9923\n\n\n7.33\n\n\nSteady optimization\n\n\n\n\n\n\n160\n\n\nDense\n\n\n1.5654\n\n\n0.0000\n\n\n1.5654\n\n\n4.78\n\n\nApproaching dense capacity plateau\n\n\n\n\n\n\n200\n\n\nDense Final\n\n\n1.2066\n\n\n0.0000\n\n\n1.2066\n\n\n3.34\n\n\nDense Pre-training Checkpoint\n\n\n\n\n\n\n\u2014\n\n\nUpcycling\n\n\n\u2014\n\n\n\u2014\n\n\n\u2014\n\n\n\u2014\n\n\nConverted to MoE (4 experts, Top-2)\n\n\n\n\n\n\n220\n\n\nMoE\n\n\n0.9612\n\n\n0.0418\n\n\n1.0030\n\n\n2.61\n\n\nSeamless resume with lower loss\n\n\n\n\n\n\n260\n\n\nMoE\n\n\n0.8073\n\n\n0.0413\n\n\n0.8486\n\n\n2.24\n\n\nExperts begin specializing\n\n\n\n\n\n\n320\n\n\nMoE\n\n\n0.4448\n\n\n0.0404\n\n\n0.4853\n\n\n1.56\n\n\nSignificant perplexity improvement\n\n\n\n\n\n\n360\n\n\nMoE\n\n\n0.3779\n\n\n0.0401\n\n\n0.4180\n\n\n1.46\n\n\nHigh specialization\n\n\n\n\n\n\n400\n\n\nMoE Final\n\n\n0.3767\n\n\n0.0401\n\n\n0.4168\n\n\n1.46\n\n\nFinal MoE Checkpoint\n\n\n\n\n\n\n\n\nKey Milestones:\n\n\n\n\nDense Final Loss:\n \n1.2066\n (Perplexity: \n3.34\n)\n\n\nMoE Final Loss:\n \n0.3767\n (Perplexity: \n1.46\n)\n\n\nNet Loss Reduction from MoE Conversion:\n \n0.8298 lower loss\n (a \n68.8% reduction in error\n and more than \n2\u00d7 reduction in perplexity\n)!\n\n\n\n\n\n\n5. Visual Analysis & Generated Diagnostic Plots\n\n\nAll plots are generated automatically by \ntrain.py\n and saved to \nplots/\n:\n\n\n1. Continuous Loss Reduction Across Conversion Boundary\n\n\nShows the transition boundary at Step 200 where the dense model is converted to MoE, followed by continuous, steep loss reduction.\n\n\n\n2. Expert Load Balancing Under Auxiliary Loss\n\n\nDemonstrates uniform token distribution across all 4 experts in Layer 0, proving that the auxiliary loss prevents router collapse.\n\n\n\n3. Perplexity Progression\n\n\nPerplexity decreases steadily from 108 down to 3.34 in the Dense phase, and plunges further to \n1.46\n after MoE upcycling.\n\n\n\n\n\n6. Training Logs\n\n\nFull verbatim step-by-step logs are tracked in \ntraining.log\n in the repository root. Below is an excerpt from the conversion transition:\n\n\nStep   | Phase          | Task Loss  | Aux Loss   | Total Loss  | Perplexity | Time  \n--------------------------------------------------------------------------------\n180    | Dense Pretrain | 1.1505     | 0.0000     | 1.1505      | 3.16       | 12.3 s\n200    | Dense Pretrain | 1.2066     | 0.0000     | 1.2066      | 3.34       | 13.5 s\n\n[Dense Training Complete] Initial Loss: 108.1648 --> Final Dense Loss: 1.2066\n\n================================================================================\n>>> CONVERTING DENSE MODEL TO MIXTURE OF EXPERTS (MoE)\n    Sparse Upcycling: Initializing 4 experts from pre-trained dense weights...\n    Routing: Top-2 Softmax Gating with Auxiliary Load Balancing Loss\n================================================================================\nSuccessfully upcycled 4 blocks to MoE (4 experts, top-2)!\nModel converted successfully! Parameters expanded: 829,696 --> 2,404,608 (2.90x capacity)\n\n>>> STARTING PHASE 3: CONTINUED MoE TRAINING (REDUCING LOSS FURTHER)\n220    | MoE Continual  | 0.9612     | 0.0418     | 1.0030      | 2.61       | 16.4 s\n240    | MoE Continual  | 0.8714     | 0.0419     | 0.9132      | 2.39       | 19.2 s\n260    | MoE Continual  | 0.8073     | 0.0413     | 0.8486      | 2.24       | 21.8 s\n...\n380    | MoE Continual  | 0.3998     | 0.0401     | 0.4399      | 1.49       | 42.5 s\n400    | MoE Continual  | 0.3767     | 0.0401     | 0.4168      | 1.46       | 45.6 s\n\n\n\n\n\n7. File Structure\n\n\nsession14_Assignment/\n\u251c\u2500\u2500 model.py                          # DenseMLP, MoELayer, LanguageModel, upcycle_dense_to_moe\n\u251c\u2500\u2500 train.py                          # 2-phase training pipeline: Dense pretrain -> Upcycle -> MoE training\n\u251c\u2500\u2500 test_moe.py                       # Unit tests for weight copying, routing, and backward pass\n\u251c\u2500\u2500 generate_notebook.py              # Script generating the Colab notebook\n\u251c\u2500\u2500 session14_moe_upcycling.ipynb     # Interactive Google Colab notebook\n\u251c\u2500\u2500 training.log                      # Complete step-by-step training logs\n\u251c\u2500\u2500 plots/\n\u2502   \u251c\u2500\u2500 dense_vs_moe_loss.png         # Continuous loss curve showing Dense -> MoE drop\n\u2502   \u251c\u2500\u2500 expert_load_distribution.png  # Token dispatch count across all 4 experts\n\u2502   \u2514\u2500\u2500 perplexity_curve.png          # Perplexity progression\n\u2514\u2500\u2500 README.md                         # Detailed assignment documentation\n\n\n\n\n\n8. How to Reproduce\n\n\n#\n 1. Run unit test suite\n\npython -m unittest test_moe.py -v\n\n\n#\n 2. Run full training pipeline (Dense -> Upcycle -> MoE)\n\npython train.py\n\n",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

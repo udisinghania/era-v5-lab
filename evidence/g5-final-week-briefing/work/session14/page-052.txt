@@ -1,0 +1,20 @@
+QUESTION WHAT WOULD SETTLE IT
+From scratch or grown from
+a dense model?
+The planned training budget relative to the dense
+model's cost, since upcycling pays only below
+about twice that cost.
+How many experts, how
+wide, and a shared expert or
+none?
+Small-scale runs at matched active size, which is
+how Kimi K2 chose 48 experts per active expert.
+H100 or B200 nodes? Our shape fits one B200 node and needs two H100
+nodes.
+Train a Linear model and convert that into an MoE! Your call on model size and
+data trained on, but must show they continue to train and reduce loss!
+Studio
+21. Assignment
+Video
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 52/53

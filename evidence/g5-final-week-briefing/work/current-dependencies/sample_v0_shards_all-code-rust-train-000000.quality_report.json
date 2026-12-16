@@ -1,0 +1,67 @@
+{
+  "shard_id": "code-rust-train-000000",
+  "rows_read": 43132,
+  "docs_in_shard": 43116,
+  "left_out": {
+    "secret": 16,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "109089bf322af570",
+      "371747b368b5c7e7",
+      "6846d862f5740bba",
+      "2edf95cf0e24a3c6",
+      "121a6916afce2f6e",
+      "4caa0bc417d66f54",
+      "74f522aecf348371",
+      "ed9496e8d2df6e1b",
+      "8f33eaa291c01949",
+      "acaf5e94e761c6c5",
+      "94cd1318ed194682",
+      "661ea75a04cea4a0",
+      "d6d8447f0ee432e2",
+      "f005111bd3e59747",
+      "2b2e7518ee6bb9af",
+      "10d9381db30a1e0e"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.14,
+    "median": 0.264,
+    "p99": 0.41,
+    "max": 0.794
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "a704e4d16f5d6e31",
+      "n_tokens": 2703,
+      "n_chars": 3403
+    },
+    {
+      "doc_id": "11ad4e1ba1f75e1d",
+      "n_tokens": 724,
+      "n_chars": 934
+    },
+    {
+      "doc_id": "d237d0f1003f8407",
+      "n_tokens": 2873,
+      "n_chars": 3795
+    },
+    {
+      "doc_id": "b1d7a339820a7970",
+      "n_tokens": 6307,
+      "n_chars": 8393
+    },
+    {
+      "doc_id": "6f70750e239db663",
+      "n_tokens": 21549,
+      "n_chars": 29993
+    }
+  ]
+}

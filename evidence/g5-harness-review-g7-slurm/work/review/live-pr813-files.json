@@ -1,0 +1,12 @@
+{
+  "sha": "b54569bbd896a14da8ee2effa472c430f3384fe8",
+  "filename": "teams/02-data-b/audit/lang_label_config.json",
+  "status": "modified",
+  "additions": 1,
+  "deletions": 0,
+  "changes": 1,
+  "blob_url": "https://github.com/theschoolofai/era-v5-lab/blob/0f6047d2a3ac33660958bcc4a3ec85925c6928b4/teams%2F02-data-b%2Faudit%2Flang_label_config.json",
+  "raw_url": "https://github.com/theschoolofai/era-v5-lab/raw/0f6047d2a3ac33660958bcc4a3ec85925c6928b4/teams%2F02-data-b%2Faudit%2Flang_label_config.json",
+  "contents_url": "https://api.github.com/repos/theschoolofai/era-v5-lab/contents/teams%2F02-data-b%2Faudit%2Flang_label_config.json?ref=0f6047d2a3ac33660958bcc4a3ec85925c6928b4",
+  "patch": "@@ -30,6 +30,7 @@\n     \"sa_Beng\": \"Bengali\"\n   },\n   \"lid_model\": \"../romanised/indiclid/models/indiclid-ftn/model_baseline_roman.bin\",\n+  \"_lid_model_note\": \"IndicLID-FTN, the native-script fastText model: its labels are hin_Deva, ben_Beng and so on. The 'roman' is AI4Bharat's own file name: their release names both fastText models model_baseline_roman.bin, and their IndicLID.py loads the one under indiclid-ftn as the native-script model and the one under indiclid-ftr as the romanised one. The folder, not the file name, says which model it is.\",\n   \"lid_label_to_lang\": {\n     \"hin_Deva\": \"hi\",\n     \"mai_Deva\": \"hi\","
+}

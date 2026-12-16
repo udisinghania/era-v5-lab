@@ -1,0 +1,93 @@
+{
+  "tool": "ledger.py",
+  "code_sha256": "8899679ae52f3dfac5ccf740c5ee17cdfd30d6fa79f03dbf7946284a335b626e",
+  "clean_mode": "C",
+  "inputs": {
+    "raw": null,
+    "remove_list": {
+      "path": "C:/Users/udisi/Documents/Codex/2026-11-28/g5-final-week-briefing/tmp/audit-g1-data-complete/test_a_dropped_document_in_a_s0/dedup/remove_list.csv",
+      "sha256": "26be21efd4a2e940f9800b45c5e558e9ef8a4d969becd4f11848bc77b7ff96b3",
+      "rows": 2
+    },
+    "groups": {
+      "path": "C:/Users/udisi/Documents/Codex/2026-11-28/g5-final-week-briefing/tmp/audit-g1-data-complete/test_a_dropped_document_in_a_s0/dedup/dedup_groups.csv",
+      "sha256": "165d62e24323dda3f89f9f862437a7478779f382105866d9e4fa4a8a839bdd58",
+      "rows": 5,
+      "removed_rows": 2
+    },
+    "log": {
+      "path": "C:/Users/udisi/Documents/Codex/2026-11-28/g5-final-week-briefing/tmp/audit-g1-data-complete/test_a_dropped_document_in_a_s0/dedup/dedup_log.jsonl",
+      "sha256": "0807f8fecc86410135271fa490d45f69682c763566ee331bcb28099ea1b35cb6",
+      "rows": 2
+    },
+    "set_sha256": "2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a"
+  },
+  "parts": 4,
+  "totals": {
+    "rows": 13,
+    "rows_cleaned": 13,
+    "kept": 9,
+    "dropped_by_clean": 0,
+    "removed_by_dedup": 2,
+    "dropped_by_f2": 2,
+    "f2_error": 0,
+    "clean_fix_by_text": null
+  },
+  "survivors_dropped_by_f2": {
+    "total": 2,
+    "by_pack": {
+      "code-go": 2
+    }
+  },
+  "clean_reports": null,
+  "by_pack": {
+    "code-go": {
+      "train": {
+        "rows": 8,
+        "rows_cleaned": 8,
+        "kept": 6,
+        "dropped_by_clean": 0,
+        "removed_by_dedup": 1,
+        "dropped_by_f2": 1,
+        "f2_error": 0
+      },
+      "heldout": {
+        "rows": 2,
+        "rows_cleaned": 2,
+        "kept": 1,
+        "dropped_by_clean": 0,
+        "removed_by_dedup": 0,
+        "dropped_by_f2": 1,
+        "f2_error": 0
+      }
+    },
+    "en-dclm": {
+      "train": {
+        "rows": 3,
+        "rows_cleaned": 3,
+        "kept": 2,
+        "dropped_by_clean": 0,
+        "removed_by_dedup": 1,
+        "dropped_by_f2": 0,
+        "f2_error": 0
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "heldout/code-go.parquet",
+      "rows": 2,
+      "sha256": "f77f0f1c816a6af524a2f8432083f9d54e3e90332ec582b77dd6342d5934c08d"
+    },
+    {
+      "file": "train/code-go.parquet",
+      "rows": 8,
+      "sha256": "f4b156ccd086f26f0140edb556fde7e1aef0cef567c3077762a073452023b654"
+    },
+    {
+      "file": "train/en-dclm.parquet",
+      "rows": 3,
+      "sha256": "139eeec6a3a6905fa29d120c70db8923568f65fc96a77ed2594ef23f33e37ede"
+    }
+  ]
+}

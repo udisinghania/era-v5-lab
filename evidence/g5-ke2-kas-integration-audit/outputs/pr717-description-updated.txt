@@ -1,0 +1,43 @@
+This draft prepares G5's byte ingestion, prior ingestion and model interfaces for KE2/KAS integration. **The selected a10_kas_tokdrop head is not implemented yet; the output head remains dense.**
+
+### Completed
+
+- [x] Strict raw-token-byte extraction, explicit VocabHoleError for missing/empty IDs, and overlength rejection.
+- [x] hidden_from_embeddings() entry point, preserving existing token calls and checkpoint keys.
+- [x] Tests for independent input/head storage, baseline AdamW membership, 131072-way scoring and strict weight reload.
+- [x] Ingest merged G3 counts from #719 with tokenizer/vocabulary binding, hash checks, summary validation and source receipts.
+- [x] Verify both count artifacts, generator checksum and every per-source token total.
+- [x] Add an additive-log-prior utility requiring explicit smoothing and EOS choices, with policy/provenance recorded. Exact-byte checks remain the default; an explicit LF-normalized mode supports Windows checkouts.
+- [x] Update through main 957e991b, including merged #607, #706, #713, #719 and #720, without merge conflicts.
+- [x] Check compatibility with merged #713: actual model head/input optimizer separation, optional whole-head SGD grouping and TST backpropagation, plus existing schedule, checkpoint/resume, scoring and telemetry tests.
+
+The count artifact covers 144,239,593 tokens and 288,350 documents, with 9,702 zero-count IDs. **No training prior policy has been selected, and the prior is not wired into a KAS head yet.** EOS/document remains optional; smoothing awaits the pinned KAS reference. Test examples do not select defaults or change target-scoring policy.
+
+### Scope and compatibility
+
+This PR changes artifact/prior loading, adds a model entry point, and adds direct tests. It does not change production optimizer, config, recipe or trainer-loop implementation. Deepjyoti owns that work; #713 is now merged.
+
+Preserves head(hidden), head.* names, head.out_features = 131072, and the existing constructor/loading interface. #713's direct embedding/blocks/norm/head calls remain available; its optional code paths were exercised with the current dense-head model. TST and optional head SGD remain off for dry run 2.
+
+### Current validation
+
+At head 86d7bb46, after integrating main 957e991b:
+
+- Full G5 suite, including artifact/prior/model/optimizer/recipe/checkpoint/scoring/telemetry tests: **235 passed, 1 skipped**.
+- Selected G9 watcher and G8 adapter/metrics-writer checks: **65 passed, 2 skipped**. The G9 real-checkpoint scorer module is skipped because the local torch 2.5.1 is below its required 2.14.1; the other skip is a POSIX process-group test on Windows.
+- The hash-verified frozen p1536 tokenizer was supplied for this run. CPU validation only; the G5 CUDA-only check is skipped.
+- git diff --check passes.
+
+These results validate compatibility of the groundwork and existing dense-head model with merged #713. They do not establish selected KAS-arm correctness, real KAS checkpoint scoring or reference parity.
+
+### Remaining
+
+- [ ] Obtain pinned reference source at 81cf1c0.
+- [ ] Confirm 8192-to-2048 codec migration and exact vocabulary-dropout semantics.
+- [ ] Follow reference smoothing and finalize explicit p1536 prior adaptation, including zero-count, special-token, EOS and source-weighting treatment.
+- [ ] Implement the untied selected head: separate 2048-wide output projection, unigram prior, rank-64 correction and 5% vocabulary dropout.
+- [ ] Verify reference logits/gradients and baseline AdamW membership for every actual KAS parameter.
+- [ ] Validate KAS checkpoint/resume, RNG continuation and Team 9 loading/scoring in a supported environment.
+- [ ] Complete integrated dry-run evidence.
+
+Keeping this PR draft until the selected head and its integration evidence are complete.

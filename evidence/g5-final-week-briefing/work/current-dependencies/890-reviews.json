@@ -1,0 +1,44 @@
+[
+  {
+    "id": 6096787193,
+    "node_id": "PRR_kwDOVUobY88AAAABa2WW-Q",
+    "user": {
+      "login": "theschoolofai",
+      "id": 49971681,
+      "node_id": "MDQ6VXNlcjQ5OTcxNjgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/49971681?u=7e1ec314539c5449dfc8d213c025992d52d91906&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/theschoolofai",
+      "html_url": "https://github.com/theschoolofai",
+      "followers_url": "https://api.github.com/users/theschoolofai/followers",
+      "following_url": "https://api.github.com/users/theschoolofai/following{/other_user}",
+      "gists_url": "https://api.github.com/users/theschoolofai/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/theschoolofai/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/theschoolofai/subscriptions",
+      "organizations_url": "https://api.github.com/users/theschoolofai/orgs",
+      "repos_url": "https://api.github.com/users/theschoolofai/repos",
+      "events_url": "https://api.github.com/users/theschoolofai/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/theschoolofai/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "TSAI review.\n\nRulings from TSAI on the open points, so Team 6 can build to this format:\n1. Pieces are today's windows. Positions restart at 0 for each piece, including later windows of a long document. The model cannot see an earlier window, so restarting is consistent. Accepted.\n2. Fields as in the table. Use int32 for `doc_ids` and `pos_ids` in the code (today `zeros_like(x)` makes int64) and keep the spec table. Use one switch name, `run.pack`, in the body, README and code.\n3. Eager attention for packed rows is acceptable for now. But the SDPA speed-up we measured (about 1.33 times faster wall time) is lost if packing forces eager. Please also measure SDPA with an explicit block mask and report tokens per second and peak memory for both.\n4. The pool refill can draw a window twice across an epoch end. Either stop the refill at the epoch end or state how many duplicates one pass can add.\nI approve the format as proposed once these are in. Mark ready for review when the code and evidence are in.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/theschoolofai/era-v5-lab/pull/890#pullrequestreview-6096787193",
+    "pull_request_url": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/890",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/theschoolofai/era-v5-lab/pull/890#pullrequestreview-6096787193"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/890"
+      }
+    },
+    "submitted_at": "2026-11-28T08:36:54Z",
+    "commit_id": "05f6956a06c813504e4aadec54586ce99368f5a6"
+  }
+]

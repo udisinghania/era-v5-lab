@@ -1,0 +1,12 @@
+MODEL BALANCED OVER PERPLEXITY BENCHMARK CHANGE
+512 sequences 8.038 MMLU 41.63 →  43.48
+15B total, 2.54B active 16 sequences 5.778
+512 sequences 5.603 GSM8K 48.07 →  54.28
+Under micro-batch balancing, no expert took more than 15% of the maths
+tokens. Under whole-batch balancing, many experts took more than 20% of
+them. The Qwen3 models, including Our reference model's shape, train with
+whole-batch balancing. DeepSeek-V3 found the same direction at 1B
+parameters: validation loss of 2.258 with sequence-level balancing and 2.253
+with whole-batch balancing.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 34/53

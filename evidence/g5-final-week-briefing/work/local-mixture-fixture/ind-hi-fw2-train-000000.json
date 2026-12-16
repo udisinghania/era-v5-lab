@@ -1,0 +1,22 @@
+{
+ "schema_version": "shard-v1",
+ "dataset_version": "test",
+ "shard_id": "ind-hi-fw2-train-000000",
+ "format": "brahmic_u32_v2+doc_index",
+ "token_dtype": "uint32",
+ "payload_uri": "ind-hi-fw2-train-000000.bin",
+ "payload_sha256": "ee0cc96a76b8104d6556625c3b414c61d5994f346ddda66eba694a7540b2babc",
+ "payload_bytes": 6672,
+ "index_uri": "ind-hi-fw2-train-000000.idx.npy",
+ "index_sha256": "aa3cf95c0a6c4a3e949d9f73d83ac0efc81a1c569657a0127ef45414ac63148b",
+ "doc_count": 40,
+ "token_count": 1412,
+ "eos_token_id": 130822,
+ "tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+ "pack_id": "ind-hi-fw2",
+ "language": "hi",
+ "script": "Latn",
+ "domain": "indic",
+ "capability_lane": "indic",
+ "split": "train"
+}

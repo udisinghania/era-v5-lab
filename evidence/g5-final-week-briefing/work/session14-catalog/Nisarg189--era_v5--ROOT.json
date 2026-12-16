@@ -1,0 +1,41 @@
+{
+  "repo": "Nisarg189/era_v5",
+  "path": "",
+  "url": "https://github.com/Nisarg189/era_v5/tree/main",
+  "branch": "main",
+  "commit": "be44d52810d417bee1a9b2b91c57acb604bcfcc7",
+  "items": [
+    {
+      "name": "assignment5",
+      "path": "assignment5",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment6",
+      "path": "assignment6",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment7",
+      "path": "assignment7",
+      "contentType": "directory"
+    },
+    {
+      "name": "assignment8",
+      "path": "assignment8",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

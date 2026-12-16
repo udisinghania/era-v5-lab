@@ -1,0 +1,76 @@
+{
+  "repo": "murthyap63-a11y/Erav5",
+  "path": "",
+  "url": "https://github.com/murthyap63-a11y/Erav5",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "LAB",
+      "path": "LAB",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session5_DataMixture",
+      "path": "Session5_DataMixture",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session9_Loss",
+      "path": "Session9_Loss",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session_10_BakProp",
+      "path": "Session_10_BakProp",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session_11_optimizer",
+      "path": "Session_11_optimizer",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session_12_distrbtd_trng",
+      "path": "Session_12_distrbtd_trng",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session_13_Reversible",
+      "path": "Session_13_Reversible",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session_14_MOE",
+      "path": "Session_14_MOE",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session_6DataIngestion",
+      "path": "Session_6DataIngestion",
+      "contentType": "directory"
+    },
+    {
+      "name": "session7",
+      "path": "session7",
+      "contentType": "directory"
+    },
+    {
+      "name": "120b_blueprint.html",
+      "path": "120b_blueprint.html",
+      "contentType": "file"
+    },
+    {
+      "name": "Session_10_bkprop",
+      "path": "Session_10_bkprop",
+      "contentType": "file"
+    },
+    {
+      "name": "Session_9_Loss\\LossAssignment.ipynb",
+      "path": "Session_9_Loss\\LossAssignment.ipynb",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,162 @@
+{
+  "repo": "sandeepkunkunuru/era-v5",
+  "path": "",
+  "url": "https://github.com/sandeepkunkunuru/era-v5/tree/main",
+  "branch": "main",
+  "commit": "382e83f5506e89310c857c3368cc7e391d269340",
+  "items": [
+    {
+      "name": "hub",
+      "path": "hub",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-02-multilingual-bpe",
+      "path": "session-02-multilingual-bpe",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-03-india-first-40b",
+      "path": "session-03-india-first-40b",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-04-data-cleaning",
+      "path": "session-04-data-cleaning",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-05-data-mixture",
+      "path": "session-05-data-mixture",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-06-data-execution",
+      "path": "session-06-data-execution",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-07-dynamic-kronecker",
+      "path": "session-07-dynamic-kronecker",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-09-loss-harness",
+      "path": "session-09-loss-harness",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-1",
+      "path": "session-1",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-10-training-loop",
+      "path": "session-10-training-loop",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-11-optimizers",
+      "path": "session-11-optimizers",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-12-zero",
+      "path": "session-12-zero",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-13-reversibility",
+      "path": "session-13-reversibility",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-14-moe",
+      "path": "session-14-moe",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-15-stability",
+      "path": "session-15-stability",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-2",
+      "path": "session-2",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-3",
+      "path": "session-3",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-4",
+      "path": "session-4",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-5",
+      "path": "session-5",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-6",
+      "path": "session-6",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-7",
+      "path": "session-7",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-8",
+      "path": "session-8",
+      "contentType": "directory"
+    },
+    {
+      "name": "session-9",
+      "path": "session-9",
+      "contentType": "directory"
+    },
+    {
+      "name": "shared/css",
+      "path": "shared/css",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "verify",
+      "path": "verify",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "build.sh",
+      "path": "build.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "index.html",
+      "path": "index.html",
+      "contentType": "file"
+    },
+    {
+      "name": "netlify.toml",
+      "path": "netlify.toml",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

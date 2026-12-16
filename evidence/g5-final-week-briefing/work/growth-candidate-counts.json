@@ -1,0 +1,62 @@
+{
+  "status": "closed-form planning estimates, not instantiated or performance-tested",
+  "width": 768,
+  "query_heads": 12,
+  "kv_heads": 4,
+  "vocab": 131072,
+  "dense_proxy_extra_router_parameters": 6144,
+  "source_width": 1536,
+  "expert_width": 192,
+  "rows": [
+    {
+      "stage": "dense_proxy",
+      "layers": 8,
+      "routed_experts": 1,
+      "shared_experts": 0,
+      "top_k": 1,
+      "ffn_hidden": 1536,
+      "total": 52628257,
+      "active": 52628257
+    },
+    {
+      "stage": "upcycled",
+      "layers": 8,
+      "routed_experts": 8,
+      "shared_experts": 1,
+      "top_k": 2,
+      "ffn_hidden": 192,
+      "total": 56210209,
+      "active": 34976545
+    },
+    {
+      "stage": "depth_grown",
+      "layers": 9,
+      "routed_experts": 8,
+      "shared_experts": 1,
+      "top_k": 2,
+      "ffn_hidden": 192,
+      "total": 61772065,
+      "active": 37884193
+    },
+    {
+      "stage": "expert_grown",
+      "layers": 8,
+      "routed_experts": 16,
+      "shared_experts": 1,
+      "top_k": 2,
+      "ffn_hidden": 192,
+      "total": 84570913,
+      "active": 35025697
+    },
+    {
+      "stage": "combined",
+      "layers": 9,
+      "routed_experts": 16,
+      "shared_experts": 1,
+      "top_k": 2,
+      "ffn_hidden": 192,
+      "total": 93677857,
+      "active": 37939489
+    }
+  ]
+}

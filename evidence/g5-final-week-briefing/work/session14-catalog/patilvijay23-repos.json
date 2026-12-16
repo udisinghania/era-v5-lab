@@ -1,0 +1,47 @@
+{
+  "login": "patilvijay23",
+  "contributions": 89,
+  "repositories_checked": 9,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "patilvijay23/llm-erav5",
+      "branch": "main",
+      "score": 5,
+      "description": "repo for course work",
+      "fork": false,
+      "url": "https://github.com/patilvijay23/llm-erav5"
+    },
+    {
+      "repo": "patilvijay23/llm-erav5-attention-evolution-timeline",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/patilvijay23/llm-erav5-attention-evolution-timeline"
+    },
+    {
+      "repo": "patilvijay23/llm-erav5-s7-reversible-kronecker",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/patilvijay23/llm-erav5-s7-reversible-kronecker"
+    },
+    {
+      "repo": "patilvijay23/llm-erav5-training-data-pipeline",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/patilvijay23/llm-erav5-training-data-pipeline"
+    }
+  ],
+  "known": [
+    [
+      "patilvijay23/llm-erav5",
+      "s14"
+    ]
+  ]
+}

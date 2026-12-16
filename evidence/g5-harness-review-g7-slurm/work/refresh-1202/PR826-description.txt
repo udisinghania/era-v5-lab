@@ -1,0 +1,59 @@
+## Contributor Details
+Name: Udit Singhania
+Github handle: udisinghania
+Team: G5 Architecture
+
+## Problem and behavior
+A run can stop after claiming its ID but before committing its first checkpoint.
+Fresh mode refuses that claim, while committed resume has nothing to restore.
+
+With --checkpoint-at-start, this change checks committed candidates before claiming,
+claims through G7's public interface, then checks candidates again for a racing
+commit. Existing checkpoints are refused with exit 78 and --resume-committed
+without disturbing their live owner. With no candidates, step zero must commit
+before the first training update. Failed/unconfirmed saves exit 75; fencing exits
+78. The watchdog remains active during the save/wait.
+
+No new recovery flag, pointer field, private-state assignment or G7 code is added.
+Ordinary startup without the flag and committed resume retain their existing paths.
+
+## Refresh against current main
+Merged main d8b31175 into this branch and resolved the trainer/test conflicts.
+Both the mixture-source import and D3 adapter are retained. D3's commit barrier is
+retained together with main's prepare-only step bound. Main's heartbeat, growth,
+routing-window, resume-allow-change and strict tensor-load safeguards are preserved.
+Both main's new checkpoint test and D3's recovery tests remain present.
+
+## Review and rollout
+G7's precheck revision review and the G5 lead's 30 Nov approval are recorded on
+this PR. TSAI accepted operator-triggered one-node restart subject to the launcher
+check merging; that prerequisite merged in #956. This refresh is available for
+review of the conflict resolutions and current-main test evidence.
+
+Main still holds claimed_only even when the previous job ended. Enabling that
+restart route remains a G7 follow-up. Direct callers must establish that the
+previous attempt stopped. Local tests are not target-cluster approval.
+
+## Validation
+PyTorch 2.14.1+cpu:
+- D3 full G5 suite, G8 adapter and both G7 T33 cases: 643 passed, 18 skipped,
+  146 subtests passed.
+- D3 focused initialization/checkpoint/watchdog suite: 24 passed, 22 subtests passed.
+- Combined refreshed D3+D4 focused integration: 36 passed, 2 skipped,
+  36 subtests passed.
+- Current launcher/queue tests under Linux with mocked SLURM: 58 passed.
+
+A separate CUDA 2.5.1 fixture exercised the combined launcher/supervisor: fresh
+startup, committed resume, per-attempt metrics and the expected claim-only holds
+passed. It is not CUDA 2.14 validation or an enabled claim-only recovery test.
+The production launcher also continued to reject D4's unsupported --from-step.
+
+Scoped git diff --check against pinned main passed. No S3 or live cluster test
+is claimed. The S3 fail-closed candidate-read gap remains G7 work before S3
+adoption. Multi-rank candidate decisions require rank-0 classification/broadcast
+and disagreement tests before distributed G5 use; the current two-process success
+test validates only the checkpoint boundary. D4 is separate.
+
+## Full combined validation
+With both refreshed PRs on main d8b31175, the full G5/G8 suite and both G7 T33 cases
+passed on PyTorch 2.14.1+cpu: **646 passed, 20 skipped, 160 subtests passed**.

@@ -1,0 +1,11 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ RollbackRecoveryTests.test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage _
+teams\05-architecture\tests\test_week2_rollback_recovery.py:71: in test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage
+    store, latest, branch, first, old_rows, baseline = self.prepare_crash(root, run, committed)
+teams\05-architecture\tests\test_week2_rollback_recovery.py:55: in prepare_crash
+    self.assertEqual(latest['step'], 1)
+E   AssertionError: 3 != 1
+=========================== short test summary info ===========================
+FAILED teams/05-architecture/tests/test_week2_rollback_recovery.py::RollbackRecoveryTests::test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage
+1 failed, 4 deselected in 19.58s

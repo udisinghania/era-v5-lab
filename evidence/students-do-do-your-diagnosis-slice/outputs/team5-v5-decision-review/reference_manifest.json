@@ -1,0 +1,72 @@
+{
+  "olmoe": {
+    "status": "DOWNLOADED",
+    "repo": "allenai/OLMoE-1B-7B-0125",
+    "requested_url": "https://huggingface.co/allenai/OLMoE-1B-7B-0125/resolve/main/config.json",
+    "final_url": "https://huggingface.co/api/resolve-cache/models/allenai/OLMoE-1B-7B-0125/9b0c1aa87e34a20052389dce1f0cf01da783f654/config.json?%2Fallenai%2FOLMoE-1B-7B-0125%2Fresolve%2Fmain%2Fconfig.json=&etag=%22ba817ac021c5aedf0b16b8a3982ad7d6d27534b3%22",
+    "commit": "9b0c1aa87e34a20052389dce1f0cf01da783f654",
+    "sha256": "21dc57233d4664eccd9734f5d46563a3716ff88dea5be0d33483fc2df9ce1482",
+    "bytes": 813,
+    "retrieved_utc": "2026-10-25T17:53:53.661510+00:00"
+  },
+  "lfm": {
+    "status": "DOWNLOADED",
+    "repo": "LiquidAI/LFM2.5-24B-A2B",
+    "requested_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B/resolve/main/config.json",
+    "final_url": "https://huggingface.co/api/resolve-cache/models/LiquidAI/LFM2.5-24B-A2B/3fcfdbfa1a1b6d8166846a6323e69f1e1254440d/config.json?%2FLiquidAI%2FLFM2.5-24B-A2B%2Fresolve%2Fmain%2Fconfig.json=&etag=%22134b39f45ba4e0f233a48344745c4685fedef571%22",
+    "commit": "3fcfdbfa1a1b6d8166846a6323e69f1e1254440d",
+    "sha256": "b0c46662afe3881e49cf542e683bf5ea8a5e0b780a429b6141a48defc33531bf",
+    "bytes": 1442,
+    "retrieved_utc": "2026-10-25T17:53:53.594045+00:00"
+  },
+  "mimo": {
+    "status": "DOWNLOADED",
+    "repo": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+    "requested_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/resolve/main/config.json",
+    "final_url": "https://huggingface.co/api/resolve-cache/models/XiaomiMiMo/MiMo-V2.6-Flash-RL/dcd3fd83fb181622fbc606fbb1709901982a62c2/config.json?%2FXiaomiMiMo%2FMiMo-V2.6-Flash-RL%2Fresolve%2Fmain%2Fconfig.json=&etag=%229e0d9673d479e810bb2cd0ff8e581e9f16f702b4%22",
+    "commit": "dcd3fd83fb181622fbc606fbb1709901982a62c2",
+    "sha256": "61bea4a0f7a0dd8969f8cae528761e26b697dd12ff63e98804c3f0945492e621",
+    "bytes": 8068,
+    "retrieved_utc": "2026-10-25T17:53:53.594045+00:00"
+  },
+  "deepseek": {
+    "status": "DOWNLOADED",
+    "repo": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "requested_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/config.json",
+    "final_url": "https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-V4.1-Flash/314113f8a7dadb388215396ba5fbee2c610a04d6/config.json?%2Fdeepseek-ai%2FDeepSeek-V4.1-Flash%2Fresolve%2Fmain%2Fconfig.json=&etag=%2209917a9139b22d5bf8be52132787f435147b1020%22",
+    "commit": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+    "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+    "bytes": 3311,
+    "retrieved_utc": "2026-10-25T17:53:54.008820+00:00"
+  },
+  "glm": {
+    "status": "DOWNLOADED",
+    "repo": "zai-org/GLM-5.3-Flash",
+    "requested_url": "https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/main/config.json",
+    "final_url": "https://huggingface.co/api/resolve-cache/models/zai-org/GLM-5.3-Flash/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json?%2Fzai-org%2FGLM-5.3-Flash%2Fresolve%2Fmain%2Fconfig.json=&etag=%22f93128cf7f31ca2b22e367cd63676c320c4164a7%22",
+    "commit": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+    "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "bytes": 69416,
+    "retrieved_utc": "2026-10-25T17:53:54.087777+00:00"
+  },
+  "kimi": {
+    "status": "DOWNLOADED",
+    "repo": "moonshotai/Kimi-K3",
+    "requested_url": "https://huggingface.co/moonshotai/Kimi-K3/resolve/main/config.json",
+    "final_url": "https://huggingface.co/api/resolve-cache/models/moonshotai/Kimi-K3/f831ab66814297da540d832a5235f8e904f29d06/config.json?%2Fmoonshotai%2FKimi-K3%2Fresolve%2Fmain%2Fconfig.json=&etag=%22d7f26ead420b1d967f2759679dbebc65edfcff93%22",
+    "commit": "f831ab66814297da540d832a5235f8e904f29d06",
+    "sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+    "bytes": 7006,
+    "retrieved_utc": "2026-10-25T17:53:54.109364+00:00"
+  },
+  "nemotron": {
+    "status": "DOWNLOADED",
+    "repo": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+    "requested_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/resolve/main/config.json",
+    "final_url": "https://huggingface.co/api/resolve-cache/models/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/77df655d5e9f8362164ed14dd8b48f8bce657498/config.json?%2Fnvidia%2FNVIDIA-Nemotron-3-Ultra-550B-A55B-BF16%2Fresolve%2Fmain%2Fconfig.json=&etag=%22bcc752f30dd06d6c5f781374f78c5c7a75d6ff4f%22",
+    "commit": "77df655d5e9f8362164ed14dd8b48f8bce657498",
+    "sha256": "8f92735a43afae0d94b73fb9e658910ed548818a188eb2fc51513e88c9e689cd",
+    "bytes": 3031,
+    "retrieved_utc": "2026-10-25T17:53:54.424468+00:00"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "login": "jssunil",
+  "contributions": 15,
+  "repositories_checked": 38,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "jssunil/S14Code",
+      "branch": "main",
+      "score": 13,
+      "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+      "fork": true,
+      "url": "https://github.com/jssunil/S14Code"
+    },
+    {
+      "repo": "jssunil/era-v5-g6-tracker",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Capstone \u2014 Team G6 (Performance & Kernels) Public Milestone, Correctness & Benchmark Tracker",
+      "fork": false,
+      "url": "https://github.com/jssunil/era-v5-g6-tracker"
+    },
+    {
+      "repo": "jssunil/mixture-of-experts-impl",
+      "branch": "main",
+      "score": 9,
+      "description": "train a small dense GPT, convert every FFN into an 8-expert top-2 MoE",
+      "fork": false,
+      "url": "https://github.com/jssunil/mixture-of-experts-impl"
+    },
+    {
+      "repo": "jssunil/007_session",
+      "branch": "main",
+      "score": 5,
+      "description": "Kronecker Embedding V2: a reversible byte-grid output head that makes output-head size independent of vocabulary (D x 8,224 params), with a lossless codec, collision audit, and 5-arm PyTorch benchmark. ERA V5 Session 7.",
+      "fork": false,
+      "url": "https://github.com/jssunil/007_session"
+    },
+    {
+      "repo": "jssunil/v5-moe-kernels",
+      "branch": "main",
+      "score": 5,
+      "description": "From-scratch Triton and CUDA kernels for ERA V5 MoE training, each proven against a PyTorch reference",
+      "fork": false,
+      "url": "https://github.com/jssunil/v5-moe-kernels"
+    },
+    {
+      "repo": "jssunil/erav5-006session",
+      "branch": "main",
+      "score": 5,
+      "description": "ERAV5 006 session 6: Building the Training Dataset",
+      "fork": false,
+      "url": "https://github.com/jssunil/erav5-006session"
+    },
+    {
+      "repo": "jssunil/005_session",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 5 materials",
+      "fork": false,
+      "url": "https://github.com/jssunil/005_session"
+    },
+    {
+      "repo": "jssunil/s3",
+      "branch": "main",
+      "score": 5,
+      "description": "TSAI session 3 repository",
+      "fork": false,
+      "url": "https://github.com/jssunil/s3"
+    }
+  ],
+  "known": []
+}

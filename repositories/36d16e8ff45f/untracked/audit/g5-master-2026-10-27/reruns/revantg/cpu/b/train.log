@@ -1,0 +1,9 @@
+layout pp=1 dp=1 tp=1 zero=0 grad_accum=2 device=cpu params=9134976 (rank-local) frozen_sha256=None
+step 0 loss 11.795197 ce 11.781282 gnorm 1.4488 lr 3.000e-04 2060.2 ms
+step 1 loss 11.780689 ce 11.766783 gnorm 2.0407 lr 3.000e-04 978.7 ms
+step 2 loss 11.732443 ce 11.718546 gnorm 1.4515 lr 3.000e-04 1051.2 ms held_out 11.6966 bpb 4.5953
+step 3 loss 11.719124 ce 11.705244 gnorm 1.4456 lr 3.000e-04 1079.3 ms
+step 4 loss 11.659915 ce 11.646041 gnorm 1.4168 lr 3.000e-04 1008.9 ms
+step 5 loss 11.685211 ce 11.671345 gnorm 1.7070 lr 3.000e-04 1095.5 ms held_out 11.6036 bpb 4.5587
+checkpoint C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\team5-master-review\audit\g5-master-2026-10-27\reruns\revantg\cpu\b\checkpoints\step_000006
+done: median step_time_ms 1051.2 (excl. step 0)

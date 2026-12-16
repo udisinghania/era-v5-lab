@@ -1,0 +1,422 @@
+{
+  "_sources": {
+    "USER": {
+      "authority": "User request",
+      "reference": "This chat, 25 Oct 2026: separate experiment; Brahmic and Kronecker; seed twice."
+    },
+    "INSTRUCTOR": {
+      "authority": "Instructor requirement supplied by user",
+      "reference": "This chat: seed 1234, sources; final sizes 31 Oct. Does NOT approve sandbox architecture."
+    },
+    "TEAM5": {
+      "authority": "Team 5 engineering hypothesis",
+      "reference": "New sandbox, 25 Oct 2026; not a V4 recipe or TSAI approval."
+    },
+    "LATENT": {
+      "authority": "NVIDIA paper, 26 Jan 2026",
+      "reference": "https://arxiv.org/html/2601.18089v1#S3"
+    },
+    "REV": {
+      "authority": "Reformer paper, 13 Jan 2020",
+      "reference": "https://arxiv.org/abs/2001.04451"
+    },
+    "GQA": {
+      "authority": "GQA paper, 22 May 2023",
+      "reference": "https://arxiv.org/abs/2305.13245"
+    },
+    "GATE": {
+      "authority": "Gated Attention paper, 10 May 2025",
+      "reference": "https://arxiv.org/abs/2505.06708"
+    },
+    "ROPE": {
+      "authority": "RoFormer paper, 20 Apr 2021",
+      "reference": "https://arxiv.org/abs/2104.09864"
+    },
+    "SWITCH": {
+      "authority": "Switch paper; top-k extension is our hypothesis",
+      "reference": "https://arxiv.org/abs/2101.03961"
+    },
+    "TORCH": {
+      "authority": "Installed PyTorch 2.5.1 source",
+      "reference": "https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py"
+    },
+    "KE": {
+      "authority": "Supplied reference, not incoming G4 KE2",
+      "reference": "https://github.com/theschoolofai/kronecker-embeddings"
+    },
+    "TOKENIZER": {
+      "authority": "Audited local artifact",
+      "reference": "D:/github_repos/BrahmicTokenizer-131K/tokenizer.json"
+    },
+    "DATA": {
+      "authority": "Audited research dataset; Indic includes CC-BY-NC-4.0",
+      "reference": "outputs/team5-pilot-data-v0/manifest.json"
+    },
+    "S8": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session-8.pdf",
+      "pdf_pages": "1-7,29-31,60-62",
+      "sha256": "e2090f0049954abc38389f77c887b2b7d790299c63086aa0baa06ed7b5ee6eec"
+    },
+    "S9": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session-9.pdf",
+      "pdf_pages": "12-15,29-30,58",
+      "sha256": "bfa20b0a800d7d89d24dd040fb042df12f9266277efd789a7490496aef12986c"
+    },
+    "S10": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 10.pdf",
+      "pdf_pages": "16,37-39",
+      "sha256": "3d4d6a3ced7cf1b685c92e7f3eb2d9ad686b73006feeb41f06219a821e80a736"
+    },
+    "S11": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 11.pdf",
+      "pdf_pages": "17-18,25-29,36",
+      "sha256": "8e3a88156ed0345d24eefbbe37fd440a8e6c5fc5a7e6faa6370a50fd5620d65f"
+    },
+    "S12": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 12.pdf",
+      "pdf_pages": "13-17",
+      "sha256": "7dbeb0044c1dae9689638851814271227725eb905946ee99a43a0415f3a75726"
+    },
+    "S13": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 13.pdf",
+      "pdf_pages": "59-65",
+      "sha256": "3d6cd64da0201b61ab390fc014a2b96ad7e34cac0ce9f79e068fdf7ce39db9f2"
+    },
+    "S14": {
+      "authority": "Course teaching material; not approval of defaults",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 14.pdf",
+      "pdf_pages": "6-9,23-24,51-52",
+      "sha256": "4d6a32dad993ad5623ae21438707d27ef408287efdc3a360f1937e4f7bbdcc8a"
+    },
+    "G6_INSTRUCTOR": {
+      "authority": "Instructor clarification supplied by user, 25 Oct 2026",
+      "reference": "This chat: Brahmic; KE v1; GQA; 1 shared + top-2/8; Muon internal 2D matrices, AdamW embedding/head/norm/bias; retain gains; midpoint contract open. FP64 reference, dtype-specific errors; block/step 5 percent, internals report only, communication/checkpoint timing."
+    },
+    "MUON": {
+      "authority": "Primary implementation/API, mechanism source only",
+      "reference": "https://docs.pytorch.org/docs/2.9/generated/torch.optim.Muon.html",
+      "implementation": "Own FP32 reference for installed torch 2.5.1; explicit original shape scaling; not native torch Muon."
+    }
+  },
+  "architecture": {
+    "tokenizer": {
+      "default": "BrahmicTokenizer-131K",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "embedding": {
+      "default": "kronecker_v1",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "attention": {
+      "default": "gqa",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "routed_experts": {
+      "default": 8,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "top_k": {
+      "default": 2,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "shared_experts": {
+      "default": 1,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "normalization_position": {
+      "default": "pre_norm",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "normalization_type": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "norm_gain": {
+      "default": true,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "reversibility": {
+      "default": "midpoint",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    },
+    "midpoint_equations": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Instructor accepted benchmark direction; exact unresolved choices remain null."
+      }
+    }
+  },
+  "correctness": {
+    "reference_dtype": {
+      "default": "fp64",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Policy for G6 independent reference suite, not implemented by declaring this field."
+      }
+    },
+    "compare_outputs": {
+      "default": true,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Policy for G6 independent reference suite, not implemented by declaring this field."
+      }
+    },
+    "compare_gradients": {
+      "default": true,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Policy for G6 independent reference suite, not implemented by declaring this field."
+      }
+    },
+    "fp32_relative_tolerance": {
+      "default": 1e-05,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Policy for G6 independent reference suite, not implemented by declaring this field."
+      }
+    },
+    "bf16_relative_tolerance": {
+      "default": 0.01,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Policy for G6 independent reference suite, not implemented by declaring this field."
+      }
+    },
+    "fp8_relative_tolerance": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Policy for G6 independent reference suite, not implemented by declaring this field."
+      }
+    },
+    "relative_error_definition": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Policy for G6 independent reference suite, not implemented by declaring this field."
+      }
+    }
+  },
+  "timing": {
+    "repeatability_fraction": {
+      "default": 0.05,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "apply_to": {
+      "default": [
+        "whole_step",
+        "data_loading",
+        "forward",
+        "backward",
+        "optimizer",
+        "whole_blocks"
+      ],
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "report_internals": {
+      "default": true,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "apply_to_internals": {
+      "default": false,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "report_all_to_all": {
+      "default": true,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "report_checkpoint_save": {
+      "default": true,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "all_to_all_status": {
+      "default": "not_exercised_without_expert_parallelism",
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "warmup_steps": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "timed_steps": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "repeats": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "repeatability_formula": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "checkpoint_in_step_total": {
+      "default": null,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Handoff contract for G6; no claim that this playground implements perfkit."
+      }
+    },
+    "optimizer_components": {
+      "default": [
+        "gradient_clip_once",
+        "muon_step",
+        "adamw_step"
+      ],
+      "source": {
+        "ids": [
+          "TEAM5",
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Derived from two optimizers: report each and combined optimizer section; clip globally once before both."
+      }
+    },
+    "reversible_recomputation_in_backward": {
+      "default": true,
+      "source": {
+        "ids": [
+          "G6_INSTRUCTOR"
+        ],
+        "reason": "Include reconstruction/recomputation in block backward accounting."
+      }
+    },
+    "asynchronous_gpu_timing_protocol": {
+      "default": null,
+      "source": {
+        "ids": [
+          "TEAM5"
+        ],
+        "reason": "Agree CUDA-event/synchronization protocol with G6; CPU launch timing alone is insufficient."
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "repo": "shivman/truth-telling-loop-A10ERAV5",
+  "path": "",
+  "url": "https://github.com/shivman/truth-telling-loop-A10ERAV5/tree/main",
+  "branch": "main",
+  "commit": "ae89fa50db0c787015c77e8c8e4f4d38319e4793",
+  "items": [
+    {
+      "name": "figures",
+      "path": "figures",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "_build_notebook.py",
+      "path": "_build_notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "results.json",
+      "path": "results.json",
+      "contentType": "file"
+    },
+    {
+      "name": "session10_truth_loop.ipynb",
+      "path": "session10_truth_loop.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "truth_loop.py",
+      "path": "truth_loop.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

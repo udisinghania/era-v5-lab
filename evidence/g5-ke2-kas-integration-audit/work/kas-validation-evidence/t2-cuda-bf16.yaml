@@ -1,0 +1,11 @@
+inherit: "C:\\Users\\udisi\\Documents\\Codex\\2026-11-21\\g5-ke2-kas-integration-audit\\work\\kas-validation\\teams\\05-architecture\\configs\\arms\\dryrun2.yaml"
+intended:
+  arm: kas-t2-cuda-validation
+  comparison_final: false
+model:
+  block_size: 32
+run:
+  batch_size: 2
+  dtype: bf16
+  steps: 3
+  max_time_min: 15

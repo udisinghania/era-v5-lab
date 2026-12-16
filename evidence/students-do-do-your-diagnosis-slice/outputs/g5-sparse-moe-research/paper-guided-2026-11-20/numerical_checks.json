@@ -1,0 +1,203 @@
+{
+  "double_precision_fixed_route_gradcheck": true,
+  "cases": [
+    {
+      "device": "cpu",
+      "case": "mixed_padding",
+      "path": "dense",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "device": "cpu",
+      "case": "mixed_padding",
+      "path": "padded_autograd",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 1.0029688304432954e-07,
+        "parameter_gradient": 1.9518286680373552e-08
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "device": "cpu",
+      "case": "mixed_padding",
+      "path": "explicit_backward",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 1.0029688304432954e-07,
+        "parameter_gradient": 1.9518286680373552e-08
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "device": "cpu",
+      "case": "all_padding",
+      "path": "dense",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "device": "cpu",
+      "case": "all_padding",
+      "path": "padded_autograd",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "device": "cpu",
+      "case": "all_padding",
+      "path": "explicit_backward",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "device": "cpu",
+      "case": "collapsed_routes",
+      "path": "dense",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "device": "cpu",
+      "case": "collapsed_routes",
+      "path": "padded_autograd",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 9.539760224256258e-08,
+        "parameter_gradient": 1.7565576851524194e-08
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "device": "cpu",
+      "case": "collapsed_routes",
+      "path": "explicit_backward",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 9.539760224256258e-08,
+        "parameter_gradient": 1.7565576851524194e-08
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "device": "cuda",
+      "case": "mixed_padding",
+      "path": "dense",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 0.01
+    },
+    {
+      "device": "cuda",
+      "case": "mixed_padding",
+      "path": "padded_autograd",
+      "relative_l2_errors": {
+        "output": 0.001596568586784914,
+        "input_gradient": 0.003090455068051906,
+        "parameter_gradient": 0.0027278053263317956
+      },
+      "tolerance": 0.01
+    },
+    {
+      "device": "cuda",
+      "case": "mixed_padding",
+      "path": "explicit_backward",
+      "relative_l2_errors": {
+        "output": 0.001596568586784914,
+        "input_gradient": 0.003090455068051906,
+        "parameter_gradient": 0.0027278053263317956
+      },
+      "tolerance": 0.01
+    },
+    {
+      "device": "cuda",
+      "case": "all_padding",
+      "path": "dense",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 0.01
+    },
+    {
+      "device": "cuda",
+      "case": "all_padding",
+      "path": "padded_autograd",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 0.01
+    },
+    {
+      "device": "cuda",
+      "case": "all_padding",
+      "path": "explicit_backward",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 0.01
+    },
+    {
+      "device": "cuda",
+      "case": "collapsed_routes",
+      "path": "dense",
+      "relative_l2_errors": {
+        "output": 0.0,
+        "input_gradient": 0.0,
+        "parameter_gradient": 0.0
+      },
+      "tolerance": 0.01
+    },
+    {
+      "device": "cuda",
+      "case": "collapsed_routes",
+      "path": "padded_autograd",
+      "relative_l2_errors": {
+        "output": 0.0013307524679412779,
+        "input_gradient": 0.0028789022153790315,
+        "parameter_gradient": 0.0027081494540002224
+      },
+      "tolerance": 0.01
+    },
+    {
+      "device": "cuda",
+      "case": "collapsed_routes",
+      "path": "explicit_backward",
+      "relative_l2_errors": {
+        "output": 0.0013307524679412779,
+        "input_gradient": 0.0028789022153790315,
+        "parameter_gradient": 0.0027081494540002224
+      },
+      "tolerance": 0.01
+    }
+  ]
+}

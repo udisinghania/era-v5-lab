@@ -1,0 +1,16 @@
+test_default_configs_valid_and_target_explicit (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_disabled_method_choice_has_identical_loss_and_gradients (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_dtype_and_tolerances (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_executable_cli_rejects_pending_engine (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_model_raises_before_loading_assets_if_enabled (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_new_field_source_is_not_optional (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_none_cannot_be_enabled (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_rng_and_controller_replay_required (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_segment_bounds (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_unimplemented_status_cannot_be_claimed (test_reversibility_contract.ReversibilityContractTests) ... ok
+test_unknown_method_rejected (test_reversibility_contract.ReversibilityContractTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.543s
+
+OK

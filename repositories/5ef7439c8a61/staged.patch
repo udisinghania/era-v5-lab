@@ -1,0 +1,439 @@
+diff --git a/teams/05-architecture/docs/ROLLBACK_RECOVERY_INTEGRATION.md b/teams/05-architecture/docs/ROLLBACK_RECOVERY_INTEGRATION.md
+new file mode 100644
+index 000000000..5d280baed
+--- /dev/null
++++ b/teams/05-architecture/docs/ROLLBACK_RECOVERY_INTEGRATION.md
+@@ -0,0 +1,50 @@
++# G5 rollback recovery integration: draft follow-up
++
++Checked on 9 December 2026 with local main `bbf49f7c` (includes merged #1694), combined in an isolated checkout with #1744 head `8fee2f2a5ac889f2d361b675e9aecd78260885ca`. Runtime: Windows, Python 3.10, PyTorch 2.14.1+cpu, one CPU process. No GPU, distributed, Slurm, live ClickHouse or production validation is claimed.
++
++## Reproduction
++
++The new `test_week2_rollback_recovery.py` uses the existing tiny G5 smoke fixture and real G7 filesystem checkpoint save/restore. It commits steps 0, 1 and 3, rolls back to 1, and terminates a child process with `os._exit(91)` after writing step 2. This bypasses trainer exception handling, final saves and cleanup; it is not a graceful stop. The test verifies that no rollback checkpoint was committed before resuming. Production inputs, training scale and checkpoint intervals are not changed.
++
++## Results
++
++- Ordinary resume restores step 1 and the `rollback-<attempt ID>` branch, retains committed row producers and reproduces the baseline loss trace: passed.
++- A corrupted rollback target falls back to step 0 on the destination branch, reproducing the baseline loss trace: passed.
++- If steps 0 and 1 are both corrupted, resume exits 78 before an optimizer update and never restores the intact abandoned step 3: passed.
++- The resumed invocation retains G5's rollback quality-exclusion status and history: failed. The manifest instead says `SMOKE_NOT_A_QUALITY_RESULT`, with no restored rollback events. This smoke test does not produce a quality result, but it demonstrates the loss of the permanent rollback marker.
++- The resumed invocation retains the rollback external-logger hold before opening a writer: failed. It opens the test writer and completes instead of refusing it.
++
++New joint regression result: **3 passed, 2 failed**. On main without #1744, the crash-recovery control fails earlier: `latest.json` remains at step 3 rather than step 1. This confirms the recovery test detects the original bug.
++
++Existing focused regression files (`test_week2_team7_checkpoints.py`, `test_week2_attempt.py`, `test_week2_rollback.py`, `test_week2_rollback_branches.py`, and G7's `test_monitoring.py`) on the combined checkout: **33 passed, 2 CUDA-only skips, 32 subtests passed**, with no failures. This is the full set of those five selected files, not the complete G5/G7/G8 suites.
++
++## Why the G5 failures occur
++
++The selected source checkpoint predates the rollback. Its G5 `history.rollback_events` is empty. `train_week2.py` restores that history and appends an event only when the current invocation has `--from-step`. An ordinary resume has no such flag, so its quality-exclusion and logger guards, which depend on a nonempty event list, are lost. Its native checkpoint and the next committed loader history can also retain the empty event list.
++
++#1744 persists the authoritative rollback record in `latest.json` and carries it forward in G7, but currently adds `info["rollback"]` to the public restore result only for an explicit `from_step`, not for the ordinary resume or fallback that needs it here.
++
++## Proposed G5 fix and required G7 interface
++
++- **G7 dependency:** agree a public restore-result contract exposing the active persisted rollback record as `info["rollback"]` on ordinary resume and fallback, consistently on every rank. Required source facts are `source_path`, `from_step` and `branch`. G5 does not read private `_rollback` state or independently reread a mutable pointer to guess the selected restore's provenance. The draft depends on #1744 and this interface addition; current #1744 does not provide it on these paths.
++- **G5 implementation:** recover a missing event from those authoritative source facts before finalizing the attempt block or opening writers. Preserve existing histories without duplicating an event already identified by its unique rollback branch. The existing quality-exclusion and logger guards then remain effective, and the event is carried into native checkpoints and committed loader history. Ordinary recovery is still an attempt with reason `resume`, with its own ID and a parent from committed history; no new rollback attempt or parent for the killed invocation is invented.
++- **G8:** validate the recovered lineage against attempt/rollback ingestion once the G5/G7 interface is agreed. This does not lift the logger hold or close the separate late-eval filtering work.
++
++G7's record does not contain the source token count. Recovered events therefore omit `tokens` rather than incorrectly use the token count of an older fallback checkpoint. Explicit rollback events retain their existing token field. The current G8 adapter reads the event count and step; the optional-token boundary needs G5/G8 review.
++
++If a rollback-named branch has no matching committed event and lacks the required public metadata, the trainer holds with exit 78 before writer opening or training, rather than guessing provenance or dropping protections. Existing matching histories (including the established reshard suffix) and ordinary non-rollback restores remain supported. Invalid records also hold. The branch prefix is used only to refuse unsafe recovery, never to manufacture an event.
++
++The draft changes only G5 code, tests and documentation. G7 owns pointer fencing, shared launcher/restore candidate rules, fallback restrictions, and naming. This PR does not change those rules or activate production rollback logging. Explicit rollback branch naming and invocation identity reuse remain as agreed in #1694.
++
++## Validation boundary for the draft fix
++
++The results above describe the original integration gap, before the G5 fix. Test results for the draft fix are recorded separately below. A local G7 prototype can expose the proposed public record for testing, but is not part of this PR and must never be described as the current #1744 implementation or as an approved cross-rank contract.
++
++Any subsequent trainer fix changes the source identity and needs the agreed pre-production checkpoint rollout boundary; no compatibility bypass is proposed.
++
++## Draft fix test results
++
++- Before the fix, real G5 + #1744: **3 passed, 2 failed**; recovery itself worked, but quality exclusion and the logger hold were lost.
++- With this G5 fix + unchanged #1744 head `8fee2f2a`: **5 passed, 4 failed** across the helper and recovery tests. Missing public metadata now causes exit 78; the recovery dependency is intentionally unresolved, not presented as green.
++- With this G5 fix + #1744 + an **isolated, uncommitted G7 interface prototype** returning the active record on resume/fallback: **74 passed, 2 skipped, 40 warnings, 36 subtests passed in 219.23s (0:03:39)**. This run includes the new helper/recovery tests, four existing G5 checkpoint/attempt/rollback files, G7 monitoring tests and G8 adapter tests.
++- The G7 prototype is not in this PR, not merged, and not an approved distributed contract. Repeat joint validation against the actual G7 revision before marking ready.
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 78def7bd1..c5b16a863 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -28,7 +28,7 @@ from week2.model import LanguageModel
+ from week2.evaluation import evaluate, token_nll
+ from week2.optim import Optimizers, build_optimizer, describe, lr_scale, router_on_adamw, saved_router_optimizer, set_lr_scale
+ from week2 import tst as tst_mod
+-from week2.team7_checkpoints import CheckpointProgress, write_native_checkpoint
++from week2.team7_checkpoints import CheckpointProgress, restored_rollback_events, write_native_checkpoint
+ from week2.precommit import claim_for_start
+ from week2.attempt import attempt_record, new_attempt_id
+ from week2 import mixture_source
+@@ -1046,13 +1046,12 @@ def main():
+             model.start_route_sampling(end - start, start)
+         if len(trace) != completed or len(ntp_trace) != completed or any(row["step"] > completed for row in rows):
+             checkpoint_exit(EXIT_FATAL, "CheckpointError", "G5 checkpoint history does not match its committed step")
+-        rollback_events = list(history.get("rollback_events", []))
+-        if rollback_requested:
+-            rollback_events.append({
+-                "from_path": info["from_path"], "step": completed, "tokens": tokens,
+-                "branch": checkpointer.branch,
+-                "replay_guaranteed": False,
+-            })
++        try:
++            rollback_events = restored_rollback_events(
++                history.get("rollback_events", []), info, explicit=rollback_requested,
++            )
++        except ValueError as error:
++            checkpoint_exit(EXIT_FATAL, "CheckpointError", str(error))
+         manifest["team7_checkpoint"].update({"branch": checkpointer.branch, "restore": info})
+         manifest["rollback_events"] = rollback_events
+         (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
+diff --git a/teams/05-architecture/harness/week2/team7_checkpoints.py b/teams/05-architecture/harness/week2/team7_checkpoints.py
+index 657abd91b..4a3799788 100644
+--- a/teams/05-architecture/harness/week2/team7_checkpoints.py
++++ b/teams/05-architecture/harness/week2/team7_checkpoints.py
+@@ -8,6 +8,48 @@ import tempfile
+ import torch
+ 
+ 
++def restored_rollback_events(events, info, *, explicit=False):
++    """Keep rollback exclusion when a restore selects pre-rollback history.
++
++    The public restore result must carry the active G7 rollback record on resume
++    and fallback. A fallback's step/tokens describe the fallback checkpoint, not
++    the rollback decision; never substitute them for the record's source facts.
++    """
++    events = list(events)
++    if explicit:
++        events.append({
++            "from_path": info["from_path"], "step": info["step"], "tokens": info["tokens"],
++            "branch": info["branch"], "replay_guaranteed": False,
++        })
++        return events
++    record = info.get("rollback")
++    if record is None:
++        # This prefix is a reason to hold, never evidence from which to invent
++        # provenance. Existing committed event histories still restore normally.
++        branch = info.get("branch", "")
++        known = any(
++            isinstance(event.get("branch"), str) and event["branch"]
++            and (branch == event["branch"] or branch.startswith(event["branch"] + "-resharded-w"))
++            for event in events
++        )
++        if branch.startswith("rollback-") and not known:
++            raise ValueError("Rollback recovery requires the active rollback record in G7's public restore result")
++        return events
++    if (not isinstance(record, dict)
++            or not isinstance(record.get("source_path"), str) or not record["source_path"]
++            or not isinstance(record.get("branch"), str) or not record["branch"]
++            or type(record.get("from_step")) is not int or record["from_step"] < 0):
++        raise ValueError("G7 restore returned an invalid active rollback record")
++    if not any(event.get("branch") == record["branch"] for event in events):
++        events.append({
++            "from_path": record["source_path"], "step": record["from_step"],
++            "branch": record["branch"], "replay_guaranteed": False,
++        })
++        # G7's record has no source token count. Leave it absent rather than
++        # report the tokens of a different checkpoint selected by fallback.
++    return events
++
++
+ class CheckpointProgress:
+     def __init__(self, stream, identity, run_id, allow_change=False):
+         self.stream = stream
+diff --git a/teams/05-architecture/tests/test_week2_rollback_history.py b/teams/05-architecture/tests/test_week2_rollback_history.py
+new file mode 100644
+index 000000000..409b54896
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_rollback_history.py
+@@ -0,0 +1,43 @@
++"""Recovered rollback facts come from the decision, not a fallback checkpoint."""
++import copy
++import unittest
++
++from test_week2_model import TEAM
++from week2.team7_checkpoints import restored_rollback_events
++
++
++class RollbackHistoryTests(unittest.TestCase):
++    def info(self):
++        return {
++            'step': 0, 'tokens': 0, 'from_path': 'main/step0', 'branch': 'rollback-id',
++            'rollback': {'from_step': 1, 'source_path': 'main/step1', 'branch': 'rollback-id'},
++        }
++
++    def test_fallback_preserves_decision_source_and_does_not_guess_tokens(self):
++        event, = restored_rollback_events([], self.info())
++        self.assertEqual(event, {'step': 1, 'from_path': 'main/step1', 'branch': 'rollback-id',
++                                 'replay_guaranteed': False})
++
++    def test_existing_event_is_not_duplicated_or_rewritten(self):
++        events = [{'step': 1, 'from_path': 'main/step1', 'branch': 'rollback-id',
++                   'tokens': 32, 'replay_guaranteed': False}]
++        original = copy.deepcopy(events)
++        self.assertEqual(restored_rollback_events(events, self.info()), original)
++        self.assertEqual(events, original)
++
++    def test_legacy_committed_lineage_without_pointer_record_is_preserved(self):
++        events = [{'step': 1, 'branch': 'rollback-id'}]
++        self.assertEqual(restored_rollback_events(events, {'branch': 'rollback-id'}), events)
++        self.assertEqual(restored_rollback_events(events, {'branch': 'rollback-id-resharded-w2'}), events)
++        self.assertEqual(restored_rollback_events([], {'branch': 'main'}), [])
++
++    def test_missing_or_invalid_record_holds_instead_of_guessing_provenance(self):
++        for record in (None, {}, {'from_step': True}, {'source_path': '', 'branch': 'r', 'from_step': 1}):
++            with self.subTest(record=record), self.assertRaises(ValueError):
++                restored_rollback_events([], {'branch': 'rollback-id', 'rollback': record})
++        with self.assertRaises(ValueError):
++            restored_rollback_events([{'branch': 'rollback-old'}], {'branch': 'rollback-new'})
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_rollback_recovery.py b/teams/05-architecture/tests/test_week2_rollback_recovery.py
+new file mode 100644
+index 000000000..2ae8658c0
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_rollback_recovery.py
+@@ -0,0 +1,146 @@
++"""Real G5 trainer recovery contracts with the G7 rollback pointer fix (#1744)."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++from tempfile import TemporaryDirectory
++import unittest
++from types import SimpleNamespace
++from unittest.mock import Mock, patch
++
++import test_week2_attempt as attempts
++
++
++def crash_worker(root):
++    """Terminate after a real update, without the final-save/cleanup path."""
++    trainer = attempts.train_week2
++    write = trainer.JsonWriter.write
++
++    def write_then_crash(writer, row):
++        write(writer, row)
++        if row['step'] == 2:
++            writer.flush()
++            os._exit(91)
++
++    with attempts.AttemptIntegrationTests().trainer(root) as (run, committed), \
++         patch.object(trainer.JsonWriter, 'write', write_then_crash):
++        run('killed', *committed, '--resume-committed', '--from-step', '1')
++    raise AssertionError('The rollback did not reach the crash step')
++
++
++class RollbackRecoveryTests(unittest.TestCase):
++    def prepare_crash(self, root, run, committed):
++        first, rows, _ = run('first', *committed, '--checkpoint-at-start', '--stop-after', '1')
++        baseline, _, state = run('head', *committed, '--resume-committed')
++        store = root / 'store/lineage'
++        commits = (store / 'commits.jsonl').read_bytes()
++        bootstrap = (
++            'import sys; sys.path[:0] = ' + repr(sys.path) + '; '
++            'from pathlib import Path; '
++            'from test_week2_rollback_recovery import crash_worker; '
++            'crash_worker(Path(sys.argv[1]))'
++        )
++        process = subprocess.run([sys.executable, '-c', bootstrap, str(root)],
++                                 capture_output=True, text=True, timeout=120)
++        self.assertEqual(process.returncode, 91, process.stdout + process.stderr)
++        killed = json.loads((root / 'killed/manifest.json').read_text())
++        branch = 'rollback-' + killed['attempt']['id']
++        self.assertEqual((store / 'commits.jsonl').read_bytes(), commits)
++        self.assertFalse((root / 'killed/checkpoint.pt').exists())
++        streamed = [json.loads(line) for line in (root / 'killed/metrics.jsonl').read_text().splitlines()]
++        self.assertEqual(streamed[-1]['step'], 2)
++        self.assertEqual(streamed[-1]['attempt_id'], killed['attempt']['id'])
++        latest = json.loads((store / 'latest.json').read_text())
++        self.assertEqual(latest['step'], 1)
++        self.assertEqual(latest['branch'], branch)
++        self.assertEqual(killed['status'], 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT')
++        return store, latest, branch, first, rows, state
++
++    def corrupt(self, store, path):
++        shards = sorted((store / path).glob('*.distcp'))
++        self.assertTrue(shards)
++        shard = shards[0]
++        data = bytearray(shard.read_bytes())
++        data[len(data) // 2] ^= 1
++        shard.write_bytes(data)
++
++    def test_ordinary_resume_after_precommit_crash_keeps_step_branch_and_lineage(self):
++        with TemporaryDirectory() as temp, attempts.AttemptIntegrationTests().trainer(Path(temp)) as (run, committed):
++            root = Path(temp)
++            store, latest, branch, first, old_rows, baseline = self.prepare_crash(root, run, committed)
++            resumed, rows, state = run('resume', *committed, '--resume-committed')
++            self.assertEqual(resumed['attempt']['start_step'], 1)
++            self.assertEqual(resumed['attempt']['reason'], 'resume')
++            self.assertEqual(resumed['attempt']['parent_id'], first['attempt']['id'])
++            self.assertEqual(resumed['team7_checkpoint']['branch'], branch)
++            self.assertEqual(rows[:len(old_rows)], old_rows)
++            self.assertEqual(state['trace'], baseline['trace'])
++            self.assertTrue(json.loads((store / 'latest.json').read_text())['path'].startswith(branch + '/'))
++
++    def test_corrupt_rollback_target_falls_back_to_zero_on_destination_branch(self):
++        with TemporaryDirectory() as temp, attempts.AttemptIntegrationTests().trainer(Path(temp)) as (run, committed):
++            root = Path(temp)
++            store, latest, branch, _, _, baseline = self.prepare_crash(root, run, committed)
++            self.corrupt(store, latest['path'])
++            resumed, _, state = run('fallback', *committed, '--resume-committed')
++            self.assertEqual(resumed['attempt']['start_step'], 0)
++            self.assertEqual(resumed['team7_checkpoint']['branch'], branch)
++            self.assertEqual(state['trace'], baseline['trace'])
++            self.assertEqual(resumed['status'], 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT')
++            self.assertEqual(resumed['rollback_events'][-1]['step'], 1)
++            self.assertEqual(resumed['rollback_events'][-1]['from_path'], latest['path'])
++            self.assertNotIn('tokens', resumed['rollback_events'][-1])
++
++    def test_precommit_crash_resume_retains_rollback_quality_exclusion(self):
++        with TemporaryDirectory() as temp, attempts.AttemptIntegrationTests().trainer(Path(temp)) as (run, committed):
++            root = Path(temp)
++            self.prepare_crash(root, run, committed)
++            resumed, _, state = run('resume-quality', *committed, '--resume-committed')
++            self.assertEqual(resumed['status'], 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT')
++            self.assertTrue(resumed['rollback_events'])
++            self.assertTrue(state['rollback_events'])
++            with patch.object(sys, 'path', [str(attempts.TEAM.parent / '08-monitoring/metrics_logger'), *sys.path]):
++                import g5_adapter
++            tags = g5_adapter.attempt_tags(root / 'resume-quality', resumed)
++            self.assertEqual(tags['rollback_count'], 1)
++            self.assertEqual(tags['rollback_step'], 1)
++            self.assertEqual(tags['reason'], 'resume')
++            again, _, _ = run('resume-again', *committed, '--resume-committed')
++            self.assertEqual(again['rollback_events'], resumed['rollback_events'])
++            self.assertEqual(again['status'], 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT')
++            native, _, _ = run('native-again', '--resume', str(root / 'resume-quality/checkpoint.pt'))
++            self.assertEqual(native['rollback_events'], resumed['rollback_events'])
++            self.assertEqual(native['status'], 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT')
++
++    def test_precommit_crash_resume_keeps_logger_hold_before_writer_open(self):
++        with TemporaryDirectory() as temp, attempts.AttemptIntegrationTests().trainer(Path(temp)) as (run, committed):
++            root = Path(temp)
++            self.prepare_crash(root, run, committed)
++            factory = Mock(return_value=Mock())
++            with patch.dict(sys.modules, {'g5_recovery_test_logger': SimpleNamespace(make_writer=factory)}):
++                with self.assertRaises(SystemExit) as failure:
++                    run('resume-logger', *committed, '--resume-committed',
++                        '--logger-factory', 'g5_recovery_test_logger:make_writer')
++            self.assertEqual(failure.exception.code, 2)
++            factory.assert_not_called()
++
++    def test_no_usable_allowed_checkpoint_holds_instead_of_restoring_abandoned_head(self):
++        with TemporaryDirectory() as temp, attempts.AttemptIntegrationTests().trainer(Path(temp)) as (run, committed):
++            root = Path(temp)
++            store, latest, _, _, _, _ = self.prepare_crash(root, run, committed)
++            entries = [json.loads(line) for line in (store / 'commits.jsonl').read_text().splitlines()]
++            for entry in entries:
++                if entry['step'] <= 1:
++                    self.corrupt(store, entry['path'])
++            with patch.object(attempts.train_week2, 'set_lr_scale') as update, self.assertRaises(SystemExit) as failure:
++                run('hold', *committed, '--resume-committed')
++            self.assertEqual(failure.exception.code, 78)
++            update.assert_not_called()
++            self.assertFalse((root / 'hold/checkpoint.pt').exists())
++            self.assertFalse((root / 'hold/summary.json').exists())
++            self.assertEqual(json.loads((store / 'latest.json').read_text())['path'], latest['path'])
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/teams/07-infrastructure/ckpt/ckpt.py b/teams/07-infrastructure/ckpt/ckpt.py
+index 6d81c725c..12bca7347 100644
+--- a/teams/07-infrastructure/ckpt/ckpt.py
++++ b/teams/07-infrastructure/ckpt/ckpt.py
+@@ -896,7 +896,8 @@ class Checkpointer:
+         records the rollback in latest.json (the restored commit, the new branch and a "rollback" record),
+         written only if latest.json is still this attempt's claim. So an attempt that dies before its first
+         save is resumed from the rollback, not from the abandoned commits, and later fallbacks never return
+-        to them (ckpt/candidates.py). Every later commit carries the record forward.
++        to them (ckpt/candidates.py). Every later commit carries the record forward. The returned dict's
++        "rollback" is the active record (None if there is none) on every restore, identical on every rank.
+ 
+         Branch after a restore: new_branch when given, used exactly as given: no "-resharded-wN" suffix
+         even when the world size changed (Team 7 decision on #1694; the change stays visible in restore.done
+@@ -907,7 +908,7 @@ class Checkpointer:
+         """
+         check_pins(env_manifest(self.config_path, self.code_paths))  # before the claim: a refusal changes nothing
+         self.claim()             # before reading anything: from here on an older attempt cannot commit
+-        latest = None if from_step is not None else self._latest()
++        latest = None if from_step is not None else broadcast_obj(self._latest())  # one reading for all ranks
+         rollback = (latest or {}).get("rollback") if from_step is None else None
+         cands = self.candidates(from_step, latest=latest)
+         if not cands:
+@@ -932,7 +933,9 @@ class Checkpointer:
+                 self._rollback = rollback
+                 if from_step is not None:
+                     self._record_rollback(c)
+-                    info["rollback"] = self._rollback
++                # The active rollback record (None if none), on every restore and the same on every rank:
++                # an explicit rollback, the ordinary resume after it and any fallback (Team 5 on #1744).
++                info["rollback"] = dict(self._rollback) if self._rollback else None
+                 if rank() == 0:
+                     emit("restore.done", **info)
+                 return info
+@@ -951,8 +954,8 @@ class Checkpointer:
+         every rank after the restore: all_true waits until every rank got here, then rank 0 writes, only if
+         latest.json is still the version this attempt's claim wrote. A newer attempt's claim wins: FencedError."""
+         all_true(True)
+-        record = {"from_step": c["step"], "source_branch": c["branch"], "source_path": c["path"],
+-                  "branch": self.branch, "epoch": self.epoch, "at": time.time()}
++        record = broadcast_obj({"from_step": c["step"], "source_branch": c["branch"], "source_path": c["path"],
++                                "branch": self.branch, "epoch": self.epoch, "at": time.time()})
+         err = None
+         if rank() == 0:
+             st = self.store
+diff --git a/teams/07-infrastructure/support/simulation/trainer/train.py b/teams/07-infrastructure/support/simulation/trainer/train.py
+index 6128de1a4..ec1648512 100644
+--- a/teams/07-infrastructure/support/simulation/trainer/train.py
++++ b/teams/07-infrastructure/support/simulation/trainer/train.py
+@@ -247,6 +247,9 @@ def main(argv=None) -> int:
+             write_exit_note(EXIT_FATAL, type(e).__name__, None, str(e))
+         print(f"FATAL restore: {e}", file=sys.stderr)
+         return EXIT_FATAL
++    if os.environ.get("V5_TEST_DUMP_RESTORE") and info:   # tests only: what this rank's restore returned
++        with open(os.path.join(os.environ["V5_TEST_DUMP_RESTORE"], f"restore_rank{rank}.json"), "w") as f:
++            json.dump({"rollback": info.get("rollback"), "branch": info.get("branch"), "step": info["step"]}, f)
+     step = info["step"] if info else 0
+     tokens = info["tokens"] if info else 0
+     if rank == 0:
+diff --git a/teams/07-infrastructure/support/tests/test_ckpt.py b/teams/07-infrastructure/support/tests/test_ckpt.py
+index ee8196464..d2cac81b6 100644
+--- a/teams/07-infrastructure/support/tests/test_ckpt.py
++++ b/teams/07-infrastructure/support/tests/test_ckpt.py
+@@ -1431,3 +1431,32 @@ def test_t57_rollback_with_a_world_change_keeps_the_given_branch(env):
+     latest = env.latest("rw")
+     assert latest["branch"] == "rbw" and latest["path"].startswith("rbw/")
+     assert env.store("rw").get_json(latest["path"] + "/MANIFEST.json")["world_size"] == 1
++
++
++def test_t58_restore_result_carries_the_active_rollback_record(env):
++    """Team 5's request on #1744: restore's result (restore.done) carries the active rollback record on the
++    explicit rollback, on the ordinary resume after it and on a fallback; None when there was no rollback."""
++    env.run("--run-id", "ri", "--steps", 20, "--interval-s", 0, "--step-sleep", 0.01, check=0)
++    env.run("--run-id", "ri", "--steps", 22, "--interval-s", 999, check=0)          # plain resume, no rollback
++    assert env.events_named("restore.done")[-1]["rollback"] is None
++    k = Checkpointer("ri", env.local, env.remote).commits()[1]["step"]
++    env.run("--run-id", "ri", "--steps", k + 10, "--from-step", k, "--branch", "rb1",
++            "--interval-s", 999, "--crash-at", k + 2, check=1)
++    explicit = env.events_named("restore.done")[-1]["rollback"]
++    assert explicit["from_step"] == k and explicit["branch"] == "rb1" and explicit["source_branch"] == "main"
++    env.run("--run-id", "ri", "--steps", k + 4, "--interval-s", 999, check=0)       # ordinary resume after it
++    assert env.events_named("restore.done")[-1]["rollback"] == explicit
++    env.store("ri").corrupt_for_test(f"{env.latest('ri')['path']}/__0_0.distcp")
++    env.run("--run-id", "ri", "--steps", k + 6, "--interval-s", 999, check=0)       # fallback
++    assert env.events_named("restore.done")[-1]["rollback"] == explicit
++
++
++@needs(2)
++def test_t59_rollback_record_is_the_same_on_every_rank(env, tmp_path):
++    """The rollback record comes from rank 0 (broadcast), so every rank returns the same one."""
++    env.run("--run-id", "rk", "--steps", 12, "--interval-s", 0, "--step-sleep", 0.01, world=2, check=0)
++    k = Checkpointer("rk", env.local, env.remote).commits()[1]["step"]
++    env.run("--run-id", "rk", "--steps", k + 2, "--from-step", k, "--branch", "rb2", "--interval-s", 999,
++            world=2, check=0, env_extra={"V5_TEST_DUMP_RESTORE": str(tmp_path)})
++    dumps = [json.loads(p.read_text()) for p in sorted(tmp_path.glob("restore_rank*.json"))]
++    assert len(dumps) == 2 and dumps[0]["rollback"] == dumps[1]["rollback"] and dumps[0]["rollback"]["branch"] == "rb2"

@@ -1,0 +1,24 @@
+{
+  "pr": 274,
+  "head": "a6f5939fbbc0b68d3e035cd865f29ead0ed219ca",
+  "reviewed": [
+    "PR body",
+    "changed file",
+    "issue comments (1 bot)",
+    "inline comments (0)",
+    "lead APPROVED review",
+    "TSAI APPROVED review"
+  ],
+  "model_alignment": "PASS",
+  "five_requested_equivalence_tests": "PASS from previous 76-test verification",
+  "pending": [
+    "attn4 explicit gate choices",
+    "not-worse scoring execution outside this model package",
+    "actual per-arm job smoke logs and approvals",
+    "G6 loader support"
+  ],
+  "changes_this_audit": [
+    "clarified precise accepted rules and ownership limits in attention_harness.md"
+  ],
+  "code_changed_this_audit": false
+}

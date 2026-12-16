@@ -1,0 +1,1501 @@
+{
+  "stage": {
+    "schema_version": 1,
+    "kind": "experts",
+    "stage_id": "grown",
+    "parent": {
+      "checkpoint_sha256": "e19535ca45c360fe4cefc3b8939caa856b405efe5604784adbe7fce75e6050cd",
+      "manifest_sha256": "9be96d8d385ecd785d021784a11bd757e113a691e2cb37109782cebb00035623"
+    },
+    "conversion": {
+      "seed": 1337,
+      "perturbation_rms": 0.0
+    }
+  },
+  "conversion": {
+    "schema_version": 1,
+    "kind": "uniform_expert_family_growth",
+    "policy": {
+      "seed": 1337,
+      "perturbation_rms": 0.0,
+      "seed_derivation": "SHA256 JSON [seed,purpose,target_key], first 8 bytes little-endian masked to 63 bits",
+      "noise_algorithm": "CPU Gaussian normalized to requested RMS; no down-output rescaling",
+      "router_initialization": "inherit parent rows, then relative-RMS perturbation"
+    },
+    "source_spec": {
+      "n_embd": 16,
+      "n_layer": 2,
+      "n_head": 4,
+      "n_kv_head": 2,
+      "norm_eps": 1e-05,
+      "rope_theta": 10000.0,
+      "block_size": 8,
+      "attn_pattern": [
+        "G",
+        "G"
+      ],
+      "attn_impl": "eager",
+      "mtp": false,
+      "head_mode": "dense",
+      "vocab_size": 31,
+      "kas_tok_dropout": 0.05,
+      "kas_prior": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-25\\g5-harness-review-g7-slurm\\work\\attempt-lineage-full-tests\\test_native_conversion_proves_0\\fixture_counts.json",
+        "sha256": "8a7ddbd65f763501c4bc9746fce19c7759ceaf5a7b1570e20118c2e387213c50",
+        "tokenizer_sha256": "0cf271911f9402e0678f2a62ef4be74252f16f6f53e6ce667a3c5c3a69094df4"
+      },
+      "moe": {
+        "num_experts": 2,
+        "top_k": 1,
+        "num_shared": 0,
+        "ffn_hidden": 16,
+        "bias": false,
+        "bias_gamma": 0.001
+      }
+    },
+    "target_spec": {
+      "n_embd": 16,
+      "n_layer": 2,
+      "n_head": 4,
+      "n_kv_head": 2,
+      "norm_eps": 1e-05,
+      "rope_theta": 10000.0,
+      "block_size": 8,
+      "attn_pattern": [
+        "G",
+        "G"
+      ],
+      "attn_impl": "eager",
+      "mtp": false,
+      "head_mode": "dense",
+      "vocab_size": 31,
+      "kas_tok_dropout": 0.05,
+      "kas_prior": {
+        "path": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-25\\g5-harness-review-g7-slurm\\work\\attempt-lineage-full-tests\\test_native_conversion_proves_0\\fixture_counts.json",
+        "sha256": "8a7ddbd65f763501c4bc9746fce19c7759ceaf5a7b1570e20118c2e387213c50",
+        "tokenizer_sha256": "0cf271911f9402e0678f2a62ef4be74252f16f6f53e6ce667a3c5c3a69094df4"
+      },
+      "moe": {
+        "num_experts": 4,
+        "top_k": 1,
+        "num_shared": 0,
+        "ffn_hidden": 16,
+        "bias": false,
+        "bias_gamma": 0.001
+      }
+    },
+    "source_state_sha256": "96f230541635268f1ff9754f06e8d9211a1d7cd2fccf704cbc0046f7f8275076",
+    "entries": [
+      {
+        "target_key": "embedding.rows",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "embedding.rows",
+        "source_sha256": "01165a181181e3c99d295b532e93f8f88a58fb4234e1a7a6717387c8de966a1c",
+        "target_sha256": "01165a181181e3c99d295b532e93f8f88a58fb4234e1a7a6717387c8de966a1c"
+      },
+      {
+        "target_key": "embedding.lengths",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "embedding.lengths",
+        "source_sha256": "2982297b0abadefe4994e789e0970f43237ea6befeb94da5a6bb9d1f45c90890",
+        "target_sha256": "2982297b0abadefe4994e789e0970f43237ea6befeb94da5a6bb9d1f45c90890"
+      },
+      {
+        "target_key": "embedding.projection.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "embedding.projection.weight",
+        "source_sha256": "7dd8c7c13ccef10fbad6beceb0f92a0ebd54309c4c5d282040ac238731de2fe7",
+        "target_sha256": "7dd8c7c13ccef10fbad6beceb0f92a0ebd54309c4c5d282040ac238731de2fe7"
+      },
+      {
+        "target_key": "blocks.0.n1.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.0.n1.weight",
+        "source_sha256": "aac652ad1fe8e2477ff02b43cb5e55c54c07ee08896286ebd40f461f63071579",
+        "target_sha256": "aac652ad1fe8e2477ff02b43cb5e55c54c07ee08896286ebd40f461f63071579"
+      },
+      {
+        "target_key": "blocks.0.n2.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.0.n2.weight",
+        "source_sha256": "58b9e949fcac2a5bf63a9e247b709d1446f9fa917ceeccffcc736cbb2f784c41",
+        "target_sha256": "58b9e949fcac2a5bf63a9e247b709d1446f9fa917ceeccffcc736cbb2f784c41"
+      },
+      {
+        "target_key": "blocks.0.attn.q.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.0.attn.q.weight",
+        "source_sha256": "b14b4c63bd675f28b78163e523ae51ad079ab756629c1c65e93f46b6b4a50056",
+        "target_sha256": "b14b4c63bd675f28b78163e523ae51ad079ab756629c1c65e93f46b6b4a50056"
+      },
+      {
+        "target_key": "blocks.0.attn.k.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.0.attn.k.weight",
+        "source_sha256": "6fd5df89d5d012051826089c212318ea87747efc8dd945353c8f2914a06fb2e2",
+        "target_sha256": "6fd5df89d5d012051826089c212318ea87747efc8dd945353c8f2914a06fb2e2"
+      },
+      {
+        "target_key": "blocks.0.attn.v.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.0.attn.v.weight",
+        "source_sha256": "cd4b35c8819a30e9b00c728788fcad9d145067dd863ea4060c0646142a07e348",
+        "target_sha256": "cd4b35c8819a30e9b00c728788fcad9d145067dd863ea4060c0646142a07e348"
+      },
+      {
+        "target_key": "blocks.0.attn.o.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.0.attn.o.weight",
+        "source_sha256": "566e285e2ba1f86b8f455fccb28cf13073e3052ae85c04f086d8dc273efbd215",
+        "target_sha256": "566e285e2ba1f86b8f455fccb28cf13073e3052ae85c04f086d8dc273efbd215"
+      },
+      {
+        "target_key": "blocks.0.moe.router_bias",
+        "action": "clone_balance_bias",
+        "scale": 0.5,
+        "rationale": "Exact copied router rows divide per-clone softmax scores by clone multiplicity; scaling bias matches that copy-only selection reference",
+        "source_key": "blocks.0.moe.router_bias",
+        "source_sha256": "22513be4b4894c57b7c8efd31bc0d85f25aa2e96c465a1ed1d8e2330727e152f",
+        "target_sha256": "3b0162cff17733ec8a58d69d6c78b70d6cc52e3e3c0ff075a9940412dbca6a3e"
+      },
+      {
+        "target_key": "blocks.0.moe.router.weight",
+        "action": "clone_and_perturb_router_rows",
+        "rows": [
+          {
+            "target_row": 0,
+            "source_row": 0,
+            "perturbation": {
+              "seed": 3189826941609315310,
+              "inherited_rms": 0.010188184518461622,
+              "requested_delta_rms": 0.0,
+              "realized_delta_rms": 0.0,
+              "delta_sha256": "578dde8ca07408522935d653ba1051eb943bdbc1b60aeeb019f49e698bf72036",
+              "units": "source router row units; no output rescaling"
+            }
+          },
+          {
+            "target_row": 1,
+            "source_row": 1,
+            "perturbation": {
+              "seed": 1315546935538517725,
+              "inherited_rms": 0.00835939979283418,
+              "requested_delta_rms": 0.0,
+              "realized_delta_rms": 0.0,
+              "delta_sha256": "578dde8ca07408522935d653ba1051eb943bdbc1b60aeeb019f49e698bf72036",
+              "units": "source router row units; no output rescaling"
+            }
+          },
+          {
+            "target_row": 2,
+            "source_row": 0,
+            "perturbation": {
+              "seed": 1082804028722199987,
+              "inherited_rms": 0.010188184518461622,
+              "requested_delta_rms": 0.0,
+              "realized_delta_rms": 0.0,
+              "delta_sha256": "578dde8ca07408522935d653ba1051eb943bdbc1b60aeeb019f49e698bf72036",
+              "units": "source router row units; no output rescaling"
+            }
+          },
+          {
+            "target_row": 3,
+            "source_row": 1,
+            "perturbation": {
+              "seed": 8777841160558782060,
+              "inherited_rms": 0.00835939979283418,
+              "requested_delta_rms": 0.0,
+              "realized_delta_rms": 0.0,
+              "delta_sha256": "578dde8ca07408522935d653ba1051eb943bdbc1b60aeeb019f49e698bf72036",
+              "units": "source router row units; no output rescaling"
+            }
+          }
+        ],
+        "optimizer_intent": "reset_changed_router_state",
+        "source_key": "blocks.0.moe.router.weight",
+        "source_sha256": "e98f615aeaf69249e33d0adb09b2737576f2a3d2cecbad54e838c14c1597990d",
+        "target_sha256": "e51f6f0edbff826bec2a9e9ccc8c5d6115c38cb76fa72f16e78c7c5b06fbae0d"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.0.gate.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 0,
+        "perturbation": {
+          "seed": 5376325602425496765,
+          "inherited_rms": 0.14699812053014036,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.0.gate.weight",
+        "source_sha256": "a85f06a66c22191d7ef7c3c5f15b41e6148e511c8127dc12fc174d0690274ca9",
+        "target_sha256": "a85f06a66c22191d7ef7c3c5f15b41e6148e511c8127dc12fc174d0690274ca9"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.0.up.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 0,
+        "perturbation": {
+          "seed": 5021357123781090374,
+          "inherited_rms": 0.14251932913769894,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.0.up.weight",
+        "source_sha256": "49a863b9ec47db17e5871b2499beb68822a609bcb229e1f3e079d11d12b64e9e",
+        "target_sha256": "49a863b9ec47db17e5871b2499beb68822a609bcb229e1f3e079d11d12b64e9e"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.0.down.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 0,
+        "perturbation": {
+          "seed": 4666193504377088562,
+          "inherited_rms": 0.20917467766184586,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.0.down.weight",
+        "source_sha256": "030d50765d5e7400969f5588622f06aba4412b4dee3dfda6f40c013d5244fd6d",
+        "target_sha256": "030d50765d5e7400969f5588622f06aba4412b4dee3dfda6f40c013d5244fd6d"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.1.gate.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 1,
+        "perturbation": {
+          "seed": 2494596324176232567,
+          "inherited_rms": 0.14469805154345852,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.1.gate.weight",
+        "source_sha256": "f2e6f858fd280d2803d5878a705b542616065d3161427cc27a81ee7faa1fa24c",
+        "target_sha256": "f2e6f858fd280d2803d5878a705b542616065d3161427cc27a81ee7faa1fa24c"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.1.up.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 1,
+        "perturbation": {
+          "seed": 7697686936237420698,
+          "inherited_rms": 0.15273303671552746,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.1.up.weight",
+        "source_sha256": "f853922cd1efcd755f1f52bceb651f18aaaf4a55a74f1e4cc84b804a0e0c5ae8",
+        "target_sha256": "f853922cd1efcd755f1f52bceb651f18aaaf4a55a74f1e4cc84b804a0e0c5ae8"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.1.down.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 1,
+        "perturbation": {
+          "seed": 6892581395900459278,
+          "inherited_rms": 0.2065859631522654,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.1.down.weight",
+        "source_sha256": "900d8073bf092925b177befc26fadfb3bfef65933e6f194935e65c9e7dcc7d5e",
+        "target_sha256": "900d8073bf092925b177befc26fadfb3bfef65933e6f194935e65c9e7dcc7d5e"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.2.gate.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 2,
+        "perturbation": {
+          "seed": 6874622030723201663,
+          "inherited_rms": 0.14699812053014036,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.0.gate.weight",
+        "source_sha256": "a85f06a66c22191d7ef7c3c5f15b41e6148e511c8127dc12fc174d0690274ca9",
+        "target_sha256": "a85f06a66c22191d7ef7c3c5f15b41e6148e511c8127dc12fc174d0690274ca9"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.2.up.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 2,
+        "perturbation": {
+          "seed": 6561884281247527404,
+          "inherited_rms": 0.14251932913769894,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.0.up.weight",
+        "source_sha256": "49a863b9ec47db17e5871b2499beb68822a609bcb229e1f3e079d11d12b64e9e",
+        "target_sha256": "49a863b9ec47db17e5871b2499beb68822a609bcb229e1f3e079d11d12b64e9e"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.2.down.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 2,
+        "perturbation": {
+          "seed": 7464271904875764761,
+          "inherited_rms": 0.20917467766184586,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.0.down.weight",
+        "source_sha256": "030d50765d5e7400969f5588622f06aba4412b4dee3dfda6f40c013d5244fd6d",
+        "target_sha256": "030d50765d5e7400969f5588622f06aba4412b4dee3dfda6f40c013d5244fd6d"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.3.gate.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 3,
+        "perturbation": {
+          "seed": 228144022630310884,
+          "inherited_rms": 0.14469805154345852,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.1.gate.weight",
+        "source_sha256": "f2e6f858fd280d2803d5878a705b542616065d3161427cc27a81ee7faa1fa24c",
+        "target_sha256": "f2e6f858fd280d2803d5878a705b542616065d3161427cc27a81ee7faa1fa24c"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.3.up.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 3,
+        "perturbation": {
+          "seed": 8285175897477757783,
+          "inherited_rms": 0.15273303671552746,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.1.up.weight",
+        "source_sha256": "f853922cd1efcd755f1f52bceb651f18aaaf4a55a74f1e4cc84b804a0e0c5ae8",
+        "target_sha256": "f853922cd1efcd755f1f52bceb651f18aaaf4a55a74f1e4cc84b804a0e0c5ae8"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.3.down.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 3,
+        "perturbation": {
+          "seed": 8176257213774781709,
+          "inherited_rms": 0.2065859631522654,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.0.moe.experts.1.down.weight",
+        "source_sha256": "900d8073bf092925b177befc26fadfb3bfef65933e6f194935e65c9e7dcc7d5e",
+        "target_sha256": "900d8073bf092925b177befc26fadfb3bfef65933e6f194935e65c9e7dcc7d5e"
+      },
+      {
+        "target_key": "blocks.1.n1.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.1.n1.weight",
+        "source_sha256": "26ddb7b27c7f4fd2e1b9ad018ae3a3c5e574083cd6ff8c0a140a2ffed4d806b5",
+        "target_sha256": "26ddb7b27c7f4fd2e1b9ad018ae3a3c5e574083cd6ff8c0a140a2ffed4d806b5"
+      },
+      {
+        "target_key": "blocks.1.n2.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.1.n2.weight",
+        "source_sha256": "f920f9da5400734fe8bd0c688b6d14ad218645b4b628a726173855ad5ef31104",
+        "target_sha256": "f920f9da5400734fe8bd0c688b6d14ad218645b4b628a726173855ad5ef31104"
+      },
+      {
+        "target_key": "blocks.1.attn.q.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.1.attn.q.weight",
+        "source_sha256": "bf4c387fd3b69518bf0d15de14a8005d91898de377d76a22d72249f95d8bb3df",
+        "target_sha256": "bf4c387fd3b69518bf0d15de14a8005d91898de377d76a22d72249f95d8bb3df"
+      },
+      {
+        "target_key": "blocks.1.attn.k.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.1.attn.k.weight",
+        "source_sha256": "b207d01573c3a96e380830427cc02547c9fa68c086ff3f90636a376e18675be7",
+        "target_sha256": "b207d01573c3a96e380830427cc02547c9fa68c086ff3f90636a376e18675be7"
+      },
+      {
+        "target_key": "blocks.1.attn.v.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.1.attn.v.weight",
+        "source_sha256": "79744c556046c438b129c166261f1588875d6f0671af3e0764c66ceeb7068a18",
+        "target_sha256": "79744c556046c438b129c166261f1588875d6f0671af3e0764c66ceeb7068a18"
+      },
+      {
+        "target_key": "blocks.1.attn.o.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "blocks.1.attn.o.weight",
+        "source_sha256": "e7f6df223d635c348bbd24cab75b8f8d4c22e16d9e7dcf5a4ad4ce12a49b5874",
+        "target_sha256": "e7f6df223d635c348bbd24cab75b8f8d4c22e16d9e7dcf5a4ad4ce12a49b5874"
+      },
+      {
+        "target_key": "blocks.1.moe.router_bias",
+        "action": "clone_balance_bias",
+        "scale": 0.5,
+        "rationale": "Exact copied router rows divide per-clone softmax scores by clone multiplicity; scaling bias matches that copy-only selection reference",
+        "source_key": "blocks.1.moe.router_bias",
+        "source_sha256": "7c42f84124a1d55ac3a47bcc4125c5b68ba9dda3651499d09ca738f22b83f345",
+        "target_sha256": "e4d1dda9600b96a84efa7cbba7991fe7aeb5e19886592931950bdf5fe9041142"
+      },
+      {
+        "target_key": "blocks.1.moe.router.weight",
+        "action": "clone_and_perturb_router_rows",
+        "rows": [
+          {
+            "target_row": 0,
+            "source_row": 0,
+            "perturbation": {
+              "seed": 9144052818476763389,
+              "inherited_rms": 0.011272857510528245,
+              "requested_delta_rms": 0.0,
+              "realized_delta_rms": 0.0,
+              "delta_sha256": "578dde8ca07408522935d653ba1051eb943bdbc1b60aeeb019f49e698bf72036",
+              "units": "source router row units; no output rescaling"
+            }
+          },
+          {
+            "target_row": 1,
+            "source_row": 1,
+            "perturbation": {
+              "seed": 4394334965845022606,
+              "inherited_rms": 0.010612572825095635,
+              "requested_delta_rms": 0.0,
+              "realized_delta_rms": 0.0,
+              "delta_sha256": "578dde8ca07408522935d653ba1051eb943bdbc1b60aeeb019f49e698bf72036",
+              "units": "source router row units; no output rescaling"
+            }
+          },
+          {
+            "target_row": 2,
+            "source_row": 0,
+            "perturbation": {
+              "seed": 3185419734965727324,
+              "inherited_rms": 0.011272857510528245,
+              "requested_delta_rms": 0.0,
+              "realized_delta_rms": 0.0,
+              "delta_sha256": "578dde8ca07408522935d653ba1051eb943bdbc1b60aeeb019f49e698bf72036",
+              "units": "source router row units; no output rescaling"
+            }
+          },
+          {
+            "target_row": 3,
+            "source_row": 1,
+            "perturbation": {
+              "seed": 406204006554360562,
+              "inherited_rms": 0.010612572825095635,
+              "requested_delta_rms": 0.0,
+              "realized_delta_rms": 0.0,
+              "delta_sha256": "578dde8ca07408522935d653ba1051eb943bdbc1b60aeeb019f49e698bf72036",
+              "units": "source router row units; no output rescaling"
+            }
+          }
+        ],
+        "optimizer_intent": "reset_changed_router_state",
+        "source_key": "blocks.1.moe.router.weight",
+        "source_sha256": "cb311310c9d7f3868c952dca9d8a1b6c6bb720553e36ced74e8138fd86092fa4",
+        "target_sha256": "7f16f4172a2bf2d22b640bd08c7f06c78fc0227a7562ec8ac75cd8ea73d2c05e"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.0.gate.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 0,
+        "perturbation": {
+          "seed": 3982830952641276998,
+          "inherited_rms": 0.14630531927567675,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.0.gate.weight",
+        "source_sha256": "544fcb1669e508415df0529a833b586586d43194cfe64b5f9b333679e1157b39",
+        "target_sha256": "544fcb1669e508415df0529a833b586586d43194cfe64b5f9b333679e1157b39"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.0.up.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 0,
+        "perturbation": {
+          "seed": 2427089268675037101,
+          "inherited_rms": 0.13883166990368992,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.0.up.weight",
+        "source_sha256": "093949bb75a198f3271d9f3d4819c1a4b3516556132a3f354d9f5a4f70b5480d",
+        "target_sha256": "093949bb75a198f3271d9f3d4819c1a4b3516556132a3f354d9f5a4f70b5480d"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.0.down.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 0,
+        "perturbation": {
+          "seed": 4699760081931618028,
+          "inherited_rms": 0.20326384543671983,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.0.down.weight",
+        "source_sha256": "013bb6183fda1e0a74b5d16d6307df5608495ef30cd95377436bec5628b36ef7",
+        "target_sha256": "013bb6183fda1e0a74b5d16d6307df5608495ef30cd95377436bec5628b36ef7"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.1.gate.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 1,
+        "perturbation": {
+          "seed": 5020861194411845914,
+          "inherited_rms": 0.14055253541927187,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.1.gate.weight",
+        "source_sha256": "276f603048b2e8d6405361431da890653ef2aea94abeabfa1747faf3eab3c875",
+        "target_sha256": "276f603048b2e8d6405361431da890653ef2aea94abeabfa1747faf3eab3c875"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.1.up.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 1,
+        "perturbation": {
+          "seed": 2767190446041686891,
+          "inherited_rms": 0.14795370236754962,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.1.up.weight",
+        "source_sha256": "46cd06fda837de4de4b59c71e497622afbd11598cb46ef912f4a18a865a1bcf7",
+        "target_sha256": "46cd06fda837de4de4b59c71e497622afbd11598cb46ef912f4a18a865a1bcf7"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.1.down.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 1,
+        "perturbation": {
+          "seed": 3935883512535329225,
+          "inherited_rms": 0.2001501202541374,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.1.down.weight",
+        "source_sha256": "3d061b4066a743e17baf1a1d679b14c31d35f144e94148812f1c8c6fa38e1366",
+        "target_sha256": "3d061b4066a743e17baf1a1d679b14c31d35f144e94148812f1c8c6fa38e1366"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.2.gate.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 2,
+        "perturbation": {
+          "seed": 7617550187599727697,
+          "inherited_rms": 0.14630531927567675,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.0.gate.weight",
+        "source_sha256": "544fcb1669e508415df0529a833b586586d43194cfe64b5f9b333679e1157b39",
+        "target_sha256": "544fcb1669e508415df0529a833b586586d43194cfe64b5f9b333679e1157b39"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.2.up.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 2,
+        "perturbation": {
+          "seed": 8752747834911691811,
+          "inherited_rms": 0.13883166990368992,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.0.up.weight",
+        "source_sha256": "093949bb75a198f3271d9f3d4819c1a4b3516556132a3f354d9f5a4f70b5480d",
+        "target_sha256": "093949bb75a198f3271d9f3d4819c1a4b3516556132a3f354d9f5a4f70b5480d"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.2.down.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 0,
+        "target_expert": 2,
+        "perturbation": {
+          "seed": 65535627522982052,
+          "inherited_rms": 0.20326384543671983,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.0.down.weight",
+        "source_sha256": "013bb6183fda1e0a74b5d16d6307df5608495ef30cd95377436bec5628b36ef7",
+        "target_sha256": "013bb6183fda1e0a74b5d16d6307df5608495ef30cd95377436bec5628b36ef7"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.3.gate.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 3,
+        "perturbation": {
+          "seed": 5743352486641233665,
+          "inherited_rms": 0.14055253541927187,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.1.gate.weight",
+        "source_sha256": "276f603048b2e8d6405361431da890653ef2aea94abeabfa1747faf3eab3c875",
+        "target_sha256": "276f603048b2e8d6405361431da890653ef2aea94abeabfa1747faf3eab3c875"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.3.up.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 3,
+        "perturbation": {
+          "seed": 8024661217629607809,
+          "inherited_rms": 0.14795370236754962,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.1.up.weight",
+        "source_sha256": "46cd06fda837de4de4b59c71e497622afbd11598cb46ef912f4a18a865a1bcf7",
+        "target_sha256": "46cd06fda837de4de4b59c71e497622afbd11598cb46ef912f4a18a865a1bcf7"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.3.down.weight",
+        "action": "clone_and_perturb_expert",
+        "parent_expert": 1,
+        "target_expert": 3,
+        "perturbation": {
+          "seed": 4894422430157501875,
+          "inherited_rms": 0.2001501202541374,
+          "requested_delta_rms": 0.0,
+          "realized_delta_rms": 0.0,
+          "delta_sha256": "e41e732aaffeb8871a6305c72a57289428c7367807449b41108b16aff8989047",
+          "units": "source expert units; no output rescaling"
+        },
+        "optimizer_intent": "reset_changed_expert_state",
+        "source_key": "blocks.1.moe.experts.1.down.weight",
+        "source_sha256": "3d061b4066a743e17baf1a1d679b14c31d35f144e94148812f1c8c6fa38e1366",
+        "target_sha256": "3d061b4066a743e17baf1a1d679b14c31d35f144e94148812f1c8c6fa38e1366"
+      },
+      {
+        "target_key": "norm.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "norm.weight",
+        "source_sha256": "e1ebfd2dd8820b8051b8532a0e404e8f25489cc5e25321e968755e2f7eded1ed",
+        "target_sha256": "e1ebfd2dd8820b8051b8532a0e404e8f25489cc5e25321e968755e2f7eded1ed"
+      },
+      {
+        "target_key": "head.weight",
+        "action": "copy_unchanged_role",
+        "optimizer_intent": "copy_source_state",
+        "source_key": "head.weight",
+        "source_sha256": "943e36de1d3489cdfe5afde0c3e4a3089a51a3b96f2a421702f84bf836fa83a3",
+        "target_sha256": "943e36de1d3489cdfe5afde0c3e4a3089a51a3b96f2a421702f84bf836fa83a3"
+      }
+    ],
+    "parent_map": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "clone_multiplicity": 2,
+    "top_k": 1,
+    "limitations": [
+      "Fixed-top-k clones can select the same parent twice and displace another family",
+      "No output-preservation, router-recovery or quality claim",
+      "Optimizer intents recorded only; no optimizer/checkpoint migration"
+    ]
+  },
+  "optimizer_migration": {
+    "schema_version": 1,
+    "conversion_kind": "uniform_expert_family_growth",
+    "conversion_receipt_sha256": "e80eac62dfb3b93a8eb7d29b98096a6419ce2537c46000ec144e17dd62ed90e9",
+    "source_optimizer_sha256": "2710d4ac2db898e5ac613812a7353dfc3c7881850a29c4445af0af30e3b58cbb",
+    "target_optimizer_sha256": "9093f491c345bf38d27dfdd172e8d6f2610f019e3eebf41dee7a15ae2d6e8599",
+    "entries": [
+      {
+        "target_key": "embedding.projection.weight",
+        "source_key": "embedding.projection.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "c0629d5570a92e13d39978a0282d6348cc1b11ffce62445e683739f24aae1aa8"
+      },
+      {
+        "target_key": "blocks.0.attn.q.weight",
+        "source_key": "blocks.0.attn.q.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "88017f32b500184a4f197459d1bf7aab098f51939c715c936df828d478898879"
+      },
+      {
+        "target_key": "blocks.0.attn.k.weight",
+        "source_key": "blocks.0.attn.k.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "53696ec82b672f7b8400430590c977fcd8a108d4e544f2715fe3c1a43d9aae71"
+      },
+      {
+        "target_key": "blocks.0.attn.v.weight",
+        "source_key": "blocks.0.attn.v.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "0cba2689b5a8d9b42bf1a9087058bff55b8cf5115c88abd593189ae8f1dddfa2"
+      },
+      {
+        "target_key": "blocks.0.attn.o.weight",
+        "source_key": "blocks.0.attn.o.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "0a1fd3eeb6c2682f7f641c2a452579523979aac7d46399e79f280264558ac1b2"
+      },
+      {
+        "target_key": "blocks.0.moe.router.weight",
+        "source_key": "blocks.0.moe.router.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_router_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.0.gate.weight",
+        "source_key": "blocks.0.moe.experts.0.gate.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.0.up.weight",
+        "source_key": "blocks.0.moe.experts.0.up.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.0.down.weight",
+        "source_key": "blocks.0.moe.experts.0.down.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.1.gate.weight",
+        "source_key": "blocks.0.moe.experts.1.gate.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.1.up.weight",
+        "source_key": "blocks.0.moe.experts.1.up.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.1.down.weight",
+        "source_key": "blocks.0.moe.experts.1.down.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.2.gate.weight",
+        "source_key": "blocks.0.moe.experts.0.gate.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.2.up.weight",
+        "source_key": "blocks.0.moe.experts.0.up.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.2.down.weight",
+        "source_key": "blocks.0.moe.experts.0.down.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.3.gate.weight",
+        "source_key": "blocks.0.moe.experts.1.gate.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.3.up.weight",
+        "source_key": "blocks.0.moe.experts.1.up.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.0.moe.experts.3.down.weight",
+        "source_key": "blocks.0.moe.experts.1.down.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.attn.q.weight",
+        "source_key": "blocks.1.attn.q.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "c57ec232732e4e6561f3e7bb016d93442253fc4ccda6ad505a2f4808c0fdbda8"
+      },
+      {
+        "target_key": "blocks.1.attn.k.weight",
+        "source_key": "blocks.1.attn.k.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "f4dfbe6867b0b8f4355f101866928d0938992a1982844738b91f6eebdb1891fe"
+      },
+      {
+        "target_key": "blocks.1.attn.v.weight",
+        "source_key": "blocks.1.attn.v.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "7d0adf40fa9b82600b282122bb197a47865b001388a3615ef11d14b12a1a7fb5"
+      },
+      {
+        "target_key": "blocks.1.attn.o.weight",
+        "source_key": "blocks.1.attn.o.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "cd1369e5ac958ace617f3ec114be41d1ebdb654cd0b04db879c2c38ac7b0b054"
+      },
+      {
+        "target_key": "blocks.1.moe.router.weight",
+        "source_key": "blocks.1.moe.router.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_router_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.0.gate.weight",
+        "source_key": "blocks.1.moe.experts.0.gate.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.0.up.weight",
+        "source_key": "blocks.1.moe.experts.0.up.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.0.down.weight",
+        "source_key": "blocks.1.moe.experts.0.down.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.1.gate.weight",
+        "source_key": "blocks.1.moe.experts.1.gate.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.1.up.weight",
+        "source_key": "blocks.1.moe.experts.1.up.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.1.down.weight",
+        "source_key": "blocks.1.moe.experts.1.down.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.2.gate.weight",
+        "source_key": "blocks.1.moe.experts.0.gate.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.2.up.weight",
+        "source_key": "blocks.1.moe.experts.0.up.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.2.down.weight",
+        "source_key": "blocks.1.moe.experts.0.down.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.3.gate.weight",
+        "source_key": "blocks.1.moe.experts.1.gate.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.3.up.weight",
+        "source_key": "blocks.1.moe.experts.1.up.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "blocks.1.moe.experts.3.down.weight",
+        "source_key": "blocks.1.moe.experts.1.down.weight",
+        "optimizer": "muon",
+        "action": "reset",
+        "intent": "reset_changed_expert_state",
+        "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+      },
+      {
+        "target_key": "head.weight",
+        "source_key": "head.weight",
+        "optimizer": "muon",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "9d1c77c677675a18f1df4557383d402d4beabece13cba18c912dbb626b7cf44f"
+      },
+      {
+        "target_key": "blocks.0.n1.weight",
+        "source_key": "blocks.0.n1.weight",
+        "optimizer": "adamw",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "23ee59999422157ed237ade7543df51482c02863fa45239da5424694649788d9"
+      },
+      {
+        "target_key": "blocks.0.n2.weight",
+        "source_key": "blocks.0.n2.weight",
+        "optimizer": "adamw",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "44d608b60e76431ad390b47b6b744f7cf3307e4df015a298b51be2e6168640b2"
+      },
+      {
+        "target_key": "blocks.1.n1.weight",
+        "source_key": "blocks.1.n1.weight",
+        "optimizer": "adamw",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "c1582d4c161c8fc6ecc47e4947cea544317e5d6c6c12d9210a4686fa9f344bb3"
+      },
+      {
+        "target_key": "blocks.1.n2.weight",
+        "source_key": "blocks.1.n2.weight",
+        "optimizer": "adamw",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "73358aee1a46b6376c7be022561b35ee330de235545f9999b82cc9c32fc8f9ff"
+      },
+      {
+        "target_key": "norm.weight",
+        "source_key": "norm.weight",
+        "optimizer": "adamw",
+        "action": "copy",
+        "intent": "copy_source_state",
+        "state_sha256": "122c556abfdcda56c2dcf31d52871abdde5a882333da945ea04406a27c714b74"
+      }
+    ],
+    "copied_parameters": 15,
+    "reset_parameters": 26,
+    "target_group_settings": "retained; LR/stage schedule supplied separately"
+  },
+  "lineage": {
+    "parent": {
+      "checkpoint_sha256": "e19535ca45c360fe4cefc3b8939caa856b405efe5604784adbe7fce75e6050cd",
+      "manifest_sha256": "9be96d8d385ecd785d021784a11bd757e113a691e2cb37109782cebb00035623"
+    },
+    "parent_stage": "sparse",
+    "source_cumulative_tokens": 30,
+    "conversion_sha256": "e80eac62dfb3b93a8eb7d29b98096a6419ce2537c46000ec144e17dd62ed90e9",
+    "optimizer_migration": {
+      "schema_version": 1,
+      "conversion_kind": "uniform_expert_family_growth",
+      "conversion_receipt_sha256": "e80eac62dfb3b93a8eb7d29b98096a6419ce2537c46000ec144e17dd62ed90e9",
+      "source_optimizer_sha256": "2710d4ac2db898e5ac613812a7353dfc3c7881850a29c4445af0af30e3b58cbb",
+      "target_optimizer_sha256": "9093f491c345bf38d27dfdd172e8d6f2610f019e3eebf41dee7a15ae2d6e8599",
+      "entries": [
+        {
+          "target_key": "embedding.projection.weight",
+          "source_key": "embedding.projection.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "c0629d5570a92e13d39978a0282d6348cc1b11ffce62445e683739f24aae1aa8"
+        },
+        {
+          "target_key": "blocks.0.attn.q.weight",
+          "source_key": "blocks.0.attn.q.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "88017f32b500184a4f197459d1bf7aab098f51939c715c936df828d478898879"
+        },
+        {
+          "target_key": "blocks.0.attn.k.weight",
+          "source_key": "blocks.0.attn.k.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "53696ec82b672f7b8400430590c977fcd8a108d4e544f2715fe3c1a43d9aae71"
+        },
+        {
+          "target_key": "blocks.0.attn.v.weight",
+          "source_key": "blocks.0.attn.v.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "0cba2689b5a8d9b42bf1a9087058bff55b8cf5115c88abd593189ae8f1dddfa2"
+        },
+        {
+          "target_key": "blocks.0.attn.o.weight",
+          "source_key": "blocks.0.attn.o.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "0a1fd3eeb6c2682f7f641c2a452579523979aac7d46399e79f280264558ac1b2"
+        },
+        {
+          "target_key": "blocks.0.moe.router.weight",
+          "source_key": "blocks.0.moe.router.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_router_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.0.gate.weight",
+          "source_key": "blocks.0.moe.experts.0.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.0.up.weight",
+          "source_key": "blocks.0.moe.experts.0.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.0.down.weight",
+          "source_key": "blocks.0.moe.experts.0.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.1.gate.weight",
+          "source_key": "blocks.0.moe.experts.1.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.1.up.weight",
+          "source_key": "blocks.0.moe.experts.1.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.1.down.weight",
+          "source_key": "blocks.0.moe.experts.1.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.2.gate.weight",
+          "source_key": "blocks.0.moe.experts.0.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.2.up.weight",
+          "source_key": "blocks.0.moe.experts.0.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.2.down.weight",
+          "source_key": "blocks.0.moe.experts.0.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.3.gate.weight",
+          "source_key": "blocks.0.moe.experts.1.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.3.up.weight",
+          "source_key": "blocks.0.moe.experts.1.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.0.moe.experts.3.down.weight",
+          "source_key": "blocks.0.moe.experts.1.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.attn.q.weight",
+          "source_key": "blocks.1.attn.q.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "c57ec232732e4e6561f3e7bb016d93442253fc4ccda6ad505a2f4808c0fdbda8"
+        },
+        {
+          "target_key": "blocks.1.attn.k.weight",
+          "source_key": "blocks.1.attn.k.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "f4dfbe6867b0b8f4355f101866928d0938992a1982844738b91f6eebdb1891fe"
+        },
+        {
+          "target_key": "blocks.1.attn.v.weight",
+          "source_key": "blocks.1.attn.v.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "7d0adf40fa9b82600b282122bb197a47865b001388a3615ef11d14b12a1a7fb5"
+        },
+        {
+          "target_key": "blocks.1.attn.o.weight",
+          "source_key": "blocks.1.attn.o.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "cd1369e5ac958ace617f3ec114be41d1ebdb654cd0b04db879c2c38ac7b0b054"
+        },
+        {
+          "target_key": "blocks.1.moe.router.weight",
+          "source_key": "blocks.1.moe.router.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_router_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.0.gate.weight",
+          "source_key": "blocks.1.moe.experts.0.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.0.up.weight",
+          "source_key": "blocks.1.moe.experts.0.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.0.down.weight",
+          "source_key": "blocks.1.moe.experts.0.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.1.gate.weight",
+          "source_key": "blocks.1.moe.experts.1.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.1.up.weight",
+          "source_key": "blocks.1.moe.experts.1.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.1.down.weight",
+          "source_key": "blocks.1.moe.experts.1.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.2.gate.weight",
+          "source_key": "blocks.1.moe.experts.0.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.2.up.weight",
+          "source_key": "blocks.1.moe.experts.0.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.2.down.weight",
+          "source_key": "blocks.1.moe.experts.0.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.3.gate.weight",
+          "source_key": "blocks.1.moe.experts.1.gate.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.3.up.weight",
+          "source_key": "blocks.1.moe.experts.1.up.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "blocks.1.moe.experts.3.down.weight",
+          "source_key": "blocks.1.moe.experts.1.down.weight",
+          "optimizer": "muon",
+          "action": "reset",
+          "intent": "reset_changed_expert_state",
+          "state_sha256": "a4d0fee78b2337975cb0f31fd773edd750fe0e3acdb1efa214ab8b3cd32fea38"
+        },
+        {
+          "target_key": "head.weight",
+          "source_key": "head.weight",
+          "optimizer": "muon",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "9d1c77c677675a18f1df4557383d402d4beabece13cba18c912dbb626b7cf44f"
+        },
+        {
+          "target_key": "blocks.0.n1.weight",
+          "source_key": "blocks.0.n1.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "23ee59999422157ed237ade7543df51482c02863fa45239da5424694649788d9"
+        },
+        {
+          "target_key": "blocks.0.n2.weight",
+          "source_key": "blocks.0.n2.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "44d608b60e76431ad390b47b6b744f7cf3307e4df015a298b51be2e6168640b2"
+        },
+        {
+          "target_key": "blocks.1.n1.weight",
+          "source_key": "blocks.1.n1.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "c1582d4c161c8fc6ecc47e4947cea544317e5d6c6c12d9210a4686fa9f344bb3"
+        },
+        {
+          "target_key": "blocks.1.n2.weight",
+          "source_key": "blocks.1.n2.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "73358aee1a46b6376c7be022561b35ee330de235545f9999b82cc9c32fc8f9ff"
+        },
+        {
+          "target_key": "norm.weight",
+          "source_key": "norm.weight",
+          "optimizer": "adamw",
+          "action": "copy",
+          "intent": "copy_source_state",
+          "state_sha256": "122c556abfdcda56c2dcf31d52871abdde5a882333da945ea04406a27c714b74"
+        }
+      ],
+      "copied_parameters": 15,
+      "reset_parameters": 26,
+      "target_group_settings": "retained; LR/stage schedule supplied separately"
+    },
+    "parent_map": [
+      0,
+      1,
+      0,
+      1
+    ]
+  }
+}

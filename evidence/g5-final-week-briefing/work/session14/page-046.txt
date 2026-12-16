@@ -1,0 +1,101 @@
+MODEL TOTAL /
+ACTIVE
+LAYERS
+/
+HIDDEN
+ROUTED
++
+SHARED
+, TOP-K
+EXPERT
+WIDTH ROUTER BALANCING
+DeepSeek
+-V4.1-
+Flash,
+2026
+552B +
+196B
+Engram
+/ 8B–
+16B
+40 /
+5,120
+384 +
+1, top-6 2,304 , scale 1.5
+separate text
+and image
+biases, 0.001
+each
+MiMo-
+V2.6-
+Flash,
+2026
+310B /
+15B
+48 /
+4,096
+256 +
+0, top-8 2,048 sigmoid
+bias + small
+sequence
+loss
+MiMo-
+V2.6-Pro,
+2026
+1.02T /
+42B
+70 /
+6,144
+384 +
+0, top-8 2,048 sigmoid
+bias + small
+sequence
+loss
+Kimi K2,
+2025
+1.04T /
+32.6B
+61 /
+7,168
+384 +
+1, top-8 2,048
+sigmoid,
+scale
+2.827
+bias (from its
+configuration)
+Qwen3-
+30B-A3B,
+2025
+30.5B /
+3.3B
+48 /
+2,048
+128 + 0,
+top-8 768 softmax whole-batch
+loss 0.001
+Lightning
+LM 120B,
+2026
+118.7B /
+5.9B
+20 /
+4,096
+460 +
+1, top-
+12
+1,024 sigmoid
+three-tier
+bias
+controller
+DeepSeek-V3. It trained on 2,048 H800 GPUs with 64-way expert parallelism
+across 8 nodes. Its NVLink was only about 3.2 times faster than its network, so
+it capped each token at 4 nodes. A token crosses the network once to each
+chosen node and reaches its experts there over NVLink.
+DeepSeek-V4. It removed the 4-node limit. Its first three mixture-of-experts
+layers route by a fixed hash of the token's identity with no learned router. After
+a loss spike it computes routing with slightly older weights, which costs about
+20% more time and is switched on only when needed.
+ softplus
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 46/53

@@ -1,0 +1,20 @@
+Ech token uses the width of one stndrd feed-forwrd network,
+ssembled from 8 smll pieces tht the router chooses from 128.
+Xiaomi's MiMo-V2.6 models, released in September 2026, follow the same
+pattern. Their one standard layer is 16,384 wide, and each token uses 8 experts
+of width 2,048, which is .
+The name "expert" suggests a specialist in a subject. Training never assigns a
+subject to an expert. The router and the experts learn together, and any
+specialization that appears comes out of that training.
+The detail. Mixtral 8×7B, a 2023 model, shows how the parameters are
+counted. It has 8 experts, and each expert has the size of a 7B model's feed-
+forward network. Multiplying 8 by 7B would give 56B. The attention and
+embeddings are shared, so the actual total is 47B. About 45B of the 47B sit in
+the experts, which is 96%. In Our reference model the experts hold 28.99B of
+the 30.53B, which is 95%.
+Crry this forwrd: n expert is one smll feed-forwrd network mong
+mny identicl ones, nd the token's 8 experts together hve the width
+of one stndrd feed-forwrd network.
+8×2048=16384
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 11/53

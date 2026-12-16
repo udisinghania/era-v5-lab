@@ -1,0 +1,55 @@
+{
+  "shard_id": "sci-finepdfs-train-000000",
+  "rows_read": 5997,
+  "docs_in_shard": 5993,
+  "left_out": {
+    "secret": 4,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "1a7478f026fa5b47",
+      "d14d57d2f7ae06c9",
+      "cd6b4946f9dc02b1",
+      "7a2569f0a3cbed33"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.111,
+    "median": 0.227,
+    "p99": 0.395,
+    "max": 0.743
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "29c7e818ebe025b0",
+      "n_tokens": 9823,
+      "n_chars": 13224
+    },
+    {
+      "doc_id": "e984188fc87bca98",
+      "n_tokens": 3345,
+      "n_chars": 5505
+    },
+    {
+      "doc_id": "9c87b7160e322d92",
+      "n_tokens": 260,
+      "n_chars": 453
+    },
+    {
+      "doc_id": "eb349934d64a5ee0",
+      "n_tokens": 2964,
+      "n_chars": 5560
+    },
+    {
+      "doc_id": "2e1bd743215fb17a",
+      "n_tokens": 934,
+      "n_chars": 1755
+    }
+  ]
+}

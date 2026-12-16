@@ -1,0 +1,50 @@
+{
+  "login": "AJJAPUSIVA",
+  "contributions": 16,
+  "repositories_checked": 34,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "AJJAPUSIVA/ERA_V5_Assignment_14",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_14"
+    },
+    {
+      "repo": "AJJAPUSIVA/ERA_V5_Assignment_10",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_10"
+    },
+    {
+      "repo": "AJJAPUSIVA/ERA_V5_Assignment_12",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_12"
+    },
+    {
+      "repo": "AJJAPUSIVA/ERA_V5_Assignment_11",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_11"
+    },
+    {
+      "repo": "AJJAPUSIVA/ERA_V5_Assignment_13",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_13"
+    }
+  ],
+  "known": []
+}

@@ -1,0 +1,12 @@
+{
+  "status": "INCOMPLETE_NOT_A_RESULT",
+  "run_id": "g5-source-ready-final-dense-s1235",
+  "steps": 4,
+  "wall_seconds": 55.328928100003395,
+  "timed_out": false,
+  "team7_checkpoint_path": "main/step_00000004-e2",
+  "first_ce": 11.582695662975311,
+  "last_ce": 11.080258965492249,
+  "final_model_sha256": "b18fcad1501c1ac13fcb65648d1a77b264a5dc84febb3351b59cac60394ddf83",
+  "eligible_for_quality_comparison": false
+}

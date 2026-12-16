@@ -1,0 +1,375 @@
+diff --git a/teams/12-quantization/scripts/check_gguf_logits.py b/teams/12-quantization/scripts/check_gguf_logits.py
+index d2deb6700..d5402c94e 100644
+--- a/teams/12-quantization/scripts/check_gguf_logits.py
++++ b/teams/12-quantization/scripts/check_gguf_logits.py
+@@ -28,21 +28,26 @@
+ 
+ 
+ def check(checkpoint: Path, gguf: Path, server: Path, spec_path: Path | None = None, prompts: int = 16,
+-          length: int = 48, tol: float = 0.05, seed: int = 0) -> dict:
++          length: int = 48, tol: float = 0.05, seed: int = 0, drop_router_bias: bool = False) -> dict:
+     import torch
+     sys.path.insert(0, str(export_hf.HARNESS))
+     from week2.model import LanguageModel
+     weights, found = export_hf.find_checkpoint(Path(checkpoint))
+     state = export_hf.load_state(weights)
++    if drop_router_bias:   # the GGUF has no selection bias: compare with G5's routing without it, to test the wiring alone
++        state = {k: torch.zeros_like(v) if k.endswith('.router_bias') else v for k, v in state.items()}
+     spec = export_hf.resolve_spec(state, export_hf.load_spec(spec_path or found))
+     ref = LanguageModel(spec, state['embedding.rows'].numpy(), state['embedding.lengths'].numpy()).eval()
+     # The reference uses the weights the GGUF holds: every matrix rounded to bf16, and the folded embedding table
+     # in place of KE2. What is left is the runtime's own arithmetic, so a small tolerance is a real test.
+     bf16 = lambda t: t.to(torch.bfloat16).float() if t.is_floating_point() and t.ndim > 1 else t
+-    export_hf.load_reference(ref, {k: bf16(v) for k, v in state.items()})
++    export_hf.load_reference(ref, {k: v if k.startswith('codec.') else bf16(v) for k, v in state.items()})
+     table = bf16(export_hf.fold_ke2(state, spec['n_embd']))
+     ref.embedding.forward = lambda ids: table[ids]
+-    length = min(length, spec['block_size'] or length)
++    if export_hf.is_kas(state):   # the folded head, without the output bias that the GGUF cannot hold
++        head_w = bf16(export_hf.fold_kas_head(state)[0])
++        ref.head.forward = lambda h: torch.nn.functional.linear(h, head_w)
++    length = min(length, (spec['block_size'] or length + 1) - 1)   # the server caps its context at the trained one and needs room for the next token
+     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
+     srv = subprocess.Popen([str(server), '-m', str(gguf), '--port', str(port), '-ngl', '0', '-c', str(2 * length),
+                             '--no-webui', '-np', '1'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+@@ -86,10 +91,11 @@ def main():
+     ap.add_argument('--llama-server', type=Path, required=True)
+     ap.add_argument('--spec', type=Path)
+     ap.add_argument('--prompts', type=int, default=16)
++    ap.add_argument('--drop-router-bias', action='store_true', help='give G5\'s model a zero router_bias, as the export does with the same flag')
+     ap.add_argument('--tol', type=float, default=0.05)
+     ap.add_argument('--out', type=Path, help='write the result as JSON')
+     a = ap.parse_args()
+-    r = check(a.checkpoint, a.gguf, a.llama_server, a.spec, a.prompts, tol=a.tol)
++    r = check(a.checkpoint, a.gguf, a.llama_server, a.spec, a.prompts, tol=a.tol, drop_router_bias=a.drop_router_bias)
+     print(f'A3: same top-1 on {r["same_top1"]}/{r["prompts"]} prompts, max log-probability difference '
+           f'{r["max_abs_logprob_diff"]:.4f} (limit {a.tol:g}): {"PASS" if r["passed"] else "FAIL"}', flush=True)
+     if a.out:
+diff --git a/teams/12-quantization/scripts/export_hf.py b/teams/12-quantization/scripts/export_hf.py
+index 64c735e30..d73392e4d 100644
+--- a/teams/12-quantization/scripts/export_hf.py
++++ b/teams/12-quantization/scripts/export_hf.py
+@@ -27,6 +27,11 @@
+ anyway and records the largest bias and a warning in export_report.json; A1 (and A3) then show how far routing differs
+ and A1 does not stop the export.
+ 
++A kas_v2 checkpoint (G5 #717, `head.W_out`) exports too: the input codec x projection becomes embed_tokens [V, d], and
++the head becomes lm_head.weight = beta[L_v] * (positions_v @ W_out.T) + tok_u @ tok_c [V, d], both in token-id order.
++The head also has an output bias (head.unigram, one value per token) that GraniteMoeShared cannot carry: the export
++stops unless --drop-head-bias is given, which exports without it and records its statistics and measured effect.
++
+ --verify N runs test A1 of section 12: N random prompts through G5's model and through `transformers`'
+ GraniteMoeSharedForCausalLM loaded from the export, both fp32 on CPU. It exits 1 unless the largest logit
+ difference is below --verify-tol and the top-1 token is the same at every position.
+@@ -122,7 +127,8 @@ def load_spec(path: Path | None) -> dict:
+ 
+ def resolve_spec(state: dict, given: dict) -> dict:
+     """The full harness spec: sizes from the tensor shapes, the rest from `given`. Stops on anything not exportable."""
+-    known = ('embedding.', 'blocks.', 'norm.weight', 'head.weight', 'mtp_head.weight')
++    kas = is_kas(state)
++    known = ('embedding.', 'blocks.', 'norm.weight', 'mtp_head.weight') + (('head.', 'codec.') if kas else ('head.weight',))
+     strange = sorted(k for k in state if not k.startswith(known))
+     if strange:
+         sys.exit(f'not a G5 LanguageModel checkpoint: unknown tensors {strange[:5]}')
+@@ -131,7 +137,7 @@ def resolve_spec(state: dict, given: dict) -> dict:
+         hit = [k for k in state if part in k or k.endswith(part)]
+         if hit:
+             sys.exit(f'cannot export {why}: {hit[0]}; {UNSUPPORTED}')
+-    vocab, width = state['head.weight'].shape
++    vocab, width = (state['head.unigram'].shape[0], state['head.W_out'].shape[0]) if kas else state['head.weight'].shape
+     n_layer = 1 + max(int(k.split('.')[1]) for k in state if k.startswith('blocks.'))
+     moe = 'blocks.0.moe.'
+     n_exp = state[moe + 'router.weight'].shape[0]
+@@ -153,7 +159,9 @@ def resolve_spec(state: dict, given: dict) -> dict:
+                 rope_theta=float(given['rope_theta']), norm_eps=float(given['norm_eps']),
+                 block_size=int(given.get('block_size') or 0), mtp='mtp_head.weight' in state,
+                 moe=dict(num_experts=n_exp, num_shared=n_shared, top_k=int(given['moe']['top_k']), ffn_hidden=hidden, bias=False,
+-                         bias_gamma=given['moe'].get('bias_gamma')))
++                         bias_gamma=given['moe'].get('bias_gamma')),
++                **(dict(head_mode='kas_v2', ke_max_pos=int(state['embedding.rows'].shape[1]),
++                        **({'kas_prior': given['kas_prior']} if given.get('kas_prior') else {})) if kas else {}))
+     # the spec must not contradict the tensors: a wrong spec file would export a different model silently
+     for key, got in (('vocab_size', vocab), ('n_embd', width), ('n_layer', n_layer), ('n_kv_head', n_kv)):
+         if given.get(key) not in (None, got):
+@@ -166,9 +174,57 @@ def resolve_spec(state: dict, given: dict) -> dict:
+     return spec
+ 
+ 
+-def fold_ke2(state: dict, width: int, chunk: int = 8192):
++def is_kas(state: dict) -> bool:
++    """A kas_v2 checkpoint (G5 #717): the codec, a 2,048-wide input projection and the KAS head instead of head.weight."""
++    return 'head.W_out' in state
++
++
++def kas_codec(state: dict):
++    """The harness' fixed codec, checked against the constants stored in the checkpoint."""
++    import torch
++    sys.path.insert(0, str(HARNESS))
++    from week2.kas_v2 import KASCodec
++    codec = KASCodec()
++    for k in ('G', 'Phi'):
++        if 'codec.' + k in state and not torch.equal(state['codec.' + k].double(), getattr(codec, k)):
++            sys.exit(f'codec.{k} of the checkpoint differs from the public #765 fixture: not the KAS V2 codec')
++    return codec
++
++
++def fold_kas_input(state: dict, width: int, chunk: int = 8192, dtype=None):
++    """KAS input: byte codes (2,048) times the projection, for every id, by running the harness' KASInput in float64."""
++    import torch
++    sys.path.insert(0, str(HARNESS))
++    from week2.kas_v2 import KASInput
++    codec = kas_codec(state)
++    rows, lengths = state['embedding.rows'], state['embedding.lengths']
++    inp = KASInput(rows, lengths, width, codec).double()
++    inp.projection.weight.data.copy_(state['embedding.projection.weight'].double())
++    with torch.no_grad():
++        return torch.cat([inp(torch.arange(i, min(i + chunk, len(rows)))).to(dtype or torch.float32) for i in range(0, len(rows), chunk)])
++
++
++def fold_kas_head(state: dict, chunk: int = 8192, dtype=None):
++    """KAS head -> (weight [V, d] in the original id order, bias [V]): logits = h @ weight.T + bias, exactly (float64):
++    weight = beta[L_v] * (positions_v @ W_out.T) + tok_u @ tok_c, bias = unigram (G5's own identity in test_week2_kas_consumers)."""
++    import torch
++    codec = kas_codec(state)
++    rows, lengths = state['embedding.rows'], state['embedding.lengths'].long()
++    W, beta, U, C = (state[k].double() for k in ('head.W_out', 'head.beta', 'head.tok_u', 'head.tok_c'))
++    with torch.no_grad():
++        parts = []
++        for i in range(0, len(rows), chunk):
++            j = min(i + chunk, len(rows))
++            pos = codec.positions(rows[i:j], lengths[i:j]).reshape(j - i, -1)
++            parts.append((beta[lengths[i:j], None] * (pos @ W.t()) + U[i:j] @ C).to(dtype or torch.float32))
++        return torch.cat(parts), state['head.unigram'].to(dtype or torch.float32)
++
++
++def fold_ke2(state: dict, width: int, chunk: int = 8192, dtype=None):
+     """9.1: the embedding of every id, from the harness module itself (so it includes its eps and std convention)."""
+     import torch
++    if is_kas(state):
++        return fold_kas_input(state, width, chunk, dtype)
+     sys.path.insert(0, str(HARNESS))
+     from week2.model import KE2
+     rows, lengths = state['embedding.rows'], state['embedding.lengths']
+@@ -191,7 +247,7 @@ def convert_state(state: dict, spec: dict) -> dict:
+     import torch
+     f = lambda k: state[k].float()
+     out = {'model.embed_tokens.weight': fold_ke2(state, spec['n_embd']),
+-           'model.norm.weight': f('norm.weight'), 'lm_head.weight': f('head.weight')}
++           'model.norm.weight': f('norm.weight'), 'lm_head.weight': fold_kas_head(state)[0] if is_kas(state) else f('head.weight')}
+     E, S = spec['moe']['num_experts'], spec['moe']['num_shared']
+     for i in range(spec['n_layer']):
+         g, h = f'blocks.{i}.', f'model.layers.{i}.'
+@@ -243,16 +299,33 @@ def verify(state: dict, spec: dict, config, new_state: dict, n_prompts: int, tol
+     T = min(spec['block_size'] or 64, 64)
+     gen = torch.Generator().manual_seed(seed)
+     worst, same, total = 0.0, 0, 0
++    kas = is_kas(state)
++    eff = dict(same_top1=0, max_abs_logit_diff=0.0, kl_nats_sum=0.0)
+     with torch.no_grad():
+         for _ in range(n_prompts):
+             ids = torch.randint(0, spec['vocab_size'], (1, T), generator=gen)
+             a = ref(ids, torch.ones_like(ids, dtype=torch.bool))
+             b = hf(input_ids=ids).logits
++            if kas:   # the HF head has no output bias: A1 tests the fold without it, and the bias effect is measured apart
++                full = a
++                a = a - state['head.unigram'].float()
++                eff['same_top1'] += (full.argmax(-1) == b.argmax(-1)).sum().item()
++                eff['max_abs_logit_diff'] = max(eff['max_abs_logit_diff'], (full - b).abs().max().item())
++                eff['kl_nats_sum'] += torch.nn.functional.kl_div(b.log_softmax(-1), full.log_softmax(-1), log_target=True,
++                                                                 reduction='sum').item()
+             worst = max(worst, (a - b).abs().max().item())
+-            same += (a.argmax(-1) == b.argmax(-1)).sum().item()
++            # a position whose two best logits are within 2 x tol may flip within the tolerance, so it does not count against top-1
++            top2 = a.topk(2, dim=-1).values
++            same += ((a.argmax(-1) == b.argmax(-1)) | (top2[..., 0] - top2[..., 1] <= 2 * tol)).sum().item()
+             total += T
+-    return dict(test='A1', prompts=n_prompts, tokens_per_prompt=T, max_abs_logit_diff=worst, tolerance=tol,
+-                same_top1=same, positions=total, passed=bool(worst <= tol and same == total))
++    out = dict(test='A1', prompts=n_prompts, tokens_per_prompt=T, max_abs_logit_diff=worst, tolerance=tol,
++               same_top1=same, positions=total, passed=bool(worst <= tol and same == total))
++    if kas:
++        out['head_bias_effect'] = dict(
++            note='G5 model with its unigram bias against the export without it, same random prompts and random ids: not a trained model',
++            same_top1=eff['same_top1'], positions=total, max_abs_logit_diff=eff['max_abs_logit_diff'],
++            mean_kl_nats=eff['kl_nats_sum'] / total)
++    return out
+ 
+ 
+ def token_id(tokenizer_json: Path, token: str):
+@@ -263,7 +336,7 @@ def token_id(tokenizer_json: Path, token: str):
+ 
+ def export(checkpoint: Path, out: Path, spec_path: Path | None = None, tokenizer: Path | None = None,
+            bos: str = '<|begin_of_text|>', eos: str = '<|endoftext|>', pad: str = '<|pad|>', dtype: str = 'bf16',
+-           n_verify: int = 0, tol: float = 1e-3, drop_router_bias: bool = False) -> dict:
++           n_verify: int = 0, tol: float = 1e-3, drop_router_bias: bool = False, drop_head_bias: bool = False) -> dict:
+     import torch
+     from safetensors.torch import save_file
+     from transformers import GraniteMoeSharedForCausalLM
+@@ -276,6 +349,15 @@ def export(checkpoint: Path, out: Path, spec_path: Path | None = None, tokenizer
+                  f'The router_bias picks the experts in G5, and GraniteMoeShared (Hugging Face and llama.cpp) has no selection bias, '
+                  f'so the exported model would route differently from the checkpoint. --drop-router-bias exports anyway; '
+                  f'A1 and A3 then show the difference.')
++    kas_bias = None
++    if is_kas(state):
++        u = state['head.unigram'].float()
++        kas_bias = dict(max_abs=float(u.abs().max()), std=float(u.std()), mean=float(u.mean()), min=float(u.min()), max=float(u.max()))
++        if kas_bias['max_abs'] > 0 and not drop_head_bias:
++            sys.exit(f'refusing: the KAS V2 head has an output bias (head.unigram, one value per token, largest absolute value '
++                     f'{kas_bias["max_abs"]:.3g}, std {kas_bias["std"]:.3g}), and GraniteMoeShared (Hugging Face and llama.cpp) has no lm_head bias. '
++                     f'The exported model would score every token without its log prior. --drop-head-bias exports anyway and records '
++                     f'the bias statistics and its measured effect in export_report.json.')
+     ids = {name: token_id(tokenizer, tok) if tokenizer else None for name, tok in (('bos', bos), ('eos', eos), ('pad', pad))}
+     if tokenizer:
+         n_tok = 1 + max(max(json.loads(Path(tokenizer).read_text(encoding='utf-8'))['model']['vocab'].values()),
+@@ -296,7 +378,7 @@ def export(checkpoint: Path, out: Path, spec_path: Path | None = None, tokenizer
+         sys.exit(f'export does not match transformers\' GraniteMoeSharedForCausalLM: {diff[:5]}')
+     report = dict(checkpoint=str(weights), checkpoint_sha256=file_sha256(weights), spec=spec, dtype=dtype,
+                   parameters=sum(v.numel() for v in new_state.values()),
+-                  dropped=sorted(k for k in state if k == 'mtp_head.weight' or k.startswith('embedding.') or k.endswith('.router_bias')),
++                  dropped=sorted(k for k in state if k == 'mtp_head.weight' or k.startswith(('embedding.', 'codec.')) or k.endswith('.router_bias') or (kas_bias is not None and k.startswith('head.'))),
+                   token_ids=ids)
+     report['router_bias'] = dict(
+         rb, action=('absent from the checkpoint' if not rb['present'] else 'dropped with --drop-router-bias' if rb['active']
+@@ -305,8 +387,16 @@ def export(checkpoint: Path, out: Path, spec_path: Path | None = None, tokenizer
+                        f'{rb["bias_gamma"]}), which GraniteMoeShared cannot represent. Read A1 and A3 with that in mind.'}
+            if rb['active'] else {}))
+     if rb['active']: print('WARNING:', report['router_bias']['warning'], flush=True)
++    if kas_bias is not None:
++        report['kas_v2'] = dict(folded='input codec x projection -> embed_tokens [V, d]; head -> lm_head.weight [V, d] in id order',
++                                head_bias=dict(kas_bias, action='dropped with --drop-head-bias' if kas_bias['max_abs'] > 0 else 'all zero, dropped',
++                                               **({'warning': 'the export has no unigram output bias: logits differ from the checkpoint by head.unigram '
++                                                              '(see verify.head_bias_effect)'} if kas_bias['max_abs'] > 0 else {})))
++        if kas_bias['max_abs'] > 0: print('WARNING:', report['kas_v2']['head_bias']['warning'], flush=True)
+     if n_verify:
+         report['verify'] = verify(state, spec, config, new_state, n_verify, tol)
++        if kas_bias is not None and 'head_bias_effect' in report['verify']:
++            report['kas_v2']['head_bias']['effect'] = report['verify']['head_bias_effect']
+         v = report['verify']
+         print(f'A1: max logit difference {v["max_abs_logit_diff"]:.3g} (limit {tol:g}), same top-1 on '
+               f'{v["same_top1"]}/{v["positions"]} positions: {"PASS" if v["passed"] else "FAIL"}', flush=True)
+@@ -348,8 +438,10 @@ def main():
+     ap.add_argument('--verify-tol', type=float, default=1e-3, help='largest fp32 logit difference allowed in A1')
+     ap.add_argument('--drop-router-bias', action='store_true', help='export a checkpoint whose router_bias is not zero, '
+                     'although the exported model routes differently (recorded in export_report.json)')
++    ap.add_argument('--drop-head-bias', action='store_true', help='export a KAS V2 checkpoint without its output bias (head.unigram), '
++                    'which GraniteMoeShared cannot carry; the bias statistics and effect go to export_report.json')
+     a = ap.parse_args()
+-    export(a.checkpoint, a.out, a.spec, a.tokenizer, a.bos, a.eos, a.pad, a.dtype, a.verify, a.verify_tol, a.drop_router_bias)
++    export(a.checkpoint, a.out, a.spec, a.tokenizer, a.bos, a.eos, a.pad, a.dtype, a.verify, a.verify_tol, a.drop_router_bias, a.drop_head_bias)
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/teams/12-quantization/scripts/quantize_eval.py b/teams/12-quantization/scripts/quantize_eval.py
+index 67463a483..d6e623423 100644
+--- a/teams/12-quantization/scripts/quantize_eval.py
++++ b/teams/12-quantization/scripts/quantize_eval.py
+@@ -224,7 +224,7 @@ def prepare_checkpoint(args, py, work, name):
+         if out.exists(): shutil.rmtree(out)
+         run([py, EXPORT_HF, '--checkpoint', ckpt, '--out', out, '--tokenizer', args.tokenizer, '--bos', args.bos,
+              '--eos', args.eos, '--verify', args.verify, *(['--spec', args.spec] if args.spec else []),
+-             *(['--drop-router-bias'] if args.drop_router_bias else [])])
++             *(['--drop-router-bias'] if args.drop_router_bias else []), *(['--drop-head-bias'] if args.drop_head_bias else [])])
+     return out, json.loads(report.read_text(encoding='utf-8'))
+ 
+ 
+@@ -437,6 +437,8 @@ def main():
+     ap.add_argument('--verify', type=int, default=64, help='prompts for test A1 during the export of a G5 checkpoint')
+     ap.add_argument('--drop-router-bias', action='store_true', help='export a G5 checkpoint whose router_bias is not zero (export_hf.py): '
+                     'the exported model routes differently, and A1/A3 show by how much')
++    ap.add_argument('--drop-head-bias', action='store_true', help='export a KAS V2 checkpoint without its output bias (export_hf.py): '
++                    'GraniteMoeShared has no lm_head bias')
+     ap.add_argument('--roundtrip', action='store_true', help='also run tokenizer/gguf_roundtrip.py on the bf16 GGUF: llama.cpp '
+                     'must give the token ids of --tokenizer on held-out text (downloads about 20 MB the first time)')
+     ap.add_argument('--no-a3', action='store_true', help="skip test A3 (llama.cpp on the bf16 GGUF against G5's model)")
+@@ -506,7 +508,8 @@ def main():
+         a3_path = work / f'{name}-a3.json'
+         if not a3_path.exists():
+             subprocess.run([str(py), str(CHECK_GGUF), '--checkpoint', str(Path(args.checkpoint).expanduser()), '--gguf', str(bf16),
+-                            '--llama-server', sbin, '--out', str(a3_path), *(['--spec', args.spec] if args.spec else [])])
++                            '--llama-server', sbin, '--out', str(a3_path), *(['--spec', args.spec] if args.spec else []),
++                            *(['--drop-router-bias'] if args.drop_router_bias else [])])
+         if not a3_path.exists(): sys.exit('test A3 did not run (see the error above); --no-a3 skips it')
+         a3 = json.loads(a3_path.read_text(encoding='utf-8'))
+         if not a3['passed']:  # reported, not fatal: the limit is not calibrated on a trained checkpoint yet
+diff --git a/teams/12-quantization/scripts/test_export_hf.py b/teams/12-quantization/scripts/test_export_hf.py
+index 00d12a837..fbc58e4de 100644
+--- a/teams/12-quantization/scripts/test_export_hf.py
++++ b/teams/12-quantization/scripts/test_export_hf.py
+@@ -218,5 +218,77 @@ def test_a_really_missing_weight_still_fails(self):
+             export_hf.load_reference(random_model(m), state)
+ 
+ 
++FIXTURE = HERE.parents[1] / '04-ke2/fixtures/kas_v2'
++
++
++class KasV2Tests(unittest.TestCase):
++    """G5 #717: the KAS V2 input codec and head fold into a plain embedding table and a linear head (bias = unigram)."""
++    @classmethod
++    def setUpClass(cls):
++        sys.path.insert(0, str(FIXTURE))
++        import check_kas_v2_fixture as fx
++        cls.z = np.load(fx.NPZ, allow_pickle=False)
++        z, T = cls.z, torch.from_numpy
++        cls.state = {'codec.G': T(z['G']), 'codec.Phi': T(z['Phi']), 'embedding.rows': T(z['bytes']), 'embedding.lengths': T(z['lengths']),
++                     'embedding.projection.weight': T(z['W_proj'].T.copy()), 'head.W_out': T(z['W_out']), 'head.beta': T(z['beta']),
++                     'head.unigram': T(z['unigram']), 'head.tok_u': T(z['tok_u']), 'head.tok_c': T(z['tok_c'])}
++
++    def test_folded_embedding_is_the_fixtures_E(self):
++        E = export_hf.fold_ke2(self.state, 32, dtype=torch.float64).numpy()
++        self.assertLess(np.abs(E - self.z['E']).max(), 1e-10)
++
++    def test_folded_head_is_the_fixtures_logits_with_the_bias_and_without_it_is_off_by_the_unigram(self):
++        W, b = export_hf.fold_kas_head(self.state, dtype=torch.float64)
++        h = torch.from_numpy(self.z['h'])
++        self.assertLess((h @ W.T + b - torch.from_numpy(self.z['logits'])).abs().max().item(), 1e-10)
++        self.assertEqual(tuple(W.shape), (48, 32))   # [V, d], in the fixture's (id) order
++        no_bias = h @ W.T - torch.from_numpy(self.z['logits'])
++        self.assertLess((no_bias + b).abs().max().item(), 1e-10)   # what dropping the bias costs is exactly -unigram
++
++    def test_other_codec_constants_are_refused(self):
++        bad = dict(self.state, **{'codec.G': self.state['codec.G'] * 2})
++        with self.assertRaises(SystemExit):
++            export_hf.fold_kas_head(bad)
++
++    def test_kas_checkpoint_is_recognised_and_old_one_is_not(self):
++        self.assertTrue(export_hf.is_kas(self.state)); self.assertFalse(export_hf.is_kas({'head.weight': 0}))
++
++
++class KasExportTests(unittest.TestCase):
++    """A small random kas_v2 model on the real p1536 vocabulary size (the prior needs 131,072 ids)."""
++    @classmethod
++    def setUpClass(cls):
++        cls.m = spec(vocab_size=131072, head_mode='kas_v2', moe=dict(bias_gamma=0.0))
++        cls.model = random_model(cls.m)
++
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory(); self.dir = Path(self.tmp.name)
++        run = self.dir / 'run'; run.mkdir()
++        torch.save({'model': self.model.state_dict(), 'step': 3}, run / 'checkpoint.pt')
++        (run / 'manifest.json').write_text(json.dumps({'config': {'model': self.m}}), encoding='utf-8')
++        self.run = run
++
++    def tearDown(self):
++        self.tmp.cleanup()
++
++    def test_without_the_flag_the_output_bias_stops_the_export(self):
++        with self.assertRaises(SystemExit) as c:
++            quiet_export(self.run, self.dir / 'hf', dtype='fp32')
++        for part in ('head.unigram', 'no lm_head bias', '--drop-head-bias'):
++            self.assertIn(part, str(c.exception))
++
++    def test_flag_exports_a_table_and_a_head_that_match_g5_without_the_bias(self):
++        r = quiet_export(self.run, self.dir / 'hf', dtype='fp32', n_verify=2, tol=1e-4, drop_head_bias=True)
++        self.assertTrue(r['verify']['passed'], r['verify'])            # the fold is exact; only the bias is missing
++        hb = r['kas_v2']['head_bias']
++        self.assertEqual(hb['action'], 'dropped with --drop-head-bias'); self.assertGreater(hb['max_abs'], 0)
++        self.assertIn('same_top1', hb['effect']); self.assertIn('warning', hb)
++        self.assertGreater(hb['effect']['max_abs_logit_diff'], 0)       # the bias is not nothing
++        from safetensors.torch import load_file
++        t = load_file(str(self.dir / 'hf' / 'model.safetensors'))
++        self.assertEqual(tuple(t['lm_head.weight'].shape), (131072, 32)); self.assertEqual(tuple(t['model.embed_tokens.weight'].shape), (131072, 32))
++        self.assertNotIn('lm_head.bias', t)
++
++
+ if __name__ == '__main__':
+     unittest.main(verbosity=1)

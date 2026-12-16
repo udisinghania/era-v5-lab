@@ -1,0 +1,270 @@
+{
+  "tool": "run_pipeline.py",
+  "run_id": "test-run",
+  "config": {
+    "run_id": "test-run",
+    "out": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\tmp\\audit-g1-data\\test_a_row_past_the_part_fails0\\runs",
+    "stages": {
+      "clean": {
+        "mode": "adopt",
+        "output": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\tmp\\audit-g1-data\\test_a_row_past_the_part_fails0\\cleaned"
+      },
+      "overlap": {
+        "mode": "adopt",
+        "output": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\tmp\\audit-g1-data\\test_a_row_past_the_part_fails0\\overlap"
+      },
+      "dedup": {
+        "mode": "adopt",
+        "output": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\tmp\\audit-g1-data\\test_a_row_past_the_part_fails0\\dedup"
+      },
+      "f2": {
+        "script": "D:\\github_repos\\era-v5-lab\\teams\\01-data-a\\pipeline\\tests\\fake_run_f2.py"
+      }
+    }
+  },
+  "code_sha256": "4e28f87fee6b77e523201c8edecefb162e3ceb3b2e1e0a8df67a8fcda3761163",
+  "git_commit": "3d7c3f8fe3ab6d937b74bcff666a2ca5f81cc7e9",
+  "python": "3.10.14",
+  "pyarrow": "25.0.1",
+  "stages": [
+    {
+      "stage": "clean",
+      "mode": "adopt",
+      "command": null,
+      "code_sha256": null,
+      "output": "C:/Users/udisi/Documents/Codex/2026-11-28/g5-final-week-briefing/tmp/audit-g1-data/test_a_row_past_the_part_fails0/cleaned",
+      "counts": {
+        "rows": 13,
+        "by_split": {
+          "train": 11,
+          "heldout": 2
+        },
+        "by_part": {
+          "train/code-go/part-00000.parquet": 5,
+          "train/code-go/part-00001.parquet": 3,
+          "train/en-dclm/part-00000.parquet": 3,
+          "heldout/code-go/part-00000.parquet": 2
+        }
+      },
+      "job_summary_checked": false,
+      "digest": "701f7378cc1669b86750bac53a87e6004ccd73148973d5c7d3819a87b1466137",
+      "files": 4,
+      "checks": [],
+      "seconds": 0.0
+    },
+    {
+      "stage": "overlap",
+      "mode": "adopt",
+      "command": null,
+      "code_sha256": null,
+      "output": "C:/Users/udisi/Documents/Codex/2026-11-28/g5-final-week-briefing/tmp/audit-g1-data/test_a_row_past_the_part_fails0/overlap",
+      "counts": {
+        "documents_all": 13,
+        "parts": 4,
+        "files_sha256": {
+          "overlap_matches.csv": "4912f89655e3fed7bfb95b1d3da8659ad46b756b2c9cef466db7c8e25bb9eaf2",
+          "overlap_docs.parquet": "be9991be37bf1bb251782ba76a0ef8516e7bda59893b6e8c9ce4ede9ba7a9307"
+        }
+      },
+      "digest": "ca6b0bbb7078f8459a2868ef9156ac47491881a2b2e1bf2acd84d2ac08c338a1",
+      "files": 3,
+      "checks": [
+        {
+          "check": "overlap finished",
+          "ok": true,
+          "detail": "status 'complete'"
+        },
+        {
+          "check": "overlap read every cleaned row",
+          "ok": true,
+          "detail": "overlap documents_all 13, cleaned rows 13"
+        },
+        {
+          "check": "overlap read these cleaned parts",
+          "ok": true,
+          "detail": "0 part(s) differ in name or row count, e.g. "
+        },
+        {
+          "check": "overlap read these cleaned bytes",
+          "ok": true,
+          "detail": "0 part(s) differ or have no input sha256, e.g. []"
+        },
+        {
+          "check": "overlap_matches.csv matches overlap's summary",
+          "ok": true,
+          "detail": "4912f89655e3\u2026 vs 4912f89655e3\u2026"
+        },
+        {
+          "check": "overlap_docs.parquet matches overlap's summary",
+          "ok": true,
+          "detail": "be9991be37bf\u2026 vs be9991be37bf\u2026"
+        }
+      ],
+      "seconds": 0.0
+    },
+    {
+      "stage": "dedup",
+      "mode": "adopt",
+      "command": null,
+      "code_sha256": null,
+      "output": "C:/Users/udisi/Documents/Codex/2026-11-28/g5-final-week-briefing/tmp/audit-g1-data/test_a_row_past_the_part_fails0/dedup",
+      "counts": {
+        "remove_list_rows": 2,
+        "removed": 2,
+        "heldout_removed": 0,
+        "groups": 2
+      },
+      "digest": "ab2a2ecb6424e5ee37d5106869611583cd344e32568a76e35df87188ccba9678",
+      "files": 4,
+      "checks": [
+        {
+          "check": "dedup finished",
+          "ok": true,
+          "detail": "status 'complete'"
+        },
+        {
+          "check": "dedup used this overlap run",
+          "ok": true,
+          "detail": "dedup checked [('overlap_docs.parquet', 'be9991be37bf'), ('overlap_matches.csv', '4912f89655e3')], the adopted overlap has [('overlap_docs.parquet', 'be9991be37bf'), ('overlap_matches.csv', '4912f89655e3')]"
+        },
+        {
+          "check": "dedup saw overlap's documents",
+          "ok": true,
+          "detail": "dedup documents_all 13, overlap 13"
+        },
+        {
+          "check": "dedup summary matches its remove list",
+          "ok": true,
+          "detail": "summary removed 2, remove_list.csv rows 2"
+        },
+        {
+          "check": "dedup removed no held-out doc",
+          "ok": true,
+          "detail": "heldout_removed 0 (rule 0)"
+        }
+      ],
+      "seconds": 0.0
+    },
+    {
+      "stage": "apply",
+      "mode": "run",
+      "command": [
+        "teams/01-data-a/pipeline/apply_dedup.py"
+      ],
+      "code_sha256": "d51bd7ca74fc277f6c5b253bccdbe0ac03a437bfe5163fc6e0b1cc23648e92be",
+      "output": "deduped",
+      "counts": {
+        "rows": 13,
+        "removed": 2,
+        "kept": 11,
+        "kept_by_split": {
+          "train": 9,
+          "heldout": 2
+        }
+      },
+      "digest": "6fe1d0a5c80ded0ee5e40446dd214781f58685d8df2e05f249479a2466630667",
+      "files": 5,
+      "checks": [
+        {
+          "check": "apply read every cleaned row",
+          "ok": true,
+          "detail": "apply rows 13, cleaned rows 13"
+        },
+        {
+          "check": "apply removed the remove list",
+          "ok": true,
+          "detail": "apply removed 2, remove list 2"
+        }
+      ],
+      "seconds": 0.1
+    }
+  ],
+  "checks": [
+    {
+      "check": "overlap finished",
+      "ok": true,
+      "detail": "status 'complete'",
+      "stage": "overlap"
+    },
+    {
+      "check": "overlap read every cleaned row",
+      "ok": true,
+      "detail": "overlap documents_all 13, cleaned rows 13",
+      "stage": "overlap"
+    },
+    {
+      "check": "overlap read these cleaned parts",
+      "ok": true,
+      "detail": "0 part(s) differ in name or row count, e.g. ",
+      "stage": "overlap"
+    },
+    {
+      "check": "overlap read these cleaned bytes",
+      "ok": true,
+      "detail": "0 part(s) differ or have no input sha256, e.g. []",
+      "stage": "overlap"
+    },
+    {
+      "check": "overlap_matches.csv matches overlap's summary",
+      "ok": true,
+      "detail": "4912f89655e3\u2026 vs 4912f89655e3\u2026",
+      "stage": "overlap"
+    },
+    {
+      "check": "overlap_docs.parquet matches overlap's summary",
+      "ok": true,
+      "detail": "be9991be37bf\u2026 vs be9991be37bf\u2026",
+      "stage": "overlap"
+    },
+    {
+      "check": "dedup finished",
+      "ok": true,
+      "detail": "status 'complete'",
+      "stage": "dedup"
+    },
+    {
+      "check": "dedup used this overlap run",
+      "ok": true,
+      "detail": "dedup checked [('overlap_docs.parquet', 'be9991be37bf'), ('overlap_matches.csv', '4912f89655e3')], the adopted overlap has [('overlap_docs.parquet', 'be9991be37bf'), ('overlap_matches.csv', '4912f89655e3')]",
+      "stage": "dedup"
+    },
+    {
+      "check": "dedup saw overlap's documents",
+      "ok": true,
+      "detail": "dedup documents_all 13, overlap 13",
+      "stage": "dedup"
+    },
+    {
+      "check": "dedup summary matches its remove list",
+      "ok": true,
+      "detail": "summary removed 2, remove_list.csv rows 2",
+      "stage": "dedup"
+    },
+    {
+      "check": "dedup removed no held-out doc",
+      "ok": true,
+      "detail": "heldout_removed 0 (rule 0)",
+      "stage": "dedup"
+    },
+    {
+      "check": "apply read every cleaned row",
+      "ok": true,
+      "detail": "apply rows 13, cleaned rows 13",
+      "stage": "apply"
+    },
+    {
+      "check": "apply removed the remove list",
+      "ok": true,
+      "detail": "apply removed 2, remove list 2",
+      "stage": "apply"
+    }
+  ],
+  "totals": {
+    "cleaned": 13,
+    "removed_by_dedup": 2
+  },
+  "intermediates": {
+    "mode": "keep"
+  },
+  "inventory": null
+}

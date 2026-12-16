@@ -1,0 +1,14 @@
+{
+  "python": "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+  "python_version": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:40:08) [MSC v.1938 64 bit (AMD64)]",
+  "versions": {
+    "torch": "2.5.1",
+    "numpy": "2.2.5",
+    "tokenizers": "0.20.3",
+    "PyYAML": "6.0.3"
+  },
+  "cuda_runtime": "12.1",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "scope": "Correctness tests only; no training"
+}

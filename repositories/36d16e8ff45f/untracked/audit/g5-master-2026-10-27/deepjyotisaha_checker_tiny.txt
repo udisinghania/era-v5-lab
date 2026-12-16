@@ -1,0 +1,4 @@
+Checking tiny_moe.yaml (+ lr_tiny.yaml, data_mix.yaml)
+  WAITING output_head.ke2_output_shape             config_v0.yaml:79        G4, KE2 output shape, 27 Oct
+  WAITING production.mix                           data_mix.yaml:5          TSAI sets the data mix of the first training weeks (plan sheet, Data A week 3)
+Result: 107 ok, 2 waiting (open, with a source), 0 errors

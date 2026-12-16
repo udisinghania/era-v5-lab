@@ -1,0 +1,7 @@
+{
+  "owner": "Udit",
+  "device": "cuda",
+  "byte_identical": true,
+  "trace_lines": 30,
+  "controlled_fixture": false
+}

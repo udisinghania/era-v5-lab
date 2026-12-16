@@ -1,0 +1,3041 @@
+[
+  {
+    "login": "patilvijay23",
+    "contributions": 89,
+    "repositories_checked": 9,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "patilvijay23/llm-erav5",
+        "branch": "main",
+        "score": 5,
+        "description": "repo for course work",
+        "fork": false,
+        "url": "https://github.com/patilvijay23/llm-erav5"
+      },
+      {
+        "repo": "patilvijay23/llm-erav5-attention-evolution-timeline",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/patilvijay23/llm-erav5-attention-evolution-timeline"
+      },
+      {
+        "repo": "patilvijay23/llm-erav5-s7-reversible-kronecker",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/patilvijay23/llm-erav5-s7-reversible-kronecker"
+      },
+      {
+        "repo": "patilvijay23/llm-erav5-training-data-pipeline",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/patilvijay23/llm-erav5-training-data-pipeline"
+      }
+    ],
+    "known": [
+      [
+        "patilvijay23/llm-erav5",
+        "s14"
+      ]
+    ]
+  },
+  {
+    "login": "sandeepkunkunuru",
+    "contributions": 74,
+    "repositories_checked": 44,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "sandeepkunkunuru/era-v5",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 (The School of AI) \u2014 interactive, browser-verifiable proofs and data-design assignments for building an India-first LLM. Live: https://era-v5.netlify.app",
+        "fork": false,
+        "url": "https://github.com/sandeepkunkunuru/era-v5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "theschoolofai",
+    "contributions": 71,
+    "repositories_checked": 40,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "theschoolofai/S14Code",
+        "branch": "main",
+        "score": 13,
+        "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+        "fork": false,
+        "url": "https://github.com/theschoolofai/S14Code"
+      },
+      {
+        "repo": "theschoolofai/S14Proof",
+        "branch": "main",
+        "score": 13,
+        "description": "Session 14 proof/benchmark harness \u2014 verifies S14Code end-to-end (catalog, injection wall, HITL, reconnect)",
+        "fork": false,
+        "url": "https://github.com/theschoolofai/S14Proof"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "pradeep-kumar-gs",
+    "contributions": 66,
+    "repositories_checked": 35,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "pradeep-kumar-gs/ERAv5-public",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/pradeep-kumar-gs/ERAv5-public"
+      }
+    ],
+    "known": [
+      [
+        "pradeep-kumar-gs/ERAv5-public",
+        "s14"
+      ]
+    ]
+  },
+  {
+    "login": "rahulni",
+    "contributions": 66,
+    "repositories_checked": 42,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "rahulni/Synthetic-Data-Self-Distillation",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA4 final project: The-School-of-AI",
+        "fork": false,
+        "url": "https://github.com/rahulni/Synthetic-Data-Self-Distillation"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "smitasasindran",
+    "contributions": 63,
+    "repositories_checked": 13,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "smitasasindran/era5",
+        "branch": "master",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/smitasasindran/era5"
+      },
+      {
+        "repo": "smitasasindran/era4",
+        "branch": "master",
+        "score": 5,
+        "description": " The School of AI - ERA 4 Assignments",
+        "fork": false,
+        "url": "https://github.com/smitasasindran/era4"
+      },
+      {
+        "repo": "smitasasindran/EVA5-1",
+        "branch": "master",
+        "score": 5,
+        "description": "The School of AI - Extensive Vision Program Repo",
+        "fork": true,
+        "url": "https://github.com/smitasasindran/EVA5-1"
+      },
+      {
+        "repo": "smitasasindran/ERA_V4-S9",
+        "branch": "main",
+        "score": 4,
+        "description": "Assignment9 - Train a Resnet50  model on Imagenet dataset from scratch",
+        "fork": false,
+        "url": "https://github.com/smitasasindran/ERA_V4-S9"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "vaibh27",
+    "contributions": 60,
+    "repositories_checked": 5,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "vaibh27/era-v5",
+        "branch": "main",
+        "score": 9,
+        "description": "Assignment Submission for School of AI ERAv5",
+        "fork": false,
+        "url": "https://github.com/vaibh27/era-v5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "kunal2016",
+    "contributions": 57,
+    "repositories_checked": 19,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "kunal2016/mixture-of-experts",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/kunal2016/mixture-of-experts"
+      }
+    ],
+    "known": [
+      [
+        "kunal2016/mixture-of-experts",
+        ""
+      ]
+    ]
+  },
+  {
+    "login": "SreekanthZipsy",
+    "contributions": 45,
+    "repositories_checked": 14,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "SreekanthZipsy/ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/SreekanthZipsy/ERAV5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "saitej123",
+    "contributions": 44,
+    "repositories_checked": 167,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "saitej123/ERA-V5-Week-14",
+        "branch": "master",
+        "score": 18,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-14"
+      },
+      {
+        "repo": "saitej123/S14Code",
+        "branch": "main",
+        "score": 13,
+        "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+        "fork": true,
+        "url": "https://github.com/saitej123/S14Code"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-12",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-12"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-13",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-13"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-11",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-11"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-10",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-10"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-9",
+        "branch": "main",
+        "score": 9,
+        "description": "Loss harness: output heads, chunked CE, and a t+2 head. A hidden state is not a prediction.",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-9"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-8",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-8"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-7",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-7"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-5",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-5"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-6",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-6"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-3",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-3"
+      },
+      {
+        "repo": "saitej123/ERA-V5-Week-2",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V5-Week-2"
+      },
+      {
+        "repo": "saitej123/session-14-assignment-saitej123",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/session-14-assignment-saitej123"
+      },
+      {
+        "repo": "saitej123/G10-Local-Run-ERA-V5",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/G10-Local-Run-ERA-V5"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_24",
+        "branch": "master",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_24"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_12",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_12"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_13",
+        "branch": "master",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_13"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_11",
+        "branch": "master",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_11"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_8",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_8"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_6",
+        "branch": "master",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_6"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_4",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_4"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_5",
+        "branch": "master",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_5"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_3",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_3"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_2",
+        "branch": "master",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_2"
+      },
+      {
+        "repo": "saitej123/ERA_V3_Session_1",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA_V3_Session_1"
+      },
+      {
+        "repo": "saitej123/ERA-V1--PyTorch",
+        "branch": "master",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/saitej123/ERA-V1--PyTorch"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "pyru",
+    "contributions": 40,
+    "repositories_checked": 44,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "pyru/S14_ERAv5",
+        "branch": "main",
+        "score": 18,
+        "description": "S14_ERAv5",
+        "fork": false,
+        "url": "https://github.com/pyru/S14_ERAv5"
+      },
+      {
+        "repo": "pyru/S14Code",
+        "branch": "main",
+        "score": 13,
+        "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+        "fork": true,
+        "url": "https://github.com/pyru/S14Code"
+      },
+      {
+        "repo": "pyru/S13_ERAv5",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/pyru/S13_ERAv5"
+      },
+      {
+        "repo": "pyru/S11_ERAv5",
+        "branch": "main",
+        "score": 5,
+        "description": "S11_ERAv5",
+        "fork": false,
+        "url": "https://github.com/pyru/S11_ERAv5"
+      },
+      {
+        "repo": "pyru/glassbox-gpt",
+        "branch": "main",
+        "score": 5,
+        "description": "S#10_ERAv5",
+        "fork": false,
+        "url": "https://github.com/pyru/glassbox-gpt"
+      },
+      {
+        "repo": "pyru/S-9_ERAv5",
+        "branch": "main",
+        "score": 5,
+        "description": "S#9_ERAv5",
+        "fork": false,
+        "url": "https://github.com/pyru/S-9_ERAv5"
+      },
+      {
+        "repo": "pyru/S-8_ERAv5",
+        "branch": "main",
+        "score": 5,
+        "description": "Modern Attention Variants",
+        "fork": false,
+        "url": "https://github.com/pyru/S-8_ERAv5"
+      },
+      {
+        "repo": "pyru/S7_ERAv5",
+        "branch": "main",
+        "score": 5,
+        "description": "Advancing Kronecker Embeddings Through Experimentation",
+        "fork": false,
+        "url": "https://github.com/pyru/S7_ERAv5"
+      },
+      {
+        "repo": "pyru/S-6_ERAv5",
+        "branch": "main",
+        "score": 5,
+        "description": "Training Data Execution System",
+        "fork": false,
+        "url": "https://github.com/pyru/S-6_ERAv5"
+      },
+      {
+        "repo": "pyru/S-5_ERAv5",
+        "branch": "main",
+        "score": 5,
+        "description": "Design defensible V5 mixture",
+        "fork": false,
+        "url": "https://github.com/pyru/S-5_ERAv5"
+      },
+      {
+        "repo": "pyru/TSAI",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/pyru/TSAI"
+      }
+    ],
+    "known": [
+      [
+        "pyru/S14_ERAv5",
+        ""
+      ]
+    ]
+  },
+  {
+    "login": "s9k96",
+    "contributions": 38,
+    "repositories_checked": 23,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "TharunSivamani",
+    "contributions": 38,
+    "repositories_checked": 54,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "TharunSivamani/Dense-to-MoE",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/TharunSivamani/Dense-to-MoE"
+      },
+      {
+        "repo": "TharunSivamani/ERA-V1",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/TharunSivamani/ERA-V1"
+      }
+    ],
+    "known": [
+      [
+        "TharunSivamani/Dense-to-MoE",
+        ""
+      ]
+    ]
+  },
+  {
+    "login": "shankarpandala",
+    "contributions": 37,
+    "repositories_checked": 93,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "shankarpandala/era-v5",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA-V5 LLM engineering assignments covering tokenization, data preparation, transformer internals, embeddings, and reproducible model-training systems.",
+        "fork": false,
+        "url": "https://github.com/shankarpandala/era-v5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "shivman",
+    "contributions": 31,
+    "repositories_checked": 58,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "shivman/linear-to-moe-A14ERAV5",
+        "branch": "main",
+        "score": 14,
+        "description": "ERA V5 Session 14 \u2014 dense linear model converted to an MoE",
+        "fork": false,
+        "url": "https://github.com/shivman/linear-to-moe-A14ERAV5"
+      },
+      {
+        "repo": "shivman/session1-assignment-era-v5",
+        "branch": "main",
+        "score": 5,
+        "description": "Session 1 \u2014 interactive proofs: activations, linear depth, embeddings, and data vs memorization. Static web app.",
+        "fork": false,
+        "url": "https://github.com/shivman/session1-assignment-era-v5"
+      },
+      {
+        "repo": "shivman/reversible-20m-A13ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 13 \u2014 20M reversible LLM, 50M tokens (stored / Euler / midpoint)",
+        "fork": false,
+        "url": "https://github.com/shivman/reversible-20m-A13ERAV5"
+      },
+      {
+        "repo": "shivman/zero-32-virtual-gpus-A12ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 S12 \u2014 32 virtual GPUs, ZeRO-0/1/2/3 by the byte",
+        "fork": false,
+        "url": "https://github.com/shivman/zero-32-virtual-gpus-A12ERAV5"
+      },
+      {
+        "repo": "shivman/adam-by-hand-A11ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "gh repo edit adam-by-hand-A11ERAV5 --description \"ERA V5 Session 11 \u2014 Adam by hand, then ask the schedule the truth.\"",
+        "fork": false,
+        "url": "https://github.com/shivman/adam-by-hand-A11ERAV5"
+      },
+      {
+        "repo": "shivman/truth-telling-loop-A10ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 10 \u2014 a tiny GPT training step that reports its own shapes, grads, accum bug, grad-norm lag, MFU, and 0.1 bits",
+        "fork": false,
+        "url": "https://github.com/shivman/truth-telling-loop-A10ERAV5"
+      },
+      {
+        "repo": "shivman/loss-harness-observable-A9ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 9 \u2014 observable loss harness: next-token shift, pad/boundary masks, untrained PPL, tied vs untied head, chunked CE, t+2, and the wrong-shift trap.",
+        "fork": false,
+        "url": "https://github.com/shivman/loss-harness-observable-A9ERAV5"
+      },
+      {
+        "repo": "shivman/attention-timeline-chronological-A8ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 8 \u2014 interactive chronological timeline of attention mechanisms (launch order), with honest trade-offs, bill compare, and verified paper dates.",
+        "fork": false,
+        "url": "https://github.com/shivman/attention-timeline-chronological-A8ERAV5"
+      },
+      {
+        "repo": "shivman/dynamic-kronecker-length-A7ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 7 \u2014 Problem 3: Dynamic Kronecker length (relative rebinning) with collision/K-ablation/identity/tiny-LM proof",
+        "fork": false,
+        "url": "https://github.com/shivman/dynamic-kronecker-length-A7ERAV5"
+      },
+      {
+        "repo": "shivman/v5-training-data-execution-system-A6ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 6 \u2014 Training Data Execution System: shards\u2192ledgers\u2192checkpoint\u2192crash/resume/replay/fork with evidence bundle",
+        "fork": false,
+        "url": "https://github.com/shivman/v5-training-data-execution-system-A6ERAV5"
+      },
+      {
+        "repo": "shivman/v5-mixture-curriculum-plan-A5ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 5 \u2014 defended mixture & curriculum plan (2T), Indic tiers, floors, anneal reserve, micro-proxy H1",
+        "fork": false,
+        "url": "https://github.com/shivman/v5-mixture-curriculum-plan-A5ERAV5"
+      },
+      {
+        "repo": "shivman/8-36-strategies-FineWeb-Edu-clean-demos-Hindi-probe---A4ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "data cleaning widget: 8 pipeline stages, 36 strategies, FineWeb-Edu cleanup + Hindi probe. (ERA V5 Session 4)",
+        "fork": false,
+        "url": "https://github.com/shivman/8-36-strategies-FineWeb-Edu-clean-demos-Hindi-probe---A4ERAV5"
+      },
+      {
+        "repo": "shivman/india-first-40b-data-plan-A3ERA5",
+        "branch": "main",
+        "score": 5,
+        "description": "India-first 40B lab plan: pre/post/RL data, cleaning, eval, fertility \u2192 131k vocab.",
+        "fork": false,
+        "url": "https://github.com/shivman/india-first-40b-data-plan-A3ERA5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "Nisarg189",
+    "contributions": 31,
+    "repositories_checked": 3,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "Nisarg189/era_v5",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/Nisarg189/era_v5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "udisinghania",
+    "contributions": 29,
+    "repositories_checked": 6,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "udisinghania/ERA_V5_Architecture",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA_V5_Architecture",
+        "fork": false,
+        "url": "https://github.com/udisinghania/ERA_V5_Architecture"
+      },
+      {
+        "repo": "udisinghania/ERAv5",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/udisinghania/ERAv5"
+      }
+    ],
+    "known": [
+      [
+        "udisinghania/ERAv5",
+        "Week 14"
+      ]
+    ]
+  },
+  {
+    "login": "TEJASKUMAR-REDDY-J",
+    "contributions": 28,
+    "repositories_checked": 26,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "TEJASKUMAR-REDDY-J/ERA-V5",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/TEJASKUMAR-REDDY-J/ERA-V5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "RaviNaik",
+    "contributions": 28,
+    "repositories_checked": 37,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "RaviNaik/ERA",
+        "branch": "main",
+        "score": 4,
+        "description": "Welcome to the ERA course repository \u2014 a central hub for all versions and sessions of the ERA curriculum.",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA"
+      },
+      {
+        "repo": "RaviNaik/ERA-SESSION17",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-SESSION17"
+      },
+      {
+        "repo": "RaviNaik/ERA-SESSION12",
+        "branch": "main",
+        "score": 4,
+        "description": "ERA-SESSION12 - PyTorch Lightning & Gradio",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-SESSION12"
+      },
+      {
+        "repo": "RaviNaik/ERA-SESSION11",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-SESSION11"
+      },
+      {
+        "repo": "RaviNaik/ERA-SESSION10",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-SESSION10"
+      },
+      {
+        "repo": "RaviNaik/ERA-SESSION9",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-SESSION9"
+      },
+      {
+        "repo": "RaviNaik/ERA-SESSION8",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-SESSION8"
+      },
+      {
+        "repo": "RaviNaik/ERA-SESSION7",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-SESSION7"
+      },
+      {
+        "repo": "RaviNaik/ERA-S6-Assignment-Solution",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-S6-Assignment-Solution"
+      },
+      {
+        "repo": "RaviNaik/ERA-S6-BackPropagation",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-S6-BackPropagation"
+      },
+      {
+        "repo": "RaviNaik/ERA-S5",
+        "branch": "main",
+        "score": 4,
+        "description": "Assignment for ERA Session5: Re-structuring the code",
+        "fork": false,
+        "url": "https://github.com/RaviNaik/ERA-S5"
+      }
+    ],
+    "known": [
+      [
+        "RaviNaik/ERA",
+        "v5/session14/moe_experiments"
+      ]
+    ]
+  },
+  {
+    "login": "sureshmantha",
+    "contributions": 23,
+    "repositories_checked": 12,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "sureshmantha/era-v5-lab-tracker",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/sureshmantha/era-v5-lab-tracker"
+      },
+      {
+        "repo": "sureshmantha/erav5",
+        "branch": "main",
+        "score": 5,
+        "description": "understanding LLM's",
+        "fork": false,
+        "url": "https://github.com/sureshmantha/erav5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "swatibansal",
+    "contributions": 22,
+    "repositories_checked": 20,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "swatibansal/moe-llm-learnings",
+        "branch": "main",
+        "score": 9,
+        "description": "Dense GPT \u2192 sparse-upcycled Mixture of Experts, from scratch in pure JAX",
+        "fork": false,
+        "url": "https://github.com/swatibansal/moe-llm-learnings"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "raj-harit-v2",
+    "contributions": 21,
+    "repositories_checked": 9,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "raj-harit-v2/ERAv5_Main",
+        "branch": "All_ERAV5",
+        "score": 5,
+        "description": "ERAv5_Main",
+        "fork": false,
+        "url": "https://github.com/raj-harit-v2/ERAv5_Main"
+      },
+      {
+        "repo": "raj-harit-v2/Assign_007",
+        "branch": "main",
+        "score": 5,
+        "description": "ERAv5_Assign_007: Problem #4 Fourier codec + coach demo.",
+        "fork": false,
+        "url": "https://github.com/raj-harit-v2/Assign_007"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "sohamniyogi",
+    "contributions": 21,
+    "repositories_checked": 21,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "f20201351h-maker",
+    "contributions": 20,
+    "repositories_checked": 17,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "f20201351h-maker/assignment-14-dense-to-moe-upcycling",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/f20201351h-maker/assignment-14-dense-to-moe-upcycling"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "raghavTayal",
+    "contributions": 19,
+    "repositories_checked": 27,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "raghavTayal/School-of-ai-projects",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/raghavTayal/School-of-ai-projects"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "aneeshads",
+    "contributions": 19,
+    "repositories_checked": 23,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "aneeshads/ERA5-session-14-assignment",
+        "branch": "main",
+        "score": 14,
+        "description": "A linear model has been trained and converted into a mixture of experts (MoE)",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-14-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-4-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-4-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-13-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "Exercise to train a 20M-parameter language model for 50M tokens",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-13-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-12-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "A 32 virtual GPU-system was created to simulate ZeRO1, ZeRO2, and ZeRO3.",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-12-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-11-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "This repository demonstrates the functions of an optimizer - Adam - plays in model training",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-11-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-10-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "This repository contains the detailed technical steps involved in training a model, the architecture required and the parameters involved.",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-10-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-9-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "This repository contains the codes used for training a nanoGPT model on FineWeb",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-9-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-8-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "This repository discusses the evolution of the concept of attention in model training",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-8-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-7-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "Making the Kronecker embedding reversible",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-7-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-6-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "Training data system",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-6-assignment"
+      },
+      {
+        "repo": "aneeshads/ERA5-session-5-assignment",
+        "branch": "main",
+        "score": 5,
+        "description": "A Data Mixture and Curriculum Specification for a 40-Billion-Parameter India-First Language Model",
+        "fork": false,
+        "url": "https://github.com/aneeshads/ERA5-session-5-assignment"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "pratik-2025",
+    "contributions": 17,
+    "repositories_checked": 11,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "pratik-2025/Assignment14_Dense_to_MoE_Upcycling",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/pratik-2025/Assignment14_Dense_to_MoE_Upcycling"
+      },
+      {
+        "repo": "pratik-2025/Assignment5_Mixture-Curriculum-Plan",
+        "branch": "main",
+        "score": 5,
+        "description": "Assignment 5 of School of AI - ERA V5",
+        "fork": false,
+        "url": "https://github.com/pratik-2025/Assignment5_Mixture-Curriculum-Plan"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "AJJAPUSIVA",
+    "contributions": 16,
+    "repositories_checked": 34,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "AJJAPUSIVA/ERA_V5_Assignment_14",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_14"
+      },
+      {
+        "repo": "AJJAPUSIVA/ERA_V5_Assignment_10",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_10"
+      },
+      {
+        "repo": "AJJAPUSIVA/ERA_V5_Assignment_12",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_12"
+      },
+      {
+        "repo": "AJJAPUSIVA/ERA_V5_Assignment_11",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_11"
+      },
+      {
+        "repo": "AJJAPUSIVA/ERA_V5_Assignment_13",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/AJJAPUSIVA/ERA_V5_Assignment_13"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "sourav-dhar",
+    "contributions": 15,
+    "repositories_checked": 89,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "sourav-dhar/era-v5-s14-moe",
+        "branch": "main",
+        "score": 18,
+        "description": "ERA V5 Session 14: a dense GPT converted into a mixture-of-experts eight ways, balanced sixteen ways, grown 16 to 64 experts nine ways, and dissected. 51 H100 runs on FineWeb-Edu, with per-step training logs.",
+        "fork": false,
+        "url": "https://github.com/sourav-dhar/era-v5-s14-moe"
+      },
+      {
+        "repo": "sourav-dhar/era-v5-s10-training-loop",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 10: a small GPT and a real training loop, made to tell the truth about itself \u2014 shapes, gradient checks, the accumulation bug, grad norms, MFU and floating point.",
+        "fork": false,
+        "url": "https://github.com/sourav-dhar/era-v5-s10-training-loop"
+      },
+      {
+        "repo": "sourav-dhar/era-v5-s12-zero",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 12: 32 virtual GPUs built from threads; DDP, ZeRO-1/2/3 and offload measured byte by byte, checked against PyTorch DDP, ZeroRedundancyOptimizer and FSDP2 on 32 real processes.",
+        "fork": false,
+        "url": "https://github.com/sourav-dhar/era-v5-s12-zero"
+      },
+      {
+        "repo": "sourav-dhar/era-v5-s13-reversibility",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/sourav-dhar/era-v5-s13-reversibility"
+      },
+      {
+        "repo": "sourav-dhar/era-v5-s11-optimizers",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 11: optimizer claims re-measured on a char-level GPT. Adam by hand, bias correction, per-layer update ratios under warmup, cosine vs WSD, LR transfer across width under SP and muP, and a tuned AdamW vs Muon comparison.",
+        "fork": false,
+        "url": "https://github.com/sourav-dhar/era-v5-s11-optimizers"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "vpw",
+    "contributions": 15,
+    "repositories_checked": 35,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "vpw/era-v5-s14",
+        "branch": "main",
+        "score": 18,
+        "description": "ERA V5 Session 14 assignment",
+        "fork": false,
+        "url": "https://github.com/vpw/era-v5-s14"
+      },
+      {
+        "repo": "vpw/era-v5-s13",
+        "branch": "main",
+        "score": 9,
+        "description": "TSAI ERA V5 Session 13 assignment",
+        "fork": false,
+        "url": "https://github.com/vpw/era-v5-s13"
+      },
+      {
+        "repo": "vpw/era-v5-s12",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/vpw/era-v5-s12"
+      },
+      {
+        "repo": "vpw/era-v5-s11",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/vpw/era-v5-s11"
+      },
+      {
+        "repo": "vpw/era-v5-s10",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 10",
+        "fork": false,
+        "url": "https://github.com/vpw/era-v5-s10"
+      },
+      {
+        "repo": "vpw/era-v5-s9",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 9",
+        "fork": false,
+        "url": "https://github.com/vpw/era-v5-s9"
+      },
+      {
+        "repo": "vpw/era-v5-s8",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 8",
+        "fork": false,
+        "url": "https://github.com/vpw/era-v5-s8"
+      },
+      {
+        "repo": "vpw/era-v5-s7",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 7",
+        "fork": false,
+        "url": "https://github.com/vpw/era-v5-s7"
+      },
+      {
+        "repo": "vpw/era-v5-s6",
+        "branch": "main",
+        "score": 9,
+        "description": "TSAI ERA v5 S6",
+        "fork": false,
+        "url": "https://github.com/vpw/era-v5-s6"
+      },
+      {
+        "repo": "vpw/TSAI",
+        "branch": "master",
+        "score": 5,
+        "description": "The school of AI",
+        "fork": false,
+        "url": "https://github.com/vpw/TSAI"
+      },
+      {
+        "repo": "vpw/TSAI-ERAv2-base",
+        "branch": "master",
+        "score": 5,
+        "description": "Base repo structure for further TSAI ERAv2 assignments",
+        "fork": true,
+        "url": "https://github.com/vpw/TSAI-ERAv2-base"
+      },
+      {
+        "repo": "vpw/TSAI-ERAv2",
+        "branch": "main",
+        "score": 5,
+        "description": "The school of AI, ERAv2 coursework",
+        "fork": false,
+        "url": "https://github.com/vpw/TSAI-ERAv2"
+      },
+      {
+        "repo": "vpw/TSAI-END3",
+        "branch": "main",
+        "score": 5,
+        "description": "TSAI course on Extensive NLP using Deep learning models",
+        "fork": false,
+        "url": "https://github.com/vpw/TSAI-END3"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "jssunil",
+    "contributions": 15,
+    "repositories_checked": 38,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "jssunil/S14Code",
+        "branch": "main",
+        "score": 13,
+        "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+        "fork": true,
+        "url": "https://github.com/jssunil/S14Code"
+      },
+      {
+        "repo": "jssunil/era-v5-g6-tracker",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Capstone \u2014 Team G6 (Performance & Kernels) Public Milestone, Correctness & Benchmark Tracker",
+        "fork": false,
+        "url": "https://github.com/jssunil/era-v5-g6-tracker"
+      },
+      {
+        "repo": "jssunil/mixture-of-experts-impl",
+        "branch": "main",
+        "score": 9,
+        "description": "train a small dense GPT, convert every FFN into an 8-expert top-2 MoE",
+        "fork": false,
+        "url": "https://github.com/jssunil/mixture-of-experts-impl"
+      },
+      {
+        "repo": "jssunil/007_session",
+        "branch": "main",
+        "score": 5,
+        "description": "Kronecker Embedding V2: a reversible byte-grid output head that makes output-head size independent of vocabulary (D x 8,224 params), with a lossless codec, collision audit, and 5-arm PyTorch benchmark. ERA V5 Session 7.",
+        "fork": false,
+        "url": "https://github.com/jssunil/007_session"
+      },
+      {
+        "repo": "jssunil/v5-moe-kernels",
+        "branch": "main",
+        "score": 5,
+        "description": "From-scratch Triton and CUDA kernels for ERA V5 MoE training, each proven against a PyTorch reference",
+        "fork": false,
+        "url": "https://github.com/jssunil/v5-moe-kernels"
+      },
+      {
+        "repo": "jssunil/erav5-006session",
+        "branch": "main",
+        "score": 5,
+        "description": "ERAV5 006 session 6: Building the Training Dataset",
+        "fork": false,
+        "url": "https://github.com/jssunil/erav5-006session"
+      },
+      {
+        "repo": "jssunil/005_session",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 5 materials",
+        "fork": false,
+        "url": "https://github.com/jssunil/005_session"
+      },
+      {
+        "repo": "jssunil/s3",
+        "branch": "main",
+        "score": 5,
+        "description": "TSAI session 3 repository",
+        "fork": false,
+        "url": "https://github.com/jssunil/s3"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "abinesh1",
+    "contributions": 15,
+    "repositories_checked": 33,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "abinesh1/ERAV5-S12",
+        "branch": "main",
+        "score": 5,
+        "description": "ZeRO stages 1/2/3 simulated across 32 virtual GPUs in NumPy: same training run bit-for-bit, 32x less memory per GPU. Measured, not asserted.",
+        "fork": false,
+        "url": "https://github.com/abinesh1/ERAV5-S12"
+      },
+      {
+        "repo": "abinesh1/ERAV5-S11",
+        "branch": "main",
+        "score": 5,
+        "description": "Adam reproduced by hand, bias correction priced, per-layer update ratios, cosine vs WSD with both sides tuned, and an LR-vs-width sweep",
+        "fork": false,
+        "url": "https://github.com/abinesh1/ERAV5-S11"
+      },
+      {
+        "repo": "abinesh1/ERAV5-S09",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/abinesh1/ERAV5-S09"
+      },
+      {
+        "repo": "abinesh1/ERAV5-S10",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/abinesh1/ERAV5-S10"
+      },
+      {
+        "repo": "abinesh1/ERAV5-S07",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/abinesh1/ERAV5-S07"
+      },
+      {
+        "repo": "abinesh1/ERAV5-S06",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/abinesh1/ERAV5-S06"
+      },
+      {
+        "repo": "abinesh1/ERAV5-S05",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/abinesh1/ERAV5-S05"
+      },
+      {
+        "repo": "abinesh1/TSAI",
+        "branch": "master",
+        "score": 5,
+        "description": "Assignment files for EIP4",
+        "fork": false,
+        "url": "https://github.com/abinesh1/TSAI"
+      },
+      {
+        "repo": "abinesh1/ERA",
+        "branch": "master",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/abinesh1/ERA"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "rjvim",
+    "contributions": 15,
+    "repositories_checked": 68,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "rjvim/era-v5-session14-moe-upcycling",
+        "branch": "main",
+        "score": 18,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rjvim/era-v5-session14-moe-upcycling"
+      },
+      {
+        "repo": "rjvim/era-v5-session13-reversibility",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 13 - reversible LLM training: baseline vs euler vs midpoint, 20M params / 50M tokens",
+        "fork": false,
+        "url": "https://github.com/rjvim/era-v5-session13-reversibility"
+      },
+      {
+        "repo": "rjvim/era-v5-session12-zero-simulator",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rjvim/era-v5-session12-zero-simulator"
+      },
+      {
+        "repo": "rjvim/era-v5-session11-adam-by-hand",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rjvim/era-v5-session11-adam-by-hand"
+      },
+      {
+        "repo": "rjvim/era-v5-session10-truth-loop",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rjvim/era-v5-session10-truth-loop"
+      },
+      {
+        "repo": "rjvim/era-v5-session9-loss-harness",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 9 \u2014 a loss harness for decoder-only LMs. Shift verification in strings, padding/document-boundary masking, tied vs untied heads, chunked cross-entropy, and a t+2 MTP head. Every README number asserted by 134 invariants against results.json.",
+        "fork": false,
+        "url": "https://github.com/rjvim/era-v5-session9-loss-harness"
+      },
+      {
+        "repo": "rjvim/era-v5-session8-attention",
+        "branch": "main",
+        "score": 9,
+        "description": "Every attention mechanism 2017\u20132026, in the order it shipped. Verified dates, honest trade-offs, and what comes next.",
+        "fork": false,
+        "url": "https://github.com/rjvim/era-v5-session8-attention"
+      },
+      {
+        "repo": "rjvim/era-v5-session7-reversible-kronecker",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 7 \u2014 Problem 5: reversible Kronecker embedding and the byte-logit head",
+        "fork": false,
+        "url": "https://github.com/rjvim/era-v5-session7-reversible-kronecker"
+      },
+      {
+        "repo": "rjvim/era-v5-session6-data-ledger",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rjvim/era-v5-session6-data-ledger"
+      },
+      {
+        "repo": "rjvim/tsai-era5-session2-demo",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rjvim/tsai-era5-session2-demo"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "SomaKorada07",
+    "contributions": 13,
+    "repositories_checked": 40,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "SomaKorada07/ERA_V5",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/SomaKorada07/ERA_V5"
+      },
+      {
+        "repo": "SomaKorada07/LMX",
+        "branch": "main",
+        "score": 5,
+        "description": "Learning Management System \"Extended\" - Final Capstone Project for EPAI Course under The School of AI",
+        "fork": true,
+        "url": "https://github.com/SomaKorada07/LMX"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "avnishbm",
+    "contributions": 13,
+    "repositories_checked": 8,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "shishir13",
+    "contributions": 13,
+    "repositories_checked": 25,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "shishir13/S5-W6-Training-Data-Execution",
+        "branch": "main",
+        "score": 5,
+        "description": "Complete Training Data Execution System for ERA V5 Session 6 - end-to-end auditable LLM pre-training pipeline with crash recovery, replay verification, andfork divergence proof.",
+        "fork": false,
+        "url": "https://github.com/shishir13/S5-W6-Training-Data-Execution"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "keshavamurali",
+    "contributions": 13,
+    "repositories_checked": 28,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "keshavamurali/erav5-attention-mechanisms",
+        "branch": "main",
+        "score": 5,
+        "description": "A tutorial on different attention mechanisms",
+        "fork": false,
+        "url": "https://github.com/keshavamurali/erav5-attention-mechanisms"
+      },
+      {
+        "repo": "keshavamurali/erav5-assignment06",
+        "branch": "main",
+        "score": 5,
+        "description": "Assignment 06 of ERA V5. Example of training data execution system.",
+        "fork": false,
+        "url": "https://github.com/keshavamurali/erav5-assignment06"
+      },
+      {
+        "repo": "keshavamurali/erav5-assignment05",
+        "branch": "main",
+        "score": 5,
+        "description": "ERAV5 Session-5 Assignment. README.md describing mixture-and-curriculum plan for V5 training",
+        "fork": false,
+        "url": "https://github.com/keshavamurali/erav5-assignment05"
+      },
+      {
+        "repo": "keshavamurali/wiki-indic-tokenizer",
+        "branch": "main",
+        "score": 5,
+        "description": "ERAV5 Assignment 2. Multilingual BPE Tokenizer \u2014 India Wikipedia Articles ",
+        "fork": false,
+        "url": "https://github.com/keshavamurali/wiki-indic-tokenizer"
+      },
+      {
+        "repo": "keshavamurali/tsai_session15",
+        "branch": "main",
+        "score": 5,
+        "description": "TSAI Assignment for Session 15",
+        "fork": false,
+        "url": "https://github.com/keshavamurali/tsai_session15"
+      },
+      {
+        "repo": "keshavamurali/tsai_session09",
+        "branch": "main",
+        "score": 5,
+        "description": "TSAI Assignment for Session09. Architecture explanation and the bug fix.",
+        "fork": false,
+        "url": "https://github.com/keshavamurali/tsai_session09"
+      },
+      {
+        "repo": "keshavamurali/tsai_session08",
+        "branch": "master",
+        "score": 5,
+        "description": "TSAI Assignment for Session08. AI Agent that searches the web for a query posed in Telegram, puts result in a Google Sheet and Emails the sheet.",
+        "fork": false,
+        "url": "https://github.com/keshavamurali/tsai_session08"
+      },
+      {
+        "repo": "keshavamurali/tsai_session07",
+        "branch": "master",
+        "score": 5,
+        "description": "TSAI Assignment for Session 7. Chrome plugin that stores the visited webpages as embedding, and provides page directly from there.",
+        "fork": false,
+        "url": "https://github.com/keshavamurali/tsai_session07"
+      },
+      {
+        "repo": "keshavamurali/tsai_session06",
+        "branch": "main",
+        "score": 5,
+        "description": "Trip planner using Agentic AI. Uses Perception, Memory, Decision, Act model",
+        "fork": false,
+        "url": "https://github.com/keshavamurali/tsai_session06"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "rajiviyer",
+    "contributions": 12,
+    "repositories_checked": 39,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "rajiviyer/era-v5-session11-optimizers-learning-rate-schedules",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rajiviyer/era-v5-session11-optimizers-learning-rate-schedules"
+      },
+      {
+        "repo": "rajiviyer/era-v5-session10-training-loop",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rajiviyer/era-v5-session10-training-loop"
+      },
+      {
+        "repo": "rajiviyer/era-v5-session09-lm-loss-harness",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rajiviyer/era-v5-session09-lm-loss-harness"
+      },
+      {
+        "repo": "rajiviyer/era-v5-session08-modern-attention-variants",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rajiviyer/era-v5-session08-modern-attention-variants"
+      },
+      {
+        "repo": "rajiviyer/era-v5-session07-fourier-embedding-research",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rajiviyer/era-v5-session07-fourier-embedding-research"
+      },
+      {
+        "repo": "rajiviyer/era-v5-session06-training-data-system",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rajiviyer/era-v5-session06-training-data-system"
+      },
+      {
+        "repo": "rajiviyer/era-v5-session05-mixture-plan",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/rajiviyer/era-v5-session05-mixture-plan"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "therahulbhati",
+    "contributions": 12,
+    "repositories_checked": 33,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "millermuttu",
+    "contributions": 12,
+    "repositories_checked": 31,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "millermuttu/ERA-V5",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/millermuttu/ERA-V5"
+      },
+      {
+        "repo": "millermuttu/TSAI-EMLO2",
+        "branch": "master",
+        "score": 5,
+        "description": "A repo for MLOPS course from TSAI",
+        "fork": false,
+        "url": "https://github.com/millermuttu/TSAI-EMLO2"
+      },
+      {
+        "repo": "millermuttu/TSAI-EMLO",
+        "branch": "master",
+        "score": 5,
+        "description": "A dedicated repo for EMLO course from TSAI",
+        "fork": false,
+        "url": "https://github.com/millermuttu/TSAI-EMLO"
+      },
+      {
+        "repo": "millermuttu/TSAI-EVA5",
+        "branch": "master",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/millermuttu/TSAI-EVA5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "Anusha-raju",
+    "contributions": 11,
+    "repositories_checked": 46,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "Anusha-raju/ERA-V3",
+        "branch": "main",
+        "score": 4,
+        "description": "Code files for ERA-V3 assignments",
+        "fork": false,
+        "url": "https://github.com/Anusha-raju/ERA-V3"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "yasirreshi",
+    "contributions": 10,
+    "repositories_checked": 15,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "revantg",
+    "contributions": 10,
+    "repositories_checked": 35,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "revantg/tsai-skills",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/revantg/tsai-skills"
+      },
+      {
+        "repo": "revantg/gpt2-training-loop",
+        "branch": "main",
+        "score": 5,
+        "description": "Session 10 (ERA V5): make a small GPT training loop tell the truth about itself: shapes, a hand-checked gradient, the accumulation bug, grad-norm early warning, honest MFU, and 0.1 in fp32/bf16/fp8",
+        "fork": false,
+        "url": "https://github.com/revantg/gpt2-training-loop"
+      },
+      {
+        "repo": "revantg/india-first-40b-model-design",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 3 assignment: data design for a 40B India-first model. Live: https://india-first-40b.surge.sh/",
+        "fork": false,
+        "url": "https://github.com/revantg/india-first-40b-model-design"
+      },
+      {
+        "repo": "revantg/llm-pre-training-curriculum-mixture",
+        "branch": "master",
+        "score": 5,
+        "description": "TSAI ERA V5 Session 5 data mixture and curriculum specification",
+        "fork": false,
+        "url": "https://github.com/revantg/llm-pre-training-curriculum-mixture"
+      },
+      {
+        "repo": "revantg/kronecker-output-comparison",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 7: trained comparison of BPE, Kronecker-input, and vocabulary-free byte-output language models",
+        "fork": false,
+        "url": "https://github.com/revantg/kronecker-output-comparison"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "deepjyotisaha",
+    "contributions": 10,
+    "repositories_checked": 41,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "deepjyotisaha/era5s14",
+        "branch": "master",
+        "score": 14,
+        "description": "Mixture of Experts",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s14"
+      },
+      {
+        "repo": "deepjyotisaha/era5s13",
+        "branch": "master",
+        "score": 5,
+        "description": "Training with reversibility.",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s13"
+      },
+      {
+        "repo": "deepjyotisaha/era5s12",
+        "branch": "master",
+        "score": 5,
+        "description": "Data parallelism on GPU, and demonstration of Zero-1, Zero-2 and Zero-3.",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s12"
+      },
+      {
+        "repo": "deepjyotisaha/era5s11",
+        "branch": "master",
+        "score": 5,
+        "description": "Learning rates",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s11"
+      },
+      {
+        "repo": "deepjyotisaha/era5s10",
+        "branch": "master",
+        "score": 5,
+        "description": "Training loop, code and shapes of tensors",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s10"
+      },
+      {
+        "repo": "deepjyotisaha/era5s9",
+        "branch": "main",
+        "score": 5,
+        "description": "End to end code to track loss during training.",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s9"
+      },
+      {
+        "repo": "deepjyotisaha/era5s8",
+        "branch": "master",
+        "score": 5,
+        "description": "Evolution of attention!",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s8"
+      },
+      {
+        "repo": "deepjyotisaha/era5s7",
+        "branch": "main",
+        "score": 5,
+        "description": "This repo presents a view on how we can remove the output if we se Kronecker Emdeddings ",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s7"
+      },
+      {
+        "repo": "deepjyotisaha/era5s6",
+        "branch": "main",
+        "score": 5,
+        "description": "Data pipeline execution system for LLM training",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s6"
+      },
+      {
+        "repo": "deepjyotisaha/era5s5",
+        "branch": "master",
+        "score": 5,
+        "description": "Detailed data mix and curriculum for India first LLM",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s5"
+      },
+      {
+        "repo": "deepjyotisaha/era5s4",
+        "branch": "master",
+        "score": 5,
+        "description": "Data pipeline for Indic LLM",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s4"
+      },
+      {
+        "repo": "deepjyotisaha/era5s3",
+        "branch": "master",
+        "score": 5,
+        "description": "Data strategy for an LLM with Indic Perspective",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s3"
+      },
+      {
+        "repo": "deepjyotisaha/era5s2",
+        "branch": "main",
+        "score": 5,
+        "description": "A 10,000-token BPE tokenizer trained on the \"India\" Wikipedia article in four languages, engineered so tokenization efficiency (fertility = tokens \u00f7 words) stays balanced across all four \u2014 not just the language with the most data.",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s2"
+      },
+      {
+        "repo": "deepjyotisaha/era5s1",
+        "branch": "deepjyotisaha85",
+        "score": 5,
+        "description": "This demo teaches concepts related to training Neural Nets. A single self-contained web app that proves four foundational deep learning claims by training real (tiny) models live in the browser \u2014 no server, no backend, no ML library. ",
+        "fork": false,
+        "url": "https://github.com/deepjyotisaha/era5s1"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "Pritish52718",
+    "contributions": 10,
+    "repositories_checked": 8,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "Pritish52718/era-v5-loss-harness",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/Pritish52718/era-v5-loss-harness"
+      },
+      {
+        "repo": "Pritish52718/era-v5-training-data-system",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 6 - Training Data Execution System: documents to auditable training run, with crash/resume/replay/fork proofs",
+        "fork": false,
+        "url": "https://github.com/Pritish52718/era-v5-training-data-system"
+      },
+      {
+        "repo": "Pritish52718/era-v5-mixture-curriculum",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 5 - data mixture and curriculum plan for a 2T-token pretraining run",
+        "fork": false,
+        "url": "https://github.com/Pritish52718/era-v5-mixture-curriculum"
+      },
+      {
+        "repo": "Pritish52718/attention-timeline",
+        "branch": "main",
+        "score": 5,
+        "description": "How does attention work now? A chronological, visual guide to attention mechanisms, 2014-2026 (ERA V5 Session 8)",
+        "fork": false,
+        "url": "https://github.com/Pritish52718/attention-timeline"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "Sagar063",
+    "contributions": 8,
+    "repositories_checked": 22,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "Sagar063/Week14_ERAV4_DeepSeekStyle_SmolLM2",
+        "branch": "main",
+        "score": 9,
+        "description": "Week 14 assignment where we re-write the SmolLM2 architecture in deepseek style using \u2705 MLA / MLHA (DeepSeek-style latent KV attention)  \u2705 RoPE  \u2705 RMSNorm  \u2705 Sparse MoE  \u2705 Loss-less load balancing  \u2705 Decoder-only LLM trained from scratch",
+        "fork": false,
+        "url": "https://github.com/Sagar063/Week14_ERAV4_DeepSeekStyle_SmolLM2"
+      },
+      {
+        "repo": "Sagar063/week8_ERAV5_different_attention_mechanism",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/Sagar063/week8_ERAV5_different_attention_mechanism"
+      },
+      {
+        "repo": "Sagar063/week7_ERAV5_kronecker_byte_head",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/Sagar063/week7_ERAV5_kronecker_byte_head"
+      },
+      {
+        "repo": "Sagar063/week6_ERAV5_training_data_execution",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/Sagar063/week6_ERAV5_training_data_execution"
+      },
+      {
+        "repo": "Sagar063/week5_ERAV5_curriculum",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/Sagar063/week5_ERAV5_curriculum"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "HariniJasti",
+    "contributions": 7,
+    "repositories_checked": 11,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "HariniJasti/MOE",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/HariniJasti/MOE"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "amukka",
+    "contributions": 7,
+    "repositories_checked": 16,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "amukka/S14Code",
+        "branch": "main",
+        "score": 13,
+        "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+        "fork": true,
+        "url": "https://github.com/amukka/S14Code"
+      },
+      {
+        "repo": "amukka/ERA_V5",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/amukka/ERA_V5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "mittalutkarsh",
+    "contributions": 7,
+    "repositories_checked": 75,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "mukund-23",
+    "contributions": 6,
+    "repositories_checked": 38,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "mukund-23/ERA-V5-Assignment8-attention-timeline-with-visualization",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/mukund-23/ERA-V5-Assignment8-attention-timeline-with-visualization"
+      },
+      {
+        "repo": "mukund-23/ERA-V5-Assignment12-DeepSpeedZeRO",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/mukund-23/ERA-V5-Assignment12-DeepSpeedZeRO"
+      },
+      {
+        "repo": "mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model",
+        "branch": "main",
+        "score": 9,
+        "description": "Compare a linear model vs a MoE Model",
+        "fork": false,
+        "url": "https://github.com/mukund-23/ERA-V5-assignment14-linear-vs-MoE-Model"
+      },
+      {
+        "repo": "mukund-23/ERA-V5-Assignment5-mixture-curriculum",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/mukund-23/ERA-V5-Assignment5-mixture-curriculum"
+      },
+      {
+        "repo": "mukund-23/ERA-V5-Assignment6-training-data-execution",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/mukund-23/ERA-V5-Assignment6-training-data-execution"
+      },
+      {
+        "repo": "mukund-23/ERA-V5-Assignment7-kronecker-v2",
+        "branch": "master",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/mukund-23/ERA-V5-Assignment7-kronecker-v2"
+      },
+      {
+        "repo": "mukund-23/ERA-V5-assignment9",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/mukund-23/ERA-V5-assignment9"
+      },
+      {
+        "repo": "mukund-23/ERA-V5-Assignment10",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/mukund-23/ERA-V5-Assignment10"
+      },
+      {
+        "repo": "mukund-23/ERA-V5-assignment11-adam-experiment",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/mukund-23/ERA-V5-assignment11-adam-experiment"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "truesrini",
+    "contributions": 6,
+    "repositories_checked": 18,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "truesrini/era-v5-s14-dense-to-moe",
+        "branch": "main",
+        "score": 18,
+        "description": "ERA V5 Session 14 Dense to Mixture of Experts",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s14-dense-to-moe"
+      },
+      {
+        "repo": "truesrini/era-v5-s13-reversible",
+        "branch": "main",
+        "score": 9,
+        "description": "training a 20M-parameter GPT on 50M TinyStories tokens on a local GPU, comparing standard backprop with reversible layers (midpoint, Euler, leapfrog) on loss, tokens/s and peak memory, including a max-batch-size reversible run.",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s13-reversible"
+      },
+      {
+        "repo": "truesrini/era-v5-s12-zero",
+        "branch": "main",
+        "score": 9,
+        "description": "Simulating Simulate ZeRO, ZeRO1, ZeRO2, and ZeRO3 on a simple 32 virtual GPU",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s12-zero"
+      },
+      {
+        "repo": "truesrini/era-v5-s11-optimizers",
+        "branch": "main",
+        "score": 9,
+        "description": "Adam reproduced by hand and checked against PyTorch, bias correction on/off, per-layer update-to-weight ratio under warmup, cosine vs WSD stopped early, and a learning-rate sweep across widths 256 to 1,024, all on a small character-level GPT. Both sides are tuned before every comparison.",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s11-optimizers"
+      },
+      {
+        "repo": "truesrini/era-v5-s10-training-loop",
+        "branch": "main",
+        "score": 9,
+        "description": "A small GPT trained on Tiny Shakespeare with every training-loop step checked. Tensor shapes, a hand-verified gradient, broken gradient accumulation, grad norm vs loss, honest MFU, and 0.1 in fp32/bf16/fp8.",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s10-training-loop"
+      },
+      {
+        "repo": "truesrini/era-v5-s09-loss-harness",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s09-loss-harness"
+      },
+      {
+        "repo": "truesrini/era-v5-s08-attention-timeline",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s08-attention-timeline"
+      },
+      {
+        "repo": "truesrini/era-v5-s07-reversible-kronecker-embedding",
+        "branch": "main",
+        "score": 9,
+        "description": "Kronecker turns a token into a fixed 8,192-number code. This work runs it backwards: from a code, or from a model's guess at a code, back to the exact token. That lets the 131K \u00d7 8,096 output head be replaced by one whose size does not depend on the vocabulary at all.",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s07-reversible-kronecker-embedding"
+      },
+      {
+        "repo": "truesrini/era-v5-s04-data-cleaning",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 04 Assignment Data Cleaning Pipeline",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s04-data-cleaning"
+      },
+      {
+        "repo": "truesrini/era-v5-s06-training-data-execution",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 6: training data execution system (shards, manifests, mixture, packing, OPUS, ledgers, crash/resume/replay/fork, audit)",
+        "fork": false,
+        "url": "https://github.com/truesrini/era-v5-s06-training-data-execution"
+      },
+      {
+        "repo": "truesrini/ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "Content related to the ERA V5 Course",
+        "fork": false,
+        "url": "https://github.com/truesrini/ERAV5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "uz9ai",
+    "contributions": 6,
+    "repositories_checked": 14,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "varshith2000",
+    "contributions": 6,
+    "repositories_checked": 61,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "nitinranjansharma",
+    "contributions": 5,
+    "repositories_checked": 25,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "nitinranjansharma/ERA",
+        "branch": "main",
+        "score": 4,
+        "description": "Transformers Basics to Capstone",
+        "fork": false,
+        "url": "https://github.com/nitinranjansharma/ERA"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "chapanduk",
+    "contributions": 5,
+    "repositories_checked": 6,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "chapanduk/ERAV5",
+        "branch": "main",
+        "score": 5,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/chapanduk/ERAV5"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "tanmays369",
+    "contributions": 5,
+    "repositories_checked": 83,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "tanmays369/S14Code",
+        "branch": "main",
+        "score": 13,
+        "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+        "fork": true,
+        "url": "https://github.com/tanmays369/S14Code"
+      },
+      {
+        "repo": "tanmays369/ERA_V5_Architecture",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA_V5_Architecture",
+        "fork": true,
+        "url": "https://github.com/tanmays369/ERA_V5_Architecture"
+      },
+      {
+        "repo": "tanmays369/dense-to-moe-upcycling",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/tanmays369/dense-to-moe-upcycling"
+      },
+      {
+        "repo": "tanmays369/era-v5-data-mixture-curriculum",
+        "branch": "main",
+        "score": 9,
+        "description": "ERA V5 Session 5 \u2014 data mixture & curriculum for a 120B Codex-style agent with native Indic, interactive lab, and proxy evidence",
+        "fork": false,
+        "url": "https://github.com/tanmays369/era-v5-data-mixture-curriculum"
+      },
+      {
+        "repo": "tanmays369/erav5-dynamic-kronecker-embeddings",
+        "branch": "main",
+        "score": 5,
+        "description": "ERA V5 Session 7: a crop-free signed-hash extension of Kronecker byte embeddings that removes the 32-byte token window",
+        "fork": false,
+        "url": "https://github.com/tanmays369/erav5-dynamic-kronecker-embeddings"
+      },
+      {
+        "repo": "tanmays369/erav5-training-data-execution-system",
+        "branch": "master",
+        "score": 5,
+        "description": "Training Data Execution System (TDES) \u2014 Session 6: auditable data stream for training",
+        "fork": false,
+        "url": "https://github.com/tanmays369/erav5-training-data-execution-system"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "vedang-patel-10",
+    "contributions": 5,
+    "repositories_checked": 17,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "vedang-patel-10/ERA-V5",
+        "branch": "main",
+        "score": 9,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/vedang-patel-10/ERA-V5"
+      },
+      {
+        "repo": "vedang-patel-10/moe",
+        "branch": "main",
+        "score": 4,
+        "description": "",
+        "fork": false,
+        "url": "https://github.com/vedang-patel-10/moe"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "ranjani-cse",
+    "contributions": 5,
+    "repositories_checked": 45,
+    "complete_repo_listing": true,
+    "errors": [],
+    "candidates": [
+      {
+        "repo": "ranjani-cse/S14Code",
+        "branch": "main",
+        "score": 13,
+        "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+        "fork": true,
+        "url": "https://github.com/ranjani-cse/S14Code"
+      }
+    ],
+    "known": []
+  },
+  {
+    "login": "oddjoker91",
+    "contributions": 5,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/oddjoker91/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "nikshrimali",
+    "contributions": 5,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/nikshrimali/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "curioustushar",
+    "contributions": 5,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/curioustushar/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "maheshsv",
+    "contributions": 5,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/maheshsv/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "murthyap63-a11y",
+    "contributions": 4,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/murthyap63-a11y/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "thinkTinkerGreen",
+    "contributions": 4,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/thinkTinkerGreen/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "subramanyanaik",
+    "contributions": 4,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/subramanyanaik/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "umeshnmenon",
+    "contributions": 4,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/umeshnmenon/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "riyaagrahari",
+    "contributions": 4,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/riyaagrahari/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "Hemaaaa04",
+    "contributions": 4,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/Hemaaaa04/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "Dharshanthaigu",
+    "contributions": 4,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/Dharshanthaigu/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "AditeyaAItronics",
+    "contributions": 4,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/AditeyaAItronics/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "gmrammohan15",
+    "contributions": 3,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/gmrammohan15/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "brajeshpal466",
+    "contributions": 3,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/brajeshpal466/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "shank343",
+    "contributions": 3,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/shank343/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "adinathauti",
+    "contributions": 3,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/adinathauti/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "ut101295",
+    "contributions": 3,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/ut101295/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "asraj",
+    "contributions": 3,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/asraj/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "sonuagarwal1008",
+    "contributions": 3,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/sonuagarwal1008/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "LokeshJatangi",
+    "contributions": 3,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/LokeshJatangi/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "dhruv369",
+    "contributions": 3,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/dhruv369/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "AjaySnl",
+    "contributions": 2,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/AjaySnl/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "riteshverma",
+    "contributions": 2,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/riteshverma/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "narasimhatejav",
+    "contributions": 2,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/narasimhatejav/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "shekar-maker",
+    "contributions": 2,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/shekar-maker/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "ranjanguddu",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/ranjanguddu/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "rahulsharmaf81",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/rahulsharmaf81/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "bedathurihari",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/bedathurihari/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "vedapragna-cs",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/vedapragna-cs/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "tejaswivinnakota",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/tejaswivinnakota/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "SXD390",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/SXD390/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "pankajkr23",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/pankajkr23/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "naveen333nav",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/naveen333nav/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "dattatreyamanjunath",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/dattatreyamanjunath/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "arunnayan",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/arunnayan/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  },
+  {
+    "login": "ANkumar-ai",
+    "contributions": 1,
+    "repositories_checked": 0,
+    "complete_repo_listing": false,
+    "errors": [
+      {
+        "_error": "HTTP Error 403: rate limit exceeded",
+        "url": "https://api.github.com/users/ANkumar-ai/repos?per_page=100&type=owner&sort=updated&page=1"
+      }
+    ],
+    "candidates": [],
+    "known": []
+  }
+]

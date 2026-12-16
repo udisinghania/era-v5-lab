@@ -1,0 +1,1076 @@
+diff --git a/teams/05-architecture/docs/packing_plan.md b/teams/05-architecture/docs/packing_plan.md
+index d39a857fd..affa645e4 100644
+--- a/teams/05-architecture/docs/packing_plan.md
++++ b/teams/05-architecture/docs/packing_plan.md
+@@ -64,8 +64,8 @@ From #825's totals (1,008,187,260 content tokens and 1,200,725 documents), packi
+ ## Proposed next steps
+ 
+ 1. **Full numbers.** Run `packing_fill.py` on the 41 shard indexes (whoever has them staged; it reads offsets only).
+-2. **Code, behind a switch.** In `week2/data.py`, a packed loader (`data.pack: true`) that writes document ids and position ids with each row; in `week2/model.py`, the document mask in the eager path and position ids in RoPE. Off by default; dry run 2 and its arm unchanged.
+-3. **Check.** With `data.pack: false` the trainer stays bit-identical; with packing on, a single-document row gives the same loss as today, and a short T2 A/B (packed vs today, same seed and token budget) compares held-out bpb per scored token.
++2. **Code, behind a switch.** In `week2/data.py`, a packed loader (`run.pack: true`) that writes document ids and position ids with each row; in `week2/model.py`, the document mask in the eager path and position ids in RoPE. Off by default; dry run 2 and its arm unchanged.
++3. **Check.** With `run.pack: false` the trainer stays bit-identical; with packing on, a single-document row gives the same loss as today, and a short T2 A/B (packed vs today, same seed and token budget) compares held-out bpb per scored token.
+ 4. **Then decide** with the main-run settings: context length (#825), model size (#821) and SDPA (#805).
+ 
+ ## Files
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 8c61210d2..83649a0f1 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -29,6 +29,7 @@ from week2.evaluation import EVAL_BATCH_TOKENS, evaluate, token_nll
+ from week2.optim import Optimizers, build_optimizer, describe, lr_scale, set_lr_scale
+ from week2 import tst as tst_mod
+ from week2.team7_checkpoints import CheckpointProgress, write_native_checkpoint
++from week2 import mixture_source
+ 
+ 
+ class JsonWriter:
+@@ -48,10 +49,10 @@ class JsonWriter:
+         self.file.close()
+ 
+ 
+-def scored_ntp_loss(model, ids, targets):
++def scored_ntp_loss(model, ids, targets, segments=None):
+     """Sum next-token NLL without materializing logits for ignored positions."""
+     scored = targets != -100
+-    hidden = model.hidden(ids, scored)
++    hidden = model.hidden(ids, scored) if segments is None else model.hidden(ids, scored, segments)
+     return token_nll(model.head(hidden[scored]), targets[scored]).sum()
+ 
+ 
+@@ -185,11 +186,17 @@ def main():
+         "config",
+         "tokenizer",
+         "byte-table",
+-        "train-data",
+         "heldout-data",
+         "out",
+     ]:
+         p.add_argument("--" + name, type=Path, required=True)
++    p.add_argument("--train-data", type=Path, help="Training JSONL (not with --mixture-config)")
++    p.add_argument(
++        "--mixture-config",
++        type=Path,
++        help="Team 6's mixture loader config (#991, dataio.mixture) as the batch source instead of --train-data; "
++        "needs run.pack (its rows are #890's packed format)",
++    )
+     p.add_argument(
+         "--runtime",
+         type=Path,
+@@ -278,7 +285,17 @@ def main():
+         "--resume-committed", action="store_true", help="Restore from the trusted Team 7 checkpoint store"
+     )
+     resume.add_argument("--growth-initial", type=Path, help="Verified converted step-zero initializer for a new scientific stage")
++    p.add_argument("--local-retain", type=int, default=0, help="Local single-writer checkpoint retention; 0 disables")
++    p.add_argument("--reserve-gib", type=float, default=3.0)
++    p.add_argument("--family-distinct", action="store_true", help="During the routing window choose distinct parent families")
++    p.add_argument("--route-window", help="Post-growth protected routing START:STEPS")
++    resume.add_argument("--puzzle-initial", type=Path, help="Hash-verified prepared A-D new-stage initializer")
++    p.add_argument("--puzzle-arm", type=Path, help="Sealed A-D arm descriptor, retained on resume")
+     args = p.parse_args()
++    if (args.train_data is None) == (args.mixture_config is None):
++        p.error("Give exactly one of --train-data and --mixture-config")
++    if args.puzzle_initial and (not args.puzzle_arm or not args.smoke):
++        p.error("Puzzle initialization requires its descriptor and explicit screening mode")
+     study = study_stage = None
+     if bool(args.growth_study) != bool(args.growth_key):
+         p.error("--growth-study and --growth-key are required together")
+@@ -290,6 +307,10 @@ def main():
+             p.error("A study stage requires --growth-stage")
+     if args.growth_initial and (study is None or args.smoke or args.prepare_only):
+         p.error("--growth-initial requires a scientific study and a new training stage")
++    if args.local_retain and (args.local_retain < 2 or not args.checkpoint_store or "://" in args.checkpoint_store):
++        p.error("Retention requires a local single-writer checkpoint store and at least two commits")
++    if args.reserve_gib < 0:
++        p.error("Disk reserve must be nonnegative")
+     if args.expert_load_every < 0:
+         p.error("--expert-load-every must be nonnegative")
+     if not args.smoke:
+@@ -374,9 +395,9 @@ def main():
+         growth_stage = read_stage(args.growth_stage)
+         if not args.smoke and study is None:
+             p.error("Growth integration is engineering-only until protocol/data quality inputs are frozen")
+-        if args.no_checkpoint or ((args.checkpoint_store or args.resume_committed) and study is None):
++        if args.no_checkpoint:
+             p.error("Growth integration currently requires the native file checkpoint path")
+-        if growth_stage["kind"] != "dense" and not args.prepare_only and not (args.resume or args.growth_initial or args.resume_committed):
++        if growth_stage["kind"] != "dense" and not args.prepare_only and not (args.resume or args.growth_initial or args.puzzle_initial or args.resume_committed):
+             p.error("Non-dense growth must resume a converted native stage-zero checkpoint")
+         if study_stage is not None and (growth_stage['kind'] != study_stage['kind']
+                 or growth_stage['stage_id'] != study_stage['key']
+@@ -412,13 +433,47 @@ def main():
+         p.error("Model/tokenizer vocabulary mismatch")
+     if artifacts.pos_dim != cfg["model"]["ke_max_pos"]:
+         p.error("Byte-table P differs from model config")
+-    train_hash = sha256(args.train_data)
++    mixture = None
++    if args.mixture_config is not None:
++        # Team 6's loader (#991) gives #890's packed rows; the trainer reads them as it reads its own packed rows.
++        if not cfg["run"].get("pack", False):
++            p.error("--mixture-config needs run.pack: true (the loader's rows are #890's packed format)")
++        # The G5 trainer is one process: the loader is built for data-parallel rank 0 of 1. On N processes every
++        # rank would read the whole global batch and the data would repeat (#1006 review), so refuse.
++        if int(os.environ.get("WORLD_SIZE", "1")) != 1:
++            p.error("--mixture-config supports one process only (WORLD_SIZE must be 1)")
++        try:
++            mixture = mixture_source.MixtureStream(
++                mixture_source.load_loader(args.mixture_config),
++                cfg["run"]["batch_size"], cfg["model"]["block_size"],
++            )
++        except (RuntimeError, ValueError) as error:
++            p.error(f"--mixture-config: {error}")
++        train_hash = "mixture:" + str(mixture.identity())
++    else:
++        train_hash = sha256(args.train_data)
+     heldout_hash = sha256(args.heldout_data)
+     if train_hash == heldout_hash:
+         p.error("Training and holdout files are identical")
+     data_load_started = time.perf_counter() if artifacts.normalize_input else None
+-    from week2.shard_windows import training_windows
+-    train = training_windows(args.train_data, artifacts, cfg["model"]["block_size"], engineering=args.smoke, study=study)
++    # Packed rows end each training document with EOS as its last target (#890, D3: as Team 6's
++    # loader and the shards do). Unpacked training and held-out data are unchanged.
++    train_eos = None
++    if cfg["run"].get("pack", False) and mixture is None:  # the mixture loader writes EOS itself
++        train_eos = getattr(artifacts, "eos_id", None)
++        if train_eos is None:
++            p.error("run.pack needs the tokenizer's end-of-document token <|endoftext|>")
++    # With the mixture loader the batches come from shard-v1 shards; held-out decontamination is then the
++    # shard owners' check (Data A, Team 9), not this exact-document check.
++    if mixture is not None:
++        train = None
++    elif str(args.train_data).endswith(".shard-windows.json"):
++        if cfg["run"].get("pack", False):
++            p.error("Repacking legacy window caches requires a separately frozen document policy")
++        from week2.shard_windows import training_windows
++        train = training_windows(args.train_data, artifacts, cfg["model"]["block_size"], engineering=args.smoke, study=study)
++    else:
++        train = DocumentWindows(args.train_data, artifacts, cfg["model"]["block_size"], eos_id=train_eos)
+     val = DocumentWindows(
+         args.heldout_data,
+         artifacts,
+@@ -428,7 +483,7 @@ def main():
+     )
+     if data_load_started is not None:
+         data_load_seconds = time.perf_counter() - data_load_started
+-    if train.document_hashes & val.document_hashes:
++    if train is not None and train.document_hashes & val.document_hashes:
+         p.error("Exact document overlap between train and holdout")
+     if args.heldout_sha256:
+         lines = [
+@@ -486,7 +541,10 @@ def main():
+             cfg["model"]["moe"]["num_shared"]
+         ) != (1, 1, 0):
+             p.error("Fresh dense growth source requires one expert, top-1 and no shared experts")
+-    stream = BatchStream(train, cfg["run"]["batch_size"], seed)
++    stream = mixture if mixture is not None else BatchStream(
++        train, cfg["run"]["batch_size"], seed,
++        pack=bool(cfg["run"].get("pack", False)), pool=cfg["run"].get("pack_pool", 16),
++    )
+ 
+     def amp():
+         return (
+@@ -510,7 +568,7 @@ def main():
+         ),
+         "sources": sources,
+         "device": str(device),
+-        "torch": torch.__version__,
++        "torch": str(torch.__version__),
+         "smoke": args.smoke,
+         "consolidate_step_checks": args.consolidate_step_checks,
+     }
+@@ -527,14 +585,41 @@ def main():
+         identity.update(growth_study_sha256=study['sha256'], growth_study_key=args.growth_key,
+                         growth_study_parent=study_stage['parent'])
+     # Resume checks bind the checkpoint to the resolved inputs and source hashes.
++    route_window = (0, 0)
++    if args.route_window:
++        route_start, route_steps = map(int, args.route_window.split(":"))
++        if route_start < 0 or route_steps <= 0:
++            p.error("Invalid route window")
++        route_window = (route_start, route_start + route_steps)
++        model.start_route_sampling(route_steps, route_start)
++    if args.family_distinct and not args.route_window:
++        p.error("Family protection requires an explicit routing window")
++    identity["family_distinct"] = args.family_distinct
++    identity["route_window"] = list(route_window)
++    if mixture is not None and study is not None:
++        p.error("Legacy frozen study cannot be reused with a new mixture loader")
++    puzzle_descriptor = None
++    if args.puzzle_arm:
++        from week2.growth_arm_import import read_arm
++        puzzle_descriptor = read_arm(args.puzzle_arm)
++        if (puzzle_descriptor['seed'] != seed or puzzle_descriptor['budget']['steps'] != cfg['run']['steps']
++                or puzzle_descriptor['lineage']['family_distinct'] != args.family_distinct
++                or puzzle_descriptor['lineage']['route_window'] != list(route_window)):
++            p.error("Puzzle seed, fixed budget or routing policy differs")
++        identity['puzzle_arm_sha256'] = sha256(args.puzzle_arm)
+     identity_hash = hashlib.sha256(
+         json.dumps(identity, sort_keys=True).encode()
+     ).hexdigest()
+     checkpoint = None
+     run_id = args.run_id
+-    initial_path = args.resume or args.growth_initial
++    initial_path = args.resume or args.growth_initial or args.puzzle_initial
+     if initial_path:
+-        checkpoint = torch.load(initial_path, map_location=device, weights_only=False)
++        if args.puzzle_initial:
++            from week2.growth_arm_import import import_initializer
++            checkpoint = import_initializer(initial_path, puzzle_descriptor, model, optimizer, identity, identity_hash,
++                                            args.run_id or f"puzzle-{puzzle_descriptor['arm']}-s{seed}", sha256)
++        else:
++            checkpoint = torch.load(initial_path, map_location=device, weights_only=False)
+         if args.growth_initial and (checkpoint['step'] != 0 or study_stage['kind'] == 'dense'):
+             p.error("Scientific growth initialization requires a converted non-dense step-zero checkpoint")
+         if checkpoint["identity_sha256"] != identity_hash:
+@@ -573,7 +658,11 @@ def main():
+         "g8_external_writer": bool(args.logger_factory),
+         "expert_load_every": args.expert_load_every,
+         "token_budget_note": "Input positions include right padding; scored tokens/bytes reported separately",
+-        "train_documents": train.document_count,
++        "train_documents": None if train is None else train.document_count,
++        "batch_source": (
++            {"mixture_config": str(args.mixture_config), "config_sha256": mixture.identity()}
++            if mixture is not None else "train_data"
++        ),
+         "heldout_documents": val.document_count,
+     }
+     if growth_stage is not None:
+@@ -610,7 +699,7 @@ def main():
+ 
+         checkpointer = Checkpointer(
+             run_id, str(args.out / "checkpoint-cache"), args.checkpoint_store,
+-            config_path=str(args.config), seed=seed,
++            config_path=str(args.config), seed=seed, keep_local=args.local_retain or 3,
+             frozen_keys=("embedding.rows", "embedding.lengths") + (("codec.G", "codec.Phi") if hasattr(model, "codec") else ()), code_paths=source_files,
+         )
+         if not args.resume_committed and checkpointer.store.exists("latest.json"):
+@@ -657,6 +746,8 @@ def main():
+         ntp_trace = checkpoint["ntp_trace"]
+         rows = checkpoint["rows"]
+         resumed_seconds = checkpoint["wall_seconds"]
++        if tuple(checkpoint.get("route_window", (0, 0))) != route_window:
++            p.error("Checkpoint protection window differs")
+     elif args.resume_committed:
+         inactive_mtp = model.mtp_head is not None and cfg["model"]["mtp_weight"] == 0
+         if inactive_mtp:
+@@ -677,6 +768,8 @@ def main():
+         tokens = info["tokens"]
+         committed_path = info["from_path"]
+         history = progress.history
++        if tuple(history.get("route_window", (0, 0))) != route_window:
++            p.error("Committed protection window differs")
+         if completed == 0:
+             optimizer.load_state_dict(history["initial_optimizer"])
+         trace = history["trace"]
+@@ -685,8 +778,10 @@ def main():
+         resumed_seconds = history["wall_seconds"]
+         if growth_stage is not None:
+             saved_growth = history.get('growth_native')
+-            if (not saved_growth or saved_growth.get('study_sha256') != study['sha256']
+-                    or saved_growth.get('study_key') != args.growth_key):
++            if (not saved_growth or saved_growth.get('study_sha256') != (study['sha256'] if study else None)
++                    or saved_growth.get('study_key') != args.growth_key
++                    or saved_growth.get('stage') != growth_stage
++                    or saved_growth.get('optimizer_layout') != growth_optimizer_layout):
+                 p.error("Committed growth checkpoint metadata differs")
+             growth_lineage = saved_growth['lineage']
+             manifest['growth_lineage'] = growth_lineage
+@@ -701,15 +796,22 @@ def main():
+ 
+     def save_committed(reason):
+         nonlocal last_requested_step
++        if args.local_retain:
++            import shutil
++            # Staging plus local store copies may coexist while publishing.
++            projected = sum(p.numel() * p.element_size() for p in model.parameters()) * 6
++            if shutil.disk_usage(args.out).free < int(args.reserve_gib * 1024**3) + projected:
++                checkpoint_exit(EXIT_RETRY, "disk_reserve", "Disk reserve reached; retain last committed checkpoint")
+         writer.flush()
+         if external is not None:
+             external.flush()
+         progress.history = {
++            "route_window": list(route_window),
+             "trace": trace, "ntp_trace": ntp_trace, "rows": rows,
+             "wall_seconds": resumed_seconds + time.perf_counter() - started,
+         }
+-        if growth_stage is not None and study is not None:
+-            progress.history['growth_native'] = dict(study_sha256=study['sha256'],study_key=args.growth_key,lineage=growth_lineage)
++        if growth_stage is not None:
++            progress.history['growth_native'] = dict(study_sha256=study['sha256'] if study else None,study_key=args.growth_key,lineage=growth_lineage, stage=growth_stage, optimizer_layout=growth_optimizer_layout)
+         initial_optimizer = copy.deepcopy(optimizer.state_dict()) if reason == "start" else None
+         inactive_mtp = reason == "start" and model.mtp_head is not None and cfg["model"]["mtp_weight"] == 0
+         if initial_optimizer is not None:
+@@ -729,6 +831,11 @@ def main():
+                 optimizer.load_state_dict(initial_optimizer)
+         if saved:
+             last_requested_step = completed
++            if args.local_retain:
++                if not checkpointer.wait():
++                    checkpoint_exit(EXIT_RETRY, "checkpoint", "Save did not commit; retention skipped")
++                from ckpt.ckpt import run_retention, run_url
++                run_retention(run_url(args.checkpoint_store, run_id), keep=args.local_retain, protect_every=0)
+         return saved
+ 
+     def log(row):
+@@ -746,6 +853,12 @@ def main():
+         if external is not None:
+             external.write(row)
+ 
++    for block in model.blocks:
++        block.moe._growth_parent_map = growth_lineage.get("parent_map")
++        block.moe.family_distinct = args.family_distinct
++        if args.family_distinct and not args.prepare_only:
++            from week2.growth_family_routing import validate_family_map
++            validate_family_map(block.moe._growth_parent_map, len(block.moe.experts), block.moe.topk)
+     writer = JsonWriter(args.out, cfg["run"]["flush_every_steps"])
+     stop_signal = None
+     signal_handlers = {}
+@@ -806,8 +919,12 @@ def main():
+             if device.type == "cuda":
+                 torch.cuda.synchronize()
+             tick = time.perf_counter()
++            model.set_route_sampling(model.route_sampling_active(step))
+             batch_tick = time.perf_counter()
+-            x, y, lengths = stream.next(device)
++            batch = stream.next(device)
++            x, y, lengths = batch[:3]
++            # Packed rows add doc_ids and pos_ids; unpacked batches have none (segments stays None).
++            doc_ids, pos_ids = batch[3:] if len(batch) == 5 else (None, None)
+             batch_fetch_ms = (time.perf_counter() - batch_tick) * 1000
+             optimizer.zero_grad(set_to_none=True)
+             # TSAI recipe (21 Nov), unconfirmed on KE2: bag training (TST) for the first tst_frac of the steps.
+@@ -815,7 +932,9 @@ def main():
+             count = int((y != -100).sum())  # real scored tokens: logged, and the normal-training normaliser
+             # TST normalises by scored bags instead; the logged token count stays the real one (Team 8's tokens per byte).
+             bag_count = tst_mod.scored_bags(y, cfg["run"]["tst_bag"]) if tst_on else 0
+-            mtp_count = int((y[:, 1:] != -100).sum())
++            mtp_count = int((y[:, 1:] != -100).sum()) if doc_ids is None else int(
++                ((y[:, 1:] != -100) & (doc_ids[:, 1:] == doc_ids[:, :-1])).sum()
++            )
+             total = 0.0
+             ntp_value = 0.0
+             mtp_value = 0.0
+@@ -827,18 +946,29 @@ def main():
+             model.clear_router_bias_load()
+             for start in range(0, len(x), micro):
+                 tx, ty = x[start : start + micro], y[start : start + micro]
++                segments = (
++                    None if doc_ids is None
++                    else (doc_ids[start : start + micro], pos_ids[start : start + micro])
++                )
+                 # Normalize each microbatch by the full batch target count.
+                 with amp():
+                     mtp = None
+                     if tst_on:
+                         ntp = tst_mod.tst_loss(model, tx, ty, cfg["run"]["tst_bag"]) / max(bag_count, 1)
+                     elif model.mtp_head is None:
+-                        ntp = scored_ntp_loss(model, tx, ty) / count
++                        ntp = scored_ntp_loss(model, tx, ty, segments) / count
+                     else:
+-                        logits, mtp_logits = model(tx, ty != -100, return_mtp=True)
++                        logits, mtp_logits = (
++                            model(tx, ty != -100, return_mtp=True) if segments is None
++                            else model(tx, ty != -100, return_mtp=True, segments=segments)
++                        )
+                         ntp = token_nll(logits, ty).sum() / count
+                         targets = torch.full_like(ty, -100)
+                         targets[:, :-1] = ty[:, 1:]
++                        if segments is not None:
++                            # The second-next token must come from the same window in a packed row.
++                            same = segments[0][:, :-1] == segments[0][:, 1:]
++                            targets[:, :-1] = targets[:, :-1].masked_fill(~same, -100)
+                         mtp = token_nll(mtp_logits, targets).sum() / max(mtp_count, 1)
+                     loss = (
+                         ntp
+@@ -899,6 +1029,7 @@ def main():
+             row = {
+                 "step": step,
+                 "train/ce_loss": ntp_value,
++                "route_sampling_active": model.route_sampling_active(step),
+                 "loss_total": total,
+                 "loss_ntp": ntp_value,
+                 "loss_mtp": mtp_value if cfg["model"]["mtp"] else 0.0,
+@@ -934,6 +1065,15 @@ def main():
+                             "train/content_tokens": count - eos_targets})
+             if sample_expert_load:
+                 row["expert_load"] = model.finish_expert_load()
++                families=[]
++                for layer, block in enumerate(model.blocks):
++                    stats=getattr(block.moe, "_growth_family_stats", None)
++                    if stats is not None:
++                        counts, siblings, n=stats
++                        families.append(dict(layer=layer,counts=counts.tolist(),covered_families=int((counts>0).sum()),sibling_tokens=int(siblings),tokens=int(n)))
++                        block.moe._growth_family_stats=None
++                if families:
++                    row["growth/family_participation"]=families
+             if (
+                 step % cfg["run"]["eval_every_steps"] == 0
+                 or step == cfg["run"]["steps"]
+@@ -961,6 +1101,12 @@ def main():
+                 p.error("Completed sampler cursor differs from the frozen study")
+             if completed == cfg['run']['steps'] and tokens != study_stage['budget']['loss_targets']:
+                 p.error("Completed token exposure differs from the frozen study budget")
++        if puzzle_descriptor is not None and completed == cfg['run']['steps']:
++            from week2.growth_optimizer import tree_sha256
++            from week2.growth_study import sampler_hash
++            if (tokens != puzzle_descriptor['budget']['loss_targets']
++                    or (tree_sha256(stream.state_dict()) if puzzle_descriptor['budget'].get('sampler_kind') == 'g6-mixture' else sampler_hash(stream.state_dict())) != puzzle_descriptor['budget']['final_sampler_sha256']):
++                raise ValueError("Puzzle final token exposure or sampler differs from frozen budget")
+         # Interrupted segments must not introduce extra validation events into resume history.
+         writer.flush()
+         if external is not None:
+@@ -988,6 +1134,7 @@ def main():
+         if not args.no_checkpoint:
+             write_native_checkpoint(
+                 {
++                    "route_window": list(route_window),
+                     "model": model.state_dict(),
+                     "optimizer": optimizer.state_dict(),
+                     "stream": stream.state_dict(),
+diff --git a/teams/05-architecture/harness/week2/artifacts.py b/teams/05-architecture/harness/week2/artifacts.py
+index 6ebcc42c9..70183a164 100644
+--- a/teams/05-architecture/harness/week2/artifacts.py
++++ b/teams/05-architecture/harness/week2/artifacts.py
+@@ -91,6 +91,8 @@ class Artifacts:
+         self.table_file_sha = sha256(table_path)
+         self.bos_id = self.tokenizer.token_to_id("<|begin_of_text|>")
+         self.pad_id = self.tokenizer.token_to_id("<|pad|>")
++        # End of document, as the G1 shards store it (130822 in p1536); used only by packed rows.
++        self.eos_id = self.tokenizer.token_to_id("<|endoftext|>")
+         if self.bos_id is None or self.pad_id is None:
+             raise ValueError("Missing actual BOS/PAD IDs")
+ 
+diff --git a/teams/05-architecture/harness/week2/config.py b/teams/05-architecture/harness/week2/config.py
+index e05c58841..af21a0a60 100644
+--- a/teams/05-architecture/harness/week2/config.py
++++ b/teams/05-architecture/harness/week2/config.py
+@@ -184,11 +184,13 @@ def load_runtime(arm_path, runtime_path=None):
+         [
+             "num_experts",
+             "num_shared",
++            "shared_ffn_hidden",
+             "top_k",
+             "ffn_hidden",
+             "bias",
+             "dispatch",
+             "bias_gamma",
++            "route_sample_bias",
+         ],
+         "lead model.moe",
+     )
+@@ -226,6 +228,8 @@ def load_runtime(arm_path, runtime_path=None):
+             "tst",
+             "tst_bag",
+             "tst_frac",
++            "pack",
++            "pack_pool",
+         ],
+         "lead run",
+     )
+@@ -361,6 +365,8 @@ def validate(c):
+     for k in ["vocab_size", "block_size", "n_layer", "n_head", "n_kv_head", "n_embd"]:
+         if not positive(m.get(k)):
+             errors.append("model." + k + " must be positive integer")
++    if "shared_ffn_hidden" in e and not positive(e["shared_ffn_hidden"]):
++        errors.append("model.moe.shared_ffn_hidden must be positive integer")
+     for k in ["num_experts", "top_k", "ffn_hidden"]:
+         if not positive(e.get(k)):
+             errors.append("model.moe." + k + " must be positive integer")
+@@ -394,6 +400,10 @@ def validate(c):
+     gamma = e.get("bias_gamma")
+     if type(gamma) not in (int, float) or isinstance(gamma, bool) or not math.isfinite(gamma) or gamma < 0:
+         errors.append("bias_gamma must be 0 or a positive finite number")
++    if "route_sample_bias" in e and type(e["route_sample_bias"]) is not bool:
++        errors.append("model.moe.route_sample_bias must be boolean")
++    if e.get("route_sample_bias") and (not number(gamma) or gamma <= 0):
++        errors.append("Biased sampling requires positive balancing gamma")
+     if m.get("activation") != "swiglu" or m.get("position") != "rope":
+         errors.append("Week2 requires SwiGLU/RoPE")
+     if not number(m.get("rope_theta")) or m["rope_theta"] <= 0:
+@@ -474,6 +484,17 @@ def validate(c):
+         errors.append("optim.router_on_muon must be true or false")
+     if o.get("name") == "adamw" and o.get("router_on_muon"):
+         errors.append("router_on_muon set on an AdamW arm would be ignored")
++    # Packed rows (Lab 5, lab5/packed_rows/README.md): several documents per row with a document mask.
++    pack = r.get("pack")
++    if pack is not None and type(pack) is not bool:
++        errors.append("run.pack must be true or false")
++    elif pack:
++        # Both attention paths take the document mask (eager in eager_attention, SDPA as attn_mask).
++        pool = r.get("pack_pool", 16)
++        if type(pool) is not int or pool < 1:
++            errors.append("run.pack_pool must be a whole number of at least 1")
++        if r.get("tst"):
++            errors.append("run.pack with run.tst is not tested; turn one off")
+     if o.get("name") == "muon":
+         if o.get("router_on_muon", True) is not True:
+             errors.append("Muon requires router_on_muon=true: every 2D matrix uses Muon")
+diff --git a/teams/05-architecture/harness/week2/data.py b/teams/05-architecture/harness/week2/data.py
+index b46606d23..a432af65b 100644
+--- a/teams/05-architecture/harness/week2/data.py
++++ b/teams/05-architecture/harness/week2/data.py
+@@ -261,9 +261,14 @@ def read_texts(path, require_ids=False, records=False):
+ 
+ 
+ class DocumentWindows:
+-    def __init__(self, path, artifacts, seq_len, require_ids=False, sources_path=None):
++    def __init__(self, path, artifacts, seq_len, require_ids=False, sources_path=None, eos_id=None):
++        """eos_id (packed training rows, run.pack; #890, D3): end every document with this token as
++        its last target, with byte length 0, as the G1 shards store documents. None keeps today's
++        documents unchanged (held-out data and unpacked training)."""
+         cache_dir = os.environ.get("G5_DOCUMENT_CACHE_DIR")
+         normalized = getattr(artifacts, "normalize_input", False)
++        if eos_id is not None and cache_dir is not None:
++            raise ValueError("Unset G5_DOCUMENT_CACHE_DIR for packed rows: the window cache has no end-of-document token")
+         if cache_dir is not None and normalized:
+             raise ValueError("Unset G5_DOCUMENT_CACHE_DIR for a normalizing tokenizer release (frozen C3 or p1536)")
+         if cache_dir is not None:
+@@ -318,11 +323,15 @@ class DocumentWindows:
+                     )
+             self.raw_bytes += len(text.encode("utf8"))
+             self.tokens += len(ids)
++            if eos_id is not None:
++                ids = list(ids) + [eos_id]
+             for start in range(0, len(ids), seq_len):
+                 target = ids[start : start + seq_len]
+                 previous = artifacts.bos_id if start == 0 else ids[start - 1]
+                 inputs = [previous] + target[:-1]
+                 lengths = [int(artifacts.lengths[i]) for i in target]
++                if eos_id is not None and start + len(target) == len(ids):
++                    lengths[-1] = 0  # the end-of-document token stands for no text
+                 self.windows.append((inputs, target, lengths))
+                 self.window_slices.append(slice_name)
+         if not self.windows or not self.raw_bytes:
+@@ -343,19 +352,97 @@ class DocumentWindows:
+             lengths[i, : len(c)] = torch.tensor(c)
+         return x.to(device), y.to(device), lengths.to(device)
+ 
++    def packed_batch(self, rows, device):
++        """Packed rows (lab5/packed_rows/README.md): each row holds whole windows end to end.
++
++        rows is a list of rows, each a list of window indices whose lengths sum to at most seq_len.
++        Returns x, y, lengths as batch() does, plus doc_ids (1, 2, ... per window in the row, 0 on
++        padding) and pos_ids (0 at the start of each window, as today's per-row positions).
++        """
++        x = torch.full((len(rows), self.seq_len), self.pad_id, dtype=torch.long)
++        y = torch.full_like(x, -100)
++        lengths = torch.zeros_like(x)
++        # The format table fixes doc_ids and pos_ids as 32-bit integers.
++        doc_ids = torch.zeros_like(x, dtype=torch.int32)
++        pos_ids = torch.zeros_like(x, dtype=torch.int32)
++        for i, row in enumerate(rows):
++            at = 0
++            for piece, index in enumerate(row, start=1):
++                a, b, c = self.windows[int(index)]
++                n = len(a)
++                if at + n > self.seq_len:
++                    raise ValueError("Packed row overflow")
++                x[i, at : at + n] = torch.tensor(a)
++                y[i, at : at + n] = torch.tensor(b)
++                lengths[i, at : at + n] = torch.tensor(c)
++                doc_ids[i, at : at + n] = piece
++                pos_ids[i, at : at + n] = torch.arange(n)
++                at += n
++        return (x.to(device), y.to(device), lengths.to(device),
++                doc_ids.to(device), pos_ids.to(device))
++
+ 
+ # The sampler owns its RNG so model initialization cannot change data order.
+ class BatchStream:
+-    def __init__(self, dataset, batch_size, seed):
++    # Packed rows draw from the next PACK_POOL windows in sampler order (run.pack_pool). Taking
++    # windows strictly in order (a pool of 1) leaves rows about 78% full at 2,048 on sample-v0 (a
++    # long window that does not fit wastes the rest of the row); best fit from 16 upcoming windows
++    # reaches about 99% (lab5/packed_rows/measure_fill.py --pool).
++    PACK_POOL = 16
++
++    def __init__(self, dataset, batch_size, seed, pack=False, pool=None):
+         self.dataset = dataset
+         self.batch_size = batch_size
++        self.pack = pack
++        if pool is not None:
++            self.PACK_POOL = int(pool)
++        self.pool = []
+         self.generator = torch.Generator().manual_seed(seed)
+         self.order = torch.randperm(
+             len(dataset.windows), generator=self.generator
+         ).tolist()
+         self.offset = 0
+ 
++    def _refill(self):
++        # The pool only tops up from the current pass. When the pass runs out, the pool drains
++        # first and the next pass starts once it is empty, so a pass places each window exactly
++        # once (topping up across the boundary let a next-pass window jump ahead of a waiting one).
++        if not self.pool and self.offset == len(self.order):
++            self.order = torch.randperm(
++                len(self.dataset.windows), generator=self.generator
++            ).tolist()
++            self.offset = 0
++        while len(self.pool) < self.PACK_POOL and self.offset < len(self.order):
++            self.pool.append(self.order[self.offset])
++            self.offset += 1
++
++    def next_packed(self, device):
++        """batch_size rows, each filled with whole windows (lab5/packed_rows/README.md).
++
++        The pool holds up to PACK_POOL upcoming windows of the current pass; each row repeatedly
++        takes the largest pooled window that still fits (earliest first on ties) and refills the
++        pool. No window is cut, and each window is placed once per pass. The pool is part of
++        state_dict, so a resumed stream continues exactly.
++        """
++        size = lambda index: len(self.dataset.windows[index][0])
++        rows = []
++        for _ in range(self.batch_size):
++            row, left = [], self.dataset.seq_len
++            while True:
++                self._refill()
++                fits = [i for i, index in enumerate(self.pool) if size(index) <= left]
++                if not fits:
++                    break
++                i = max(fits, key=lambda j: (size(self.pool[j]), -j))
++                index = self.pool.pop(i)
++                row.append(index)
++                left -= size(index)
++            rows.append(row)
++        return self.dataset.packed_batch(rows, device)
++
+     def next(self, device):
++        if self.pack:
++            return self.next_packed(device)
+         ids = []
+         while len(ids) < self.batch_size:
+             if self.offset == len(self.order):
+@@ -369,12 +456,16 @@ class BatchStream:
+         return self.dataset.batch(ids, device)
+ 
+     def state_dict(self):
+-        return dict(
++        state = dict(
+             order=self.order, offset=self.offset, rng=self.generator.get_state()
+         )
++        if self.pack:
++            state["pool"] = list(self.pool)
++        return state
+ 
+     def load_state_dict(self, state):
+         self.order = state["order"]
+         self.offset = state["offset"]
++        self.pool = list(state.get("pool", []))
+         # A GPU checkpoint load can move this CPU generator's state to CUDA.
+         self.generator.set_state(state["rng"].cpu())
+diff --git a/teams/05-architecture/harness/week2/growth_native.py b/teams/05-architecture/harness/week2/growth_native.py
+index 4058a63b8..b3709231c 100644
+--- a/teams/05-architecture/harness/week2/growth_native.py
++++ b/teams/05-architecture/harness/week2/growth_native.py
+@@ -19,7 +19,7 @@ from .model import LanguageModel
+ from .team7_checkpoints import write_native_checkpoint
+ 
+ 
+-KINDS = {"dense", "continue", "upcycle", "depth", "experts"}
++KINDS = {"dense", "continue", "upcycle", "depth", "experts", "shared"}
+ 
+ 
+ def file_sha256(path):
+@@ -47,7 +47,7 @@ def read_stage(path):
+                 not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value) for value in parent.values()):
+             raise ValueError("Growth stage must pin parent checkpoint and manifest SHA256")
+     allowed = {"dense": set(), "continue": set(), "upcycle": {"seed", "perturbation_rms", "router_std"},
+-               "depth": {"layer_map"}, "experts": {"seed", "perturbation_rms"}}[stage["kind"]]
++               "depth": {"layer_map"}, "experts": {"seed", "perturbation_rms"}, "shared": {"channel_map"}}[stage["kind"]]
+     conversion = stage.get("conversion", {})
+     if not isinstance(conversion, dict) or set(conversion) - allowed:
+         raise ValueError("Unknown conversion settings for stage kind")
+@@ -137,7 +137,9 @@ def convert_native_stage(parent_directory, template_directory, output_directory,
+         conversion = dict(kind="same_model_continuation", entries=entries)
+         migration = dict(copied_parameters=len(entries), reset_parameters=0)
+     else:
+-        if stage["kind"] == "upcycle":
++        if stage["kind"] == "shared":
++            from .growth_shared import build_shared_growth as builder, load_shared_growth as loader
++        elif stage["kind"] == "upcycle":
+             from .growth_sparse import build_sparse_upcycle as builder, load_sparse_upcycle as loader
+         elif stage["kind"] == "depth":
+             from .growth_depth import build_depth_growth as builder, load_depth_growth as loader
+@@ -150,6 +152,8 @@ def convert_native_stage(parent_directory, template_directory, output_directory,
+     lineage = dict(parent=stage["parent"], parent_stage=source_id["growth_stage"]["stage_id"],
+                    source_cumulative_tokens=source["growth_native"].get("lineage", {}).get("source_cumulative_tokens", 0) + stage_tokens,
+                    conversion_sha256=tree_sha256(conversion), optimizer_migration=migration)
++    if "parent_map" in conversion:
++        lineage["parent_map"] = conversion["parent_map"]
+     target["model"], target["optimizer"] = target_model.state_dict(), target_optimizer.state_dict()
+     for key in ("stream", "torch_rng", "cuda_rng", "python_rng", "numpy_rng"):
+         target[key] = copy.deepcopy(source[key])
+diff --git a/teams/05-architecture/harness/week2/growth_optimizer.py b/teams/05-architecture/harness/week2/growth_optimizer.py
+index 764a37efd..a08789d98 100644
+--- a/teams/05-architecture/harness/week2/growth_optimizer.py
++++ b/teams/05-architecture/harness/week2/growth_optimizer.py
+@@ -118,6 +118,17 @@ def _verified_conversion(source, target, receipt):
+         policy = receipt["policy"]
+         state, expected = build_expert_growth(source, target, seed=policy["seed"],
+                                               perturbation_rms=policy["perturbation_rms"])
++    elif kind == "dense_selected_shared_upcycle":
++        from .growth_dense_channels import build_dense_channel_upcycle
++        policy = receipt["policy"]
++        state, expected = build_dense_channel_upcycle(source, target, seed=policy["seed"], perturbation_rms=policy["perturbation_rms"], router_std=policy["router_std"], channel_map=receipt["channel_map"])
++    elif kind == "dense_full_shared_upcycle":
++        from .growth_dense_shared import build_dense_shared_upcycle
++        policy = receipt["policy"]
++        state, expected = build_dense_shared_upcycle(source, target, seed=policy["seed"], perturbation_rms=policy["perturbation_rms"], router_std=policy["router_std"])
++    elif kind == "inherited_shared_channels":
++        from .growth_shared import build_shared_growth
++        state, expected = build_shared_growth(source, target, channel_map=receipt["channel_map"])
+     else:
+         raise ValueError(f"Unsupported conversion kind: {kind}")
+     if receipt != expected or tree_sha256(state) != tree_sha256(target.state_dict()):
+diff --git a/teams/05-architecture/harness/week2/growth_study.py b/teams/05-architecture/harness/week2/growth_study.py
+index e281bca2c..f4490fd65 100644
+--- a/teams/05-architecture/harness/week2/growth_study.py
++++ b/teams/05-architecture/harness/week2/growth_study.py
+@@ -15,7 +15,7 @@ V2_SHA = '2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a'
+ HELDOUT_SHA = '21c6e4b2df8dae9d69e254f4a00fc934d2a3c70f0675065a03724299d94312bb'
+ SOURCES_SHA = '95585a25bdccb077130432d49b6427c5ff5f756d5b43b9c7033803326f65e0d6'
+ SCHEMA = 'g5-growth-study/1'
+-KINDS = {'dense','continue','upcycle','depth','experts'}
++KINDS = {'dense','continue','upcycle','depth','experts','shared'}
+ 
+ class StudyError(ValueError):
+     pass
+diff --git a/teams/05-architecture/harness/week2/model.py b/teams/05-architecture/harness/week2/model.py
+index 27aa76137..8d12f83b8 100644
+--- a/teams/05-architecture/harness/week2/model.py
++++ b/teams/05-architecture/harness/week2/model.py
+@@ -124,15 +124,19 @@ class GQA(nn.Module):
+             elif m["attn_gate_init"] != "linear_default":
+                 raise ValueError("Invalid gate initialization")
+ 
+-    def rotary(self, x):
++    def rotary(self, x, pos_ids=None):
+         # One window per document; position offset zero for each independent window.
++        # Packed rows pass pos_ids [B, T], which restart at 0 for each window in the row.
+         inv = self.theta ** (
+             -torch.arange(0, self.rotary_dim, 2, device=x.device).float()
+             / self.rotary_dim
+         )
+-        angle = (
+-            torch.arange(x.shape[-2], device=x.device).float()[:, None] * inv[None, :]
+-        )
++        if pos_ids is None:
++            angle = (
++                torch.arange(x.shape[-2], device=x.device).float()[:, None] * inv[None, :]
++            )
++        else:
++            angle = pos_ids.float()[:, None, :, None] * inv  # [B, 1, T, rotary_dim / 2]
+         a, b = (
+             x.float()[..., : self.rotary_dim : 2],
+             x.float()[..., 1 : self.rotary_dim : 2],
+@@ -151,12 +155,24 @@ class GQA(nn.Module):
+             else torch.cat((rotated, x[..., self.rotary_dim :]), dim=-1)
+         )
+ 
+-    def forward(self, x, residual=None):
++    def forward(self, x, residual=None, segments=None):
+         b, t, w = x.shape
+-        q = self.rotary(self.q(x).view(b, t, self.nh, self.d).transpose(1, 2))
+-        k = self.rotary(self.k(x).view(b, t, self.nkv, self.d).transpose(1, 2))
++        doc_ids, pos_ids = segments if segments is not None else (None, None)
++        q = self.rotary(self.q(x).view(b, t, self.nh, self.d).transpose(1, 2), pos_ids)
++        k = self.rotary(self.k(x).view(b, t, self.nkv, self.d).transpose(1, 2), pos_ids)
+         v = self.v(x).view(b, t, self.nkv, self.d).transpose(1, 2)
+-        if self.sdpa:
++        if segments is not None and self.sdpa:
++            # Packed rows on SDPA: pass the causal document mask (True = may attend) explicitly.
++            # A custom mask rules out the flash kernel, so PyTorch picks another fused kernel or
++            # the math path; the speed is measured in lab5/packed_rows/measure_attention.py.
++            causal = torch.ones(t, t, dtype=torch.bool, device=q.device).tril()
++            allowed = causal & (doc_ids[:, None, :, None] == doc_ids[:, None, None, :])
++            heads = F.scaled_dot_product_attention(
++                q, k, v, attn_mask=allowed, enable_gqa=self.nh != self.nkv
++            )
++        elif segments is not None:
++            heads = self.eager_attention(q, k, v, doc_ids)
++        elif self.sdpa:
+             # Fused causal attention on the shared K/V heads, without a T x T score matrix.
+             heads = F.scaled_dot_product_attention(
+                 q, k, v, is_causal=True, enable_gqa=self.nh != self.nkv
+@@ -172,7 +188,7 @@ class GQA(nn.Module):
+             out = out * torch.sigmoid(self.gate(gate_input))
+         return self.o(out)
+ 
+-    def eager_attention(self, q, k, v):
++    def eager_attention(self, q, k, v, doc_ids=None):
+         b, _, t, _ = q.shape
+         k = k.repeat_interleave(self.nh // self.nkv, dim=1)
+         v = v.repeat_interleave(self.nh // self.nkv, dim=1)
+@@ -182,6 +198,10 @@ class GQA(nn.Module):
+         if self.local:
+             positions = torch.arange(t, device=q.device)
+             mask = mask & ((positions[:, None] - positions[None, :]) < self.window)
++        # Packed rows: a token attends only to earlier tokens of its own window. Padding (id 0)
++        # attends to earlier padding and itself, so no score row is fully masked.
++        if doc_ids is not None:
++            mask = mask & (doc_ids[:, None, :, None] == doc_ids[:, None, None, :])
+         logits = logits.masked_fill(~mask, float("-inf"))
+         # A disabled (-inf) sink takes the exact legacy softmax path. This also
+         # avoids changing reduction shape in the equivalence regression test.
+@@ -214,6 +234,19 @@ class MoE(nn.Module):
+         self.expert_load = None
+         self.balance_gamma = float(cfg.get("bias_gamma") or 0.0)
+         self._balance_load = None
++        # Router-balance test arms (#892, Lab 5 design task 4); all off by default, so dry run 2's path is unchanged.
++        # A3 fast start: a larger bias step for the first steps (moe.bias_gamma_start, moe.bias_gamma_start_steps).
++        self.balance_gamma_start = float(cfg.get("bias_gamma_start") or 0.0)
++        self.balance_gamma_start_steps = int(cfg.get("bias_gamma_start_steps") or 0)
++        # A4 sampling window: pick the top-k experts by sampling from the router probabilities (no replacement)
++        # instead of taking the top k, while the trainer says so (moe.route_sample_steps; start_route_sampling).
++        self.route_sample = False
++        # A4b (second screen, 29 Nov): in the sampling window, sample from the router probabilities plus the bias,
++        # so the bias can push back on a layer that drifts during the window (moe.route_sample_bias).
++        self.route_sample_bias = bool(cfg.get("route_sample_bias") or False)
++        # A5 small auxiliary loss (moe.aux_loss_weight): the Switch Transformer load-balancing term, kept per forward.
++        self.aux_weight = float(cfg.get("aux_loss_weight") or 0.0)
++        self.aux_loss = None
+         # Loss-free balancer (Session 14). A buffer, not a parameter: it is added only when choosing
+         # the experts. It is not part of the gate that multiplies the expert output.
+         self.register_buffer("router_bias", torch.zeros(cfg["num_experts"]))
+@@ -222,7 +255,7 @@ class MoE(nn.Module):
+             SwiGLU(w, h, cfg["bias"]) for _ in range(cfg["num_experts"])
+         )
+         self.shared = nn.ModuleList(
+-            SwiGLU(w, h, cfg["bias"]) for _ in range(cfg["num_shared"])
++            SwiGLU(w, cfg.get("shared_ffn_hidden", h), cfg["bias"]) for _ in range(cfg["num_shared"])
+         )
+ 
+     def _load_from_state_dict(self, state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs):
+@@ -241,12 +274,33 @@ class MoE(nn.Module):
+         active = valid.reshape(-1)
+         with torch.autocast(device_type=x.device.type, enabled=False):
+             scores = F.linear(flat.float(), self.router.weight.float()).softmax(-1)
+-        if self.balance_gamma != 0.0:
++        if self.route_sample and self.training:
++            # A4: experts drawn in proportion to the router probabilities, without replacement. The bias is not
++            # used for the choice in the window (it keeps updating from the load); gates stay the probabilities.
++            weights = scores.detach()
++            if self.route_sample_bias:
++                # Probability plus bias, as the choice outside the window; a negative sum gets a tiny weight.
++                weights = (weights + self.router_bias.to(weights.dtype)).clamp_min(1e-9)
++            if getattr(self, "family_distinct", False):
++                from .growth_family_routing import sample_distinct_families
++                choice = sample_distinct_families(weights, self.topk, self._growth_parent_map)
++            else:
++                choice = torch.multinomial(weights, self.topk, replacement=False)
++            gates = scores.gather(-1, choice)
++        elif self.balance_gamma != 0.0:
+             # Bias changes which experts are chosen. The gate values stay the unbiased softmax.
+             choice = (scores.detach() + self.router_bias.to(scores.dtype)).topk(self.topk, dim=-1).indices
+             gates = scores.gather(-1, choice)
+         else:
+             gates, choice = scores.topk(self.topk, dim=-1)
++        if self.aux_weight != 0.0 and self.training:
++            # A5: Switch Transformer load-balancing loss, E * sum_i f_i * P_i over real tokens, where f_i is expert
++            # i's share of the top-k choices and P_i its mean router probability. Equals 1 when perfectly even.
++            picked = torch.zeros_like(scores).scatter(-1, choice, 1.0) * active[:, None]
++            n = active.sum().clamp(min=1)
++            f = picked.sum(0) / (n * self.topk)
++            p = (scores * active[:, None]).sum(0) / n
++            self.aux_loss = scores.shape[-1] * (f.detach() * p).sum()
+         if self.balance_gamma != 0.0 and self.training:
+             selected = torch.zeros_like(scores, dtype=torch.bool)
+             selected.scatter_(-1, choice, True)
+@@ -256,6 +310,11 @@ class MoE(nn.Module):
+             selected = torch.zeros_like(scores, dtype=torch.bool)
+             selected.scatter_(-1, choice, True)
+             self.expert_load.add_((selected & active[:, None]).sum(dim=0))
++            if getattr(self, "_growth_parent_map", None) is not None:
++                from .growth_diagnostics import family_counts
++                current = family_counts(choice, active, self._growth_parent_map)
++                previous = getattr(self, "_growth_family_stats", None)
++                self._growth_family_stats = current if previous is None else tuple(a+b for a,b in zip(previous,current))
+         gates = gates / gates.sum(-1, keepdim=True)
+         output = torch.zeros_like(flat)
+         # Execution-only fast path (TSAI): every expert runs on every token in one batched product, then each
+@@ -277,13 +336,17 @@ class MoE(nn.Module):
+             output = output + expert(flat) * active[:, None]
+         return output.reshape(shape)
+ 
+-    def apply_balance_update(self):
++    def apply_balance_update(self, step=None):
+         load = self._balance_load
+         self._balance_load = None
+         if load is None or self.balance_gamma == 0.0:
+             return
+         load = load.float()
+-        self.router_bias.add_(self.balance_gamma * torch.sign(load.mean() - load))
++        gamma = self.balance_gamma
++        # A3: the larger start step applies to steps 1 .. bias_gamma_start_steps (1-based, as the trainer counts).
++        if self.balance_gamma_start and step is not None and step <= self.balance_gamma_start_steps:
++            gamma = self.balance_gamma_start
++        self.router_bias.add_(gamma * torch.sign(load.mean() - load))
+ 
+ 
+ class Block(nn.Module):
+@@ -294,9 +357,9 @@ class Block(nn.Module):
+         self.attn = GQA(m, layer_index)
+         self.moe = MoE(m)
+ 
+-    def forward(self, x, valid):
++    def forward(self, x, valid, segments=None):
+         # Normalize before attention, then add its output to the residual stream.
+-        x = x + self.attn(self.n1(x), residual=x)
++        x = x + self.attn(self.n1(x), residual=x, segments=segments)
+         # Feed the updated residual through the pre-norm MoE sublayer.
+         return x + self.moe(self.n2(x), valid)
+ 
+@@ -325,10 +388,10 @@ class LanguageModel(nn.Module):
+         else:
+             self.head = nn.Linear(m["n_embd"], m["vocab_size"], bias=False)
+ 
+-    def hidden(self, ids, valid):
+-        return self.hidden_from_embeddings(self.embedding(ids), valid)
++    def hidden(self, ids, valid, segments=None):
++        return self.hidden_from_embeddings(self.embedding(ids), valid, segments)
+ 
+-    def hidden_from_embeddings(self, x, valid):
++    def hidden_from_embeddings(self, x, valid, segments=None):
+         """Run the normal stack on caller-supplied [B, T, n_embd] inputs.
+ 
+         Recipe code owns any embedding aggregation and its validity mask. This
+@@ -336,11 +399,11 @@ class LanguageModel(nn.Module):
+         retain the stack's existing RoPE treatment at the supplied sequence length.
+         """
+         for block in self.blocks:
+-            x = block(x, valid)
++            x = block(x, valid) if segments is None else block(x, valid, segments)
+         return self.norm(x)
+ 
+-    def forward(self, ids, valid, return_mtp=False):
+-        h = self.hidden(ids, valid)
++    def forward(self, ids, valid, return_mtp=False, segments=None):
++        h = self.hidden(ids, valid, segments)
+         logits = self.head(h)
+         return (
+             (logits, self.mtp_head(h) if self.mtp_head is not None else None)
+@@ -364,10 +427,37 @@ class LanguageModel(nn.Module):
+         for block in self.blocks:
+             block.moe._balance_load = None
+ 
+-    def update_router_bias(self):
+-        """One whole-batch update after the step's forwards. Not once per microbatch."""
++    def update_router_bias(self, step=None):
++        """One whole-batch update after the step's forwards. Not once per microbatch.
++
++        step (1-based) selects the A3 start step size; None keeps the plain bias_gamma (dry run 2's path)."""
++        for block in self.blocks:
++            block.moe.apply_balance_update(step)
++
++    def set_route_sampling(self, on):
++        """A4: turn sampled routing on or off in every MoE layer (training forwards only)."""
++        for block in self.blocks:
++            block.moe.route_sample = bool(on)
++
++    def start_route_sampling(self, steps, from_step):
++        """A4 for growth (Udit, #897): sample routes for `steps` steps after `from_step` (e.g. right after experts are
++        added). The trainer asks route_sampling_active(step) each step. Team 7 checkpoints carry the window in the
++        trainer's history, so an ordinary resume continues it (steps counted as completed optimizer updates)."""
++        self._route_window = (int(from_step), int(from_step) + int(steps))
++
++    def route_sampling_active(self, step, configured_steps=0):
++        """True while step <= moe.route_sample_steps, or inside a window opened by start_route_sampling."""
++        a, b = getattr(self, "_route_window", (0, 0))
++        return step <= configured_steps or a < step <= b
++
++    def moe_aux_loss(self):
++        """A5: the sum of the MoE layers' load-balancing losses from the last forward (0 when off), then cleared."""
++        parts = []
+         for block in self.blocks:
+-            block.moe.apply_balance_update()
++            if block.moe.aux_loss is not None:
++                parts.append(block.moe.aux_loss)
++                block.moe.aux_loss = None
++        return torch.stack(parts).sum() if parts else None
+ 
+     def parameter_count(self):
+         return sum(p.numel() for p in self.parameters())
+diff --git a/teams/05-architecture/harness/week2/optim.py b/teams/05-architecture/harness/week2/optim.py
+index 21a69cbab..550fa7208 100644
+--- a/teams/05-architecture/harness/week2/optim.py
++++ b/teams/05-architecture/harness/week2/optim.py
+@@ -73,8 +73,10 @@ class Muon(torch.optim.Optimizer):
+         for group in self.param_groups:
+             by_shape = {}
+             for p in group["params"]:
+-                # Like AdamW: an expert that saw no tokens gets no update and keeps its momentum.
+-                if p.grad is None:
++                # A fused MoE gives unselected experts dense zero gradients, not None.
++                # Skip before touching state: idle weights and existing momentum stay exact,
++                # and never-used parameters keep lazy state. No near-zero threshold.
++                if p.grad is None or (not p.grad.is_sparse and p.grad.count_nonzero() == 0):
+                     continue
+                 state = self.state[p]
+                 if "buf" not in state:
+diff --git a/teams/05-architecture/harness/week2/team7_checkpoints.py b/teams/05-architecture/harness/week2/team7_checkpoints.py
+index dfc96b3ec..caf26c077 100644
+--- a/teams/05-architecture/harness/week2/team7_checkpoints.py
++++ b/teams/05-architecture/harness/week2/team7_checkpoints.py
+@@ -17,7 +17,8 @@ class CheckpointProgress:
+ 
+     def state_dict(self):
+         sampler = self.stream.state_dict()
+-        sampler["rng"] = sampler["rng"].tolist()
++        if "rng" in sampler:  # BatchStream's generator state; Team 6's mixture loader state is plain JSON
++            sampler["rng"] = sampler["rng"].tolist()
+         return {
+             "identity_sha256": self.identity, "run_id": self.run_id,
+             "sampler": sampler, "history": self.history,
+@@ -29,11 +30,20 @@ class CheckpointProgress:
+         if state.get("run_id") != self.run_id:
+             raise ValueError("G5 checkpoint run ID does not match --run-id")
+         sampler = dict(state["sampler"])
+-        sampler["rng"] = torch.tensor(sampler["rng"], dtype=torch.uint8, device="cpu")
++        if "rng" in sampler:
++            sampler["rng"] = torch.tensor(sampler["rng"], dtype=torch.uint8, device="cpu")
+         self.stream.load_state_dict(sampler)
+         self.history = state["history"]
+ 
++    def add_skip(self, k):
++        """Team 7's Checkpointer calls loader.add_skip(k) on restore when a rollback skips k batches (#1006 review)."""
++        if not hasattr(self.stream, "add_skip"):
++            raise ValueError("skipping batches on restore needs a batch source with add_skip (the mixture loader)")
++        self.stream.add_skip(k)
++
+     def next_batch_id(self):
++        if hasattr(self.stream, "next_batch_id"):  # Team 6's mixture loader has its own (#1002 contract)
++            return self.stream.next_batch_id()
+         state = self.stream.state_dict()
+         try:
+             batch = self.stream.next("cpu")
+diff --git a/teams/06-performance/docs/G6_W5_evidence.md b/teams/06-performance/docs/G6_W5_evidence.md
+index def6c4586..1093b10f6 100644
+--- a/teams/06-performance/docs/G6_W5_evidence.md
++++ b/teams/06-performance/docs/G6_W5_evidence.md
+@@ -10,9 +10,9 @@ Bring-up rows must say GPU, seeds, and “not official 2×” until the baseline
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | Metrics three fields (PR-C) | `pytest correctness/test_throughput_rates.py` (+ mfu guards) | class [#888](https://github.com/theschoolofai/era-v5-lab/pull/888) | `63b2d314` (merge) | old `tokens_per_s` kept; added `positions_per_s`, `scored_tokens_per_s`, `bytes_per_s`. Headline for 2× = scored tokens/s | **MERGED** | Raj |
+ | #805 SDPA vs eager | TSAI job comment on [#805](https://github.com/theschoolofai/era-v5-lab/pull/805) | job folder `summary.json` / `metrics.jsonl` | (job) | 1.33× wall, 1.48× median tok/s; quality **no claim** (eval ranges after step 600) | Result in | Raj / Varshith tip fill |
+-| Loader contract 1/2/4 | `loader_contract.py --factory dataio.mixloader:make_loader` | | | | | Tharun / Vaibhav |
+-| Resume proof | `python correctness/prove_resume.py` | | | | | Tharun / Vaibhav |
+-| Composition log sample | | | | | | Vaibhav |
++| Loader contract 1/2/4 | `G6_MIXTURE_CONFIG=configs/mixture/stage1_placeholder.yaml python ../07-infrastructure/ckpt/loader_contract.py --factory dataio.mixture:make_loader`; world 1/2/4 also in `python -m dataio.mixture --data <shards> --weights equal --fix-lanes general_language --allow-missing proofs` | [`jobs/2026-11-29-loader-proofs.md`](../jobs/2026-11-29-loader-proofs.md); `proofs.json` → `contract` | `02a246bb` | pass at world 1, 2, 4 (and 8) and through the contract CLI, sample-v0 shards, macOS arm64 and Linux x86_64 CPU | Pass on sample (CPU), fork #109 | Tharun / Vaibhav |
++| Resume proof | `python -m dataio.mixture --data <shards> --weights equal --fix-lanes general_language --allow-missing proofs` (`jobs/mixture_proofs.py`) | [`jobs/2026-11-29-loader-proofs.md`](../jobs/2026-11-29-loader-proofs.md); `proofs.json` → `resume` | `02a246bb` | same world, 4→2 and 2→4 byte-identical to the straight run, each loader in its own process; a state saved on macOS resumes on Linux 12/12 identical | Pass on sample (CPU), fork #109 | Tharun / Vaibhav |
++| Composition log sample | same `proofs` command | [`jobs/2026-11-29-loader-proofs.md`](../jobs/2026-11-29-loader-proofs.md); `composition.jsonl` (self-describing JSONL) | `02a246bb` | per batch: tokens and bytes per pack, lane, language, docs, always-on share vs target (native Indic 8%: worst batch 0.057 points off at 32 × 4096), passes per source | Pass on sample (CPU), fork #109 | Vaibhav |
+ | KAS loss-goes-down (PR-B) | | | | | | Sunil |
+ | Baseline 1(b) | | | | scored / positions / bytes per s, peak mem, bpb, ≥2 seeds | | Sunil |
+ | Design 3 packing (bring-up) | | class [#940](https://github.com/theschoolofai/era-v5-lab/pull/940) | | Colab T4 / small model — not official 2×; official V4 arms = window + packed-no-mask until mask patch | Bring-up | Shashank |
+diff --git a/teams/07-infrastructure/ckpt/store.py b/teams/07-infrastructure/ckpt/store.py
+index 5ed801bf3..7a9146c81 100644
+--- a/teams/07-infrastructure/ckpt/store.py
++++ b/teams/07-infrastructure/ckpt/store.py
+@@ -165,7 +165,7 @@ class LocalStore:
+         for dp, _, files in os.walk(base):
+             for n in files:
+                 full = os.path.join(dp, n)
+-                out.append({"key": os.path.relpath(full, self.root), "size": os.path.getsize(full),
++                out.append({"key": os.path.relpath(full, self.root).replace(os.sep, "/"), "size": os.path.getsize(full),
+                             "mtime": os.path.getmtime(full)})
+         return out
+ 

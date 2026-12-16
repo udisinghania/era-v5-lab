@@ -1,0 +1,36 @@
+Branch: G7-cuda-checkpoint-fix
+Commit: G7: guard NCCL metadata on CUDA-only builds
+PR title: G7: handle CUDA builds without NCCL in checkpoint metadata
+
+PR description:
+
+Windows CUDA builds can run training without NCCL. env_manifest() currently
+queries torch.cuda.nccl.version() whenever CUDA is available, raising
+AttributeError: torch._C has no attribute _nccl_version and preventing a
+single-process step-zero checkpoint.
+
+### Changes
+
+- Query the NCCL version only when CUDA and the distributed NCCL backend are
+  available; otherwise record the existing "none" value.
+- Preserve version reporting for NCCL-enabled builds.
+- Add regression cases for CUDA without NCCL, NCCL present and CPU-only execution.
+
+Only teams/07-infrastructure/ckpt/ckpt.py and its test_provenance.py change.
+Team 7 review requested. No model, optimizer, checkpoint layout or training
+recipe changes are included.
+
+### Validation
+
+- The three new regression tests passed on this branch; git diff --check passes.
+- Combined validation with the separate G5 changes passed 12 provenance checks
+  and all 282 G5 tests.
+- With this guard applied, the real 176398881-parameter T2 CUDA/bf16 smoke saved
+  step zero, stopped after step 1 and resumed to step 3 with bit-identical weights,
+  optimizer, stream, loss trace and all CPU/CUDA/Python/NumPy RNG states.
+- The legacy restore-job entry point remains unqualified locally: it requires
+  torch >=2.14.1, while the G5 validation runtime is the pinned 2.5.1+cu124 build.
+
+The companion G5 validation PR will be linked once opened. This PR supplies its
+Windows CUDA committed-checkpoint prerequisite; the KAS forward/backward tests
+and uninterrupted training work independently.

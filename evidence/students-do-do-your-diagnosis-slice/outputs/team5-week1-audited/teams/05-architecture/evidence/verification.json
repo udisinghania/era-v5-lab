@@ -1,0 +1,68 @@
+{
+  "tests_passed": 25,
+  "tiny_config_errors": 0,
+  "production_open_errors_expected": "14 errors",
+  "comparison": "PASS: empty byte diff; finite metrics; zero alarms; fixed-probe CE decreases; provenance matches",
+  "seed": 1234,
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "parameters": 14415968,
+  "source_hashes_match_current_files": true,
+  "loss_trace_sha256": "355b0d49bd3fa131cbbd7248ff932ade8d7b29bc60d4e84f45534a70afe5b6fa",
+  "run_a": {
+    "status": "PASS",
+    "initial_probe": {
+      "ce": 11.763906378495065,
+      "bpb": 3.582920649788896
+    },
+    "final_probe": {
+      "ce": 9.541649266293174,
+      "bpb": 2.906090127658629
+    },
+    "initial_validation": {
+      "ce": 11.728328280978733,
+      "bpb": 3.045672188799444
+    },
+    "final_validation": {
+      "ce": 11.175689697265625,
+      "bpb": 2.9021601788566196
+    },
+    "train_first_ce": 11.763906478881836,
+    "train_last_ce": 9.601384162902832,
+    "every_train_step_decreased": true,
+    "wall_seconds": 4.516046500000812,
+    "nan_count": 0,
+    "note": "No held-out quality claim; compare exact loss.txt across independent runs"
+  },
+  "run_b": {
+    "status": "PASS",
+    "initial_probe": {
+      "ce": 11.763906378495065,
+      "bpb": 3.582920649788896
+    },
+    "final_probe": {
+      "ce": 9.541649266293174,
+      "bpb": 2.906090127658629
+    },
+    "initial_validation": {
+      "ce": 11.728328280978733,
+      "bpb": 3.045672188799444
+    },
+    "final_validation": {
+      "ce": 11.175689697265625,
+      "bpb": 2.9021601788566196
+    },
+    "train_first_ce": 11.763906478881836,
+    "train_last_ce": 9.601384162902832,
+    "every_train_step_decreased": true,
+    "wall_seconds": 4.619133000000147,
+    "nan_count": 0,
+    "note": "No held-out quality claim; compare exact loss.txt across independent runs"
+  },
+  "external_pending": [
+    "G4 KE2 delivery/integration",
+    "G8 logger/alarms integration 29 Oct",
+    "TSAI production sizes 31 Oct",
+    "TSAI experiment plan approval"
+  ],
+  "scope": "single-process tiny FP32 Code/Hindi fixture, not model quality/distributed proof"
+}

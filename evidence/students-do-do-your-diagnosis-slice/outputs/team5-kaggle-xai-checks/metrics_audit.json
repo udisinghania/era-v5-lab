@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "checks": [
+    "All metric numbers finite",
+    "Complete ordered per-step records",
+    "Exact global token accounting",
+    "Training/validation PPL and BPB formulas",
+    "Loss component/weight accounting",
+    "Disjoint rank window indices",
+    "Per-layer expert assignment and entropy accounting",
+    "Residual cosine/norm and per-head attention entropy bounds",
+    "Kaggle smoke repeat CE/total traces and weights identical",
+    "Resumed trace preserves initial five steps",
+    "No recorded alarms"
+  ],
+  "steps": 200,
+  "xai_steps": [
+    1,
+    25,
+    50,
+    75,
+    100,
+    125,
+    150,
+    175,
+    200
+  ],
+  "xai_residual_cosine_range": [
+    0.9845418632030487,
+    0.9974477291107178
+  ],
+  "residual_l2_range": [
+    18.92490863800049,
+    31.578414916992188
+  ],
+  "attention_entropy_nats_range": [
+    2.7987629175186157,
+    3.766371726989746
+  ],
+  "global_expert_entropy_normalized_range": [
+    0.8234517213869712,
+    0.9986392017494159
+  ],
+  "router_z_loss_range": [
+    0.48891282081604004,
+    5.271423816680908
+  ],
+  "logit_lens_enabled": false,
+  "sae_probe_enabled": false,
+  "checkpoint_resume_execution": "Confirmed steps 6..200 continued from smoke checkpoint",
+  "checkpoint_contents": "Not included in results ZIP; inspect on Kaggle",
+  "checkpoint_bitwise_equivalence": "Needs uninterrupted-vs-resumed comparison",
+  "xai_gradient_nonperturbation": "Needs XAI-on/off loss comparison on Kaggle",
+  "alarm_fault_injection": "No alarm is not a fault-injection test",
+  "scope": "Telemetry/accounting validation; no trained-SAE interpretation or calibrated health thresholds claimed"
+}

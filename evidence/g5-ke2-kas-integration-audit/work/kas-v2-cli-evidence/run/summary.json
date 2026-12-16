@@ -1,0 +1,12 @@
+{
+  "status": "SMOKE",
+  "run_id": "kas-v2-cli",
+  "steps": 3,
+  "wall_seconds": 36.0961665000068,
+  "timed_out": false,
+  "team7_checkpoint_path": "main/step_00000003-e1",
+  "first_ce": 4.158229827880859,
+  "last_ce": 3.5625765323638916,
+  "final_model_sha256": "49fb1d35fda8410c2cb89aaf4ced7ad462fb015d59bedb2f0c325218ff6de69d",
+  "eligible_for_quality_comparison": false
+}

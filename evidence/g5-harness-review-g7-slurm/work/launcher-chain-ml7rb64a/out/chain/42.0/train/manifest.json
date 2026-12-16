@@ -1,0 +1,189 @@
+{
+  "config": {
+    "intended": {
+      "arm": "T1",
+      "official_step_time": true,
+      "instructor_expert_ffn": 512,
+      "loaded_expert_ffn": 512,
+      "activation_intended": "SwiGLU",
+      "position_intended": "RoPE",
+      "tied_embeddings_intended": true,
+      "profile": "T1",
+      "lead_intent": {
+        "arm": "T1",
+        "official_step_time": true,
+        "instructor_expert_ffn": 512,
+        "loaded_expert_ffn": 512,
+        "activation_intended": "SwiGLU",
+        "position_intended": "RoPE",
+        "tied_embeddings_intended": true
+      }
+    },
+    "model": {
+      "activation": "swiglu",
+      "position": "rope",
+      "rope_theta": 10000.0,
+      "rotary_fraction": 1.0,
+      "norm_eps": 1e-06,
+      "mtp_weight": 0.0,
+      "moe": {
+        "bias": false,
+        "bias_gamma": 0.0,
+        "num_experts": 4,
+        "top_k": 2,
+        "num_shared": 1,
+        "dispatch": "loop",
+        "ffn_hidden": 24
+      },
+      "embedding": "ke1",
+      "attn_impl": "eager",
+      "mtp": false,
+      "reversible": false,
+      "ce_impl": "torch",
+      "vocab_size": 31,
+      "block_size": 8,
+      "n_layer": 2,
+      "n_head": 4,
+      "n_kv_head": 2,
+      "n_embd": 16,
+      "ke_max_pos": 4
+    },
+    "optim": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "schedule": "constant",
+      "name": "adamw",
+      "lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "run": {
+      "micro_batch_size": 1,
+      "eval_every_steps": 50,
+      "compile": false,
+      "flush_every_steps": 10,
+      "steps": 3,
+      "max_time_min": 30,
+      "seed": 7,
+      "batch_size": 1,
+      "grad_clip": 1.0,
+      "dtype": "bf16"
+    },
+    "approval": {
+      "status": "smoke_only",
+      "reference": "G5 implementation check; NOT an approved experimental baseline"
+    },
+    "evaluation": {
+      "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+      "approved": false
+    },
+    "provenance": {
+      "arm_sources": [
+        {
+          "path": "configs/arms/t1.yaml",
+          "sha256": "706b315400fd98e3b472b64bafb72078cbb4020d79ebf7f8878ea63e73589ca0"
+        }
+      ],
+      "runtime_sha256": "05b7c635c2fa3e08e269631eacca10568d1fd2843f66a02b0b7e7be85751ffd4",
+      "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+      "plan_hash_normalization": "UTF-8 with LF newlines",
+      "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+      "expert_width_source": "intended.instructor_expert_ffn",
+      "lead_explicit_choices": {
+        "model.reversible": false,
+        "model.mtp": false
+      },
+      "g6_inheritance": "not loaded; explicit G5 declarations only"
+    }
+  },
+  "artifacts": {
+    "fixture": "local-launcher-integration"
+  },
+  "train_sha256": "6eb42e9be8f86f8f1474b3e6b694ec97b8668f88404117e909b672a826c77855",
+  "heldout_sha256": "189c59af84a4eb5164ff900e2343bf9ec7a1ea20182abec958ae78364bd77295",
+  "heldout_sources_sha256": "cc2ffb0f9f4c22aa34959eca1d6f3db27e0aedab902572587adf71e292ef4bd5",
+  "heldout_checksum_sha256": "8ba6283e6494f349a88a6b53ceaa1fe42ed0dba5ae783b29585ed816866fbc77",
+  "sources": {
+    "train_week2.py": "e748cbf6bcb89506bbcbe03a85c3d45cbc64d8b6356316bd1987e10cdf0b5b6e",
+    "arch_arms.py": "27d5d714d32bbb832ffa0c9a3f55e674dfe13215d010848a56ab92c6b90f8e6b",
+    "artifacts.py": "ee16d7600f2d1428c59664396b25f0e3bb12a2c1286d0f2b55100c60a672c36f",
+    "config.py": "40d2bc596d9665f2f3a6eff4dce7ab390609efab633f32fe2f168b815e538567",
+    "data.py": "525c339162fd474a7a7f953e96c9bf6c6a3a780ab350b93018470b7f9cb22234",
+    "evaluation.py": "145613d4da0ee0d2679678575f99e0f58207754851d8255feb362c17d232e52d",
+    "growth_arms.py": "2d51061161bc59cdca4f493d435f08c704c803bc0acd2a05eb77d5145a36103e",
+    "growth_arm_import.py": "4d6bb3712e199c237ad06878b6d17b19b07342456fec9d21b9ecf99baf219825",
+    "growth_checkpoint.py": "6cc419874d586925b341bfd4944b537b00a39f643ca4f2c18df56f06fb1a5bb0",
+    "growth_dense_channels.py": "62dc89774be771eb785513b2d3240e0371173c1d44865ee4426ba29cd5fc2770",
+    "growth_dense_shared.py": "bfce2661dfced90b2eaa301e775d8fd9c2474bc1152ff69ae0ef64ee34e84d1b",
+    "growth_depth.py": "205a8bd908792b452ae06a5ab089588bb63be347d0f628b4216f02bf3300c77d",
+    "growth_diagnostics.py": "491116008348ce635b09f80550f3882398d9b733f6c3cb70257d3ad5432b487d",
+    "growth_experts.py": "cfac5400266ffac7f87a14e5086a03e03d13f11d9b1a5a8a59a013dc7879ccda",
+    "growth_family_routing.py": "a4aad244cc658f2392454b068626e8a6ea4df55a263e0871be749209a722290f",
+    "growth_mixture_budget.py": "87d80fa3ff30a5c60078cda18f0b9b8ec59fb6d739ecca344b3fdcc4ffe8d5ed",
+    "growth_native.py": "2d7aa79eb1cc80bade6e6b523a84d52e236b572448baedfacdb7fc28e61dddbc",
+    "growth_optimizer.py": "3e91a72a8a16e57b1eaffa35bc6f79c59e57ddd3707ceecb831ca558baaf47ab",
+    "growth_reference.py": "b9c4953e26a1014c07ad116e9e9c94e3cbdd7f1325ea76acf54d6f612409dd76",
+    "growth_runtime.py": "cffd99ed9fed6efb18da991d9efd71f8b4975db3c5cfd2c19305d1d27a967e40",
+    "growth_selection.py": "ebdf5a0118c955a66706efa65f1853cd3465ea561e1cbe6fed26c205ea664516",
+    "growth_shared.py": "37db8a373d657b03c340a9ec6d9e1e38268a45a9bcacab9ad206607245e8ec1f",
+    "growth_sparse.py": "752457fa02932f8a981164e71762df743d9be833ffbea3fa781220af957ec7e5",
+    "growth_study.py": "edb5b0533619e589e07fa16833088274bb7d32c8b8efa8a27be700e6b130b456",
+    "kas_terms.py": "893dce3cf1534045def7733b01dca07da04ae7df47df35044e048fa2479f0aeb",
+    "kas_v2.py": "10977d60baf44a4375381f217c0b02886a375abc4ca3c4f9ad67a47375b50126",
+    "mixture_source.py": "554edacb2bb69d24197ff31684bcfe5cc61169ba95c9daeff684e64b780838e9",
+    "model.py": "f383763e8cb909bff6aa0d1b152a497244f0899ab0c37e7205cb11f09fa83d7a",
+    "optim.py": "35250b38d2613ecf65e401683d03a5f28edbee6d1d26297c71a4dd28f86874fe",
+    "precommit.py": "6c4cd2dccaf16b003daf8b915351f75beafaec44df814ccd5fff621a702f524a",
+    "raw_vocab.py": "38a01aebd8bc3ef3b4f674d2028d5db7eb90f3908398a9fa5d41fd39f430b3ac",
+    "scoring.py": "36c2e2478140deedd915affa905530d34f43fb7f8f57944509a1d9f042ade113",
+    "shard_windows.py": "bc59d89da30f2b42110f071abf16b6af8f0e60ea9aa16b5c69c9ae16aa3ee5af",
+    "team7_checkpoints.py": "955db75e8197cc4e981cb6c9989ab3622f69e67c1709c72c82b74cb083fe2566",
+    "test_muon_zero_grad.py": "c20bd749a13d5ce8da67e0a70e4c93520aeee695616bf82817de8bcd96ab80ae",
+    "tst.py": "b26b7c2d327a7bbb11bf132d790d0fdb2c21532f871a87037c8b850cd8027a50",
+    "unigram.py": "b534db4285bf95788f45a03492829945ea1e9046aebbac308c2a73dc4804e3f1",
+    "watchdog.py": "48166592815d16c9a3c240d5ac6a3a734eed985f5b2a5a853c5dced9446646cd",
+    "__init__.py": "7df6cb65c461da9498d38962670e74f923d01d718a36f244d7e7711a4f34ea26"
+  },
+  "device": "cuda",
+  "torch": "2.5.1",
+  "smoke": true,
+  "consolidate_step_checks": true,
+  "run_id": "chain",
+  "identity_sha256": "895137cf42a64bcbaecb600054e49b8fa15ed53740fdab0f855f8389777a3888",
+  "baseline_commit": "3a2f898b990d253d8422419f31e147ae65ec1747",
+  "parameters": 30144,
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.001,
+    "parameters": 30144,
+    "head_sgd": false
+  },
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "status": "SMOKE_NOT_A_QUALITY_RESULT",
+  "heldout_provenance": {
+    "heldout_sha256": "189c59af84a4eb5164ff900e2343bf9ec7a1ea20182abec958ae78364bd77295",
+    "matches": 0,
+    "fingerprint_set_id": "LOCAL_FIXTURE_ONLY",
+    "scope": "full",
+    "docs_checked": 15
+  },
+  "g8_external_writer": true,
+  "expert_load_every": 0,
+  "router_drift_every": 0,
+  "token_budget_note": "Input positions include right padding; scored tokens/bytes reported separately",
+  "train_documents": 1,
+  "batch_source": "train_data",
+  "heldout_documents": 15,
+  "head_chunk": 0,
+  "team7_initialization": {
+    "epoch": 1
+  },
+  "team7_checkpoint": {
+    "store": "C:/Users/udisi/Documents/Codex/2026-11-25/g5-harness-review-g7-slurm/work/launcher-chain-ml7rb64a/store",
+    "run_id": "chain",
+    "interval_s": 600.0
+  },
+  "watchdog_s": 600.0
+}

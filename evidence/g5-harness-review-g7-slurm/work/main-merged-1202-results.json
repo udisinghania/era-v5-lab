@@ -1,0 +1,32 @@
+{
+  "main": "eed66f4d590f7836b2413b985fd198cea6a0e759",
+  "g5": {
+    "passed": 634,
+    "skipped": 18,
+    "subtests_passed": 146,
+    "failed": 0,
+    "torch": "2.14.1+cpu"
+  },
+  "g7_launcher": {
+    "passed": 58,
+    "failed": 0,
+    "platform": "WSL Linux"
+  },
+  "g8_adapter_g7_t33": {
+    "passed": 9,
+    "failed": 0,
+    "deselected": 64
+  },
+  "integration": {
+    "passed": 8,
+    "failed": 0,
+    "slurm_mocked": true,
+    "torch": "2.5.1+cu121",
+    "evidence": "launcher-chain-6t0q7we_/result.json"
+  },
+  "github_ci": {
+    "check_runs": 0,
+    "statuses": 0
+  },
+  "remaining": "claimed_only with ended owner still holds exit 78; launcher activation pending"
+}

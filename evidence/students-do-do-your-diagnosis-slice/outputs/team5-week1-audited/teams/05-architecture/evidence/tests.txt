@@ -1,0 +1,30 @@
+test_activation_alarm (test_alarm_integration.AlarmIntegration) ... ok
+test_gradient_alarm (test_alarm_integration.AlarmIntegration) ... ok
+test_loss_alarm (test_alarm_integration.AlarmIntegration) ... ok
+test_parameter_alarm (test_alarm_integration.AlarmIntegration) ... ok
+test_duplicate_rejected (test_config.ConfigTests) ... ok
+test_eps (test_config.ConfigTests) ... ok
+test_false_zero_valid (test_config.ConfigTests) ... ok
+test_gqa (test_config.ConfigTests) ... ok
+test_head_geometry (test_config.ConfigTests) ... ok
+test_ke_shape (test_config.ConfigTests) ... ok
+test_midpoint_not_silent (test_config.ConfigTests) ... ok
+test_missing_source (test_config.ConfigTests) ... ok
+test_null_rejected (test_config.ConfigTests) ... ok
+test_open_production_reports_missing (test_config.ConfigTests) ... ok
+test_padding (test_config.ConfigTests) ... ok
+test_precision (test_config.ConfigTests) ... ok
+test_quoted_source_is_not_comment (test_config.ConfigTests) ... ok
+test_topk (test_config.ConfigTests) ... ok
+test_valid (test_config.ConfigTests) ... ok
+test_attention_causal (test_model.ModelTests) ... ok
+test_latent_backward (test_model.ModelTests) ... ok
+test_padding_excluded_counts (test_model.ModelTests) ... ok
+test_uniform_router_reference (test_model.ModelTests) ... ok
+test_optimizer_roles (test_model_integration.ModelIntegration) ... ok
+test_telemetry_and_lens_do_not_change_loss (test_model_integration.ModelIntegration) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 9.496s
+
+OK

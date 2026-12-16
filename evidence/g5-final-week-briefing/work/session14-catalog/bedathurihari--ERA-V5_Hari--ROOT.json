@@ -1,0 +1,88 @@
+{
+  "repo": "bedathurihari/ERA-V5_Hari",
+  "path": "",
+  "url": "https://github.com/bedathurihari/ERA-V5_Hari",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": ".github/workflows",
+      "path": ".github/workflows",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session 6/Assignment 6",
+      "path": "Session 6/Assignment 6",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session-10/Assignment-1",
+      "path": "Session-10/Assignment-1",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session-11/Assignment-11",
+      "path": "Session-11/Assignment-11",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session-14/Assignment-1",
+      "path": "Session-14/Assignment-1",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session-5/Assignment-5",
+      "path": "Session-5/Assignment-5",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session-6/Assignment-6/submission_artifacts",
+      "path": "Session-6/Assignment-6/submission_artifacts",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session-8/Assignment-8",
+      "path": "Session-8/Assignment-8",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session-9/Assignment-9",
+      "path": "Session-9/Assignment-9",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session_12/Assignment_12",
+      "path": "Session_12/Assignment_12",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session_13/Assignment_13",
+      "path": "Session_13/Assignment_13",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session_7/Assignment_7",
+      "path": "Session_7/Assignment_7",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

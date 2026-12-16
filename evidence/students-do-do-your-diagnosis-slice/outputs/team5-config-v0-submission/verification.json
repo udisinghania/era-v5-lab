@@ -1,0 +1,72 @@
+{
+  "checker_tests": 15,
+  "checker_tests_status": "PASS",
+  "model_correctness_tests": 9,
+  "model_correctness_status": "PASS",
+  "tiny_config_errors": 0,
+  "main_config_missing_sources": 0,
+  "main_config_intentionally_open_sizes": [
+    "model.vocab_size",
+    "model.pos_dim",
+    "model.hidden_size",
+    "model.layers",
+    "model.heads",
+    "model.experts",
+    "model.top_k",
+    "model.intermediate_size",
+    "model.context_length"
+  ],
+  "seed1234_training": {
+    "status": "PASS",
+    "scope": "Single RTX 3070, two independent 50-step runs; filled tiny control only, not final sizing.",
+    "runs": [
+      {
+        "name": "seed1234_a",
+        "seed": 1234,
+        "steps": 50,
+        "parameters": 13665120,
+        "loss_start": 11.792742476504074,
+        "loss_end": 10.945871353149414,
+        "first10_mean": 11.771440432482226,
+        "last10_mean": 11.075977161603415,
+        "val_start": 11.810402116144298,
+        "val_end": 11.03230552614622,
+        "finite": true,
+        "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+        "tokens": 10301,
+        "peak_GiB": 0.3672523498535156,
+        "training_step_seconds": 4.136426099576056
+      },
+      {
+        "name": "seed1234_b",
+        "seed": 1234,
+        "steps": 50,
+        "parameters": 13665120,
+        "loss_start": 11.792742476504074,
+        "loss_end": 10.945871353149414,
+        "first10_mean": 11.771440432482226,
+        "last10_mean": 11.075977161603415,
+        "val_start": 11.810402116144298,
+        "val_end": 11.03230552614622,
+        "finite": true,
+        "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+        "tokens": 10301,
+        "peak_GiB": 0.3672523498535156,
+        "training_step_seconds": 4.0672760006273165
+      }
+    ],
+    "empty_diff": {
+      "loss_trace.jsonl": true,
+      "validation_trace.jsonl": true
+    },
+    "production_sizes_pending": true,
+    "plan_approval_pending": true
+  },
+  "unresolved": [
+    "TSAI sizes on 31 Oct and final zero-error main config check",
+    "G4 KE2 integration",
+    "G8 logger/alarms integration",
+    "TSAI plan approval",
+    "Actual branch/commit/push/PR"
+  ]
+}

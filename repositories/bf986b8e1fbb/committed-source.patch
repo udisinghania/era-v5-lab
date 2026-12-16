@@ -1,0 +1,166 @@
+diff --git a/teams/07-infrastructure/docs/runbook.md b/teams/07-infrastructure/docs/runbook.md
+index 5d9ce751a..5312860e8 100644
+--- a/teams/07-infrastructure/docs/runbook.md
++++ b/teams/07-infrastructure/docs/runbook.md
+@@ -124,7 +124,26 @@ grep -h '"restore.done"' $V5_EVENTS_DIR/*.jsonl | grep "\"run_id\": \"$RUN_ID\""
+ turns the trainer's exit into 0, 75 or 78; Slurm requeues on 75, and the next attempt restores as in section 3.
+ For Team 05's trainer, `mainrun.sbatch` first reads the store (`job_queue.py start-mode`) and starts fresh
+ (`--checkpoint-at-start`) or with `--resume-committed`. If a startup check fails (a setting, an unreadable store, a
+-claim with no commit) it holds the job with exit 78 and sends a `job.held` event with the reason (section 7).
++claim with no commit whose job is not confirmed ended) it holds the job with exit 78 and sends a `job.held` event
++with the reason (section 7).
++
++**A claim with no commit** (an attempt claimed the run and stopped before its first commit; D3). With Slurm,
++`mainrun.sbatch` asks `sacct` (`job_queue.py claim-owner`) whether the job named in `latest.json` has ended. If it
++has, or if it is this job's own earlier restart, the job starts over with `--checkpoint-at-start` in a new `--out`
++and does not hold. Since #826 `train_week2.py` then reads `candidates()`, claims the run, reads `candidates()` again
++and commits step 0 before the first update. If a commit appeared in between it exits 78 with "use
++`--resume-committed`" and leaves `latest.json` as it was; `scontrol release` then starts it as a committed resume.
++If the earlier job is running, pending, requeued, has no `sacct` record, `sacct` fails, or the claim names no job,
++the job holds (78): never start over a live claim. On the shared GPU box (`queue_runner.sh`, no Slurm, no `sacct`)
++nothing routes this by itself. Before you start again, confirm that no trainer for this run ID still runs on the
++host; the check prints no PID when none does (it is the check from `jobs/2026-12-01-mainrun-kill-drill.md`):
++
++```
++ps -eo pid=,comm=,args= | awk -v r="--run-id <RUN_ID> " '$2 ~ /^python/ && /train_week2\.py/ && index($0" ", r) {print $1}'
++```
++
++If it prints a PID, do not start; find out why the trainer still runs. If it prints nothing, start again with the
++original command (`--checkpoint-at-start`, a new empty `--out`).
+ 
+ **Metrics across attempts.** Each attempt writes its own `<run>/<job>.<restart>/train/metrics.jsonl` (the `--out`
+ folder, new for every attempt). Team 8's ingestion must read all of them. Team 9's watcher reads committed
+@@ -212,7 +231,7 @@ Full list with alert ids: [`codes_and_actions.md`](../support/docs/codes_and_act
+ | `TIMEOUT` (job state, no exit code) | none | an outside time cap (`sbatch --time`, a site or provider limit) sent SIGTERM and then SIGKILL 30 s later (`KillWait`); the job ends TIMEOUT and Slurm does not requeue it | find out why the warning did not do its work: `mainrun.sbatch` must still have `#SBATCH --signal=B:USR1@300` and the `sbatch` command line must not replace it with another `--signal`. `sbatch` the job again with the same `RUN_ID`; it restores from the last commit. The steps since that commit are lost | - |
+ | `crash_loop` | 78 | 3 crashes in 30 min; held so it stops burning device hours | read the last trainer error (`logs/job.log` in a job, else the supervisor's terminal), fix it, then restart | Q-04 |
+ | `StoreReadError` | crash (1), then 78 `crash_loop` | the store answered a read with an error other than "no such object" (AccessDenied, throttling after the retries, network). Restore did **not** take it as "no checkpoints" and did not start fresh; retention deleted nothing | read the error in `logs/job.log`. A 403 on a key that may not exist yet usually means the role lacks `s3:ListBucket` (S3 then answers 403, not 404). Fix access, then release | CK-03 |
+-| `startup_check_failed` | 78 | `mainrun.sbatch` held the job before any training: a setting is missing or not allowed, the store cannot be read, a run has a claim but no commit (`claimed_only`), or a commit history has no `latest.json`. The reason is in the Slurm comment and the `job.held` event | read it (`squeue -o "%.10i %k"`), fix it, then `scontrol release <id>`. For a claim with no commit (`claimed_only`) do not release; a release would hold again. The reason names the job that made the claim and what `sacct` says about it. If it says the job **ended**, cancel the held job and resubmit with a new `RUN_ID`. If it says **not confirmed ended** (running, pending, requeued, no record, `sacct` down), find out why with `sacct -j <job>` before you resubmit. Nothing was committed, so only setup time is lost | Q-02 |
++| `startup_check_failed` | 78 | `mainrun.sbatch` held the job before any training: a setting is missing or not allowed, the store cannot be read, a run has a claim but no commit (`claimed_only`), or a commit history has no `latest.json`. The reason is in the Slurm comment and the `job.held` event | read it (`squeue -o "%.10i %k"`), fix it, then `scontrol release <id>`. For a claim with no commit (`claimed_only`): if the job that made the claim has **ended** (or is this job's own earlier restart) the launcher starts over with `--checkpoint-at-start` and does not hold. It holds only when that job is **not confirmed ended** (running, pending, requeued, no `sacct` record, `sacct` down, or a claim that names no job). The reason names the job and what `sacct` says. Check with `sacct -j <job>`. If the job has ended, `scontrol release <id>` and the launcher routes the start. If it is still running, do not release; wait for it or cancel it first. If the trainer then exits 78 with "use `--resume-committed`", a commit appeared meanwhile: release again and the launcher resumes from it. Nothing was committed before, so only setup time is lost | Q-02 |
+ 
+ **Code check:** `code_sha256` (the trainer, model and loader files, plus `ckpt.py`) must match; a docs-only commit
+ does not change it. `git_sha` is recorded but not compared: from `GIT_SHA`, else the checkout's HEAD, else `none`
+@@ -592,9 +611,9 @@ Other evidence: [`results/restore_test_cpu.txt`](../results/restore_test_cpu.txt
+ | Confirm Team 5's trainer has the step watchdog (`--watchdog-s`); today only the test trainer in `support/simulation/` has it | Team 5 | Tue 17 Nov |
+ | Fill the 10.4 checks from the dry run 1 logs (restarts, restored steps, steps run again) | Member C, with the lead's restore drill | Fri 20 Nov |
+ | NCCL timeout test on 2 real GPUs (`support/kaggle/nccl_timeout_test.py`), trace read with `torchfrtrace` | TSAI job | after dry run 1 |
+-| Claim with no commit (D3). Done: `mainrun.sbatch` checks with `sacct` (`job_queue.py claim-owner`) that the job named in `latest.json` ended, or is this job's own earlier restart, and holds `claimed_only` (78) either way, with the answer in the reason. Open, proposed in Team 05's draft #826 and not yet agreed: the trainer calls `claim()`, then `candidates()` (none: fresh start; some: exit 78, use `--resume-committed`). When that lands, an ended job routes to `--checkpoint-at-start` (one line in `mainrun.sbatch`) | Team 05 (trainer), Team 07 (launcher) | after Team 05's lead agrees #826 and the main-run store is confirmed |
++| Claim with no commit (D3). Done: Team 05's #826 (merged 2 Dec): `train_week2.py --checkpoint-at-start` reads `candidates()`, calls `claim()`, reads `candidates()` again (none: commit step 0 before the first update; some: exit 78, use `--resume-committed`). Done: `mainrun.sbatch` checks with `sacct` (`job_queue.py claim-owner`) that the job named in `latest.json` ended, or is this job's own earlier restart, and then starts over with `--checkpoint-at-start`; running, pending, requeued, no record, `sacct` down or no job in the claim holds (78) with the answer in the reason. Tests: `support/tests/test_queue.py`; launcher plus trainer-side check with the merged `claim_for_start` in the PR. Open: a run on the target cluster, and rank-0 classification with a broadcast in `claim_for_start` before a multi-GPU main run (#826 notes it). The shared GPU box path (no `sacct`) is an operator check (section 4) | Team 07 (launcher), Team 05 (rank-0 broadcast) | launcher: this change; broadcast: before a multi-GPU main run |
+ | S3 restore reads (D6): `S3Store.exists()` mapped every `ClientError`, AccessDenied included, to False, so on S3 `Checkpointer.candidates()` and `commits()` could read a transient error as "no checkpoints", a failed checksum read looked like a damaged file, and retention could read "no `commits.jsonl`" and delete every committed checkpoint but `latest.json`'s | Team 07 | **done**: `store.py` reads fail closed. Only `NoSuchKey` / `404` means missing; any other error raises `StoreReadError` (section 7). Tests: `ckpt/test_store_errors.py` |
+-| `--from-step`, `--skip`, `--branch`, `--allow-env-change` in `train_week2.py` (D4); update sections 5 and 6 when decided | Team 05, then Team 7 | open |
++| `--from-step`, `--skip`, `--branch`, `--allow-env-change` in `train_week2.py` (D4); update sections 5 and 6 when decided. Team 05's #847 (draft, not approved) adds only `--from-step`. The launcher keeps refusing it until #847 is approved and Team 7's route and procedure are agreed (main-run checklist C13) | Team 05, then Team 7 | open |
+ | **Main-run checklist:** rerun `support/cost/signal_lead.py --events <run events> --before-save-s <step + eval> --sbatch slurm/mainrun.sbatch` on the main run's first full-size save, and before each change of model size. Dry run 2's PASS (18%, #1162) is for a 2 GiB checkpoint without commit time, so it is not evidence for the main run. FAIL: raise the `--signal` lead in `mainrun.sbatch` before the first time cap | Team 7 (pradeep-kumar-gs); to go into the main-run checklist (#819) | first full-size save |
+ 
+ ## 15. Change log
+@@ -607,3 +626,4 @@ Other evidence: [`results/restore_test_cpu.txt`](../results/restore_test_cpu.txt
+ | v4 | 2026-11-28 | main run: `#SBATCH --signal=B:USR1@300` in `mainrun.sbatch`, so an outside time cap becomes a save and a requeue; the TIMEOUT case when it is missing (7) |
+ | v5 | 2026-11-28 | `claimed_only` hold now asks `sacct` whether the job that made the claim ended (`job_queue.py claim-owner`) and says so in the reason (4, 7, 14); open item for the S3 restore gap (14) |
+ | v6 | 2026-12-03 | S3 reads fail closed: `StoreReadError` instead of "missing" for any error but `NoSuchKey` / `404` (7); the S3 restore gap (D6) closed (14) |
++| v7 | 2026-12-03 | D3 launcher: a claim with no commit whose job has ended (`sacct`) starts over with `--checkpoint-at-start` (#826 merged); other answers still hold (4, 7, 14); operator check for the shared GPU box (4) |
+diff --git a/teams/07-infrastructure/queue/job_queue.py b/teams/07-infrastructure/queue/job_queue.py
+index f5b3ddcb5..6aea1a6b4 100644
+--- a/teams/07-infrastructure/queue/job_queue.py
++++ b/teams/07-infrastructure/queue/job_queue.py
+@@ -164,12 +164,12 @@ def start_mode(remote_root: str, run_id: str, tries: int = 3, wait_s: float = 10
+ 
+     `latest.json` can be only a fencing claim: the first attempt writes it before its first commit. What counts
+     as something to resume is decided by ckpt/candidates.py, the same rule Checkpointer.candidates() restores with,
+-    so this check and the restore cannot drift apart. A claim with no candidate is claimed_only; train_week2.py
+-    currently refuses both fresh and resume in that state, so mainrun.sbatch holds it (exit 78). Before it holds,
+-    it asks claim_owner_ended() whether the job that made the claim has ended, so the hold says so. The routing to
+-    --checkpoint-at-start waits for Team 05's trainer to claim before it reads (draft #826). A commit history
+-    without a latest.json is an inconsistent store: restore would find nothing to resume, so this raises and the
+-    job is held instead of guessing."""
++    so this check and the restore cannot drift apart. A claim with no candidate is claimed_only. Since #826
++    (merged 2 Dec) train_week2.py can start over such a claim with --checkpoint-at-start: it reads candidates(),
++    claims, reads candidates() again, and exits 78 ("use --resume-committed") if a commit exists. mainrun.sbatch
++    asks claim_owner_ended() first and passes that flag only when the job that made the claim has ended; any other
++    answer holds the job (78). A commit history without a latest.json is an inconsistent store: restore would find
++    nothing to resume, so this raises and the job is held instead of guessing."""
+     root = remote_root.rstrip("/") or "/"
+     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", run_id):
+         raise ValueError("run ID must begin with a letter or digit and contain only letters, digits, dots, "
+diff --git a/teams/07-infrastructure/support/tests/test_queue.py b/teams/07-infrastructure/support/tests/test_queue.py
+index d1032c672..a6fe6cad5 100644
+--- a/teams/07-infrastructure/support/tests/test_queue.py
++++ b/teams/07-infrastructure/support/tests/test_queue.py
+@@ -373,8 +373,8 @@ def test_mainrun_holds_claim_without_commit(tmp_path):
+     assert process.returncode == 78 and got["argv"] == []
+     assert "claim but no committed checkpoint" in process.stderr
+     assert "not confirmed ended" in process.stderr and "confirm in sacct that it has ended" in process.stderr
+-    assert "resubmit with a new RUN_ID" in process.stderr and "nothing was committed" in process.stderr
+-    assert "--recover-precommit" not in process.stderr
++    assert "then release the job" in process.stderr and "nothing was committed" in process.stderr
++    assert "new RUN_ID" not in process.stderr and "--recover-precommit" not in process.stderr
+ 
+ 
+ @pytest.mark.parametrize("state", ["RUNNING", "PENDING", "REQUEUED", "SUSPENDED", "COMPLETING", "CONFIGURING", "WEIRD"])
+@@ -389,23 +389,46 @@ def test_claimed_only_with_an_active_or_unknown_job_is_not_confirmed(tmp_path, s
+ 
+ @pytest.mark.parametrize("state", ["COMPLETED", "FAILED", "CANCELLED by 1000", "TIMEOUT", "NODE_FAIL",
+                                    "OUT_OF_MEMORY", "BOOT_FAIL", "DEADLINE", "PREEMPTED"])
+-def test_claimed_only_with_an_ended_job_still_holds_until_the_trainer_can_start_over_it(tmp_path, state):
+-    """The sacct check passes, but train_week2.py refuses --checkpoint-at-start over a claim until #826. No trainer
+-    starts, and the flag is not passed."""
++def test_claimed_only_with_an_ended_job_starts_over_with_checkpoint_at_start(tmp_path, state):
++    """The earlier job ended (sacct): the claim is dead. The trainer starts over (#826) with --checkpoint-at-start
++    and none of the committed-resume flags, in a new --out."""
+     claim_only(tmp_path, job="7")
+     fake_sacct(tmp_path, f"7|{state}\n")
+     process, got = run_mainrun(tmp_path)
+-    assert process.returncode == 78 and got["argv"] == []
++    assert process.returncode == 0, process.stderr
++    args = trainer_args(got)
++    assert args[-1] == "--checkpoint-at-start"
++    assert "--resume-committed" not in args and "--resume" not in args
++    assert args[:len(REQUIRED_ARGS)] == list(REQUIRED_ARGS)
++    assert args[args.index("--out") + 1] == str(tmp_path / "out" / "r1" / "42.1" / "train")
+     assert f"job 7 has ended (sacct state {state.split()[0]})" in process.stderr
+-    assert "resubmit with a new RUN_ID" in process.stderr and "nothing was committed" in process.stderr
+-    assert "not confirmed ended" not in process.stderr
++    assert "starting over with --checkpoint-at-start" in process.stderr
++    assert "V5 HELD" not in process.stderr and held_events(tmp_path) == []
++    assert (tmp_path / "sacct.args").read_text() == "-j 7 -X -n -P -o JobID,State"
++
++
++def test_a_commit_in_the_store_never_takes_the_claimed_only_route(tmp_path):
++    """A run with a committed checkpoint resumes, whatever sacct says about the job in latest.json. The launcher
++    does not pass --checkpoint-at-start and does not even ask sacct. (If a commit lands after this check, the
++    trainer itself refuses --checkpoint-at-start and exits 78 with "use --resume-committed", #826.)"""
++    run = tmp_path / "store" / "r1"
++    run.mkdir(parents=True)
++    (run / "latest.json").write_text('{"epoch": 2, "branch": "main", "path": "main/step_0-e1", "step": 0, "job": "7"}')
++    (run / "commits.jsonl").write_text('{"step": 0, "branch": "main", "path": "main/step_0-e1"}\n')
++    write_manifest(run)
++    fake_sacct(tmp_path, "7|COMPLETED\n")
++    process, got = run_mainrun(tmp_path)
++    assert process.returncode == 0, process.stderr
++    assert "--resume-committed" in trainer_args(got) and "--checkpoint-at-start" not in trainer_args(got)
++    assert not (tmp_path / "sacct.args").exists()
+ 
+ 
+ def test_claimed_only_checks_the_newest_row_of_a_requeued_job(tmp_path):
+     """sacct normally prints only the newest record of a requeued job. If it prints several, the last one counts."""
+     claim_only(tmp_path, job="7")
+     fake_sacct(tmp_path, "7|REQUEUED\n7|REQUEUED\n7|FAILED\n")
+-    process, _ = run_mainrun(tmp_path)
++    process, got = run_mainrun(tmp_path)
++    assert process.returncode == 0 and trainer_args(got)[-1] == "--checkpoint-at-start"
+     assert "job 7 has ended (sacct state FAILED)" in process.stderr
+     fake_sacct(tmp_path, "7|REQUEUED\n7|FAILED\n7|REQUEUED\n")
+     process, got = run_mainrun(tmp_path)
+@@ -414,11 +437,13 @@ def test_claimed_only_checks_the_newest_row_of_a_requeued_job(tmp_path):
+ 
+ 
+ def test_claimed_only_claim_made_by_this_job_counts_as_ended(tmp_path):
+-    """A requeue of the same job (SLURM_JOB_ID 42): its earlier restart has stopped. sacct is not even asked."""
++    """A requeue of the same job (SLURM_JOB_ID 42): its earlier restart has stopped. sacct is not even asked, and
++    the job starts over with --checkpoint-at-start."""
+     claim_only(tmp_path, job="42")
+     fake_sacct(tmp_path, "42|RUNNING\n")
+     process, got = run_mainrun(tmp_path)
+-    assert process.returncode == 78 and got["argv"] == []
++    assert process.returncode == 0, process.stderr
++    assert trainer_args(got)[-1] == "--checkpoint-at-start" and "--resume-committed" not in trainer_args(got)
+     assert "the claim was made by this job (42)" in process.stderr
+     assert not (tmp_path / "sacct.args").exists()
+ 

@@ -1,0 +1,62 @@
+{
+  "01-data-a": {
+    "files": 1,
+    "bytes": 440,
+    "text_files_read": 1
+  },
+  "02-data-b": {
+    "files": 10,
+    "bytes": 44744,
+    "text_files_read": 10
+  },
+  "03-tokenizer": {
+    "files": 17,
+    "bytes": 95902,
+    "text_files_read": 16
+  },
+  "04-ke2": {
+    "files": 60,
+    "bytes": 3763044,
+    "text_files_read": 54
+  },
+  "05-architecture": {
+    "files": 11,
+    "bytes": 33407,
+    "text_files_read": 9
+  },
+  "06-performance": {
+    "files": 56,
+    "bytes": 5431796,
+    "text_files_read": 56
+  },
+  "07-infrastructure": {
+    "files": 1,
+    "bytes": 464,
+    "text_files_read": 1
+  },
+  "08-monitoring": {
+    "files": 7,
+    "bytes": 39747,
+    "text_files_read": 6
+  },
+  "09-evaluation": {
+    "files": 198,
+    "bytes": 147180666,
+    "text_files_read": 47
+  },
+  "10-post-training": {
+    "files": 12,
+    "bytes": 52430,
+    "text_files_read": 11
+  },
+  "11-release": {
+    "files": 8,
+    "bytes": 25527,
+    "text_files_read": 7
+  },
+  "12-quantization": {
+    "files": 17,
+    "bytes": 1203074,
+    "text_files_read": 11
+  }
+}

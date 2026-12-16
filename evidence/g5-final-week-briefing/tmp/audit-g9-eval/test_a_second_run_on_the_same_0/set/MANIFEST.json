@@ -1,0 +1,26 @@
+{
+  "version": "v32",
+  "set_sha256": "3c181379d971bfeb9e48d902d544e74a547ece4147fdabcf3fa81405f517ba20",
+  "normalize_id": "g9-v1",
+  "normalize": "words = runs of Unicode L/M/N characters; each word NFKC then lower(); everything else separates words",
+  "hash": "blake2b, digest_size=8, hex, of the n words joined by one space (UTF-8)",
+  "line_format": "<item_ref>\\t<hash> <hash> ...",
+  "benchmarks": {
+    "bench": {
+      "name": "Bench",
+      "tags": [
+        "english"
+      ],
+      "n": {
+        "prose": 13,
+        "code": 20
+      },
+      "items": 1,
+      "items_without_ngram": 0,
+      "item_grams": 10,
+      "short_texts": 0,
+      "canaries": 0
+    }
+  },
+  "not_covered": {}
+}

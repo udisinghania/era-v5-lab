@@ -1,0 +1,38 @@
+{
+  "total_parameters": 99122560,
+  "config_errors": 0,
+  "config_regression_tests_passed": 23,
+  "new_ddp_tests_passed": 2,
+  "ddp_cpu_gloo": {
+    "two_process_gloo": true,
+    "seed_repeat_empty_diff": true,
+    "resume_empty_diff": true,
+    "distinct_rank_window_shards": true,
+    "unequal_microbatch_counts_tested": true,
+    "global_token_budget": 20,
+    "rank_models_identical": true,
+    "nan_count": 0,
+    "loss_sha256": "5cf4ac15ce8aca9dc3c04d4b8fc51b43c5460c3d0f9633ffa40edf1c23cf00d3",
+    "final_model_sha256": "100484ea65f2b1ebc41f50f17e1703cf949e88cb0ca20a9752a0022cb9224422",
+    "scope": "Small regression model on two CPU/Gloo ranks; Kaggle CUDA/NCCL pending"
+  },
+  "full_model_cuda_forward_backward": {
+    "status": "PASS",
+    "parameters": 99122560,
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "torch": "2.5.1",
+    "sequence_length": 128,
+    "valid_tokens": 128,
+    "loss": 11.90965461730957,
+    "forward_backward_seconds": 1.6974890999990748,
+    "peak_allocated_bytes": 1216889344,
+    "all_parameter_gradients_present_and_finite": true,
+    "optimizer_steps": 0,
+    "scope": "Actual 99.1M model, one CUDA GPU, real-data forward/backward only; no optimizer update or DDP/NCCL claim"
+  },
+  "original_v3_zip_unchanged": true,
+  "base_model_input_optimizer_and_single_process_trainer_unchanged": true,
+  "notebook_cells_syntax_checked": true,
+  "kaggle_t4_x2_nccl_status": "PENDING user smoke run",
+  "no_full_100m_training_campaign_started": true
+}

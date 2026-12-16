@@ -1,0 +1,253 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index e785754..b50599d 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -49,6 +49,17 @@ def scored_ntp_loss(model, ids, targets):
+     return token_nll(model.head(hidden[scored]), targets[scored]).sum()
+ 
+ 
++def checked_step_losses(micro_losses, grad_norm):
++    """Read microbatch losses and the pre-clip norm together before updating."""
++    values = torch.cat((torch.stack(micro_losses).flatten(), grad_norm.reshape(1)))
++    *losses, norm = values.tolist()
++    if not all(map(math.isfinite, losses)):
++        raise ValueError("Nonfinite training objective or MTP component")
++    if not math.isfinite(norm):
++        raise ValueError("Nonfinite gradient norm")
++    return tuple(sum(losses[i::3]) for i in range(3))
++
++
+ def model_hash(model):
+     h = hashlib.sha256()
+     for name, value in sorted(model.state_dict().items()):
+@@ -161,6 +172,12 @@ def main():
+     )
+     p.add_argument("--seed", type=int)
+     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
++    p.add_argument(
++        "--consolidate-step-checks",
++        action=argparse.BooleanOptionalAction,
++        default=True,
++        help="Check microbatch losses and pre-clip norm together; disable for baseline A/B",
++    )
+     p.add_argument(
+         "--smoke",
+         action="store_true",
+@@ -357,6 +374,7 @@ def main():
+         "device": str(device),
+         "torch": torch.__version__,
+         "smoke": args.smoke,
++        "consolidate_step_checks": args.consolidate_step_checks,
+     }
+     if artifacts.normalize_input:
+         identity["bpb_policy"] = (
+@@ -486,6 +504,7 @@ def main():
+             total = 0.0
+             ntp_value = 0.0
+             mtp_value = 0.0
++            micro_losses = []
+             micro = cfg["run"]["micro_batch_size"]
+             for start in range(0, len(x), micro):
+                 tx, ty = x[start : start + micro], y[start : start + micro]
+@@ -505,25 +524,35 @@ def main():
+                         if mtp is None or cfg["model"]["mtp_weight"] == 0
+                         else ntp + cfg["model"]["mtp_weight"] * mtp
+                     )
+-                if not torch.isfinite(loss):
+-                    raise ValueError("Nonfinite training objective")
+-                if mtp is not None and not torch.isfinite(mtp):
+-                    raise ValueError("Nonfinite MTP component")
+-                loss.backward()
+-                total += float(loss.detach())
+-                ntp_value += float(ntp.detach())
+-                if mtp is not None:
+-                    mtp_value += float(mtp.detach())
+-            # Execution-only (TSAI): one fused finite check instead of one host sync per parameter.
+-            _grads = [q.grad for q in model.parameters() if q.grad is not None]
+-            if _grads and not bool(torch.isfinite(torch.stack(torch._foreach_norm(_grads))).all()):
+-                for name, param in model.named_parameters():
+-                    if param.grad is not None and not torch.isfinite(param.grad).all():
+-                        raise ValueError("Nonfinite gradient: " + name)
+-                raise ValueError("Nonfinite gradient")
++                if args.consolidate_step_checks:
++                    mtp_log = mtp.detach() if mtp is not None else ntp.new_zeros(())
++                    micro_losses.append(
++                        torch.stack((loss.detach(), ntp.detach(), mtp_log))
++                    )
++                    loss.backward()
++                else:
++                    if not torch.isfinite(loss):
++                        raise ValueError("Nonfinite training objective")
++                    if mtp is not None and not torch.isfinite(mtp):
++                        raise ValueError("Nonfinite MTP component")
++                    loss.backward()
++                    total += float(loss.detach())
++                    ntp_value += float(ntp.detach())
++                    if mtp is not None:
++                        mtp_value += float(mtp.detach())
++            if not args.consolidate_step_checks:
++                grads = [q.grad for q in model.parameters() if q.grad is not None]
++                if grads and not bool(torch.isfinite(torch.stack(torch._foreach_norm(grads))).all()):
++                    for name, param in model.named_parameters():
++                        if param.grad is not None and not torch.isfinite(param.grad).all():
++                            raise ValueError("Nonfinite gradient: " + name)
++                    raise ValueError("Nonfinite gradient")
+             norm = torch.nn.utils.clip_grad_norm_(
+-                model.parameters(), cfg["run"]["grad_clip"], error_if_nonfinite=True
++                model.parameters(), cfg["run"]["grad_clip"],
++                error_if_nonfinite=not args.consolidate_step_checks,
+             )
++            if args.consolidate_step_checks:
++                total, ntp_value, mtp_value = checked_step_losses(micro_losses, norm)
+             optimizer.step()
+             if not bool(torch.isfinite(torch.stack(torch._foreach_norm([q.detach() for q in model.parameters()]))).all()):
+                 raise ValueError("Nonfinite parameter")
+diff --git a/teams/05-architecture/results/gate2_speedup_ab.md b/teams/05-architecture/results/gate2_speedup_ab.md
+new file mode 100644
+index 0000000..6eecdb8
+--- /dev/null
++++ b/teams/05-architecture/results/gate2_speedup_ab.md
+@@ -0,0 +1,33 @@
++# Gate 2 official speedup A/B decision
++
++TSAI ran the official five-config comparison on the lab GPU runner using #536 at `91e00cd` on the pinned Gate 2 setup, the staged T2 inputs, `exp2_muon.yaml`, seed 1234, BF16, and `--stop-after 20`. Median step times cover steps 6–20. The ratio is baseline median divided by variant median.
++
++## Official results
++
++| Variant | Median step | Baseline ÷ variant | Scored tokens/sec | Peak GPU allocation | Loss trace / final model hash match |
++| --- | ---: | ---: | ---: | ---: | --- |
++| Baseline (#521 execution path) | 2,088.1 ms | 1.000× | 2,772 | 11.12 GiB | Reference |
++| Consolidated checks | 2,072.8 ms | 1.007× | 2,801 | 10.19 GiB | Yes / Yes |
++| Sparse experts | 2,385.5 ms | 0.875× | 2,508 | 11.15 GiB | No / No |
++| Global SDPA | 1,902.3 ms | 1.098× | 3,091 | 9.56 GiB | No / No |
++| Global FlashAttention | 1,935.0 ms | 1.079× | 2,997 | 9.56 GiB | No / No |
++
++Sources are [TSAI's official results](https://github.com/theschoolofai/era-v5-lab/pull/536#issuecomment-7033189262), [TSAI's approval](https://github.com/theschoolofai/era-v5-lab/pull/536#pullrequestreview-5992358998), and [the Architecture lead decision](https://github.com/theschoolofai/era-v5-lab/pull/536#issuecomment-7039268094). The commands, logs, manifests, and metrics are on the runner host. TSAI offered to attach them. This table transcribes the posted official evidence.
++
++## Change proposed for #536
++
++Consolidated checks are enabled by default. The trainer collects the total, next-token and MTP loss components for all microbatches, then reads them together with the pre-clip gradient norm. Nonfinite values raise before the optimizer update. Backward may run before an invalid loss is reported. The post-update parameter check also runs.
++
++`--no-consolidate-step-checks` selects the #521 checks for a repeated baseline comparison. `--consolidate-step-checks` explicitly selects the default. The manifest records the selection, which is included in checkpoint identity checks.
++
++The official median reduction is 15.3 ms per step, approximately 0.73%, with a before/after ratio of 1.007×. The loss trace and final model hash matched the baseline in TSAI's comparison.
++
++Sparse dispatch was rejected for adoption at the measured scale. SDPA and FlashAttention require a separate proposal and explicit acceptance of their numerical trace differences. Their prototype code and the multi-variant job files have been removed from this PR. The official table preserves the measurement record for those decisions.
++
++## Reproduce the accepted comparison
++
++On the same submitted revision, run the agreed T2 Muon command twice with fresh output directories. Use the same GPU, input hashes, tokenizer/table, resolution, runtime, seed, precision, and batch settings. Add `--no-consolidate-step-checks` to the baseline command. Use the default for the candidate.
++
++Compare the same post-warmup step IDs and report both medians, baseline divided by candidate, scored tokens/sec, and loss-trace/model-hash parity. Checkpoints bind the selected path to the run identity, so use each run's checkpoint only with that path.
++
++Config v1 remains as signed. The narrowed #536 diff changes the checks in the trainer, their tests, the logger fixture compatibility field, and this results record.
+diff --git a/teams/05-architecture/tests/test_week2_g8_logger.py b/teams/05-architecture/tests/test_week2_g8_logger.py
+index b034ec2..4c3087a 100644
+--- a/teams/05-architecture/tests/test_week2_g8_logger.py
++++ b/teams/05-architecture/tests/test_week2_g8_logger.py
+@@ -29,6 +29,7 @@ class G8LoggerTests(unittest.TestCase):
+             pos_dim=byte_rows.shape[1],
+             bos_id=0,
+             pad_id=1,
++            normalize_input=False,
+             encode=lambda text: [ord(char) - ord("a") + 2 for char in text],
+             identity=lambda: {},
+         )
+diff --git a/teams/05-architecture/tests/test_week2_step_checks.py b/teams/05-architecture/tests/test_week2_step_checks.py
+new file mode 100644
+index 0000000..29795c2
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_step_checks.py
+@@ -0,0 +1,92 @@
++from copy import deepcopy
++import json
++from pathlib import Path
++import sys
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++import unittest
++from unittest.mock import patch
++
++import numpy as np
++import torch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
++from train_week2 import checked_step_losses
++import train_week2
++from test_week2_model import fixture
++
++
++class ConsolidatedChecksTests(unittest.TestCase):
++    def test_metrics_are_summed_in_microbatch_order(self):
++        rows = [torch.tensor([3.0, 2.0, 1.0]), torch.tensor([6.0, 4.0, 2.0])]
++        self.assertEqual(checked_step_losses(rows, torch.tensor(1.0)), (9.0, 6.0, 3.0))
++
++    def test_rejects_nonfinite_losses_or_preclip_norm(self):
++        with self.assertRaisesRegex(ValueError, "objective or MTP"):
++            checked_step_losses([torch.tensor([1.0, 1.0, float("nan")])], torch.tensor(1.0))
++        with self.assertRaisesRegex(ValueError, "gradient norm"):
++            checked_step_losses([torch.tensor([1.0, 1.0, 0.0])], torch.tensor(float("inf")))
++
++    def test_default_matches_baseline_repeat_and_checkpoint_resume(self):
++        cfg, byte_rows, _ = fixture()
++        cfg["model"]["ke_max_pos"] = byte_rows.shape[1]
++        artifacts = SimpleNamespace(
++            bytes=byte_rows,
++            lengths=np.ones(len(byte_rows), dtype=np.int16),
++            pos_dim=byte_rows.shape[1],
++            bos_id=0, pad_id=1, normalize_input=False,
++            encode=lambda text: [ord(char) - ord("a") + 2 for char in text],
++            identity=lambda: {},
++        )
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            train, heldout = root / "train.jsonl", root / "heldout.jsonl"
++            train.write_text('{"text":"aaaa"}\n', encoding="utf8")
++            heldout.write_text('{"text":"bbbb"}\n', encoding="utf8")
++            common = [
++                "train_week2.py", "--config", "fixture.yaml",
++                "--tokenizer", "fixture.json", "--byte-table", "fixture.npz",
++                "--train-data", str(train), "--heldout-data", str(heldout),
++                "--smoke", "--smoke-steps", "3", "--smoke-batch-size", "2",
++                "--seed", "1234",
++            ]
++
++            def run(name, *extra):
++                out = root / name
++                with (
++                    patch.object(sys, "argv", [*common, "--out", str(out), *extra]),
++                    patch.object(train_week2, "load_runtime", return_value=deepcopy(cfg)),
++                    patch.object(train_week2, "Artifacts", return_value=artifacts),
++                ):
++                    train_week2.main()
++                return out
++
++            baseline = run("baseline", "--no-consolidate-step-checks")
++            default = run("default")
++            repeat = run("repeat")
++            segment = run("segment", "--stop-after", "1")
++            resumed = run("resumed", "--resume", str(segment / "checkpoint.pt"))
++            expected = (baseline / "losses.txt").read_bytes()
++            summary = json.loads((baseline / "summary.json").read_text())
++            for out in (default, repeat, resumed):
++                with self.subTest(out=out.name):
++                    self.assertEqual((out / "losses.txt").read_bytes(), expected)
++                    actual = json.loads((out / "summary.json").read_text())
++                    self.assertEqual(actual["final_model_sha256"], summary["final_model_sha256"])
++                    manifest = json.loads((out / "manifest.json").read_text())
++                    self.assertIs(manifest["consolidate_step_checks"], True)
++
++    def test_nonfinite_gradient_blocks_the_optimizer_update(self):
++        parameter = torch.nn.Parameter(torch.tensor([1.0]))
++        optimizer = torch.optim.AdamW([parameter], lr=0.01)
++        parameter.grad = torch.tensor([float("nan")])
++        original = parameter.detach().clone()
++        with patch.object(optimizer, "step", wraps=optimizer.step) as step:
++            with self.assertRaisesRegex(ValueError, "gradient norm"):
++                norm = torch.nn.utils.clip_grad_norm_(
++                    [parameter], 1.0, error_if_nonfinite=False
++                )
++                checked_step_losses([torch.tensor([1.0, 1.0, 0.0])], norm)
++                optimizer.step()
++            step.assert_not_called()
++        torch.testing.assert_close(parameter, original, rtol=0, atol=0)

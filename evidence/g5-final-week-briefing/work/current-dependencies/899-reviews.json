@@ -1,0 +1,44 @@
+[
+  {
+    "id": 6096787858,
+    "node_id": "PRR_kwDOVUobY88AAAABa2WZkg",
+    "user": {
+      "login": "theschoolofai",
+      "id": 49971681,
+      "node_id": "MDQ6VXNlcjQ5OTcxNjgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/49971681?u=7e1ec314539c5449dfc8d213c025992d52d91906&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/theschoolofai",
+      "html_url": "https://github.com/theschoolofai",
+      "followers_url": "https://api.github.com/users/theschoolofai/followers",
+      "following_url": "https://api.github.com/users/theschoolofai/following{/other_user}",
+      "gists_url": "https://api.github.com/users/theschoolofai/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/theschoolofai/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/theschoolofai/subscriptions",
+      "organizations_url": "https://api.github.com/users/theschoolofai/orgs",
+      "repos_url": "https://api.github.com/users/theschoolofai/repos",
+      "events_url": "https://api.github.com/users/theschoolofai/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/theschoolofai/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "TSAI review.\n\nApproved. The `scalars` block is additive, so no manifest version bump is needed as long as every reader ignores unknown keys. Please (1) list the new key in the manifest document, and (2) confirm in a comment that Team 9's watcher and scorer tests pass with the new manifest. I hold the merge until the Team 7 lead confirms.",
+    "state": "APPROVED",
+    "html_url": "https://github.com/theschoolofai/era-v5-lab/pull/899#pullrequestreview-6096787858",
+    "pull_request_url": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/899",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/theschoolofai/era-v5-lab/pull/899#pullrequestreview-6096787858"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/899"
+      }
+    },
+    "submitted_at": "2026-11-28T08:37:07Z",
+    "commit_id": "148031c56c6df0383dbedbe131a303d379d1b966"
+  }
+]

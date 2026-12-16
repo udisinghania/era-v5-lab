@@ -1,0 +1,39 @@
+test_corrupt_content_rejected (test_week2_artifacts.ArtifactTests) ... ok
+test_decoded_table_rejected (test_week2_artifacts.ArtifactTests) ... ok
+test_duplicate_heldout_ids_rejected (test_week2_artifacts.ArtifactTests) ... ok
+test_lossy_text_roundtrip_rejected (test_week2_artifacts.ArtifactTests) ... ok
+test_missing_heldout_id_rejected (test_week2_artifacts.ArtifactTests) ... ok
+test_semantically_wrong_row_rejected_even_with_valid_hash (test_week2_artifacts.ArtifactTests) ... ok
+test_valid_artifacts_and_text (test_week2_artifacts.ArtifactTests) ... ok
+test_wrong_table_tokenizer_binding (test_week2_artifacts.ArtifactTests) ... ok
+test_wrong_tokenizer_hash (test_week2_artifacts.ArtifactTests) ... ok
+test_batch_partition_invariance (test_week2_bpb.BPBTests) ... ok
+test_empty_input_rejected (test_week2_bpb.BPBTests) ... ok
+test_eval_preserves_training_mode_and_rng (test_week2_bpb.BPBTests) ... ok
+test_exact_utf8_byte_conservation (test_week2_bpb.BPBTests) ... ok
+test_first_and_tail_tokens_are_scored_once (test_week2_bpb.BPBTests) ... ok
+test_isolated_sampler_repeatability (test_week2_bpb.BPBTests) ... ok
+test_padding_is_not_scored (test_week2_bpb.BPBTests) ... ok
+test_uniform_distribution_known_answer (test_week2_bpb.BPBTests) ... ok
+test_attention_causality (test_week2_model.BackboneTests) ... ok
+test_dispatch_outputs_and_gradients_match_dense_reference (test_week2_model.BackboneTests) ... ok
+test_forward_backward_repeatability_both_heads (test_week2_model.BackboneTests) ... ok
+test_gqa_matches_per_head_attention_reference (test_week2_model.BackboneTests) ... ok
+test_mtp_is_explicit_and_gets_gradients (test_week2_model.BackboneTests) ... ok
+test_rope_preserves_pair_norm (test_week2_model.BackboneTests) ... ok
+test_swiglu_branch_widths (test_week2_model.BackboneTests) ... ok
+test_checkpointed_tied_weight_gradient (test_week2_model.CodecTests) ... ok
+test_projection_gradients_match_dense (test_week2_model.CodecTests) ... ok
+test_sparse_projection_against_independent_f64_reference (test_week2_model.CodecTests) ... ok
+test_tied_head_has_no_independent_weight_and_refreshes (test_week2_model.CodecTests) ... ok
+test_absolute_widths_and_geometry (test_week2_model.ConfigTests) ... ok
+test_lead_expert_override_preserves_shared_topk (test_week2_model.ConfigTests) ... ok
+test_lead_lr_arm_translation (test_week2_model.ConfigTests) ... ok
+test_muon_not_silently_adamw (test_week2_model.ConfigTests) ... ok
+test_resolution_cannot_change_sizes (test_week2_model.ConfigTests) ... ok
+test_unresolved_baseline_rejected (test_week2_model.ConfigTests) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 3.725s
+
+OK

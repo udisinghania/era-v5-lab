@@ -1,0 +1,18 @@
+{
+  "login": "HariniJasti",
+  "contributions": 7,
+  "repositories_checked": 11,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "HariniJasti/MOE",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/HariniJasti/MOE"
+    }
+  ],
+  "known": []
+}

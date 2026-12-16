@@ -1,0 +1,22 @@
+{
+  "scope": "Step 1 cleanup only; no baseline selection, experiment or large-model training",
+  "changes": [
+    "Removed duplicate MTP-head construction",
+    "Archived obsolete smoke_choices.yaml outside PR",
+    "Aligned open-choice paths, boundary-policy name and supported values with runtime schema",
+    "Added single-initialization and metadata-consistency regression tests"
+  ],
+  "tests": {
+    "command": "python -m unittest discover -s teams/05-architecture/tests -p 'test_week2*.py' -v",
+    "count": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_sha256": {
+    "harness/week2/model.py": "76778d5f9117956162feb55f2821bd5c94bbafd1844bc672aa9f0e8ff5571f9e",
+    "tests/test_week2_model.py": "f5e362ec87166c73769871d19f6162572b27af0240ab6f429866ee80807370d5",
+    "configs/week2/open_choices.json": "5d3071138739de2ab8ecb6556be1ad1f1846a23188d87737178e02777ed01102"
+  },
+  "historical_evidence_note": "Earlier full-vocabulary CPU/GPU/checkpoint logs are pre-cleanup evidence. They were not rerun in this step; their original manifests retain their source identities."
+}

@@ -1,0 +1,9 @@
+ 
+Cpcity. Tokens rriving t 1 experts with n uneven lod. Rise or
+lower the cpcity fctor nd count the dropped tokens, then switch to
+dropless nd compre.
+Crry this forwrd: cpcity limits give every expert  fixed number of
+slots, nd current models drop no tokens becuse dropping costs
+qulity.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 27/53

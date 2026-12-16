@@ -1,0 +1,36 @@
+{
+  "base": "5981d93e37dd218da0b2b16baf0df2e916face45",
+  "runtime": "PyTorch 2.14.1+cpu",
+  "cross_team_handoff": {
+    "passed": 1,
+    "store": "real G7 filesystem",
+    "g9": "checkpoint metadata reader",
+    "g8": "actual adapter/watcher/eval parser, fake ClickHouse"
+  },
+  "full_g5_selected_g7": {
+    "passed": 864,
+    "failed": 1,
+    "skipped": 24,
+    "deselected": 62,
+    "subtests_passed": 215,
+    "failure": "G7 T10 Linux simulation assumes SIGUSR1, unavailable on Windows; occurs before restore"
+  },
+  "g8_suite_standard_exclusion": {
+    "passed": 836,
+    "failed": 7,
+    "skipped": 28,
+    "xfailed": 1,
+    "excluded": "alarms/test_alert_injection_murthyap63-a11y.py, matching Team 8 standard command",
+    "failures": "5 CRLF/path fixtures, 1 temp-path word branch assertion, 1 existing Team2 source-list fixture failure"
+  },
+  "linux_cross": {
+    "passed": 211,
+    "failed": 1,
+    "skipped": 6,
+    "xfailed": 1,
+    "failure": "test assertion sees word branch in temporary path; passed alone with neutral temp path"
+  },
+  "targeted_environment_rechecks": "Watcher byte-offset tests pass on Linux; exact Git-blob LF replay passes; neutral-path untagged watcher passes; Team2 failure reproduced outside isolated patch",
+  "late_score_filter": "G8 follow-up remains required; strict xfail not changed",
+  "production_logger_hold_changed": false
+}

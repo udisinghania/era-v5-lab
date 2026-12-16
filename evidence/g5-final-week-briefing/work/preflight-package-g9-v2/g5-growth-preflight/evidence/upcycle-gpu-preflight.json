@@ -1,0 +1,35 @@
+{
+  "status": "PASS_ENGINEERING_ONLY",
+  "eligible_for_quality_comparison": false,
+  "shape": "experiment",
+  "stage": "upcycle",
+  "parameters": 52671265,
+  "device": "cuda",
+  "sequence_length": 128,
+  "batch_size": 4,
+  "micro_batch_size": 4,
+  "steps": 4,
+  "elapsed_seconds": 45.99,
+  "computation_dtype": "bf16",
+  "stored_expert_weight_dtype": "torch.float32",
+  "boundary_policy": "bos_then_text_and_eos",
+  "eos_targets_seen": 3,
+  "content_tokens_seen": 1842,
+  "scored_tokens_including_eos": 1845,
+  "median_warm_step_ms": 294.13369999383576,
+  "median_warm_useful_tokens_per_second": 1646.849788643671,
+  "median_optimizer_fraction": 0.24657704016533602,
+  "peak_gpu_allocated_GiB": 2.078001022338867,
+  "final_validation_subset_bpb": 4.272532685792728,
+  "limitations": [
+    "Four/short-step engineering measurement; not steady-state throughput or a trained dense source.",
+    "Validation is a short whole-document subset, not the complete official evaluation.",
+    "No full selected-pool MATH-enabled decontamination receipt; no scientific training launched.",
+    "Native file checkpoints used; Team7 lazy-state DCP compatibility remains separate."
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "compute_capability": [
+    8,
+    6
+  ]
+}

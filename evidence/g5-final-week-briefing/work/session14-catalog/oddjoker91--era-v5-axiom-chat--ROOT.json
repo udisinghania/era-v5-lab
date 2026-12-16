@@ -1,0 +1,81 @@
+{
+  "repo": "oddjoker91/era-v5-axiom-chat",
+  "path": "",
+  "url": "https://github.com/oddjoker91/era-v5-axiom-chat",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "axiom_chat_sync.js",
+      "path": "axiom_chat_sync.js",
+      "contentType": "file"
+    },
+    {
+      "name": "axiom_chat_sync.py",
+      "path": "axiom_chat_sync.py",
+      "contentType": "file"
+    },
+    {
+      "name": "axiom_feed_summaries.py",
+      "path": "axiom_feed_summaries.py",
+      "contentType": "file"
+    },
+    {
+      "name": "axiom_login.py",
+      "path": "axiom_login.py",
+      "contentType": "file"
+    },
+    {
+      "name": "extract_latest.py",
+      "path": "extract_latest.py",
+      "contentType": "file"
+    },
+    {
+      "name": "install_schedule.ps1",
+      "path": "install_schedule.ps1",
+      "contentType": "file"
+    },
+    {
+      "name": "install_schedule.sh",
+      "path": "install_schedule.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "refresh.ps1",
+      "path": "refresh.ps1",
+      "contentType": "file"
+    },
+    {
+      "name": "refresh.py",
+      "path": "refresh.py",
+      "contentType": "file"
+    },
+    {
+      "name": "refresh.sh",
+      "path": "refresh.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "test_refresh.py",
+      "path": "test_refresh.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

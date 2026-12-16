@@ -1,0 +1,71 @@
+{
+  "repo": "raj-harit-v2/Assign_007",
+  "path": "",
+  "url": "https://github.com/raj-harit-v2/Assign_007/tree/main",
+  "branch": "main",
+  "commit": "5f8cb53f922dd07f1b18e7ebbf44a41482bd3550",
+  "items": [
+    {
+      "name": "demo_07",
+      "path": "demo_07",
+      "contentType": "directory"
+    },
+    {
+      "name": "src",
+      "path": "src",
+      "contentType": "directory"
+    },
+    {
+      "name": "submission_artifacts",
+      "path": "submission_artifacts",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".env.example",
+      "path": ".env.example",
+      "contentType": "file"
+    },
+    {
+      "name": ".gitattributes",
+      "path": ".gitattributes",
+      "contentType": "file"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "config.py",
+      "path": "config.py",
+      "contentType": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "path": "pyproject.toml",
+      "contentType": "file"
+    },
+    {
+      "name": "run_demo.py",
+      "path": "run_demo.py",
+      "contentType": "file"
+    },
+    {
+      "name": "uv.lock",
+      "path": "uv.lock",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

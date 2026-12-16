@@ -1,0 +1,3 @@
+# Audit reproduction
+
+Use Python with the master requirements installed, from any directory. `probe_native_variants.py` uses controlled synthetic arrays when the original sample is absent and sets CUBLAS/OMP/MKL/PYTHONPATH explicitly; those probes are not replacements for original-data experiments. `adversarial_validators.py` generates the four acceptance-hole inputs and runs the original validators. Set G5_AUDIT_OUT to a fresh writable directory if rerunning; never overwrite recorded reference evidence. Some original backends need Linux/NCCL and prepared data. The Windows audit records that limitation rather than modifying the original implementation.

@@ -1,0 +1,52 @@
+{
+  "snapshot": "de2914755709abcd685fab28aab029ae0a07cfc7",
+  "commands": [
+    {
+      "name": "base_config",
+      "exit_code": 0,
+      "stdout": "0 errors\n",
+      "stderr": ""
+    },
+    {
+      "name": "tiny_config",
+      "exit_code": 0,
+      "stdout": "0 errors\n",
+      "stderr": ""
+    },
+    {
+      "name": "unit_tests",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_fractional_weight_scales_gradient (test_loss_objective.LossObjectiveTests) ... ok\ntest_invalid_weights_rejected_by_runtime_and_checker (test_loss_objective.LossObjectiveTests) ... ok\ntest_legacy_config_default (test_loss_objective.LossObjectiveTests) ... ok\ntest_metric_objective_and_legacy_alias (test_loss_objective.LossObjectiveTests) ... ok\ntest_one_weight_matches_legacy_value_and_gradients (test_loss_objective.LossObjectiveTests) ... ok\ntest_zero_weight_excludes_mtp_gradient (test_loss_objective.LossObjectiveTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 11.556s\n\nOK\n"
+    },
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "run_a",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "run_b",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "proof": {
+    "steps": 40,
+    "repeat_trace_identical": true,
+    "legacy_trace_preserved": true,
+    "first_ntp": 4.31079626083374,
+    "last_ntp": 0.4436706602573395,
+    "nonfinite_loss_values": 0,
+    "max_total_formula_roundoff": 2.384185791015625e-07
+  },
+  "python": "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+  "dependency_note": "CPU torch 2.5.1; existing audited vendor supplied through PYTHONPATH because kronecker_embeddings is not installed. This does not establish fresh-environment installation or CUDA correctness."
+}

@@ -1,0 +1,28 @@
+test_decreasing_context (test_config.ConfigTests) ... ok
+test_decreasing_theta (test_config.ConfigTests) ... ok
+test_duplicate_rejected (test_config.ConfigTests) ... ok
+test_eps (test_config.ConfigTests) ... ok
+test_false_zero_valid (test_config.ConfigTests) ... ok
+test_gqa (test_config.ConfigTests) ... ok
+test_head_geometry (test_config.ConfigTests) ... ok
+test_increasing_aux (test_config.ConfigTests) ... ok
+test_invalid_curriculum_fraction (test_config.ConfigTests) ... ok
+test_invalid_probe_k (test_config.ConfigTests) ... ok
+test_invalid_zero_stage (test_config.ConfigTests) ... ok
+test_ke_shape (test_config.ConfigTests) ... ok
+test_midpoint_not_silent (test_config.ConfigTests) ... ok
+test_missing_source (test_config.ConfigTests) ... ok
+test_null_rejected (test_config.ConfigTests) ... ok
+test_open_production_reports_missing (test_config.ConfigTests) ... ok
+test_overlap_rejected (test_config.ConfigTests) ... ok
+test_padding (test_config.ConfigTests) ... ok
+test_precision (test_config.ConfigTests) ... ok
+test_quoted_source_is_not_comment (test_config.ConfigTests) ... ok
+test_topk (test_config.ConfigTests) ... ok
+test_unknown_tap (test_config.ConfigTests) ... ok
+test_valid (test_config.ConfigTests) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.767s
+
+OK

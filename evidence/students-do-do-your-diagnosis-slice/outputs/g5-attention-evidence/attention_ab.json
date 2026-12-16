@@ -1,0 +1,58 @@
+{
+  "scope": "SYNTHETIC_ATTENTION_ONLY_NOT_QUALITY",
+  "torch": "2.5.1",
+  "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "seq_len": 1024,
+  "batch_size": 2,
+  "repeats": 10,
+  "seed": 1234,
+  "dtype": "bf16",
+  "results": {
+    "eager": {
+      "median_ms": 7.745549999526702,
+      "errors": {
+        "output": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "input_grad": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "weight_grad": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "observed_attention_ops": [],
+      "peak_allocated_bytes": 390333440,
+      "before_over_after": 1.0
+    },
+    "sdpa": {
+      "median_ms": 9.861350001301616,
+      "errors": {
+        "output": {
+          "max_abs": 0.00390625,
+          "relative_l2": 0.0032348816748708487
+        },
+        "input_grad": {
+          "max_abs": 1.4901161193847656e-08,
+          "relative_l2": 0.0035367775708436966
+        },
+        "weight_grad": {
+          "max_abs": 3.5762786865234375e-07,
+          "relative_l2": 0.003498454112559557
+        }
+      },
+      "observed_attention_ops": [
+        "aten::_scaled_dot_product_attention_math",
+        "aten::scaled_dot_product_attention"
+      ],
+      "peak_allocated_bytes": 409207808,
+      "before_over_after": 0.7854451975139665
+    },
+    "flash": {
+      "unavailable": "No available kernel. Aborting execution."
+    }
+  }
+}

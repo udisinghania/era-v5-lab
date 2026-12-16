@@ -1,0 +1,37 @@
+{
+  "model": {
+    "embedding": "kronecker",
+    "vocab_size": null,
+    "pos_dim": null,
+    "hidden_size": null,
+    "layers": null,
+    "heads": null,
+    "experts": null,
+    "top_k": null,
+    "intermediate_size": null,
+    "context_length": null,
+    "rope_theta": 10000.0,
+    "norm_eps": 1e-05
+  },
+  "training": {
+    "seed": 1234,
+    "global_batch": 4,
+    "micro_batch": 1,
+    "steps": 50,
+    "learning_rate": 0.0003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "gradient_clip": 0.5,
+    "router_aux_coefficient": 0.01,
+    "precision": "fp32",
+    "schedule": "constant",
+    "eval_every": 10,
+    "eval_windows": 32,
+    "flush_every": 10
+  },
+  "tokenizer": {
+    "identifier": "theschoolofai/BrahmicTokenizer-131K"
+  }
+}

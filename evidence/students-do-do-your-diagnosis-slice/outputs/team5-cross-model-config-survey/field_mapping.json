@@ -1,0 +1,858 @@
+{
+  "deepseek": {
+    "vocab_size": {
+      "path": "text_config.vocab_size",
+      "value": 129280
+    },
+    "hidden_size": {
+      "path": "text_config.hidden_size",
+      "value": 5120
+    },
+    "layer_count": {
+      "path": "text_config.num_hidden_layers",
+      "value": 40
+    },
+    "attention_heads": {
+      "path": "text_config.num_attention_heads",
+      "value": 64
+    },
+    "kv_heads": {
+      "path": "text_config.num_key_value_heads",
+      "value": 1
+    },
+    "norm_epsilon": {
+      "path": "text_config.rms_norm_eps",
+      "value": 1e-20
+    },
+    "activation": {
+      "path": "text_config.hidden_act",
+      "value": "silu"
+    },
+    "tie_embeddings": {
+      "path": "text_config.tie_word_embeddings",
+      "value": false
+    },
+    "dropout": {
+      "path": "text_config.attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "text_config.attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "text_config.use_cache",
+      "value": true
+    },
+    "experts": {
+      "path": "text_config.n_routed_experts",
+      "value": 384
+    },
+    "experts_per_token": {
+      "path": "text_config.num_experts_per_tok",
+      "value": 6
+    },
+    "selected_normalization": {
+      "path": "text_config.norm_topk_prob",
+      "value": true
+    },
+    "route_scale": {
+      "path": "text_config.routed_scaling_factor",
+      "value": 1.5
+    },
+    "mtp_count": {
+      "path": "text_config.num_nextn_predict_layers",
+      "value": 3
+    },
+    "has_language_layer_schedule": false,
+    "quantization_declared": true,
+    "dtype": {
+      "path": "dtype",
+      "value": "bfloat16"
+    }
+  },
+  "gemma_dense": {
+    "vocab_size": {
+      "path": "text_config.vocab_size",
+      "value": 262144
+    },
+    "hidden_size": {
+      "path": "text_config.hidden_size",
+      "value": 5376
+    },
+    "layer_count": {
+      "path": "text_config.num_hidden_layers",
+      "value": 60
+    },
+    "attention_heads": {
+      "path": "text_config.num_attention_heads",
+      "value": 32
+    },
+    "kv_heads": {
+      "path": "text_config.num_key_value_heads",
+      "value": 16
+    },
+    "norm_epsilon": {
+      "path": "text_config.rms_norm_eps",
+      "value": 1e-06
+    },
+    "activation": {
+      "path": "text_config.hidden_activation",
+      "value": "gelu_pytorch_tanh"
+    },
+    "tie_embeddings": {
+      "path": "text_config.tie_word_embeddings",
+      "value": true
+    },
+    "dropout": {
+      "path": "text_config.attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "text_config.attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "text_config.use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "text_config.dtype",
+      "value": "bfloat16"
+    },
+    "experts": {
+      "path": "text_config.num_experts",
+      "value": null
+    },
+    "experts_per_token": {
+      "path": "text_config.top_k_experts",
+      "value": null
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": false
+  },
+  "gemma_moe": {
+    "vocab_size": {
+      "path": "text_config.vocab_size",
+      "value": 262144
+    },
+    "hidden_size": {
+      "path": "text_config.hidden_size",
+      "value": 2816
+    },
+    "layer_count": {
+      "path": "text_config.num_hidden_layers",
+      "value": 30
+    },
+    "attention_heads": {
+      "path": "text_config.num_attention_heads",
+      "value": 16
+    },
+    "kv_heads": {
+      "path": "text_config.num_key_value_heads",
+      "value": 8
+    },
+    "norm_epsilon": {
+      "path": "text_config.rms_norm_eps",
+      "value": 1e-06
+    },
+    "activation": {
+      "path": "text_config.hidden_activation",
+      "value": "gelu_pytorch_tanh"
+    },
+    "tie_embeddings": {
+      "path": "text_config.tie_word_embeddings",
+      "value": true
+    },
+    "dropout": {
+      "path": "text_config.attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "text_config.attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "text_config.use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "text_config.dtype",
+      "value": "bfloat16"
+    },
+    "experts": {
+      "path": "text_config.num_experts",
+      "value": 128
+    },
+    "experts_per_token": {
+      "path": "text_config.top_k_experts",
+      "value": 8
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": false
+  },
+  "glm": {
+    "vocab_size": {
+      "path": "text_config.vocab_size",
+      "value": 154880
+    },
+    "hidden_size": {
+      "path": "text_config.hidden_size",
+      "value": 4096
+    },
+    "layer_count": {
+      "path": "text_config.num_hidden_layers",
+      "value": 45
+    },
+    "attention_heads": {
+      "path": "text_config.num_attention_heads",
+      "value": 64
+    },
+    "kv_heads": {
+      "path": "text_config.num_key_value_heads",
+      "value": 64
+    },
+    "norm_epsilon": {
+      "path": "text_config.rms_norm_eps",
+      "value": 1e-05
+    },
+    "activation": {
+      "path": "text_config.hidden_act",
+      "value": "silu"
+    },
+    "tie_embeddings": {
+      "path": "text_config.tie_word_embeddings",
+      "value": false
+    },
+    "dropout": {
+      "path": "text_config.attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "text_config.attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "text_config.use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "text_config.dtype",
+      "value": "bfloat16"
+    },
+    "experts": {
+      "path": "text_config.n_routed_experts",
+      "value": 288
+    },
+    "experts_per_token": {
+      "path": "text_config.num_experts_per_tok",
+      "value": 8
+    },
+    "selected_normalization": {
+      "path": "text_config.norm_topk_prob",
+      "value": true
+    },
+    "route_scale": {
+      "path": "text_config.routed_scaling_factor",
+      "value": 2.5
+    },
+    "dense_prefix": {
+      "path": "text_config.first_k_dense_replace",
+      "value": 3
+    },
+    "mtp_count": {
+      "path": "text_config.num_nextn_predict_layers",
+      "value": 1
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": true
+  },
+  "gptoss": {
+    "vocab_size": {
+      "path": "vocab_size",
+      "value": 201088
+    },
+    "hidden_size": {
+      "path": "hidden_size",
+      "value": 2880
+    },
+    "layer_count": {
+      "path": "num_hidden_layers",
+      "value": 24
+    },
+    "attention_heads": {
+      "path": "num_attention_heads",
+      "value": 64
+    },
+    "kv_heads": {
+      "path": "num_key_value_heads",
+      "value": 8
+    },
+    "norm_epsilon": {
+      "path": "rms_norm_eps",
+      "value": 1e-05
+    },
+    "activation": {
+      "path": "hidden_act",
+      "value": "silu"
+    },
+    "tie_embeddings": {
+      "path": "tie_word_embeddings",
+      "value": false
+    },
+    "dropout": {
+      "path": "attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "attention_bias",
+      "value": true
+    },
+    "use_cache": {
+      "path": "use_cache",
+      "value": true
+    },
+    "experts": {
+      "path": "num_local_experts",
+      "value": 32
+    },
+    "experts_per_token": {
+      "path": "num_experts_per_tok",
+      "value": 4
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": true
+  },
+  "kimi": {
+    "vocab_size": {
+      "path": "text_config.vocab_size",
+      "value": 163840
+    },
+    "hidden_size": {
+      "path": "text_config.hidden_size",
+      "value": 7168
+    },
+    "layer_count": {
+      "path": "text_config.num_hidden_layers",
+      "value": 93
+    },
+    "attention_heads": {
+      "path": "text_config.num_attention_heads",
+      "value": 96
+    },
+    "kv_heads": {
+      "path": "text_config.num_key_value_heads",
+      "value": 96
+    },
+    "norm_epsilon": {
+      "path": "text_config.rms_norm_eps",
+      "value": 1e-05
+    },
+    "activation": {
+      "path": "text_config.hidden_act",
+      "value": "situ"
+    },
+    "tie_embeddings": {
+      "path": "text_config.tie_word_embeddings",
+      "value": false
+    },
+    "use_cache": {
+      "path": "text_config.use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "text_config.dtype",
+      "value": "bfloat16"
+    },
+    "experts": {
+      "path": "text_config.num_experts",
+      "value": 896
+    },
+    "experts_per_token": {
+      "path": "text_config.num_experts_per_token",
+      "value": 16
+    },
+    "selected_normalization": {
+      "path": "text_config.moe_renormalize",
+      "value": true
+    },
+    "route_scale": {
+      "path": "text_config.routed_scaling_factor",
+      "value": 1.0
+    },
+    "latent_width": {
+      "path": "text_config.routed_expert_hidden_size",
+      "value": 3584
+    },
+    "dense_prefix": {
+      "path": "text_config.first_k_dense_replace",
+      "value": 1
+    },
+    "mtp_count": {
+      "path": "text_config.num_nextn_predict_layers",
+      "value": 0
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": true
+  },
+  "lfm": {
+    "vocab_size": {
+      "path": "vocab_size",
+      "value": 128000
+    },
+    "hidden_size": {
+      "path": "hidden_size",
+      "value": 2048
+    },
+    "layer_count": {
+      "path": "num_hidden_layers",
+      "value": 40
+    },
+    "attention_heads": {
+      "path": "num_attention_heads",
+      "value": 32
+    },
+    "kv_heads": {
+      "path": "num_key_value_heads",
+      "value": 8
+    },
+    "norm_epsilon": {
+      "path": "norm_eps",
+      "value": 1e-05
+    },
+    "tie_embeddings": {
+      "path": "tie_word_embeddings",
+      "value": true
+    },
+    "use_cache": {
+      "path": "use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "dtype",
+      "value": "bfloat16"
+    },
+    "experts": {
+      "path": "num_experts",
+      "value": 64
+    },
+    "experts_per_token": {
+      "path": "num_experts_per_tok",
+      "value": 4
+    },
+    "selected_normalization": {
+      "path": "norm_topk_prob",
+      "value": true
+    },
+    "route_scale": {
+      "path": "routed_scaling_factor",
+      "value": 1.0
+    },
+    "dense_prefix": {
+      "path": "num_dense_layers",
+      "value": 2
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": false
+  },
+  "mimo": {
+    "vocab_size": {
+      "path": "vocab_size",
+      "value": 152576
+    },
+    "hidden_size": {
+      "path": "hidden_size",
+      "value": 4096
+    },
+    "layer_count": {
+      "path": "num_hidden_layers",
+      "value": 48
+    },
+    "attention_heads": {
+      "path": "num_attention_heads",
+      "value": 64
+    },
+    "kv_heads": {
+      "path": "num_key_value_heads",
+      "value": 4
+    },
+    "norm_epsilon": {
+      "path": "layernorm_epsilon",
+      "value": 1e-06
+    },
+    "activation": {
+      "path": "hidden_act",
+      "value": "silu"
+    },
+    "tie_embeddings": {
+      "path": "tie_word_embeddings",
+      "value": false
+    },
+    "dropout": {
+      "path": "attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "dtype",
+      "value": "bfloat16"
+    },
+    "experts": {
+      "path": "n_routed_experts",
+      "value": 256
+    },
+    "experts_per_token": {
+      "path": "num_experts_per_tok",
+      "value": 8
+    },
+    "selected_normalization": {
+      "path": "norm_topk_prob",
+      "value": true
+    },
+    "route_scale": {
+      "path": "routed_scaling_factor",
+      "value": null
+    },
+    "mtp_count": {
+      "path": "num_nextn_predict_layers",
+      "value": 3
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": true
+  },
+  "mistral": {
+    "vocab_size": {
+      "path": "text_config.vocab_size",
+      "value": 131072
+    },
+    "hidden_size": {
+      "path": "text_config.hidden_size",
+      "value": 4096
+    },
+    "layer_count": {
+      "path": "text_config.num_hidden_layers",
+      "value": 36
+    },
+    "attention_heads": {
+      "path": "text_config.num_attention_heads",
+      "value": 32
+    },
+    "kv_heads": {
+      "path": "text_config.num_key_value_heads",
+      "value": 32
+    },
+    "norm_epsilon": {
+      "path": "text_config.rms_norm_eps",
+      "value": 1e-06
+    },
+    "activation": {
+      "path": "text_config.hidden_act",
+      "value": "silu"
+    },
+    "tie_embeddings": {
+      "path": "text_config.tie_word_embeddings",
+      "value": false
+    },
+    "dropout": {
+      "path": "text_config.attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "text_config.attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "text_config.use_cache",
+      "value": true
+    },
+    "experts": {
+      "path": "text_config.n_routed_experts",
+      "value": 128
+    },
+    "experts_per_token": {
+      "path": "text_config.num_experts_per_tok",
+      "value": 4
+    },
+    "selected_normalization": {
+      "path": "text_config.norm_topk_prob",
+      "value": true
+    },
+    "route_scale": {
+      "path": "text_config.routed_scaling_factor",
+      "value": 1.0
+    },
+    "dense_prefix": {
+      "path": "text_config.first_k_dense_replace",
+      "value": 0
+    },
+    "has_language_layer_schedule": false,
+    "quantization_declared": true,
+    "dtype": {
+      "path": "dtype",
+      "value": "bfloat16"
+    }
+  },
+  "nemotron": {
+    "vocab_size": {
+      "path": "vocab_size",
+      "value": 131072
+    },
+    "hidden_size": {
+      "path": "hidden_size",
+      "value": 8192
+    },
+    "attention_heads": {
+      "path": "num_attention_heads",
+      "value": 64
+    },
+    "kv_heads": {
+      "path": "num_key_value_heads",
+      "value": 2
+    },
+    "norm_epsilon": {
+      "path": "norm_eps",
+      "value": 1e-05
+    },
+    "activation": {
+      "path": "mlp_hidden_act",
+      "value": "relu2"
+    },
+    "tie_embeddings": {
+      "path": "tie_word_embeddings",
+      "value": false
+    },
+    "dropout": {
+      "path": "attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "dtype",
+      "value": "bfloat16"
+    },
+    "experts": {
+      "path": "n_routed_experts",
+      "value": 512
+    },
+    "experts_per_token": {
+      "path": "num_experts_per_tok",
+      "value": 22
+    },
+    "selected_normalization": {
+      "path": "norm_topk_prob",
+      "value": true
+    },
+    "route_scale": {
+      "path": "routed_scaling_factor",
+      "value": 5.0
+    },
+    "latent_width": {
+      "path": "moe_latent_size",
+      "value": 2048
+    },
+    "mtp_count": {
+      "path": "num_nextn_predict_layers",
+      "value": 1
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": false
+  },
+  "olmoe": {
+    "vocab_size": {
+      "path": "vocab_size",
+      "value": 50304
+    },
+    "hidden_size": {
+      "path": "hidden_size",
+      "value": 2048
+    },
+    "layer_count": {
+      "path": "num_hidden_layers",
+      "value": 16
+    },
+    "attention_heads": {
+      "path": "num_attention_heads",
+      "value": 16
+    },
+    "kv_heads": {
+      "path": "num_key_value_heads",
+      "value": 16
+    },
+    "norm_epsilon": {
+      "path": "rms_norm_eps",
+      "value": 1e-05
+    },
+    "activation": {
+      "path": "hidden_act",
+      "value": "silu"
+    },
+    "tie_embeddings": {
+      "path": "tie_word_embeddings",
+      "value": false
+    },
+    "dropout": {
+      "path": "attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "torch_dtype",
+      "value": "float32"
+    },
+    "experts": {
+      "path": "num_experts",
+      "value": 64
+    },
+    "experts_per_token": {
+      "path": "num_experts_per_tok",
+      "value": 8
+    },
+    "selected_normalization": {
+      "path": "norm_topk_prob",
+      "value": false
+    },
+    "has_language_layer_schedule": false,
+    "quantization_declared": false
+  },
+  "qwen_dense": {
+    "vocab_size": {
+      "path": "text_config.vocab_size",
+      "value": 248320
+    },
+    "hidden_size": {
+      "path": "text_config.hidden_size",
+      "value": 5120
+    },
+    "layer_count": {
+      "path": "text_config.num_hidden_layers",
+      "value": 64
+    },
+    "attention_heads": {
+      "path": "text_config.num_attention_heads",
+      "value": 24
+    },
+    "kv_heads": {
+      "path": "text_config.num_key_value_heads",
+      "value": 4
+    },
+    "norm_epsilon": {
+      "path": "text_config.rms_norm_eps",
+      "value": 1e-06
+    },
+    "activation": {
+      "path": "text_config.hidden_act",
+      "value": "silu"
+    },
+    "tie_embeddings": {
+      "path": "text_config.tie_word_embeddings",
+      "value": false
+    },
+    "dropout": {
+      "path": "text_config.attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "text_config.attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "text_config.use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "text_config.dtype",
+      "value": "bfloat16"
+    },
+    "mtp_count": {
+      "path": "text_config.mtp_num_hidden_layers",
+      "value": 1
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": false
+  },
+  "qwen_flash": {
+    "vocab_size": {
+      "path": "text_config.vocab_size",
+      "value": 248320
+    },
+    "hidden_size": {
+      "path": "text_config.hidden_size",
+      "value": 2560
+    },
+    "layer_count": {
+      "path": "text_config.num_hidden_layers",
+      "value": 48
+    },
+    "attention_heads": {
+      "path": "text_config.num_attention_heads",
+      "value": 24
+    },
+    "kv_heads": {
+      "path": "text_config.num_key_value_heads",
+      "value": 2
+    },
+    "norm_epsilon": {
+      "path": "text_config.rms_norm_eps",
+      "value": 1e-06
+    },
+    "activation": {
+      "path": "text_config.hidden_act",
+      "value": "silu"
+    },
+    "tie_embeddings": {
+      "path": "text_config.tie_word_embeddings",
+      "value": false
+    },
+    "dropout": {
+      "path": "text_config.attention_dropout",
+      "value": 0.0
+    },
+    "attention_bias": {
+      "path": "text_config.attention_bias",
+      "value": false
+    },
+    "use_cache": {
+      "path": "text_config.use_cache",
+      "value": true
+    },
+    "dtype": {
+      "path": "text_config.dtype",
+      "value": "bfloat16"
+    },
+    "experts": {
+      "path": "text_config.num_experts",
+      "value": 512
+    },
+    "experts_per_token": {
+      "path": "text_config.num_experts_per_tok",
+      "value": 10
+    },
+    "mtp_count": {
+      "path": "text_config.mtp_num_hidden_layers",
+      "value": 1
+    },
+    "has_language_layer_schedule": true,
+    "quantization_declared": false
+  }
+}

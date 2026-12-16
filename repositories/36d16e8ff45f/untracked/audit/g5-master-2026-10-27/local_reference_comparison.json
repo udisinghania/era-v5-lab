@@ -1,0 +1,422 @@
+[
+  {
+    "path": "AUDIT.md",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "README.md",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "requirements.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "configs\\config_v0.yaml",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "configs\\tiny_moe.yaml",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\g7_handoff.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\strict_production_pending.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\tests.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\tiny_config.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\verification.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "experiments\\plan_v0.md",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\check_config.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\input_utils.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\metrics_contract_g8.md",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\model.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\optimizers.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\pending_size_fields.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\prepare_tokens.py",
+    "present": true,
+    "identical": false
+  },
+  {
+    "path": "harness\\schema_fields.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\source_audit.py",
+    "present": true,
+    "identical": false
+  },
+  {
+    "path": "harness\\train.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\verify_runs.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "tests\\test_alarm_integration.py",
+    "present": true,
+    "identical": false
+  },
+  {
+    "path": "tests\\test_config.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "tests\\test_frontier.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "tests\\test_model.py",
+    "present": true,
+    "identical": false
+  },
+  {
+    "path": "tests\\test_model_integration.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "tests\\test_native_contracts.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "tests\\test_operational_gates.py",
+    "present": true,
+    "identical": false
+  },
+  {
+    "path": "tests\\test_real_data_cli.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_a_console.txt",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_b_console.txt",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\xai_off.yaml",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_a\\alarms.jsonl",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_a\\loss.txt",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_a\\manifest.json",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_a\\metrics.jsonl",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_a\\summary.json",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_a\\total_loss.txt",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_b\\alarms.jsonl",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_b\\loss.txt",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_b\\manifest.json",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_b\\metrics.jsonl",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_b\\summary.json",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_b\\total_loss.txt",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\xai_off\\alarms.jsonl",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\xai_off\\loss.txt",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\xai_off\\manifest.json",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\xai_off\\metrics.jsonl",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\xai_off\\total_loss.txt",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_a\\data_cache\\tokens.u32",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\full_b\\data_cache\\tokens.u32",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\gates_1y3rvfao\\xai_off\\data_cache\\tokens.u32",
+    "present": false,
+    "identical": false
+  },
+  {
+    "path": "evidence\\operational_gates\\full_a\\alarms.jsonl",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_a\\loss.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_a\\manifest.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_a\\metrics.jsonl",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_a\\summary.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_a\\total_loss.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_b\\alarms.jsonl",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_b\\loss.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_b\\manifest.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_b\\metrics.jsonl",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_b\\summary.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\full_b\\total_loss.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\resumed\\alarms.jsonl",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\resumed\\loss.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\resumed\\manifest.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\resumed\\metrics.jsonl",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\resumed\\summary.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\resumed\\total_loss.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\xai_off\\alarms.jsonl",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\xai_off\\loss.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\xai_off\\manifest.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\xai_off\\metrics.jsonl",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\xai_off\\summary.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "evidence\\operational_gates\\xai_off\\total_loss.txt",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\vendor\\KRONECKER_LICENSE",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\vendor\\provenance.json",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\vendor\\kronecker_embeddings\\codec.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\vendor\\kronecker_embeddings\\embedding.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\vendor\\kronecker_embeddings\\tokenizer_utils.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\vendor\\kronecker_embeddings\\_version.py",
+    "present": true,
+    "identical": true
+  },
+  {
+    "path": "harness\\vendor\\kronecker_embeddings\\__init__.py",
+    "present": true,
+    "identical": true
+  }
+]

@@ -1,0 +1,7 @@
+teams/05-architecture/configs/config_v0.yaml
+teams/05-architecture/harness/train.py
+teams/05-architecture/harness/check_config.py
+teams/05-architecture/harness/metrics_contract_g8.md
+teams/05-architecture/tests/test_loss_objective.py
+teams/05-architecture/experiments/plan_v0.md
+teams/05-architecture/results/review_followup/verification.json

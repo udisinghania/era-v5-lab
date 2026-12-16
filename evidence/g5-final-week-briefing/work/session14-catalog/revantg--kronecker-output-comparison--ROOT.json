@@ -1,0 +1,41 @@
+{
+  "repo": "revantg/kronecker-output-comparison",
+  "path": "",
+  "url": "https://github.com/revantg/kronecker-output-comparison/tree/main",
+  "branch": "main",
+  "commit": "eb2138557e8dfd9eb2951c8a2b3bc8c7c559bfdb",
+  "items": [
+    {
+      "name": "exports",
+      "path": "exports",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "notebook.py",
+      "path": "notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "path": "pyproject.toml",
+      "contentType": "file"
+    },
+    {
+      "name": "results.json",
+      "path": "results.json",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

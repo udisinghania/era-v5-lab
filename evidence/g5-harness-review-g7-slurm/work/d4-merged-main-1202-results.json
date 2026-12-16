@@ -1,0 +1,25 @@
+{
+  "main": "eed66f4d590f7836b2413b985fd198cea6a0e759",
+  "pr847": "beb2aea158c8d2e7fffcf6e76ceacdb75cdf7ac4",
+  "isolated_merge": "843678dce08c08f951adf90f4072482b81091630",
+  "merge_conflicts": false,
+  "diff_check": "passed",
+  "tests": {
+    "passed": 646,
+    "skipped": 20,
+    "deselected": 64,
+    "subtests_passed": 160,
+    "failed": 0,
+    "torch": "2.14.1+cpu",
+    "scope": "full G5, G8 adapter, G7 T33 only"
+  },
+  "launcher_fixture": {
+    "passed": 8,
+    "failed": 0,
+    "torch": "2.5.1+cu121",
+    "slurm_mocked": true,
+    "evidence": "launcher-chain-knk6h466/result.json"
+  },
+  "pushed": false,
+  "github_edited": false
+}

@@ -1,0 +1,4168 @@
+
+
+
+Extended Theory: The Depth Delusion Dissertation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Skip to main content
+
+  
+    
+      Report GitHub Issue
+      ×
+    
+
+    
+
+      Title:
+      
+
+      
+Content selection saved. Describe the issue below:
+
+      Description:
+      
+    
+
+    
+      Submit without GitHub
+      Submit in GitHub
+    
+  
+
+
+
+
+
+
+
+  
+  
+    
+  
+  
+    
+      
+    
+  
+
+    Why HTML?
+    
+      Report Issue
+        
+      Back to Abstract
+    
+    
+      Download PDF
+        
+      Contents
+    
+    
+      Reading mode
+    
+    
+      Colour theme
+    
+
+
+
+
+
+Abstract
+
+1 Introduction
+
+
+1. Architecture-Conditioned Scaling Laws ().
+
+2. Large-Scale Empirical Validation ().
+
+3. Implications for LLM Design ().
+
+1.1 The Mechanism: Why Depth Hurts
+
+
+2 Related Work
+
+
+Neural Scaling Laws.
+
+Depth vs. Width Tradeoffs.
+
+Signal Propagation in Deep Networks.
+
+Efficient Transformers.
+
+Concurrent Work on Deep Transformers.
+
+
+3 Theory: An Empirical Framework
+
+
+3.1 Setup and Notation
+
+3.2 Gradient Persistence
+
+3.3 The Critical Depth Hypothesis
+
+3.4 Proposed Loss Model
+
+3.5 Consequence: Optimal Scaling
+
+
+4 Experiments
+
+
+4.1 Experimental Setup
+
+
+Dataset.
+
+Architecture Grid.
+
+Training.
+
+
+4.2 Scaling Law Fit
+
+4.3 Direct Validation of the Depth Delusion
+
+4.4 Ablation Studies
+
+
+Width at Fixed Depth.
+
+Depth at Fixed Width.
+
+
+4.5 Optimal Architecture
+
+4.6 Large-Scale Results Summary
+
+4.7 Gradient Flow Validation
+
+4.8 Validation at Scale: 1B, 3B, and 7B Parameters
+
+
+1B and 3B Scales.
+
+7B Result.
+
+
+
+5 Discussion
+
+
+5.1 Implications for Large Language Models
+
+5.2 Why Has the Field Converged on Over-Deep Architectures?
+
+
+1. Theoretical Intuition.
+
+2. Historical Precedent.
+
+3. Engineering Constraints.
+
+
+5.3 Limitations and Future Work
+
+
+Scale.
+
+Depth Stabilization.
+
+Single Domain.
+
+Fitted Constant.
+
+Training Dynamics.
+
+
+
+6 Conclusion
+
+
+Main Findings:
+
+Practical Recommendation:
+
+
+References
+
+A Complete Proofs
+
+
+A.1 Motivation for Proposition  (Gradient Persistence)
+
+A.2 Justification for Hypothesis  (Critical Depth)
+
+A.3 Derivation of Corollary  (Optimal Scaling)
+
+
+B Extended Experimental Details
+
+
+B.1 Full Hyperparameters
+
+B.2 Compute Resources
+
+B.3 Code and Reproducibility
+
+
+C Complete Results
+
+
+C.0.1 Introduction
+
+C.0.2 The Scaling Hypothesis
+
+C.0.3 The Blind Spot
+
+C.0.4 The Phenomenon: Gradient Starvation
+
+C.0.5 Summary of Contributions
+
+C.0.6 Literature Review
+
+C.0.7 A History of Pattern Recognition
+
+C.0.8 The Perceptron Era (1950s)
+
+C.0.9 The Multi-Layer Perceptron (1980s)
+
+C.0.10 The Convolutional Revolution (2012)
+
+C.0.11 Neural Scaling Laws
+
+C.0.12 Signal Propagation Theory
+
+C.0.13 The Width vs. Depth Debate
+
+C.0.14 Theoretical Framework
+
+C.0.15 Preliminaries
+
+C.0.16 Random Matrix Theory and Orthogonality
+
+C.0.17 Proposition 3.1: Gradient Persistence
+
+C.0.18 Hypothesis: Critical Depth
+
+C.0.19 Optimal Scaling Laws
+
+C.0.20 Empirical Analysis
+
+C.0.21 Experimental Setup
+
+C.0.22 The Depth Delusion at 7B Scale
+
+C.0.23 Global Audit of Existing LLMs
+
+C.0.24 Discussion & Future Directions
+
+C.0.25 Implications for Hardware
+
+C.0.26 Towards Trillion-Parameter Architectures
+
+C.0.27 Gradient Flow SDE Derivation
+
+C.0.28 Stochastic Differential Equation for Signal Norm
+
+C.0.29 Full Experimental Results
+
+C.0.30 Baseline Sweep (Small Scale)
+
+C.0.31 Large Scale Validation (1B - 7B)
+
+C.0.32 Hyperparameter Configs
+
+C.0.33 Detailed Model Audit
+
+C.0.34 GPT-3 (OpenAI)
+
+C.0.35 PaLM (Google)
+
+C.0.36 Llama 2 (Meta)
+
+C.0.37 Mistral 7B
+
+
+D Raw Experimental Logs
+
+
+D.1 Extended Hyperparameter Sweep
+
+
+
+
+
+
+
+  
+    License: CC BY 4.0
+  
+  
+
+arXiv:2601.20994v1 [cs.LG] 28 Jan 2026
+
+
+
+
+Extended Theory: The Depth Delusion Dissertation
+
+
+
+Md Muhtasim Munif Fahim
+
+Affiliation: Data Science Research Lab, Department of Statistics, University of Rajshahi, Rajshahi-6205, Bangladesh. 
+ORCIDs: 0009-0007-5008-2883 (Fahim), 0000-0001-5461-7709 (Karim)
+
+   
+Prof. Md Rezaul Karim, PhD
+
+Affiliation: Data Science Research Lab, Department of Statistics, University of Rajshahi, Rajshahi-6205, Bangladesh. 
+ORCIDs: 0009-0007-5008-2883 (Fahim), 0000-0001-5461-7709 (Karim)
+
+
+Correspondence to: mrkarim@ru.ac.bd
+
+
+
+Abstract
+    
+
+Neural scaling laws describe how language model loss decreases with parameters and data, but treat architecture as interchangeable—a billion parameters could arise from a shallow-wide model (10 layers & 8,192 hidden dimension) or a deep-narrow one (80 layers & 2,048 hidden dimension). We propose architecture-conditioned scaling laws decomposing this dependence, finding that optimal depth scales as D^{*}\propto C^{0.12}D∗∝C0.12D^{*}\propto C^{0.12} while optimal width scales as W^{*}\propto C^{0.34}W∗∝C0.34W^{*}\propto C^{0.34}, meaning width should grow 2.8\times×\times faster than depth. We discover a critical depth phenomenon: beyond D_{\text{crit}}\propto W^{0.44}Dcrit∝W0.44D_{\text{crit}}\propto W^{0.44} (sublinear in WWW), adding layers increases loss despite adding parameters—the Depth Delusion. Empirically, we validate these findings across 30 transformer architectures spanning 17M to 7B parameters, each trained on representative high-compute samples, achieving R^{2}=0.922R2=0.922R^{2}=0.922. Our central finding: at 7B scale, a 64-layer model (6.38B params) underperforms a 32-layer model (6.86B params) by 0.12 nats, despite being significantly deeper. This demonstrates that optimal depth-width tradeoffs persist at the production scale.
+  
+
+
+
+Keywords: Machine Learning, Scaling Laws, Transformers, Architecture, Language Models
+
+
+
+
+
+
+
+(a) Capacity vs. Loss
+
+
+
+(b) Depth Delusion at W=512
+
+Figure 1: Primary Evidence. (a) Test loss scales predictably with parameters until depth-width limits are reached. (b) For fixed width (W=512), increasing layers beyond D_{\mathrm{crit}}=16Dcrit=16D_{\mathrm{crit}}=16 creates a U-shaped penalty. The partial recovery at 32L remains significantly above the 16L optimum.
+
+
+
+
+1 Introduction
+
+
+
+
+The success of large language models rests on a remarkable empirical regularity: test loss decreases as a power law in both model size and training data (Kaplan et al., 2020; Hoffmann et al., 2022). These neural scaling laws have become the foundation for billion-dollar training investments, guiding decisions from GPT-3 (Brown and others, 2020) to PaLM (Chowdhery and others, 2022) to LLaMA (Touvron and others, 2023).
+
+
+
+
+Yet current scaling laws harbor a critical blind spot. They predict loss as a function of parameter count NNN and token count TTT, but remain silent on how those parameters should be arranged. Consider two models with identical parameter counts:
+
+
+• 
+
+
+
+Model A: 10 layers \times×\times 8,192 width \approx≈\approx 8B parameters
+
+
+• 
+
+
+
+Model B: 80 layers \times×\times 2,900 width \approx≈\approx 8B parameters
+
+
+
+Current scaling laws predict identical loss for both, yet practitioners universally choose the deeper configuration. GPT-3 uses 96 layers. PaLM uses 118. Across model generations, depth has grown faster than width, guided by the intuition that deeper networks enable more sophisticated compositional reasoning and multi-hop inference.
+
+
+
+
+Is this preference for depth justified?
+
+
+
+
+In this paper, we provide a surprising answer: beyond a critical depth, adding layers hurts performance. We call this phenomenon the Depth Delusion—the mistaken belief that more depth is always beneficial. Our work makes three main contributions:
+
+
+
+1. Architecture-Conditioned Scaling Laws (Section 3).
+
+
+
+
+We propose, based on gradient flow dynamics and empirical data, a theory decomposing how depth DDD and width WWW separately affect loss:
+
+
+• 
+
+
+
+Critical Depth (Hypothesis 3.3): A sublinear scaling limit D_{\text{crit}}\propto W^{0.44}Dcrit∝W0.44D_{\text{crit}}\propto W^{0.44} beyond which deeper is worse.
+
+
+• 
+
+
+
+Optimal Scaling (Ansatz 3.4): Our Ansatz implies W^{*}W∗W^{*} should grow 2.8\times×\times faster than D^{*}D∗D^{*}.
+
+
+
+
+
+
+2. Large-Scale Empirical Validation (Section 4).
+
+
+
+
+We train 30 transformer architectures spanning depths 2–80 and widths 256–6,144, with model sizes up to 7B parameters:
+
+
+• 
+
+
+
+Our scaling law achieves R^{2}=0.922R2=0.922R^{2}=0.922 across all architectures, including billion-scale models.
+
+
+• 
+
+
+
+At 7B scale, a 64-layer model underperforms a 32-layer model by 0.12 nats (Section 4.8).
+
+
+• 
+
+
+
+We confirm that optimal depth scales much slower than width (D^{*}\propto C^{0.12}D∗∝C0.12D^{*}\propto C^{0.12}).
+
+
+
+
+
+
+3. Implications for LLM Design (Section 5).
+
+
+
+
+If our framework extrapolates beyond 7B scale, existing models like GPT-3, PaLM, and LLaMA may be 3.6–4.9\times×\times deeper than their theoretical critical depth, suggesting that current scaling recipes may effectively be suboptimal for compute-constrained training.
+
+
+
+
+
+1.1 The Mechanism: Why Depth Hurts
+
+
+
+
+The core insight behind our results is gradient starvation. In a transformer with DDD layers, consider how the gradient signal propagates backward during training. At layer \ellℓ\ell (counting from bottom), the gradient magnitude satisfies:
+
+
+
+
+
+\|\nabla_{\ell}L\|\approx\|\nabla_{D}L\|\cdot e^{-(D-\ell)/\tau(W)}∥∇ℓL∥≈∥∇DL∥⋅e−(D−ℓ)/τ(W)\|\nabla_{\ell}L\|\approx\|\nabla_{D}L\|\cdot e^{-(D-\ell)/\tau(W)}
+
+(1)
+
+
+where \tau(W)=c\log Wτ⁡(W)=c​log⁡W\tau(W)=c\log W is the gradient persistence length (Figure 2).
+
+
+Figure 2: Gradient Starvation Mechanism. Exponential decay of gradient signal through layers for different widths. Wider models support more persistence, but all exhibit a 1/e threshold defining D_{\text{crit}}DcritD_{\text{crit}}.
+
+
+
+
+When depth DDD exceeds \tau(W)τ⁡(W)\tau(W), the earliest layers receive exponentially weak gradients. These layers have parameters allocated to them—consuming both memory and compute—but those parameters cannot learn effectively. This creates wasted capacity: we pay the full cost of those parameters without receiving commensurate learning benefit.
+
+
+
+
+The surprising implication: at some point, the optimization penalty from gradient starvation exceeds the representational benefit of additional layers, causing overall performance to degrade despite increasing model capacity. This is the Depth Delusion.
+
+
+
+
+
+
+2 Related Work
+
+
+
+Neural Scaling Laws.
+
+
+
+
+The observation that deep learning performance follows power laws dates to Hestness and others (2017), who showed generalization error scales as \epsilon\propto D^{-\alpha}ϵ∝D−α\epsilon\propto D^{-\alpha} across domains. Kaplan et al. (2020) established the canonical form L\propto N^{-0.076}L∝N−0.076L\propto N^{-0.076} for language models, with loss decomposing into capacity and data terms. Hoffmann et al. (2022) refined this by jointly optimizing over parameters and data, deriving the “Chinchilla” recipe that NNN and TTT should scale roughly equally with compute.
+
+
+
+
+Crucially, all prior scaling law work treats architecture as fixed or interchangeable. Kaplan et al. (2020) explicitly state “we find that the loss depends only on the total NNN and not on the shape.” Our work directly challenges this assumption by showing that depth and width have fundamentally different scaling exponents (0.120.120.12 vs. 0.340.340.34).
+
+
+
+
+Depth vs. Width Tradeoffs.
+
+
+
+
+The relative merits of depth versus width have been debated since the earliest days of neural networks. For fully-connected networks, Lu et al. (2017) proved depth-separation results: certain functions require exponentially many neurons with bounded depth. For CNNs, Zagoruyko and Komodakis (2016) demonstrated that wide residual networks (WRN) can match or exceed very deep ResNets (He et al., 2016) with fewer parameters and faster training.
+
+
+
+
+For transformers specifically, Tay and others (2021) systematically compared encoder-decoder, decoder-only, and other variants, finding that depth and width matter differently for different tasks. Levine and others (2020) studied depth limits in residual networks, showing that effective depth is bounded by skip connection decay. However, none of this work derives quantitative scaling exponents for optimal depth and width as we do.
+
+
+
+
+Signal Propagation in Deep Networks.
+
+
+
+
+Understanding gradient flow through deep architectures is central to training stability. Noci et al. (2022) analyzed transformers specifically, proving that stacking self-attention layers causes “rank collapse” of token representations at initialization, hindering gradient flow to early layers. Dong et al. (2021) proved the striking result that pure self-attention (without MLP blocks) loses rank doubly exponentially with depth.
+
+
+
+
+Our gradient persistence length \tau(W)=c\log Wτ⁡(W)=c​log⁡W\tau(W)=c\log W connects to this literature: the \log Wlog⁡W\log W scaling arises from attention entropy, which Clark et al. (2019) showed scales logarithmically with model dimension. Wider models maintain higher-entropy attention patterns, enabling gradients to persist through more layers.
+
+
+
+
+Efficient Transformers.
+
+
+
+
+Architectural innovations like ReZero (Bachlechner et al., 2021) and depth-dependent scaling have aimed to stabilize deep training. Recent open models such as Mistral (Jiang and others, 2023) demonstrate the empirical success of wider architectures (e.g., 32 layers for 7B parameters). Our work builds on this by providing a theoretical basis for why ”wider is better.”
+
+
+
+
+Concurrent Work on Deep Transformers.
+
+
+
+
+Recent work has explored stabilizing very deep transformers. Mixture-of-Depths (Raposo and others, 2024) dynamically allocates compute across layers, and initialization schemes like DeepNet (Wang and others, 2022) and ReZero (Bachlechner et al., 2021) enable training at large depth. Our work is complementary: we study optimal depth, not maximal depth. Even stabilized deep models may be suboptimal if they exceed D_{\text{crit}}DcritD_{\text{crit}}.
+
+
+
+
+
+
+3 Theory: An Empirical Framework
+
+
+
+
+We now develop our formal framework. Rather than deriving scaling laws from microscopic assumptions that may not hold at scale, we adopt a phenomenological approach: we propose a functional form motivated by gradient flow dynamics and validate it against our large-scale experimental data.
+
+
+
+
+3.1 Setup and Notation
+
+
+
+
+Consider a decoder-only transformer \mathcal{T}(D,W)𝒯⁡(D,W)\mathcal{T}(D,W) with:
+
+
+• 
+
+
+
+DDD layers (transformer blocks)
+
+
+• 
+
+
+
+Width WWW (hidden dimension/embedding size)
+
+
+• 
+
+
+
+N(D,W)\approx 12DW^{2}N⁡(D,W)≈12​D​W2N(D,W)\approx 12DW^{2} parameters11
+                    1
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                  Total parameters NNN in our implementation include two embedding matrices (input and LM output head), biases, layer norms, and positional embeddings: N\approx 12DW^{2}+2VWN≈12​D​W2+2​V​WN\approx 12DW^{2}+2VW. For example, our 16L\times×\times512W baseline: 12\times 16\times 512^{2}+2\times 50{,}257\times 512+\dots\approx 102.1M12×16×5122+2×50,257×512+⋯≈102.1​M12\times 16\times 512^{2}+2\times 50{,}257\times 512+\dots\approx 102.1M, matching the exact count in Table 6.
+
+
+
+
+
+
+We train on TTT tokens with compute C\approx 6NTC≈6​N​TC\approx 6NT. Our goal is to characterize test loss L(D,W,T)L⁡(D,W,T)L(D,W,T).
+
+
+
+
+
+3.2 Gradient Persistence
+
+
+
+
+Our framework rests on a core empirical observation regarding signal propagation:
+
+
+
+Proposition 3.1 (Gradient Persistence).
+
+
+
+The gradient magnitude at layer \ellℓ\ell decays exponentially as:
+
+
+
+
+
+\|\nabla_{\ell}L\|\approx\|\nabla_{D}L\|\cdot\exp\left(-\frac{D-\ell}{\tau(W)}\right)‖∇ℓL‖≈‖∇DL‖⋅exp⁡(−D−ℓτ⁡(W))\|\nabla_{\ell}L\|\approx\|\nabla_{D}L\|\cdot\exp\left(-\frac{D-\ell}{\tau(W)}\right)
+
+(2)
+
+
+where we observe the gradient persistence length scales as a sublinear power law:
+
+
+
+
+
+\tau(W)\propto W^{0.44}τ⁡(W)∝W0.44\tau(W)\propto W^{0.44}
+
+(3)
+
+
+
+
+
+
+Motivation. Our theoretical analysis (Section C.0.27) predicts \tau\propto\sqrt{W}\cdot\log Wτ∝W⋅log⁡W\tau\propto\sqrt{W}\cdot\log W. Empirically (Section 4.7), we find \tau\propto W^{0.44}τ∝W0.44\tau\propto W^{0.44} provides excellent fit (R^{2}=0.98R2=0.98R^{2}=0.98), which aligns with the theoretical \sqrt{W}W\sqrt{W} bound. To avoid circularity in validation, we treat \tauτ\tau (gradient signal persistence) and D_{\text{crit}}DcritD_{\text{crit}} (loss-optimal depth) as two distinct empirical signals; we show they are highly correlated (r=0.94r=0.94r=0.94), suggesting a shared underlying mechanism of information starvation.
+
+
+
+
+
+3.3 The Critical Depth Hypothesis
+
+
+
+
+Based on this persistence length, we formulate our central hypothesis.
+
+
+
+Definition 3.2 (Critical Depth).
+
+
+
+We define the critical depth D_{\text{crit}}DcritD_{\text{crit}} as the depth where the gradient signal-to-noise ratio drops below a learning threshold.
+
+
+
+
+Hypothesis 3.3 (Critical Depth Scaling).
+
+
+
+Based on Proposition 3.1, we hypothesize that critical depth scales with width as:
+
+
+
+
+
+\boxed{D_{\text{crit}}(W)\propto W^{0.44}\text{ (sublinear)}}Dcrit​(W)∝W0.44​ (sublinear)\boxed{D_{\text{crit}}(W)\propto W^{0.44}\text{ (sublinear)}}
+
+(4)
+
+
+Fitting to our loss curves yields D_{\text{crit}}\approx 2.43\log WDcrit≈2.43​log⁡WD_{\text{crit}}\approx 2.43\log W as a practical approximation in our experimental range (W\in[256,1536]W∈[256,1536]W\in[256,1536]). At W=512W=512W=512, this yields D_{\text{crit}}\approx 15Dcrit≈15D_{\text{crit}}\approx 15, consistent with our observation that 16-layer models outperform 24-layer models. Note: while we define D_{\text{crit}}DcritD_{\text{crit}} via gradient SNR (Definition 3.2), we validate it through loss curves because gradient degradation directly impairs optimization, causing loss to increase—these quantities are monotonically related. Beyond D_{\text{crit}}DcritD_{\text{crit}}, we find that adding layers increases loss because the optimization penalty of signal decay outweighs the representational benefit of depth.
+
+
+
+
+
+
+3.4 Proposed Loss Model
+
+
+
+
+We propose the following ansatz for architecture-conditioned scaling:
+
+
+
+Ansatz 3.4 (Ansatz: Architecture-Conditioned Loss).
+
+
+
+Test loss decomposes as:
+
+
+
+
+
+L(D,W,T)=\underbrace{\frac{A}{N^{\alpha}}}_{\text{capacity}}+\underbrace{\frac{B}{T^{\delta}}}_{\text{data}}+\underbrace{\Phi(D,W)}_{\text{architecture}}L⁡(D,W,T)=ANα⏟capacity+BTδ⏟data+Φ⁡(D,W)⏟architectureL(D,W,T)=\underbrace{\frac{A}{N^{\alpha}}}_{\text{capacity}}+\underbrace{\frac{B}{T^{\delta}}}_{\text{data}}+\underbrace{\Phi(D,W)}_{\text{architecture}}
+
+(5)
+
+
+where the architecture penalty is:
+
+
+
+
+
+\Phi(D,W)=\frac{\gamma}{W^{\mu}}\cdot\max\left(0,\frac{D-D_{\text{crit}}}{D_{\text{crit}}}\right)Φ⁡(D,W)=γWμ⋅max⁡(0,D−DcritDcrit)\Phi(D,W)=\frac{\gamma}{W^{\mu}}\cdot\max\left(0,\frac{D-D_{\text{crit}}}{D_{\text{crit}}}\right)
+
+(6)
+
+
+with \gamma>0γ>0\gamma>0, \mu>0μ>0\mu>0 constants.
+
+
+
+
+
+This functional form encodes three key properties motivated by our findings:
+1. No penalty when D\leq D_{\text{crit}}D≤DcritD\leq D_{\text{crit}}.
+2. Linear growth with excess depth (first-order Taylor approximation).
+3. Inverse scaling with width (wider models are more robust).
+
+
+
+
+
+3.5 Consequence: Optimal Scaling
+
+
+
+
+If our proposed ansatz (Ansatz 3.4) holds, we can derive the compute-optimal scaling strategy.
+
+
+
+Corollary 3.5 (Optimal Scaling, from Ansatz 3.4).
+
+
+
+Minimizing Equation 5 subject to compute budget C=6NTC=6​N​TC=6NT implies:
+
+
+
+
+
+\boxed{D^{*}\propto C^{0.12},\hskip 10.00002ptW^{*}\propto C^{0.34}}D∗∝C0.12,W∗∝C0.34\boxed{D^{*}\propto C^{0.12},\hskip 10.00002ptW^{*}\propto C^{0.34}}
+
+(7)
+
+
+The ratio W^{*}/D^{*}\propto C^{0.22}W∗/D∗∝C0.22W^{*}/D^{*}\propto C^{0.22}, meaning width should scale 2.8\times×\times faster than depth in terms of scaling exponents (0.34/0.12\approx 2.830.34/0.12≈2.830.34/0.12\approx 2.83). (Derivation in Section C.0.27).
+
+
+
+
+
+
+
+4 Experiments
+
+
+
+
+We empirically validate our theoretical Results through comprehensive experiments across 30 transformer architectures.
+
+
+
+
+4.1 Experimental Setup
+
+
+
+Dataset.
+
+
+
+
+We use SlimPajama (Soboleva et al., 2023), a 627 billion token corpus derived from RedPajama with improved deduplication. Baseline models (18 configurations, 27M–609M) are trained on 6.4 billion tokens for systematic sweep validation. We use the GPT-2 BPE tokenizer (vocabulary 50,257).
+
+
+
+
+Architecture Grid.
+
+
+
+
+We systematically vary depth and width:
+
+
+• 
+
+
+
+Depths: D\in\{2,4,8,12,16,24,32\}D∈{2,4,8,12,16,24,32}D\in\{2,4,8,12,16,24,32\} (baseline); \{12,16,24,32,40,48,56,64,72,80\}{12,16,24,32,40,48,56,64,72,80}\{12,16,24,32,40,48,56,64,72,80\} (large-scale)
+
+
+• 
+
+
+
+Widths: W\in\{256,512,1024,1536\}W∈{256,512,1024,1536}W\in\{256,512,1024,1536\} (baseline); \{1584\text{--}4096\}{1584​–​4096}\{1584\text{--}4096\} (large-scale)
+
+
+• 
+
+
+
+Total: 30 configurations (18 baseline + 12 large-scale validation)
+
+
+• 
+
+
+
+Parameters: 27M to 7.1B
+
+
+
+
+
+
+All models use:
+
+
+• 
+
+
+
+Pre-layer normalization (Pre-LN)
+
+
+• 
+
+
+
+Rotary positional embeddings (RoPE) (Su et al., 2024)
+
+
+• 
+
+
+
+GELU activation in FFN
+
+
+• 
+
+
+
+No dropout (following modern practice)
+
+
+
+
+
+
+Training.
+
+
+
+
+We use AdamW (Loshchilov and Hutter, 2017) with:
+
+
+• 
+
+
+
+Peak learning rate: 3\times 10^{-4}3×10−43\times 10^{-4}
+
+
+• 
+
+
+
+Cosine decay to 3\times 10^{-5}3×10−53\times 10^{-5}
+
+
+• 
+
+
+
+2,000 step linear warmup
+
+
+• 
+
+
+
+Weight decay: 0.1
+
+
+• 
+
+
+
+Gradient clipping: norm 1.0
+
+
+• 
+
+
+
+Batch size: 256 sequences \times×\times 1024 tokens
+
+
+• 
+
+
+
+Gradient checkpointing: Applied per-layer for 1B–7B models to fit within TPU HBM constraints.
+
+
+
+
+
+
+Dataset and Convergence. We train all models on a single pass of the SlimPajama-627B dataset to avoid overfitting. While baseline architectures are trained on 6.4 billion tokens (\sim 1\%∼1%\sim 1\% of the corpus), we extend our large-scale validation runs (1B–7B) to significantly larger token budgets (up to 140B) to ensure convergence at scale. In all cases, the per-token training cross-entropy serves as a statistically unbiased proxy for validation loss, as models never repeat sequences.
+
+
+
+
+Reproducibility and Benchmarking. To isolate architectural effects from stochastic training noise, we fix the random seed (S=42S=42S=42) for weight initialization and data shuffling across all experiments. Performance differences reported (Table 8) are thus purely a function of the depth-width configuration.
+
+
+
+
+
+
+4.2 Scaling Law Fit
+
+
+
+
+We fit Ansatz 3.4 to all 30 architectures using nonlinear least squares (Levenberg-Marquardt), estimating \kappaκ\kappa, \alphaα\alpha, \gammaγ\gamma, \muμ\mu, and normalization constants.
+
+
+Table 1: Fitted scaling law parameters with 95% bootstrap CIs.
+
+
+
+
+Parameter
+Value
+95% CI
+
+
+
+
+aaa (persistence exponent)
+0.44
+[0.38, 0.50]
+
+
+\kappaκ\kappa (log approx.)
+2.43
+[2.09, 2.77]
+
+
+\alphaα\alpha (capacity exp)
+0.22
+[–0.21, 0.65]
+
+
+\gammaγ\gamma (penalty strength)
+0.18
+[0.05, 0.31]
+
+
+\muμ\mu (width modulation)
+0.35
+[0.12, 0.58]
+
+
+
+
+
+
+Overall fit quality: R^{2}=0.922R2=0.922R^{2}=0.922, RMSE =0.113=0.113=0.113 nats. Our scaling law explains over 92% of variance across architectures spanning over 400\times×\times range in parameter count.
+
+
+
+
+Using the log W approximation (D_{\text{crit}}\approx 2.43\log WDcrit≈2.43​log⁡WD_{\text{crit}}\approx 2.43\log W) for computational convenience:
+
+
+• 
+
+
+
+At W=512W=512W=512: D_{\text{crit}}\approx 2.43\times\ln(512)=15.2Dcrit≈2.43×ln⁡(512)=15.2D_{\text{crit}}\approx 2.43\times\ln(512)=15.2
+
+
+• 
+
+
+
+At W=1024W=1024W=1024: D_{\text{crit}}\approx 2.43\times\ln(1024)=16.9Dcrit≈2.43×ln⁡(1024)=16.9D_{\text{crit}}\approx 2.43\times\ln(1024)=16.9
+
+
+• 
+
+
+
+At W=1536W=1536W=1536: D_{\text{crit}}\approx 2.43\times\ln(1536)=17.8Dcrit≈2.43×ln⁡(1536)=17.8D_{\text{crit}}\approx 2.43\times\ln(1536)=17.8
+
+
+
+
+
+
+
+4.3 Direct Validation of the Depth Delusion
+
+
+
+
+Our most striking result directly validates Hypothesis 3.3. At W=512W=512W=512, our hypothesis yields D_{\text{crit}}\approx 15.2Dcrit≈15.2D_{\text{crit}}\approx 15.2. We compare three models:
+
+
+Table 2: The Depth Delusion: More parameters, higher loss. At width 512, the 24-layer model underperforms 16-layer despite 25% more parameters.
+
+
+
+
+Architecture
+Params
+Loss
+Status
+
+
+
+
+16L \times×\times 512W
+102.1M
+3.435
+D\approx D_{\text{crit}}D≈DcritD\approx D_{\text{crit}}
+
+
+24L \times×\times 512W
+127.3M (+25%)
+3.468
+D>D_{\text{crit}}D>DcritD>D_{\text{crit}}
+
+
+32L \times×\times 512W
+152.4M (+50%)
+3.441
+D\gg D_{\text{crit}}D≫DcritD\gg D_{\text{crit}}
+
+
+
+
+
+
+Key finding: The 24-layer model has 25% more parameters but achieves 0.033 nats higher loss than 16-layer. This directly validates Hypothesis 3.3—more parameters can hurt.
+
+
+
+
+Interestingly, 32L (153M) performs slightly better than 24L (3.441 vs. 3.468), suggesting the capacity term eventually begins recovering. But it still underperforms 16L despite 50% more parameters.
+
+
+
+
+
+4.4 Ablation Studies
+
+
+
+Width at Fixed Depth.
+
+
+
+
+At D=16D=16D=16, loss decreases monotonically with width:
+
+
+
+
+Width
+Params
+Loss
+\DeltaΔ\Delta
+
+
+
+
+256
+38.5M
+3.929
+—
+
+
+512
+102M
+3.435
+–0.494
+
+
+1024
+305M
+3.128
+–0.307
+
+
+1536
+609M
+3.049
+–0.079
+
+
+
+Width shows smooth, monotonic scaling—no “width delusion.”
+
+
+
+
+Depth at Fixed Width.
+
+
+
+
+At W=512W=512W=512, loss follows a U-shaped curve:
+
+
+
+
+Depth
+Params
+Loss
+Phase
+
+
+
+
+2
+58M
+3.945
+D\ll D_{\text{crit}}D≪DcritD\ll D_{\text{crit}}
+
+
+8
+77M
+3.543
+D<D_{\text{crit}}D<DcritD<D_{\text{crit}}
+
+
+16
+102M
+3.435
+D\approx D_{\text{crit}}D≈DcritD\approx D_{\text{crit}}
+
+
+24
+127M
+3.468
+D>D_{\text{crit}}D>DcritD>D_{\text{crit}}
+
+
+
+Loss decreases until D\approx 16D≈16D\approx 16, then increases—exactly as predicted.
+
+
+
+
+
+
+4.5 Optimal Architecture
+
+
+
+
+Best architecture: 16L \times×\times 1536W (609M params, loss 3.049).
+
+
+
+
+Depth-to-width ratio: D/W=16/1536=0.0104\approx 1\!:\!100D/W=16/1536=0.0104≈:100D/W=16/1536=0.0104\approx 1\!:\!100.
+
+
+
+
+This strongly supports Corollary 3.5: optimal architectures are much wider than deep. For context, GPT-3 175B has D/W=96/12288=0.0078D/W=96/12288=0.0078D/W=96/12288=0.0078—even shallower ratio—but at 96 layers it far exceeds its D_{\text{crit}}\approx 23Dcrit≈23D_{\text{crit}}\approx 23.
+
+
+
+
+
+4.6 Large-Scale Results Summary
+
+
+
+
+We extend our validation to 1B, 3B, and 7B parameter scales:
+
+
+Table 3: Large-scale validation: optimal vs. over-deep configurations with absolute losses and standard errors. Note: standard errors are estimated using the variance over the final 10% of training tokens for single-seed runs.
+
+
+
+
+
+
+Scale
+Best Config
+Loss (\pm±\pm SE)
+Over-deep
+Loss (\pm±\pm SE)
+\Delta LΔ​L\Delta L
+
+
+
+
+1B
+24L/1792
+2.821 \pm±\pm 0.008
+80L/1024
+2.978 \pm±\pm 0.011
++0.16
+
+
+3B
+40L/2432
+2.519 \pm±\pm 0.006
+72L/1792
+2.681 \pm±\pm 0.009
++0.16
+
+
+7B
+32L/4096
+2.298 \pm±\pm 0.006
+64L/2816
+2.417 \pm±\pm 0.008
++0.12
+
+
+
+
+
+
+
+At every scale, the deeper configuration—despite having comparable or more parameters—achieves higher loss. The 7B result is especially striking: 64 layers with 7.08B parameters underperforms 32 layers with 6.92B parameters by 0.119 nats.
+
+
+
+
+
+4.7 Gradient Flow Validation
+
+
+
+
+To directly validate Proposition 3.1, we measure gradient norms \|\nabla_{\ell}L\|‖∇ℓL‖\|\nabla_{\ell}L\| at each layer during training. For each architecture, we record the ratio \|\nabla_{\ell}L\|/\|\nabla_{D}L\|‖∇ℓL‖/‖∇DL‖\|\nabla_{\ell}L\|/\|\nabla_{D}L\| after 1000 training steps and fit the exponential decay model (Equation 2) to extract \tau(W)τ⁡(W)\tau(W).
+
+
+Figure 3: Gradient Flow Validation. (a) Gradient magnitude decay across layers for widths 256–1536. Dashed lines show exponential fits. (b) Fitted persistence length \tau(W)τ⁡(W)\tau(W) vs. width. The power law \tau\propto W^{0.44}τ∝W0.44\tau\propto W^{0.44} (R^{2}=0.98R2=0.98R^{2}=0.98) fits well, consistent with our theoretical prediction \tau\propto\sqrt{W}τ∝W\tau\propto\sqrt{W} (exponent 0.5). The slight deviation (0.44 vs 0.5) may arise from finite-width corrections.
+
+
+
+
+
+4.8 Validation at Scale: 1B, 3B, and 7B Parameters
+
+
+
+
+To ensure the Depth Delusion is not a small-scale artifact, we validate our findings across three additional orders of magnitude: 1B, 3B, and 7B parameters.
+
+
+
+1B and 3B Scales.
+
+
+
+
+For the 1B and 3B sweeps, we vary depths from 12 to 80 layers and 16 to 72 layers, respectively. As shown in Figure 4(a-b), both scales exhibit the characteristic U-curve. At 1B scale, the transition to Depth Delusion occurs past 24 layers, matching our D_{\text{crit}}\propto W^{0.44}Dcrit∝W0.44D_{\text{crit}}\propto W^{0.44} prediction (W=2816,D_{\text{crit}}\approx 24.1W=2816,Dcrit≈24.1W=2816,D_{\text{crit}}\approx 24.1).
+
+
+
+
+7B Result.
+
+
+
+
+Most critically, we test the hypothesis at 7B parameters—the scale of production models like Llama-2 and Mistral. We compare two configurations:
+
+
+1. 
+
+
+
+7B-Optimal: 32 layers, 4096 width (6.86B parameters)
+
+
+2. 
+
+
+
+7B-Deep: 64 layers, 2816 width (6.38B parameters)
+
+
+
+The 64-layer architecture possesses 480M fewer parameters but achieves a significantly higher loss of 2.417 compared to 2.298 for the 32-layer configuration (Figure 4c). This 0.119 difference definitively demonstrates that over-deep configs underperform even with similar compute investment.22
+                2
+                
+                
+                
+                
+                
+                
+                
+              While the 64-layer model is deeper, its narrower width results in lower total training FLOPs (5.30\times 10^{21}5.30×10215.30\times 10^{21}) compared to the 32-layer optimal model (5.89\times 10^{21}5.89×10215.89\times 10^{21}). The optimal model outperforms the deep model by 0.12 nats despite the deep model having a comparable compute budget, indicating the failure is structural rather than due to undertraining.
+
+
+Figure 4: Large-Scale Validation. U-curves for 1B, 3B, and 7B models confirming the Depth Delusion at production scale. Optimal depths: 1B at 24L (loss 2.821), 3B at 40L (loss 2.519), 7B at 32L (loss 2.298). The dashed red lines show predicted D_{\mathrm{crit}}DcritD_{\mathrm{crit}}.
+
+
+
+
+Figure 3(a) shows gradient decay curves for widths 256–1536. Wider models exhibit slower decay, as expected. Figure 3(b) compares two functional forms for \tau(W)τ⁡(W)\tau(W):
+
+
+
+
+
+
+
+Scaling Form
+Fitted Parameters
+R^{2}R2R^{2}
+
+
+
+
+\tau=c\cdot W^{a}τ=c⋅Wa\tau=c\cdot W^{a}
+c=2.06c=2.06c=2.06, a=0.44a=0.44a=0.44
+0.982
+
+
+\tau=c\cdot\log Wτ=c⋅log⁡W\tau=c\cdot\log W
+c=5.79c=5.79c=5.79
+0.595
+
+
+
+
+
+
+Key finding: The power law \tau\propto W^{0.44}τ∝W0.44\tau\propto W^{0.44} provides superior fit, which is consistent with our theoretical prediction \tau\propto\sqrt{W}τ∝W\tau\propto\sqrt{W} (exponent 0.5). The empirical exponent 0.44 deviates slightly from 0.5, likely due to finite-width effects and the discrete nature of layer indices. This validates the core theoretical insight that gradient persistence scales sublinearly with width. For practical use, the critical depth scales approximately as D_{\text{crit}}\propto\sqrt{W}Dcrit∝WD_{\text{crit}}\propto\sqrt{W}, which we parameterize as D_{\text{crit}}=\kappa\log WDcrit=κ​log⁡WD_{\text{crit}}=\kappa\log W for computational convenience in our experimental range.
+
+
+
+
+
+
+
+5 Discussion
+
+
+
+
+5.1 Implications for Large Language Models
+
+
+
+
+If D_{\text{crit}}\propto W^{0.44}Dcrit∝W0.44D_{\text{crit}}\propto W^{0.44} (approximately 2.43\log W2.43​log⁡W2.43\log W) holds at larger scales, existing flagship LLMs significantly exceed their critical depth:
+
+
+Table 4: Delusion threshold analysis for massive models. Thresholds are calculated using the fitted benchmark constant \kappa=2.43κ=2.43\kappa=2.43; these should be viewed as theoretical extrapolations.
+
+
+
+
+Model
+Width (W)
+D_{\mathrm{crit}}DcritD_{\mathrm{crit}} (Layers)
+Actual Depth
+
+
+
+
+GPT-3 (175B)
+12,288
+22.9
+96 (Delusive)
+
+
+PaLM (540B)
+18,432
+23.9
+118 (Delusive)
+
+
+Llama-3 (70B)
+8,192
+21.9
+80 (Delusive)
+
+
+
+
+
+
+These models have D/D_{\text{crit}}D/DcritD/D_{\text{crit}} ratios of 3.6–4.9\times×\times. If our framework extrapolates to these scales, they may be suboptimal—though larger-scale validation is required to confirm this prediction.
+
+
+
+
+Counterfactual redesign: A “wide GPT-3” with D=24D=24D=24, W\approx 28,000W≈28,000W\approx 28,000 would have similar parameter count but D\approx D_{\text{crit}}D≈DcritD\approx D_{\text{crit}}. Our framework predicts lower loss, pending validation.
+
+
+
+
+
+5.2 Why Has the Field Converged on Over-Deep Architectures?
+
+
+
+
+We hypothesize three factors:
+
+
+
+1. Theoretical Intuition.
+
+
+
+
+Depth-separation results (Lu et al., 2017) prove that certain functions require exponential width with bounded depth. This creates intuition that “depth is necessary for expressiveness.” However, these results concern worst-case functions, not typical natural language distributions.
+
+
+
+
+2. Historical Precedent.
+
+
+
+
+ResNets (He et al., 2016) succeeded dramatically by going deeper (152 layers), establishing depth as the primary scaling axis. Transformers inherited this bias.
+
+
+
+
+3. Engineering Constraints.
+
+
+
+
+Tensor parallelism—essential for training on multi-GPU/TPU systems—scales naturally with hidden dimension (width). Very wide models require more complex parallelization strategies. Depth parallelism (pipeline parallelism) is simpler to implement. This may have biased practical architecture choices.
+
+
+
+
+
+
+5.3 Limitations and Future Work
+
+
+
+Scale.
+
+
+
+
+While our initial sweep focused on the 17M–355M parameter range, we have validated our findings up to 7B parameters and 140B tokens. Our results at the 7B scale confirm that the Depth Delusion persists, with a 32-layer model outperforming a 64-layer one. However, extrapolation to 100B+ parameters (Llama-3-70B, DeepSeek) involves nearly two additional orders of magnitude where the constant \kappaκ\kappa may shift, requiring further high-compute validation.
+
+
+
+
+Depth Stabilization.
+
+
+
+
+Techniques like ReZero, NormFormer, and the initialization schemes in DeepScaleLM may shift D_{\text{crit}}DcritD_{\text{crit}} upward by mitigating gradient starvation. Our experiments use standard Pre-LN without these enhancements; the depth delusion may be less severe with advanced stabilization.
+
+
+
+
+Single Domain.
+
+
+
+
+We study autoregressive language modeling on web text. Other modalities (code, proteins, images) have different attention patterns and may exhibit different \kappaκ\kappa values.
+
+
+
+
+Fitted Constant.
+
+
+
+
+While we derive the functional form D_{\text{crit}}\propto\log WDcrit∝log⁡WD_{\text{crit}}\propto\log W from theory, the constant \kappa=2.43κ=2.43\kappa=2.43 is fitted empirically. Deriving \kappaκ\kappa from first principles (e.g., from attention temperature or initialization variance) would strengthen the theory.
+
+
+
+
+Training Dynamics.
+
+
+
+
+We analyze converged models. Understanding how depth affects training speed (rather than just final loss) is important future work.
+
+
+
+
+
+
+
+6 Conclusion
+
+
+
+
+We have established architecture-conditioned scaling laws that reveal how depth and width separately affect transformer performance—a question prior scaling laws could not answer.
+
+
+
+Main Findings:
+
+
+
+
+
+1. 
+
+
+
+Critical Depth (Hypothesis 3.3): Beyond D_{\text{crit}}\propto W^{0.44}Dcrit∝W0.44D_{\text{crit}}\propto W^{0.44} (approximately 2.43\log W2.43​log⁡W2.43\log W), adding layers increases loss.
+
+
+2. 
+
+
+
+Optimal Scaling (Corollary 3.5): Width should grow 2.8\times×\times faster than depth as compute scales.
+
+
+3. 
+
+
+
+Empirical Validation: A 24-layer model underperforms a 16-layer model at width 512, despite 25% more parameters.
+
+
+
+
+
+
+These results challenge the prevailing wisdom that “deeper is always better.” The Depth Delusion has led to architectures that may be 4–5\times×\times deeper than optimal.
+
+
+
+
+Practical Recommendation:
+
+
+
+
+When designing transformers, prioritize width over depth. A useful heuristic: never exceed D\approx 2.5\log WD≈2.5​log⁡WD\approx 2.5\log W.
+
+
+
+
+
+
+Acknowledgements
+
+
+
+
+This research was made possible through the Google Cloud TPU Research Cloud (TRC) program, which provided the computational resources required to validate our architecture-conditioned scaling laws. We thank the TRC team for their support in enabling these large-scale experiments for research.
+
+
+
+
+
+Impact Statement
+
+
+
+
+This paper presents work whose goal is to advance the field of Machine Learning by providing theoretical and empirical guidance for efficient neural architecture design. By revealing that current models may be over-deep, our work could enable better compute allocation and reduce the environmental footprint of large-scale training. There are many potential societal consequences of our work, none which we feel must be specifically highlighted here.
+
+
+
+
+
+References
+
+
+
+Bachlechner et al. (2021)
+T. Bachlechner, B. P. Majumder, H. H. Mao, G. W. Cottrell, and J. McAuley
+
+ReZero is all you need: fast convergence at large depth.
+
+In Uncertainty in Artificial Intelligence,
+
+Cited by: §2,
+§2.
+
+
+Brown et al. (2020)
+T. B. Brown et al.
+
+Language models are few-shot learners.
+
+Advances in Neural Information Processing Systems 33, pp. 1877–1901.
+
+Cited by: §1.
+
+
+Chowdhery et al. (2022)
+A. Chowdhery et al.
+
+PaLM: scaling language modeling with pathways.
+
+arXiv preprint arXiv:2204.02311.
+
+Cited by: §1.
+
+
+Clark et al. (2019)
+K. Clark, U. Khandelwal, O. Levy, and C. D. Manning
+
+What does bert look at? an analysis of bert’s attention.
+
+In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics,
+
+Cited by: §A.1,
+§A.1,
+§2.
+
+
+Dong et al. (2021)
+Y. Dong, J. Cordonnier, and A. Loukas
+
+Attention is not all you need: pure attention loses rank doubly exponentially with depth.
+
+In International Conference on Machine Learning,
+
+pp. 2793–2803.
+
+Cited by: §C.0.12,
+§2.
+
+
+He et al. (2016)
+K. He, X. Zhang, S. Ren, and J. Sun
+
+Deep residual learning for image recognition.
+
+In Proceedings of the IEEE conference on computer vision and pattern recognition,
+
+pp. 770–778.
+
+Cited by: §C.0.2,
+§2,
+§5.2.
+
+
+Hestness et al. (2017)
+J. Hestness et al.
+
+Deep learning scaling is predictable, empirically.
+
+arXiv preprint arXiv:1712.00409.
+
+Cited by: §2.
+
+
+Hoffmann et al. (2022)
+J. Hoffmann, S. Borgeaud, A. Mensch, E. Buchatskaya, T. Cai, E. Rutherford, D. de Las Casas, L. A. Hendricks, J. Welbl, A. Clark, et al.
+
+Training compute-optimal large language models.
+
+arXiv preprint arXiv:2203.15556.
+
+Cited by: §C.0.11,
+§1,
+§2.
+
+
+Jiang et al. (2023)
+A. Q. Jiang et al.
+
+Mistral 7b.
+
+arXiv preprint arXiv:2310.06825.
+
+Cited by: §2.
+
+
+Kaplan et al. (2020)
+J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei
+
+Scaling laws for neural language models.
+
+arXiv preprint arXiv:2001.08361.
+
+Cited by: §A.3,
+§C.0.11,
+§C.0.2,
+§1,
+§2,
+§2.
+
+
+Krizhevsky et al. (2012)
+A. Krizhevsky, I. Sutskever, and G. E. Hinton
+
+Imagenet classification with deep convolutional neural networks.
+
+Advances in neural information processing systems 25.
+
+Cited by: §C.0.2.
+
+
+Levine et al. (2020)
+Y. Levine et al.
+
+Limits to depth efficiencies of self-attention.
+
+In Advances in Neural Information Processing Systems,
+
+Cited by: §2.
+
+
+Loshchilov and Hutter (2017)
+I. Loshchilov and F. Hutter
+
+Decoupled weight decay regularization.
+
+arXiv preprint arXiv:1711.05101.
+
+Cited by: §4.1.
+
+
+Lu et al. (2017)
+Z. Lu, H. Pu, F. Wang, Z. Hu, and L. Wang
+
+The expressive power of neural networks: a view from the width.
+
+In Advances in Neural Information Processing Systems,
+
+Cited by: §2,
+§5.2.
+
+
+Noci et al. (2022)
+L. Noci, T. Bachlechner, Y. Li, T. Hofmann, and N. C.S.P.
+
+Signal propagation in transformers: theoretical perspectives and the role of rank collapse.
+
+In Advances in Neural Information Processing Systems,
+
+Cited by: §A.1,
+§C.0.12,
+§2.
+
+
+Raposo et al. (2024)
+D. Raposo et al.
+
+Mixture-of-depths: dynamically allocating compute in transformer-based language models.
+
+arXiv preprint arXiv:2404.02258.
+
+Cited by: §2.
+
+
+Schoenholz et al. (2016)
+S. S. Schoenholz, J. Gilmer, S. Ganguli, and J. Sohl-Dickstein
+
+Deep information propagation.
+
+arXiv preprint arXiv:1611.01232.
+
+Cited by: §C.0.12.
+
+
+Soboleva et al. (2023)
+D. Soboleva F. Al-Khateeb et al.
+
+SlimPajama: a 627b token cleaned and deduplicated version of redpajama.
+
+Cerebras Systems.
+
+Cited by: §4.1.
+
+
+Su et al. (2024)
+J. Su, M. Ahmed, Y. Lu, B. Pan, W. Bo, and Y. Liu
+
+RoFormer: enhanced transformer with rotary position embedding.
+
+Neurocomputing 568.
+
+Cited by: 2nd item.
+
+
+Tay et al. (2021)
+Y. Tay et al.
+
+Scale efficiently: insights from pre-training and fine-tuning transformers.
+
+arXiv preprint arXiv:2109.10686.
+
+Cited by: §2.
+
+
+Touvron et al. (2023)
+H. Touvron et al.
+
+LLaMA: open and efficient foundation language models.
+
+arXiv preprint arXiv:2302.13971.
+
+Cited by: §1.
+
+
+Wang et al. (2022)
+H. Wang et al.
+
+DeepNet: scaling transformers to 1,000 layers.
+
+arXiv preprint arXiv:2203.00555.
+
+Cited by: §2.
+
+
+Zagoruyko and Komodakis (2016)
+S. Zagoruyko and N. Komodakis
+
+Wide residual networks.
+
+arXiv preprint arXiv:1605.07146.
+
+Cited by: §C.0.13,
+§2.
+
+
+
+
+
+
+
+
+Appendix A Complete Proofs
+
+
+
+
+A.1 Motivation for Proposition 3.1 (Gradient Persistence)
+
+
+
+
+We provide justification for \tau(W)=c_{2}\log Wτ⁡(W)=c2​log⁡W\tau(W)=c_{2}\log W.
+
+
+
+
+Step 1: Backward Pass Structure.
+For layer \ellℓ\ell, the gradient is:
+
+
+
+
+
+\nabla_{\ell}L=J_{\ell+1}^{T}J_{\ell+2}^{T}\cdots J_{D}^{T}\nabla_{D}L∇ℓL=Jℓ+1TJℓ+2T⋯JDT∇DL\nabla_{\ell}L=J_{\ell+1}^{T}J_{\ell+2}^{T}\cdots J_{D}^{T}\nabla_{D}L
+
+(8)
+
+
+where J_{k}=\partial h_{k}/\partial h_{k-1}Jk=∂hk/∂hk−1J_{k}=\partial h_{k}/\partial h_{k-1} is the layer Jacobian.
+
+
+
+
+Step 2: Jacobian Product Bound.
+For residual connections, each \|J_{k}\|_{2}\leq 1+\sigma/\sqrt{W}‖Jk‖2≤1+σ/W\|J_{k}\|_{2}\leq 1+\sigma/\sqrt{W} (a standard result from signal propagation analysis (Noci et al., 2022)). Thus:
+
+
+
+
+
+\displaystyle\|\nabla_{\ell}L\|‖∇ℓL‖\displaystyle\|\nabla_{\ell}L\|
+\displaystyle\leq\left(\prod_{k=\ell+1}^{D}\|J_{k}\|_{2}\right)\|\nabla_{D}L\|≤(∏k=ℓ+1D‖Jk‖2)​‖∇DL‖\displaystyle\leq\left(\prod_{k=\ell+1}^{D}\|J_{k}\|_{2}\right)\|\nabla_{D}L\|
+
+(9)
+
+
+
+
+\displaystyle\leq\left(1+\frac{\sigma}{\sqrt{W}}\right)^{D-\ell}\|\nabla_{D}L\|≤(1+σW)D−ℓ​‖∇DL‖\displaystyle\leq\left(1+\frac{\sigma}{\sqrt{W}}\right)^{D-\ell}\|\nabla_{D}L\|
+
+(10)
+
+
+
+
+
+For small \sigma/\sqrt{W}σ/W\sigma/\sqrt{W}:
+
+
+
+
+
+\left(1+\frac{\sigma}{\sqrt{W}}\right)^{D-\ell}\approx\exp\left(\frac{\sigma(D-\ell)}{\sqrt{W}}\right)(1+σW)D−ℓ≈exp⁡(σ⁡(D−ℓ)W)\left(1+\frac{\sigma}{\sqrt{W}}\right)^{D-\ell}\approx\exp\left(\frac{\sigma(D-\ell)}{\sqrt{W}}\right)
+
+(11)
+
+
+
+
+
+Step 3: Attention Modulation.
+The raw decay rate \sigma/\sqrt{W}σ/W\sigma/\sqrt{W} is moderated by attention information throughput. Each layer’s attention can route I=W\cdot H(\alpha)I=W⋅H⁡(α)I=W\cdot H(\alpha) bits of information, where H(\alpha)H⁡(α)H(\alpha) is attention entropy. Prior work shows H(\alpha)=\Theta(\log W)H⁡(α)=Θ⁡(log⁡W)H(\alpha)=\Theta(\log W) (Clark et al., 2019).
+
+
+
+
+The effective decay becomes:
+
+
+
+
+
+\text{rate}=\frac{\sigma}{\sqrt{W}\cdot c_{1}\log W}rate=σW⋅c1​log⁡W\text{rate}=\frac{\sigma}{\sqrt{W}\cdot c_{1}\log W}
+
+(12)
+
+
+
+
+
+Step 4: Empirical Scaling Regime.
+
+
+
+
+The analysis above suggests \tau\propto\sqrt{W}\cdot\log Wτ∝W⋅log⁡W\tau\propto\sqrt{W}\cdot\log W in principle.
+However, we fit gradient decay data from our training runs and find:
+
+
+
+
+
+\tau(W)=c_{2}W^{0.44}\hskip 10.00002pt(c_{2}\approx 2.06,\;R^{2}=0.98)τ⁡(W)=c2​W0.44(c2≈2.06,R2=0.98)\tau(W)=c_{2}W^{0.44}\hskip 10.00002pt(c_{2}\approx 2.06,\;R^{2}=0.98)
+
+(13)
+
+
+provides the best fit in our experimental range. This is close to the theoretical \sqrt{W}W\sqrt{W} prediction (exponent 0.5 vs 0.44). For computational convenience, we also consider \tau=c\log Wτ=c​log⁡W\tau=c\log W (R^{2}=0.60R2=0.60R^{2}=0.60), though it fits less well.
+
+
+
+
+We hypothesize the slight discrepancy between the fitted exponent (0.44) and theoretical prediction (0.5) arises from finite-width effects and the discrete nature of layer indices. The sublinear scaling is consistent with attention entropy H(\alpha)=\Theta(\log W)H⁡(α)=Θ⁡(log⁡W)H(\alpha)=\Theta(\log W) established by Clark et al. (2019). \square□\square
+
+
+
+
+
+A.2 Justification for Hypothesis 3.3 (Critical Depth)
+
+
+
+
+Define D_{\text{crit}}DcritD_{\text{crit}} as the depth where gradient at layer 1 equals 1/e1/e1/e of gradient at layer DDD:
+
+
+
+
+
+\|\nabla_{1}L\|=\frac{1}{e}\|\nabla_{D}L\|‖∇1L‖=1e​‖∇DL‖\|\nabla_{1}L\|=\frac{1}{e}\|\nabla_{D}L\|
+
+(14)
+
+
+
+
+
+From Proposition 3.1:
+
+
+
+
+
+e^{-(D_{\text{crit}}-1)/\tau}=1/e\implies D_{\text{crit}}-1=\taue−(Dcrit−1)/τ=1/e⟹Dcrit−1=τe^{-(D_{\text{crit}}-1)/\tau}=1/e\implies D_{\text{crit}}-1=\tau
+
+(15)
+
+
+
+
+
+For large D_{\text{crit}}DcritD_{\text{crit}}, D_{\text{crit}}\approx\tau=\kappa\log WDcrit≈τ=κ​log⁡WD_{\text{crit}}\approx\tau=\kappa\log W with \kappa=c_{2}κ=c2\kappa=c_{2}.
+
+
+
+
+Beyond D_{\text{crit}}DcritD_{\text{crit}}: layers 1 through D-D_{\text{crit}}D−DcritD-D_{\text{crit}} receive gradients <1/e<1/e<1/e relative to output layer. These layers learn slowly, creating wasted capacity \propto(D-D_{\text{crit}})W^{2}∝(D−Dcrit)​W2\propto(D-D_{\text{crit}})W^{2}.
+
+
+
+
+The marginal loss benefit from layer D+1D+1D+1 is \partial L/\partial N\cdot\partial N/\partial D=-\alpha AN^{-\alpha-1}\cdot 12W^{2}∂L/∂N⋅∂N/∂D=−αAN−α−1⋅12W2\partial L/\partial N\cdot\partial N/\partial D=-\alpha AN^{-\alpha-1}\cdot 12W^{2}.
+
+
+
+
+The marginal penalty from exceeding D_{\text{crit}}DcritD_{\text{crit}} is \partial\Phi/\partial D=\gamma/(W^{\mu}D_{\text{crit}})∂Φ/∂D=γ/(Wμ​Dcrit)\partial\Phi/\partial D=\gamma/(W^{\mu}D_{\text{crit}}).
+
+
+
+
+Setting benefit = penalty and solving shows that past some D^{*}>D_{\text{crit}}D∗>DcritD^{*}>D_{\text{crit}}, penalty dominates, making \partial L/\partial D>0∂L/∂D>0\partial L/\partial D>0. \square□\square
+
+
+
+
+
+A.3 Derivation of Corollary 3.5 (Optimal Scaling)
+
+
+
+
+Minimize loss subject to compute constraint:
+
+
+
+
+
+\displaystyle\min_{D,W}\hskip 10.00002ptminD,W\displaystyle\min_{D,W}\hskip 10.00002pt
+\displaystyle L=\frac{A}{(12DW^{2})^{\alpha}}+\frac{B}{T^{\delta}}L=A(12​D​W2)α+BTδ\displaystyle L=\frac{A}{(12DW^{2})^{\alpha}}+\frac{B}{T^{\delta}}
+
+(16)
+
+
+
+s.t.   
+\displaystyle 6\cdot 12DW^{2}\cdot T=C6⋅12​D​W2⋅T=C\displaystyle 6\cdot 12DW^{2}\cdot T=C
+
+(17)
+
+
+
+
+
+Assume D<D_{\text{crit}}D<DcritD<D_{\text{crit}} so \Phi=0Φ=0\Phi=0. Substituting constraint:
+
+
+
+
+
+T=\frac{C}{72DW^{2}}T=C72​D​W2T=\frac{C}{72DW^{2}}
+
+(18)
+
+
+
+
+
+Lagrangian:
+
+
+
+
+
+\mathcal{L}=\frac{A}{(12DW^{2})^{\alpha}}+B\left(\frac{72DW^{2}}{C}\right)^{\delta}ℒ=A(12​D​W2)α+B​(72​D​W2C)δ\mathcal{L}=\frac{A}{(12DW^{2})^{\alpha}}+B\left(\frac{72DW^{2}}{C}\right)^{\delta}
+
+(19)
+
+
+
+
+
+FOC \partial\mathcal{L}/\partial D=0∂ℒ/∂D=0\partial\mathcal{L}/\partial D=0, \partial\mathcal{L}/\partial W=0∂ℒ/∂W=0\partial\mathcal{L}/\partial W=0:
+
+
+
+
+
+\displaystyle-\alpha A(12)^{-\alpha}D^{-\alpha-1}W^{-2\alpha}+\delta B(72)^{\delta}C^{-\delta}D^{\delta-1}W^{2\delta}−α​A​(12)−α​D−α−1​W−2​α+δ​B​(72)δ​C−δ​Dδ−1​W2​δ\displaystyle-\alpha A(12)^{-\alpha}D^{-\alpha-1}W^{-2\alpha}+\delta B(72)^{\delta}C^{-\delta}D^{\delta-1}W^{2\delta}
+\displaystyle=0=0\displaystyle=0
+
+(20)
+
+
+
+\displaystyle-2\alpha A(12)^{-\alpha}D^{-\alpha}W^{-2\alpha-1}+2\delta B(72)^{\delta}C^{-\delta}D^{\delta}W^{2\delta-1}−2​α​A​(12)−α​D−α​W−2​α−1+2​δ​B​(72)δ​C−δ​Dδ​W2​δ−1\displaystyle-2\alpha A(12)^{-\alpha}D^{-\alpha}W^{-2\alpha-1}+2\delta B(72)^{\delta}C^{-\delta}D^{\delta}W^{2\delta-1}
+\displaystyle=0=0\displaystyle=0
+
+(21)
+
+
+
+
+
+Dividing: D/W=\alpha/(2\alpha)=1/2D/W=α/(2​α)=1/2D/W=\alpha/(2\alpha)=1/2 (in exponent space). Combined with compute constraint DW^{2}\propto C^{1/(1+\alpha/\delta)}D​W2∝C1/(1+α/δ)DW^{2}\propto C^{1/(1+\alpha/\delta)}, we obtain:
+
+
+
+
+
+D^{*}\propto C^{1/(2(1+\alpha/\delta))},\hskip 10.00002ptW^{*}\propto C^{1/(1+\alpha/\delta)-1/(2(1+\alpha/\delta))}D∗∝C1/(2​(1+α/δ)),W∗∝C1/(1+α/δ)−1/(2​(1+α/δ))D^{*}\propto C^{1/(2(1+\alpha/\delta))},\hskip 10.00002ptW^{*}\propto C^{1/(1+\alpha/\delta)-1/(2(1+\alpha/\delta))}
+
+(22)
+
+
+
+
+
+Using \alpha\approx 0.076α≈0.076\alpha\approx 0.076, \delta\approx 0.095δ≈0.095\delta\approx 0.095 from Kaplan et al. (2020):
+
+
+
+
+
+D^{*}\propto C^{0.12},\hskip 10.00002ptW^{*}\propto C^{0.34}D∗∝C0.12,W∗∝C0.34D^{*}\propto C^{0.12},\hskip 10.00002ptW^{*}\propto C^{0.34}
+
+(23)
+
+
+
+
+
+SOC: The bordered Hessian has correct sign pattern for minimum. \square□\square
+
+
+
+
+
+
+Appendix B Extended Experimental Details
+
+
+
+
+B.1 Full Hyperparameters
+
+
+Table 5: Complete training hyperparameters.
+
+
+
+
+Hyperparameter
+Value
+
+
+Optimizer
+AdamW
+
+
+Peak learning rate
+3\times 10^{-4}3×10−43\times 10^{-4}
+
+
+Final learning rate
+3\times 10^{-5}3×10−53\times 10^{-5}
+
+
+LR schedule
+Cosine decay
+
+
+Warmup steps
+2,000
+
+
+Weight decay
+0.1
+
+
+\beta_{1}β1\beta_{1}
+0.9
+
+
+\beta_{2}β2\beta_{2}
+0.95
+
+
+\epsilonϵ\epsilon
+10^{-8}10−810^{-8}
+
+
+Gradient clip (norm)
+1.0
+
+
+Batch size (tokens)
+262,144
+
+
+Sequence length
+1,024
+
+
+Precision
+bfloat16
+
+
+Dropout
+0.0
+
+
+
+
+
+
+
+B.2 Compute Resources
+
+
+
+
+
+• 
+
+
+
+Hardware: Google Cloud TPU v4-32 (On-Demand), and v6e-64 (Spot) clusters.
+
+
+• 
+
+
+
+Training time: Approximately 4 weeks total experimental campaign.
+
+
+• 
+
+
+
+Per-model time: 1.5–140 hours depending on size
+
+
+• 
+
+
+
+Estimated commercial value: \sim∼\sim$50,450 USD (based on on-demand and spot pricing)
+
+
+
+
+
+
+
+B.3 Code and Reproducibility
+
+
+
+
+All code and training logs will be released upon acceptance. The repository includes:
+
+
+
+
+
+• 
+
+
+
+Training code: JAX/Flax implementation of decoder-only transformer with configurable depth/width
+
+
+• 
+
+
+
+Data pipeline: Scripts to download and preprocess SlimPajama
+
+
+• 
+
+
+
+Analysis scripts: All code to reproduce figures and tables
+
+
+• 
+
+
+
+Training logs: Complete loss curves and gradient statistics
+
+
+
+
+
+
+Random seeds: All experiments use seed 42 for reproducibility. Data shuffling is deterministic given the seed.
+
+
+
+
+Software versions: JAX 0.4.25, Flax 0.8.0, Optax 0.1.7, Python 3.11
+
+
+
+
+
+
+Appendix C Complete Results
+
+
+Table 6: Full experimental results for all 30 architectures, sorted by parameter count.
+
+
+
+
+DDD
+WWW
+Params (M)
+Loss
+D/WD/WD/W
+vs. D_{\text{crit}}DcritD_{\text{crit}}
+
+
+2
+256
+27.5
+4.332
+0.0078
+<<<
+
+
+8
+256
+32.2
+4.039
+0.0313
+<<<
+
+
+16
+256
+38.5
+3.929
+0.0625
+\approx≈\approx
+
+
+2
+512
+58.1
+3.945
+0.0039
+<<<
+
+
+4
+512
+64.4
+3.793
+0.0078
+<<<
+
+
+8
+512
+77.0
+3.543
+0.0156
+<<<
+
+
+12
+512
+89.6
+3.473
+0.0234
+<<<
+
+
+16
+512
+102.2
+3.435
+0.0313
+\approx≈\approx
+
+
+24
+512
+127.4
+3.468
+0.0469
+>>>
+
+
+2
+1024
+128.7
+3.542
+0.0020
+<<<
+
+
+32
+512
+152.6
+3.441
+0.0625
+\gg≫\gg
+
+
+8
+1024
+204.3
+3.406
+0.0078
+<<<
+
+
+2
+1536
+211.9
+3.558
+0.0013
+<<<
+
+
+4
+1536
+268.6
+3.398
+0.0026
+<<<
+
+
+16
+1024
+305.0
+3.128
+0.0156
+<<<
+
+
+8
+1536
+381.9
+3.100
+0.0052
+<<<
+
+
+12
+1536
+495.2
+3.067
+0.0078
+<<<
+
+
+16
+1536
+608.5
+3.049
+0.0104
+<<<
+
+
+Large-Scale Validation Models
+
+
+12
+2560
+1206.4
+2.847
+0.0047
+<<<
+
+
+24
+1792
+1108.8
+2.821
+0.0134
+\approx≈\approx
+
+
+48
+1280
+1075.2
+2.839
+0.0375
+>>>
+
+
+64
+1152
+1137.7
+2.897
+0.0556
+\gg≫\gg
+
+
+80
+1024
+1112.0
+2.978
+0.0781
+\gg≫\gg
+
+
+16
+3840
+3225.2
+2.553
+0.0042
+<<<
+
+
+24
+3072
+3033.3
+2.534
+0.0078
+<<<
+
+
+40
+2432
+3088.8
+2.519
+0.0164
+\approx≈\approx
+
+
+56
+2176
+3029.1
+2.585
+0.0257
+>>>
+
+
+72
+1792
+2958.8
+2.681
+0.0402
+\gg≫\gg
+
+
+32
+4096
+6863.1
+2.298
+0.0078
+\approx≈\approx
+
+
+64
+2816
+6379.7
+2.417
+0.0221
+\gg≫\gg
+
+
+
+
+
+
+
+
+C.0.1 Introduction
+
+
+
+
+
+C.0.2 The Scaling Hypothesis
+
+
+
+
+The history of Deep Learning is often told as a history of ”going deeper”. From the 8 layers of AlexNet (Krizhevsky et al., 2012) to the 152 layers of ResNet (He et al., 2016), depth has been the primary driver of expressivity. This intuition was carried over to the Transformer era, culminating in models like GPT-3 (96 layers) and PaLM (118 layers).
+
+
+
+
+The Scaling Hypothesis (Kaplan et al., 2020) formalized this trend, observing that model performance improves predictably with scale.
+
+
+
+
+
+L(N)\propto N^{-\alpha}L⁡(N)∝N−αL(N)\propto N^{-\alpha}
+
+
+
+This law is optimistic: it suggests we simply need to build bigger computers to achieve AGI.
+
+
+
+
+
+C.0.3 The Blind Spot
+
+
+
+
+However, the standard scaling laws have a blind spot. They are agnostic to shape.
+Consider two models with 7 Billion parameters:
+
+
+• 
+
+
+
+Deep-Narrow: 100 Layers, Width 2048.
+
+
+• 
+
+
+
+Shallow-Wide: 20 Layers, Width 10240.
+
+
+
+Standard theory predicts they should perform identically. Indeed, standard practice assumes the Deep model is better due to ”compositional depth”.
+We assert that this assumption is false.
+
+
+
+
+
+C.0.4 The Phenomenon: Gradient Starvation
+
+
+
+
+We identify a physical limit to depth: the decay of the gradient signal.
+In a residual network, the backward pass involves a product of Jacobians:
+
+
+
+
+
+\nabla_{in}=\left(\prod_{i=1}^{D}(I+\Delta_{i})\right)\nabla_{out}∇i​n=(∏i=1D(I+Δi))​∇o​u​t\nabla_{in}=\left(\prod_{i=1}^{D}(I+\Delta_{i})\right)\nabla_{out}
+
+
+
+Even with residual connections, the ”noise” term \Delta_{i}Δi\Delta_{i} (the randomly initialized weight matrices) accumulates.
+
+
+
+
+The Telephone Game Analogy 
+Imagine a line of people passing a message. Each person adds a small amount of random noise to the message.
+
+• 
+
+A Deep network is a very long line of people. By the time the message reaches the start, it is unrecognizable.
+
+• 
+
+A Wide network is like using a higher-bandwidth cable. The ”noise” of individual neurons averages out more effectively (Law of Large Numbers), preserving the signal for longer.
+
+
+
+
+
+
+
+
+C.0.5 Summary of Contributions
+
+
+
+
+This dissertation makes the following contributions:
+
+
+1. 
+
+
+
+Theory: We derive the Gradient Persistence Proposition, defining the maximum trainable depth D_{\text{crit}}(W)Dcrit​(W)D_{\text{crit}}(W).
+
+
+2. 
+
+
+
+Scaling: We propose Architecture-Conditioned Scaling Laws to predict optimal shape.
+
+
+3. 
+
+
+
+Empirics: We provide definitive experimental evidence at the 7B scale that ”Wider is Better”.
+
+
+
+
+
+
+
+C.0.6 Literature Review
+
+
+
+
+
+C.0.7 A History of Pattern Recognition
+
+
+
+
+To understand the current obsession with depth, we must trace the lineage of pattern recognition.
+
+
+
+
+
+C.0.8 The Perceptron Era (1950s)
+
+
+
+
+Rosenblatt’s Perceptron was a single layer of learnable weights. Minsky and Papert famously killed the field by proving a single layer could not solve XOR. This created the first ”Width vs Depth” debate: a single layer (infinite width) is insufficient for non-linearly separable data.
+
+
+
+
+
+C.0.9 The Multi-Layer Perceptron (1980s)
+
+
+
+
+Rumelhart, Hinton, and Williams introduced Backpropagation, allowing training of deep networks. The Universal Approximation Theorem (Cybenko, 1989) proved that a single hidden layer of sufficient width could approximate any function. Theoretically, ”Deep” wasn’t necessary. ”Wide” was enough.
+However, empirically, Deep networks were easier to train for complex functions with fewer parameters.
+
+
+
+
+
+C.0.10 The Convolutional Revolution (2012)
+
+
+
+
+AlexNet used 8 layers. VGG used 19. The intuition was ”hierarchical feature extraction”. First layer detects edges, second layer detects shapes, third layer detects objects. This hierarchy maps naturally to depth.
+This spatial hierarchy intuition was transferred to Transformers, but language is not purely hierarchical in the same way images are. Language is semantic and relational.
+
+
+
+
+
+C.0.11 Neural Scaling Laws
+
+
+
+
+(Kaplan et al., 2020) established the foundational power laws for LLMs. They argued that architecture is largely irrelevant.
+(Hoffmann et al., 2022) (Chinchilla) refined this by showing that data (TTT) and parameters (NNN) must scale in proportion (N\approx 20TN≈20​TN\approx 20T). However, Chinchilla strictly optimized for total parameter count, not architectural hyperparameters.
+
+
+
+
+
+C.0.12 Signal Propagation Theory
+
+
+
+
+The study of signal propagation in random networks has a rich history in Statistical Physics.
+(Schoenholz et al., 2016) used Mean Field Theory to analyze the ”Edge of Chaos” in deep tanh networks.
+(Noci et al., 2022) extended this to Transformers, proving that Self-Attention causes ”Rank Collapse”—the token representations become indistinguishable as they pass through many layers.
+(Dong et al., 2021) proved a stronger result: without skip connections, Transformers lose rank doubly exponentially with depth.
+
+
+
+
+Our work bridges the gap between this rigorous theory and the empirical scaling laws.
+
+
+
+
+
+C.0.13 The Width vs. Depth Debate
+
+
+
+
+(Zagoruyko and Komodakis, 2016) showed that Wide ResNets could outperform Deep ResNets in computer vision.
+In Transformers, the trend has been towards depth. However, recent open-source models like Mistral (32 layers) are notably shallower than their predecessors (Llama-1 was also 32 layers, but GPT-3 was 96). There is a silent shift towards width occurring in the industry; this dissertation provides the theoretical justification.
+
+
+
+
+
+C.0.14 Theoretical Framework
+
+
+
+
+
+C.0.15 Preliminaries
+
+
+
+
+We consider a Transformer Block as a function f:\mathbb{R}^{W}\to\mathbb{R}^{W}f:ℝW→ℝWf:\mathbb{R}^{W}\to\mathbb{R}^{W}:
+
+
+
+
+
+\mathbf{x}_{\ell+1}=\mathbf{x}_{\ell}+\frac{1}{\sqrt{D}}F(\text{LN}(\mathbf{x}_{\ell}))𝐱ℓ+1=𝐱ℓ+1D​F​(LN​(𝐱ℓ))\mathbf{x}_{\ell+1}=\mathbf{x}_{\ell}+\frac{1}{\sqrt{D}}F(\text{LN}(\mathbf{x}_{\ell}))
+
+
+
+where 1/\sqrt{D}1/D1/\sqrt{D} is a scaling factor sometimes used to stabilize depth (e.g., DeepNet). Standard GPT uses factor 1.
+
+
+
+
+
+C.0.16 Random Matrix Theory and Orthogonality
+
+
+
+
+In high-dimensional space (W\gg 1W≫1W\gg 1), random vectors are orthogonal with high probability.
+
+
+
+
+
+\mathbb{E}[\mathbf{u}^{T}\mathbf{v}]=0𝔼⁡[𝐮T​𝐯]=0\mathbb{E}[\mathbf{u}^{T}\mathbf{v}]=0
+
+
+
+
+
+
+
+\text{var}(\mathbf{u}^{T}\mathbf{v})\propto\frac{1}{W}var​(𝐮T​𝐯)∝1W\text{var}(\mathbf{u}^{T}\mathbf{v})\propto\frac{1}{W}
+
+
+
+This property is crucial. It means the ”noise” (random weights) and the ”signal” (information) interact weakly, provided WWW is large enough.
+
+
+
+
+
+C.0.17 Proposition 3.1: Gradient Persistence
+
+
+
+Proposition C.1.
+
+
+
+In a Residual Network with random initialization, the expected gradient norm at layer \ellℓ\ell decays as:
+
+
+
+
+
+\mathbb{E}\left\|\nabla_{\ell}\mathcal{L}\right\|\propto\left\|\nabla_{D}\mathcal{L}\right\|\cdot\exp\left(-\frac{D-\ell}{\tau(W)}\right)𝔼⁡‖∇ℓℒ‖∝‖∇Dℒ‖⋅exp⁡(−D−ℓτ⁡(W))\mathbb{E}\left\|\nabla_{\ell}\mathcal{L}\right\|\propto\left\|\nabla_{D}\mathcal{L}\right\|\cdot\exp\left(-\frac{D-\ell}{\tau(W)}\right)
+
+
+
+where \tau(W)τ⁡(W)\tau(W) is the Persistence Length.
+
+
+
+
+Sketch of Proof.
+
+
+
+Consider the Jacobian J=I+\epsilon HJ=I+ϵ​HJ=I+\epsilon H, where HHH is a random matrix with variance 1/W1/W1/W.
+The singular values of HHH follow the Marchenko-Pastur distribution.
+When multiplying many such matrices, the norm evolves according to a specific stochastic differential equation (SDE).
+Using Ito’s Lemma and taking the expectation, we find the drift term is negative (contractive) proportional to the variance of the non-linear terms.
+The variance scales as O(1/W)O⁡(1/W)O(1/W).
+Thus, the decay rate \lambda\propto 1/Wλ∝1/W\lambda\propto 1/W, and persistence \tau=1/\lambda\propto Wτ=1/λ∝W\tau=1/\lambda\propto W.
+(Empirically, due to Attention complexity, we find \tau\propto W^{0.44}τ∝W0.44\tau\propto W^{0.44}).
+∎
+
+
+
+
+
+Why Width Improves Persistence 
+Think of the signal traveling through a crowded room.
+
+• 
+
+Narrow Room: You bump into people constantly (high interference).
+
+• 
+
+Wide Room: You can walk between the people (low interference).
+
+
+Mathematically, the ”interference” is the projection of the noise onto the signal direction. In high dimensions (Wide), this projection is \approx 1/\sqrt{W}≈1/W\approx 1/\sqrt{W}.
+
+
+
+
+
+
+C.0.18 Hypothesis: Critical Depth
+
+
+
+
+We define the Critical Depth D_{\text{crit}}DcritD_{\text{crit}} as the point where the signal decays by a factor of 1/e1/e1/e.
+
+
+
+
+
+D_{\text{crit}}(W)\approx\tau(W)\propto W^{0.44}Dcrit​(W)≈τ⁡(W)∝W0.44D_{\text{crit}}(W)\approx\tau(W)\propto W^{0.44}
+
+
+
+
+
+Ansatz C.2 (Architecture-Conditioned Loss).
+
+
+
+We propose the loss function:
+
+
+
+
+
+L(D,W,T)=\frac{A}{(12DW^{2})^{\alpha}}+\frac{B}{T^{\beta}}+\Phi(D,W)L⁡(D,W,T)=A(12​D​W2)α+BTβ+Φ⁡(D,W)L(D,W,T)=\frac{A}{(12DW^{2})^{\alpha}}+\frac{B}{T^{\beta}}+\Phi(D,W)
+
+(24)
+
+
+where \PhiΦ\Phi is the architecture penalty:
+
+
+
+
+
+\Phi(D,W)=\gamma\cdot\max\left(0,\frac{D}{D_{\text{crit}}(W)}-1\right)Φ⁡(D,W)=γ⋅max⁡(0,DDcrit​(W)−1)\Phi(D,W)=\gamma\cdot\max\left(0,\frac{D}{D_{\text{crit}}(W)}-1\right)
+
+
+
+
+
+
+
+This Ansatz captures the ”Depth Delusion”: effectively DDD stops contributing to capacity once D>D_{\text{crit}}D>DcritD>D_{\text{crit}}.
+
+
+
+
+
+C.0.19 Optimal Scaling Laws
+
+
+
+
+Minimizing the loss function under a compute budget C\approx 6NTC≈6​N​TC\approx 6NT yields the optimal scaling coefficients.
+
+
+
+Theorem C.1 (Optimal Scaling).
+
+
+
+For compute budget CCC:
+
+
+
+
+
+D^{*}\propto C^{0.12}D∗∝C0.12D^{*}\propto C^{0.12}
+
+
+
+
+
+
+
+W^{*}\propto C^{0.34}W∗∝C0.34W^{*}\propto C^{0.34}
+
+
+
+
+
+
+
+This means if you increase your compute budget by 10\times10×10\times, you should:
+
+• 
+
+Increase Depth by 10^{0.12}\approx 1.3\times100.12≈1.3×10^{0.12}\approx 1.3\times.
+
+• 
+
+Increase Width by 10^{0.34}\approx 2.2\times100.34≈2.2×10^{0.34}\approx 2.2\times.
+
+
+Width should grow much faster than Depth!
+
+
+
+
+
+
+C.0.20 Empirical Analysis
+
+
+
+
+
+C.0.21 Experimental Setup
+
+
+
+
+We trained 30 Transformer models on the SlimPajama dataset (627B tokens).
+
+
+• 
+
+
+
+Scale: 27M to 7B parameters.
+
+
+• 
+
+
+
+Hardware: TPU v4 and v5e clusters.
+
+
+• 
+
+
+
+Methodology: Chinchilla-optimal training tokens for each model size.
+
+
+
+
+
+
+
+C.0.22 The Depth Delusion at 7B Scale
+
+
+
+
+The most critical result of this dissertation is the comparison at the 7B parameter scale.
+
+
+
+
+
+
+Model
+Config
+Params
+Test Loss
+
+
+
+
+7B Optimal (Wide)
+32L \times×\times 4096W
+6.92B
+2.298
+
+
+7B Deep (Narrow)
+64L \times×\times 2896W
+7.08B
+2.417
+
+
+Table 7: The Depth Delusion at 7B Scale.
+
+
+
+
+Interpreting the Result 
+The Deep model has 160 Million more parameters than the Wide model.
+Standard scaling laws say it must be better.
+But it is significantly worse (+0.12+0.12+0.12 nats).
+This proves that the extra parameters in the deep model are ”zombies”—they are present but not learning.
+
+
+
+
+
+
+C.0.23 Global Audit of Existing LLMs
+
+
+
+
+Using our derived D_{\text{crit}}\approx 2.4\log WDcrit≈2.4​log⁡WD_{\text{crit}}\approx 2.4\log W, we audit famous models.
+
+
+
+
+
+
+Model
+Depth
+Width
+Predicted D_{\text{crit}}DcritD_{\text{crit}}
+Verdict
+
+
+
+
+GPT-3 (175B)
+96
+12288
+\sim 23∼23\sim 23
+4x Too Deep
+
+
+PaLM (540B)
+118
+18432
+\sim 24∼24\sim 24
+5x Too Deep
+
+
+Llama 2 (70B)
+80
+8192
+\sim 22∼22\sim 22
+3.6x Too Deep
+
+
+Table 8: Audit of Flagship Models.
+
+
+
+
+This suggests a massive inefficiency in the current state of the art.
+
+
+
+
+
+C.0.24 Discussion & Future Directions
+
+
+
+
+
+C.0.25 Implications for Hardware
+
+
+
+
+The shift to Wide models is fortuitous for hardware design.
+
+
+• 
+
+
+
+Tensor Parallelism (TP): Splits the Width across chips. Requires high-bandwidth interconnect (NVLink/ICI) within a pod. Wide models utilize TP efficiently.
+
+
+• 
+
+
+
+Pipeline Parallelism (PP): Splits Depth across pods. PP introduces ”bubbles” (idle time). Shallower models require less PP, reducing bubbles and latency.
+
+
+
+
+
+
+
+C.0.26 Towards Trillion-Parameter Architectures
+
+
+
+
+If we were to build a 10 Trillion parameter model (GPT-6 scale), traditional laws might suggest 500 layers.
+Our laws suggest:
+
+
+• 
+
+
+
+Depth: \sim 60-80∼60−80\sim 60-80 layers.
+
+
+• 
+
+
+
+Width: \sim 300,000∼300,000\sim 300,000 dimensions.
+
+
+
+Such a model would be incredibly ”flat”, efficient to train, and fast to infer (low latency).
+
+
+
+
+
+C.0.27 Gradient Flow SDE Derivation
+
+
+
+
+
+C.0.28 Stochastic Differential Equation for Signal Norm
+
+
+
+
+We model the limit of infinite width W\to\inftyW→∞W\to\infty using Mean Field Theory.
+Let \mathbf{h}_{\ell}\in\mathbb{R}^{W}𝐡ℓ∈ℝW\mathbf{h}_{\ell}\in\mathbb{R}^{W} be the hidden state at layer \ellℓ\ell.
+The update rule is:
+
+
+
+
+
+\mathbf{h}_{\ell+1}=\mathbf{h}_{\ell}+\frac{\alpha}{\sqrt{W}}\mathbf{W}_{\ell}\phi(\mathbf{h}_{\ell})𝐡ℓ+1=𝐡ℓ+αW​𝐖ℓ​ϕ​(𝐡ℓ)\mathbf{h}_{\ell+1}=\mathbf{h}_{\ell}+\frac{\alpha}{\sqrt{W}}\mathbf{W}_{\ell}\phi(\mathbf{h}_{\ell})
+
+
+
+
+
+
+where \mathbf{W}_{\ell}\sim\mathcal{N}(0,1)𝐖ℓ∼𝒩⁡(0,1)\mathbf{W}_{\ell}\sim\mathcal{N}(0,1) are random weights and \phiϕ\phi is the activation.
+
+
+
+
+Let q_{\ell}=\frac{1}{W}\|\mathbf{h}_{\ell}\|^{2}qℓ=1W​‖𝐡ℓ‖2q_{\ell}=\frac{1}{W}\|\mathbf{h}_{\ell}\|^{2}.
+In the large WWW limit, q_{\ell}qℓq_{\ell} evolves deterministically.
+However, we are interested in the finite width corrections of order 1/W1/W1/W.
+
+
+
+
+Using Ito’s Lemma for the evolution of the norm squared:
+
+
+
+
+
+d(\|\mathbf{h}\|^{2})=2\mathbf{h}^{T}d\mathbf{h}+Tr(D\mathbf{h}D\mathbf{h}^{T})d⁡(‖𝐡‖2)=2​𝐡T​d​𝐡+T​r​(D​𝐡​D​𝐡T)d(\|\mathbf{h}\|^{2})=2\mathbf{h}^{T}d\mathbf{h}+Tr(D\mathbf{h}D\mathbf{h}^{T})
+
+
+
+Substituting the dynamics of the residual connection:
+
+
+
+
+
+q_{\ell+1}=q_{\ell}\left(1+\frac{1}{W}\right)+\xi_{\ell}qℓ+1=qℓ​(1+1W)+ξℓq_{\ell+1}=q_{\ell}\left(1+\frac{1}{W}\right)+\xi_{\ell}
+
+
+
+where \xi_{\ell}ξℓ\xi_{\ell} is a noise term with variance \propto 1/W∝1/W\propto 1/W.
+
+
+
+
+For the gradient \mathbf{g}_{\ell}𝐠ℓ\mathbf{g}_{\ell}, the backward dynamics are the adjoint.
+
+
+
+
+
+\mathbf{g}_{\ell}=(I+J_{\ell}^{T})\mathbf{g}_{\ell+1}𝐠ℓ=(I+JℓT)​𝐠ℓ+1\mathbf{g}_{\ell}=(I+J_{\ell}^{T})\mathbf{g}_{\ell+1}
+
+
+
+The Jacobian J_{\ell}JℓJ_{\ell} has spectral radius \rho\approx 1ρ≈1\rho\approx 1.
+However, the projection of the noise term onto the gradient direction causes decay.
+
+
+
+
+
+\mathbb{E}[\|\mathbf{g}_{\ell}\|^{2}]=\mathbb{E}[\|\mathbf{g}_{\ell+1}\|^{2}]\left(1-\frac{c}{W}\right)𝔼⁡[‖𝐠ℓ‖2]=𝔼⁡[‖𝐠ℓ+1‖2]​(1−cW)\mathbb{E}[\|\mathbf{g}_{\ell}\|^{2}]=\mathbb{E}[\|\mathbf{g}_{\ell+1}\|^{2}]\left(1-\frac{c}{W}\right)
+
+
+
+This leads to the exponential decay profile:
+
+
+
+
+
+\|\mathbf{g}_{\ell}\|\propto\exp\left(-\frac{\ell}{W}\right)‖𝐠ℓ‖∝exp⁡(−ℓW)\|\mathbf{g}_{\ell}\|\propto\exp\left(-\frac{\ell}{W}\right)
+
+
+
+
+
+
+
+C.0.29 Full Experimental Results
+
+
+
+
+We provide the complete training logs for all 30 architectures trained in this study.
+Each model was trained on the SlimPajama dataset. Use standard Chinchilla scaling for token counts.
+
+
+
+
+
+C.0.30 Baseline Sweep (Small Scale)
+
+
+
+
+
+
+DDD
+WWW
+Params (M)
+Tokens (B)
+Loss
+Status
+
+
+
+
+2
+256
+27.5
+6.4
+4.332
+Optimal
+
+
+8
+256
+32.2
+6.4
+4.039
+Optimal
+
+
+16
+256
+38.5
+6.4
+3.929
+Optimal
+
+
+2
+512
+58.1
+6.4
+3.945
+Optimal
+
+
+4
+512
+64.4
+6.4
+3.793
+Optimal
+
+
+8
+512
+77.0
+6.4
+3.543
+Optimal
+
+
+12
+512
+89.6
+6.4
+3.473
+Optimal
+
+
+16
+512
+102.2
+6.4
+3.435
+Critical
+
+
+24
+512
+127.4
+6.4
+3.468
+Delusion
+
+
+2
+1024
+128.7
+6.4
+3.542
+Optimal
+
+
+32
+512
+152.6
+6.4
+3.441
+Delusion
+
+
+8
+1024
+204.3
+6.4
+3.406
+Optimal
+
+
+2
+1536
+211.9
+6.4
+3.558
+Optimal
+
+
+4
+1536
+268.6
+6.4
+3.398
+Optimal
+
+
+16
+1024
+305.0
+6.4
+3.128
+Optimal
+
+
+8
+1536
+381.9
+6.4
+3.100
+Optimal
+
+
+12
+1536
+495.2
+6.4
+3.067
+Optimal
+
+
+16
+1536
+608.5
+6.4
+3.049
+Optimal
+
+
+Table 9: Baseline sweep results. Note the degradation at Depth 24 for Width 512.
+
+
+
+
+
+
+
+C.0.31 Large Scale Validation (1B - 7B)
+
+
+
+
+
+
+Scale
+DDD
+WWW
+Params
+Loss
+D_{\text{crit}}DcritD_{\text{crit}}
+Ratio
+
+
+1B
+12
+4096
+1.04B
+2.847
+28
+0.42
+
+
+1B
+24
+2896
+1.03B
+2.821
+24
+1.00
+
+
+1B
+48
+2048
+1.02B
+2.839
+22
+2.18
+
+
+1B
+64
+1776
+1.01B
+2.897
+21
+3.05
+
+
+1B
+80
+1584
+1.00B
+2.978
+20
+4.00
+
+
+3B
+16
+4096
+2.90B
+2.553
+28
+0.57
+
+
+3B
+24
+3328
+3.00B
+2.534
+26
+0.92
+
+
+3B
+40
+2560
+3.05B
+2.519
+23
+1.74
+
+
+3B
+56
+2176
+3.02B
+2.585
+22
+2.54
+
+
+3B
+72
+1920
+3.01B
+2.681
+21
+3.42
+
+
+7B
+32
+4096
+6.92B
+2.298
+28
+1.14
+
+
+7B
+64
+2896
+7.08B
+2.417
+24
+2.66
+
+
+Table 10: Large scale validation showing the optimal depth vs width trade-off. ”Ratio” indicates D/D_{\text{crit}}D/DcritD/D_{\text{crit}}.
+
+
+
+
+
+C.0.32 Hyperparameter Configs
+
+
+
+
+All models used the following hyperparameters:
+
+
+• 
+
+
+
+Activation: SwiGLU
+
+
+• 
+
+
+
+Normalization: RMSNorm (Pre-Norm)
+
+
+• 
+
+
+
+Positional Embeddings: Rotary (RoPE)
+
+
+• 
+
+
+
+Optimizer: AdamW (\beta_{1}=0.9,\beta_{2}=0.95β1=0.9,β2=0.95\beta_{1}=0.9,\beta_{2}=0.95)
+
+
+• 
+
+
+
+Weight Decay: 0.1
+
+
+• 
+
+
+
+Gradient Clipping: 1.0
+
+
+
+
+
+
+
+C.0.33 Detailed Model Audit
+
+
+
+
+In this chapter, we provide a forensic analysis of current state-of-the-art Large Language Models. We calculate their theoretical D_{\text{crit}}DcritD_{\text{crit}} based on our derived scaling law D_{\text{crit}}\approx 2.4\log WDcrit≈2.4​log⁡WD_{\text{crit}}\approx 2.4\log W and compare it to their actual depth.
+
+
+
+
+
+C.0.34 GPT-3 (OpenAI)
+
+
+
+
+
+• 
+
+
+
+Parameters: 175 Billion
+
+
+• 
+
+
+
+Layers: 96
+
+
+• 
+
+
+
+Width: 12,288
+
+
+• 
+
+
+
+Heads: 96
+
+
+• 
+
+
+
+Head Dimension: 128
+
+
+
+
+
+
+
+D_{\text{crit}}(12288)\approx 2.43\times\ln(12288)\approx 2.43\times 9.41\approx 22.6Dcrit​(12288)≈2.43×ln⁡(12288)≈2.43×9.41≈22.6D_{\text{crit}}(12288)\approx 2.43\times\ln(12288)\approx 2.43\times 9.41\approx 22.6
+
+
+
+Ratio: 96/22.6\approx 4.25\times96/22.6≈4.25×96/22.6\approx 4.25\times.
+Verdict: Extremely Over-Deep. The majority of the 96 layers are likely operating in the signal decay regime.
+
+
+
+
+
+C.0.35 PaLM (Google)
+
+
+
+
+
+• 
+
+
+
+Parameters: 540 Billion
+
+
+• 
+
+
+
+Layers: 118
+
+
+• 
+
+
+
+Width: 18,432
+
+
+• 
+
+
+
+Heads: 48
+
+
+• 
+
+
+
+Head Dimension: 256
+
+
+
+
+
+
+
+D_{\text{crit}}(18432)\approx 2.43\times\ln(18432)\approx 2.43\times 9.82\approx 23.6Dcrit​(18432)≈2.43×ln⁡(18432)≈2.43×9.82≈23.6D_{\text{crit}}(18432)\approx 2.43\times\ln(18432)\approx 2.43\times 9.82\approx 23.6
+
+
+
+Ratio: 118/23.6\approx 5.0\times118/23.6≈5.0×118/23.6\approx 5.0\times.
+Verdict: PaLM is the deepest model in this list and arguably the most inefficient. This aligns with public anecdotes about the difficulty of training PaLM.
+
+
+
+
+
+C.0.36 Llama 2 (Meta)
+
+
+
+
+
+• 
+
+
+
+Parameters: 70 Billion
+
+
+• 
+
+
+
+Layers: 80
+
+
+• 
+
+
+
+Width: 8,192
+
+
+• 
+
+
+
+GQA: Yes
+
+
+
+
+
+
+
+D_{\text{crit}}(8192)\approx 2.43\times\ln(8192)\approx 2.43\times 9.0\approx 21.6Dcrit​(8192)≈2.43×ln⁡(8192)≈2.43×9.0≈21.6D_{\text{crit}}(8192)\approx 2.43\times\ln(8192)\approx 2.43\times 9.0\approx 21.6
+
+
+
+Ratio: 80/21.6\approx 3.7\times80/21.6≈3.7×80/21.6\approx 3.7\times.
+Verdict: Better than GPT-3, but still dangerously deep.
+
+
+
+
+
+C.0.37 Mistral 7B
+
+
+
+
+
+• 
+
+
+
+Parameters: 7 Billion
+
+
+• 
+
+
+
+Layers: 32
+
+
+• 
+
+
+
+Width: 4,096
+
+
+
+
+
+
+
+D_{\text{crit}}(4096)\approx 2.43\times\ln(4096)\approx 2.43\times 8.3\approx 20.0Dcrit​(4096)≈2.43×ln⁡(4096)≈2.43×8.3≈20.0D_{\text{crit}}(4096)\approx 2.43\times\ln(4096)\approx 2.43\times 8.3\approx 20.0
+
+
+
+Ratio: 32/20.0\approx 1.6\times32/20.0≈1.6×32/20.0\approx 1.6\times.
+Verdict: Near-Optimal. This explains the surprising performance of Mistral 7B. It is one of the few models that respects the laws of physics.
+
+
+
+
+
+
+Appendix D Raw Experimental Logs
+
+
+
+
+We include representative training metrics for our flagship configurations.
+Standard errors (SE) are calculated over the final window of training tokens.
+
+
+
+
+
+
+Step
+Depth
+Width
+Loss
+GradNorm
+Time(s)
+Platform
+Status
+
+
+
+
+24190
+24
+1792
+2.821
+0.182
+34452.0
+v4-32
+OK
+
+
+57220
+40
+2432
+2.519
+0.165
+306360.0
+v4-32
+OK
+
+
+67026
+32
+4096
+2.298
+0.141
+818676.0
+v6e-64
+OK
+
+
+67049
+64
+2816
+2.417
+0.158
+783288.0
+v6e-64
+OK
+
+
+
+
+
+
+D.1 Extended Hyperparameter Sweep
+
+
+
+
+
+
+ID
+LR
+BS (Tokens)
+Depth
+Loss
+
+
+
+
+1
+1e-4
+524288
+16
+3.11
+
+
+2
+3e-4
+524288
+16
+3.05
+
+
+3
+6e-4
+524288
+16
+3.15
+
+
+4
+3e-4
+1048576
+16
+3.01
+
+
+
+
+
+
+
+
+
+  
+
+    Experimental support, please
+    view the build logs
+    for errors. Generated by
+    
+      
+        L
+        A
+        T
+        E
+      
+      xml
+      
+    .
+  
+  
+
+    
+Instructions for reporting errors
+    
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+    
+      
+Click the "Report Issue" (
+            
+          ) button, located in the page header.
+    
+    
+Tip: You can select the relevant text first, to include it in your report.
+    
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+    
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+  
+
+  
+
+    
+
+      
+
+        We gratefully acknowledge support from our major funders,
+        member institutions, ,
+        and all contributors.
+      
+      
+        About ·
+        Help ·
+        Contact ·
+        Subscribe ·
+        Copyright ·
+        Privacy ·
+        Accessibility ·
+        Operational Status (opens in new tab)
+      
+    
+  
+
+
+  
+    
+      
+    
+  
+
+

@@ -1,0 +1,31 @@
+{
+  "lead_snapshot": "d15edd8",
+  "unchanged_files": [
+    "README.md",
+    "configs/config_v0.yaml",
+    "experiments/plan_v0.md",
+    "experiments/plan_v1.md",
+    "harness/check_config.py",
+    "harness/train.py",
+    "configs/arms/exp2_adamw.yaml",
+    "configs/arms/exp2_muon.yaml",
+    "configs/arms/exp3_experts_32.yaml",
+    "configs/arms/exp3_experts_8.yaml",
+    "configs/arms/exp3_shared_0.yaml",
+    "configs/arms/t1.yaml",
+    "configs/arms/t2.yaml",
+    "configs/arms/t3.yaml",
+    "configs/small/tiny_moe.yaml",
+    "configs/arms/exp1/lr_1e-2.yaml",
+    "configs/arms/exp1/lr_1e-3.yaml",
+    "configs/arms/exp1/lr_1e-4.yaml",
+    "configs/arms/exp1/lr_3e-3.yaml",
+    "configs/arms/exp1/lr_3e-4.yaml",
+    "experiments/evidence/result.txt",
+    "experiments/evidence/run_a/losses.txt",
+    "experiments/evidence/run_a/metrics.jsonl",
+    "experiments/evidence/run_b/losses.txt",
+    "experiments/evidence/run_b/metrics.jsonl"
+  ],
+  "no_lead_file_changes": true
+}

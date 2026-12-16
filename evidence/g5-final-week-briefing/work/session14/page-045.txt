@@ -1,0 +1,48 @@
+Two methods reduce the cost of communication and uneven load. DeepSeek-
+V3's DualPipe schedule runs the all-to-all of one micro-batch while the GPU
+computes another. For serving, DeepSeek's EPLB places extra copies of the
+busiest experts on spare GPUs, and in DeepSeek-V3's prefill deployment 32
+extra experts were re-chosen about every 10 minutes.
+Crry this forwrd: expert prllelism divides expert memory, the dense
+prts still use dt prllelism with ZeRO-1, nd ctivtions need the
+sme cre s in ny lrge model.
+MODEL TOTAL /
+ACTIVE
+LAYERS
+/
+HIDDEN
+ROUTED
++
+SHARED
+, TOP-K
+EXPERT
+WIDTH ROUTER BALANCING
+DeepSeek
+-V3, 2024
+671B /
+37B
+61 /
+7,168
+256 + 1,
+top-8 2,048 sigmoid,
+scale 2.5
+bias 0.001 +
+sequence
+loss 0.0001,
+4-node limit
+DeepSeek
+-V4-Pro,
+2026
+1.6T /
+49B
+61 /
+7,168
+384 +
+1, top-6 3,072 , scale 2.5
+bias 0.001 +
+0.0001, node
+limit removed
+18. Cse Studies (SELF STUDY)
+ softplus
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 45/53

@@ -1,0 +1,2 @@
+run:
+  micro_batch_size: 2

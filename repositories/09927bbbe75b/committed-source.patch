@@ -1,0 +1,474 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 746ed82c7..828040ef5 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -29,6 +29,7 @@ from week2.evaluation import EVAL_BATCH_TOKENS, evaluate, token_nll
+ from week2.optim import Optimizers, build_optimizer, describe, lr_scale, set_lr_scale
+ from week2 import tst as tst_mod
+ from week2.team7_checkpoints import CheckpointProgress, write_native_checkpoint
++from week2 import mixture_source
+ 
+ 
+ class JsonWriter:
+@@ -185,11 +186,17 @@ def main():
+         "config",
+         "tokenizer",
+         "byte-table",
+-        "train-data",
+         "heldout-data",
+         "out",
+     ]:
+         p.add_argument("--" + name, type=Path, required=True)
++    p.add_argument("--train-data", type=Path, help="Training JSONL (not with --mixture-config)")
++    p.add_argument(
++        "--mixture-config",
++        type=Path,
++        help="Team 6's mixture loader config (#991, dataio.mixture) as the batch source instead of --train-data; "
++        "needs run.pack (its rows are #890's packed format)",
++    )
+     p.add_argument(
+         "--runtime",
+         type=Path,
+@@ -274,6 +281,8 @@ def main():
+         "--resume-committed", action="store_true", help="Restore from the trusted Team 7 checkpoint store"
+     )
+     args = p.parse_args()
++    if (args.train_data is None) == (args.mixture_config is None):
++        p.error("Give exactly one of --train-data and --mixture-config")
+     if args.expert_load_every < 0:
+         p.error("--expert-load-every must be nonnegative")
+     if not args.smoke:
+@@ -372,7 +381,21 @@ def main():
+         p.error("Model/tokenizer vocabulary mismatch")
+     if artifacts.pos_dim != cfg["model"]["ke_max_pos"]:
+         p.error("Byte-table P differs from model config")
+-    train_hash = sha256(args.train_data)
++    mixture = None
++    if args.mixture_config is not None:
++        # Team 6's loader (#991) gives #890's packed rows; the trainer reads them as it reads its own packed rows.
++        if not cfg["run"].get("pack", False):
++            p.error("--mixture-config needs run.pack: true (the loader's rows are #890's packed format)")
++        try:
++            mixture = mixture_source.MixtureStream(
++                mixture_source.load_loader(args.mixture_config),
++                cfg["run"]["batch_size"], cfg["model"]["block_size"],
++            )
++        except (RuntimeError, ValueError) as error:
++            p.error(f"--mixture-config: {error}")
++        train_hash = "mixture:" + str(mixture.identity())
++    else:
++        train_hash = sha256(args.train_data)
+     heldout_hash = sha256(args.heldout_data)
+     if train_hash == heldout_hash:
+         p.error("Training and holdout files are identical")
+@@ -380,11 +403,15 @@ def main():
+     # Packed rows end each training document with EOS as its last target (#890, D3: as Team 6's
+     # loader and the shards do). Unpacked training and held-out data are unchanged.
+     train_eos = None
+-    if cfg["run"].get("pack", False):
++    if cfg["run"].get("pack", False) and mixture is None:  # the mixture loader writes EOS itself
+         train_eos = getattr(artifacts, "eos_id", None)
+         if train_eos is None:
+             p.error("run.pack needs the tokenizer's end-of-document token <|endoftext|>")
+-    train = DocumentWindows(args.train_data, artifacts, cfg["model"]["block_size"], eos_id=train_eos)
++    # With the mixture loader the batches come from shard-v1 shards; held-out decontamination is then the
++    # shard owners' check (Data A, Team 9), not this exact-document check.
++    train = None if mixture is not None else DocumentWindows(
++        args.train_data, artifacts, cfg["model"]["block_size"], eos_id=train_eos
++    )
+     val = DocumentWindows(
+         args.heldout_data,
+         artifacts,
+@@ -394,7 +421,7 @@ def main():
+     )
+     if data_load_started is not None:
+         data_load_seconds = time.perf_counter() - data_load_started
+-    if train.document_hashes & val.document_hashes:
++    if train is not None and train.document_hashes & val.document_hashes:
+         p.error("Exact document overlap between train and holdout")
+     if args.heldout_sha256:
+         lines = [
+@@ -441,7 +468,7 @@ def main():
+     model = LanguageModel(cfg["model"], artifacts.bytes, artifacts.lengths).to(device)
+     # Use the optimizer selected by the resolved arm configuration.
+     optimizer = build_optimizer(model, cfg["optim"])
+-    stream = BatchStream(
++    stream = mixture if mixture is not None else BatchStream(
+         train, cfg["run"]["batch_size"], seed,
+         pack=bool(cfg["run"].get("pack", False)), pool=cfg["run"].get("pack_pool", 16),
+     )
+@@ -514,7 +541,11 @@ def main():
+         "g8_external_writer": bool(args.logger_factory),
+         "expert_load_every": args.expert_load_every,
+         "token_budget_note": "Input positions include right padding; scored tokens/bytes reported separately",
+-        "train_documents": train.document_count,
++        "train_documents": None if train is None else train.document_count,
++        "batch_source": (
++            {"mixture_config": str(args.mixture_config), "config_sha256": mixture.identity()}
++            if mixture is not None else "train_data"
++        ),
+         "heldout_documents": val.document_count,
+     }
+     if data_load_started is not None:
+diff --git a/teams/05-architecture/harness/week2/mixture_source.py b/teams/05-architecture/harness/week2/mixture_source.py
+new file mode 100644
+index 000000000..16de205f6
+--- /dev/null
++++ b/teams/05-architecture/harness/week2/mixture_source.py
+@@ -0,0 +1,70 @@
++"""Team 6's mixture loader (#991, `dataio.mixture`) as the G5 trainer's batch source.
++
++The loader gives each step a batch of packed rows in #890's format; this adapter hands them to the trainer in the
++same tuple `BatchStream.next()` gives for packed rows, so the training step is unchanged:
++(input_ids, targets, byte_lengths, doc_ids, pos_ids), the first three int64 and the last two int32, all [rows, L].
++
++Its state is the loader's own `state_dict()` (about 1 KB of JSON, the same on every data-parallel rank), saved in the
++G5 checkpoint through `CheckpointProgress`, so a resume continues the same data stream. `next_batch_id()` is the
++loader's, as Team 7's loader contract asks (#1002: the same id on every rank).
++"""
++
++from pathlib import Path
++import sys
++
++TEAM6 = Path(__file__).resolve().parents[3] / "06-performance"
++
++
++def load_loader(config_path, dp_rank=0, dp_world=1):
++    """Build Team 6's MixtureLoader from its config YAML (teams/06-performance/dataio/mixture)."""
++    if str(TEAM6) not in sys.path:
++        sys.path.insert(0, str(TEAM6))
++    try:
++        from dataio.mixture import MixtureLoader
++    except ImportError as error:
++        raise RuntimeError(
++            "--mixture-config needs Team 6's loader (teams/06-performance/dataio/mixture, #991)"
++        ) from error
++    return MixtureLoader(str(config_path), dp_rank=dp_rank, dp_world=dp_world)
++
++
++def split_fields(batch):
++    """The five fields of a [rows, 5, L] batch, as Team 6's `fields()` names them (doc_ids, pos_ids as int32)."""
++    import torch
++
++    if batch.dim() != 3 or batch.shape[1] != 5:
++        raise ValueError(f"mixture batch must be [rows, 5, L], got {list(batch.shape)}")
++    x, y, lengths, doc_ids, pos_ids = (batch[:, i] for i in range(5))
++    return x.long(), y.long(), lengths.long(), doc_ids.to(torch.int32), pos_ids.to(torch.int32)
++
++
++class MixtureStream:
++    """BatchStream's interface (next, state_dict, load_state_dict) over Team 6's loader."""
++
++    def __init__(self, loader, rows, seq_len):
++        self.loader = loader
++        self.rows = rows
++        self.seq_len = seq_len
++
++    def next(self, device):
++        batch = split_fields(self.loader.next())
++        shape = tuple(batch[0].shape)
++        if shape != (self.rows, self.seq_len):
++            raise ValueError(
++                f"mixture batch is {shape[0]} rows x {shape[1]} positions; the trainer expects "
++                f"run.batch_size={self.rows} rows x model.block_size={self.seq_len} (set the loader's stage)"
++            )
++        return tuple(t.to(device) for t in batch)
++
++    def state_dict(self):
++        return self.loader.state_dict()
++
++    def load_state_dict(self, state):
++        self.loader.load_state_dict(state)
++
++    def next_batch_id(self):
++        return self.loader.next_batch_id()
++
++    def identity(self):
++        """What fixes the batches: the loader's config hash (seed, stages, weights, packing, ids)."""
++        return getattr(self.loader, "config_sha256", None)
+diff --git a/teams/05-architecture/harness/week2/team7_checkpoints.py b/teams/05-architecture/harness/week2/team7_checkpoints.py
+index dfc96b3ec..f12305bd0 100644
+--- a/teams/05-architecture/harness/week2/team7_checkpoints.py
++++ b/teams/05-architecture/harness/week2/team7_checkpoints.py
+@@ -17,7 +17,8 @@ class CheckpointProgress:
+ 
+     def state_dict(self):
+         sampler = self.stream.state_dict()
+-        sampler["rng"] = sampler["rng"].tolist()
++        if "rng" in sampler:  # BatchStream's generator state; Team 6's mixture loader state is plain JSON
++            sampler["rng"] = sampler["rng"].tolist()
+         return {
+             "identity_sha256": self.identity, "run_id": self.run_id,
+             "sampler": sampler, "history": self.history,
+@@ -29,11 +30,14 @@ class CheckpointProgress:
+         if state.get("run_id") != self.run_id:
+             raise ValueError("G5 checkpoint run ID does not match --run-id")
+         sampler = dict(state["sampler"])
+-        sampler["rng"] = torch.tensor(sampler["rng"], dtype=torch.uint8, device="cpu")
++        if "rng" in sampler:
++            sampler["rng"] = torch.tensor(sampler["rng"], dtype=torch.uint8, device="cpu")
+         self.stream.load_state_dict(sampler)
+         self.history = state["history"]
+ 
+     def next_batch_id(self):
++        if hasattr(self.stream, "next_batch_id"):  # Team 6's mixture loader has its own (#1002 contract)
++            return self.stream.next_batch_id()
+         state = self.stream.state_dict()
+         try:
+             batch = self.stream.next("cpu")
+diff --git a/teams/05-architecture/lab5/packed_rows/README.md b/teams/05-architecture/lab5/packed_rows/README.md
+index 1427c6da0..cca7b9c92 100644
+--- a/teams/05-architecture/lab5/packed_rows/README.md
++++ b/teams/05-architecture/lab5/packed_rows/README.md
+@@ -6,7 +6,7 @@
+ 
+ **In one paragraph.** Today about two thirds of every training row is padding. This PR fills rows with several whole documents, keeps each document blind to the others with a document mask, and restarts positions per document. On all 41 sample-v0 shards, rows go from 35.2% to 99.5% real tokens at 2,048. On a T4, packed rows with SDPA train on 2.24 times the real tokens per second of today's rows, and SDPA keeps its speed-up over eager with the mask. Each document starts with BOS and ends with EOS as its last target, as agreed with Team 6, and the contract with Team 6's loader is per piece: `piece_check.py` builds the pieces from a shard alone and checks any loader against them (Team 5's reader matches on 300 random documents of a real shard). It is behind `run.pack` (off by default), with 24 tests. Team 6 ran `piece_check.py` on their loader on 29 Nov: every piece matches. Left: using Team 6's loader as the trainer's batch source, in a separate PR.
+ 
+-Contents: 1. The problem · 2. The solution · 3. Approach and experiments · 4. TSAI's review and what changed · 5. Results · 6. Tests · 7. What is left · 8. Limits
++Contents: 1. The problem · 2. The solution · 3. Approach and experiments · 4. TSAI's review and what changed · 5. Results · 6. Tests · 7. What is left · 8. Limits · 9. Team 6's loader in the trainer
+ 
+ ## 1. The problem
+ 
+@@ -207,10 +207,23 @@ All in `tests/test_packed_rows.py`: 24 passed. Full Team 5 suite after merging m
+ | Start and end of a document: BOS first, EOS as the last target with 0 bytes | Agreed with Team 6 (Vaibhav, 28 Nov); in the code and tested (m, n) | Done |
+ | The sampler offset in windows for the restart test | Team 7 | With their restart test |
+ | Mark #890 ready for review | Deepjyoti | Done 29 Nov |
+-| Team 6's loader (#991) as the trainer's batch source, its state saved through the Checkpointer | To be agreed (Udit's question on #991) | Separate PR |
++| Team 6's loader (#991) as the trainer's batch source, its state saved through the Checkpointer | Deepjyoti (Udit reviews) | Separate PR, section 9 |
+ 
+ ## 8. Limits
+ 
+ - **Speed on the training GPU.** The T4 numbers are for a T4 with this model in fp16; the ratios are the result, not the absolute speeds. Team 6's profile measures the training GPU.
+ - **A mask-aware flash kernel.** With a custom mask PyTorch cannot use the flash kernel; on the T4 SDPA is still 1.29x eager. A variable-length kernel might add more on the training GPU.
+ - **Training quality.** Not measured with a training run. Test c shows each token's output is unchanged by packing; what changes is that a step holds about twice the real tokens, which is a batch-size question for the main-run recipe, not for the format. A training-scale check belongs in Team 6's or the main run's A/B.
++
++## 9. Team 6's loader in the trainer
++
++The G5 trainer can take its batches from Team 6's mixture loader (`dataio.mixture`, #991) instead of reading a JSONL file: `--mixture-config <the loader's config.yaml>` in place of `--train-data`, with `run.pack: true`.
++
++| Part | What it does |
++|---|---|
++| Batch source (`week2/mixture_source.py`) | `MixtureStream` gives the trainer the loader's rows as the same five tensors as #890's packed rows (`input_ids`, `targets`, `byte_lengths` int64; `doc_ids`, `pos_ids` int32), so the training step is unchanged. A batch that is not `run.batch_size` rows of `model.block_size` positions stops the run with a message naming both |
++| Checkpoint | The loader's `state_dict()` (plain JSON) is saved in the G5 checkpoint through `CheckpointProgress`, and `next_batch_id()` is the loader's own, as Team 7's loader contract asks (#1002). A resume continues the same data stream |
++| Identity | The run's identity uses the loader's `config_sha256` (seed, stages, weights, packing, ids) in place of the training file's hash; the manifest records the config path and hash |
++| Held-out overlap | The exact-document check against the training file is skipped: the shards' decontamination is the data owners' check (Data A, Team 9) |
++
++Tests (`tests/test_mixture_source.py`): the trainer gets exactly the loader's rows; a wrong batch shape is refused; the state survives a JSON round trip through the checkpoint adapter; a run stopped at step 3 and resumed gives the same losses as a straight run (it fails when the restore is removed); with `G6_MIXTURE_CONFIG` set, the same checks on Team 6's real loader (passed on its synthetic shards, #991 at d2f9b4e9).
+diff --git a/teams/05-architecture/tests/test_mixture_source.py b/teams/05-architecture/tests/test_mixture_source.py
+new file mode 100644
+index 000000000..98ed27ef1
+--- /dev/null
++++ b/teams/05-architecture/tests/test_mixture_source.py
+@@ -0,0 +1,212 @@
++"""Team 6's mixture loader (#991) as the G5 trainer's batch source (week2/mixture_source.py, --mixture-config).
++
++The trainer tests use a stand-in loader with the same interface as `dataio.mixture.MixtureLoader` (next,
++state_dict, load_state_dict, next_batch_id, config_sha256) that writes #890's packed rows, so they run before #991
++merges. `RealLoaderTests` runs the adapter on Team 6's real loader when it is importable and G6_MIXTURE_CONFIG
++names a config.
++"""
++
++import hashlib
++import itertools
++import json
++import os
++from pathlib import Path
++import sys
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++import unittest
++from unittest.mock import patch
++
++import numpy as np
++import torch
++
++from test_week2_model import TEAM, fixture
++import train_week2
++from week2 import mixture_source
++from week2.team7_checkpoints import CheckpointProgress
++
++BOS, PAD, VOCAB = 0, 1, 31
++
++
++class StandInLoader:
++    """MixtureLoader's interface; batch n depends only on n, as Team 6's global ledger does."""
++
++    config_sha256 = "stand-in"
++
++    def __init__(self, rows, seq_len):
++        self.rows, self.seq_len, self.position = rows, seq_len, 0
++
++    def global_batch(self, n):
++        rng = np.random.default_rng(1000 + n)
++        out = torch.zeros(self.rows, 5, self.seq_len, dtype=torch.long)
++        out[:, 0], out[:, 1] = PAD, -100
++        for r in range(self.rows):
++            at, doc = 0, 1
++            while at < self.seq_len - 1:
++                n_tok = int(rng.integers(2, self.seq_len - at + 1))
++                ids = rng.integers(2, VOCAB, n_tok + 1)
++                out[r, 0, at : at + n_tok] = torch.tensor([BOS, *ids[: n_tok - 1]])
++                out[r, 1, at : at + n_tok] = torch.tensor(ids[:n_tok])
++                out[r, 2, at : at + n_tok] = 1
++                out[r, 3, at : at + n_tok] = doc
++                out[r, 4, at : at + n_tok] = torch.arange(n_tok)
++                at, doc = at + n_tok, doc + 1
++        return out
++
++    def next(self):
++        batch = self.global_batch(self.position)
++        self.position += 1
++        return batch
++
++    def state_dict(self):
++        return {"position": self.position, "config_sha256": self.config_sha256}
++
++    def load_state_dict(self, state):
++        if state["config_sha256"] != self.config_sha256:
++            raise ValueError("the saved run's config differs")
++        self.position = state["position"]
++
++    def next_batch_id(self):
++        sha = hashlib.sha256(self.global_batch(self.position).numpy().tobytes()).hexdigest()
++        return {"position": self.position, "sha256": sha}
++
++
++class AdapterTests(unittest.TestCase):
++    def test_batches_are_the_loaders_rows_in_the_trainers_tuple(self):
++        loader = StandInLoader(2, 8)
++        stream = mixture_source.MixtureStream(loader, 2, 8)
++        for n in range(3):
++            x, y, lengths, doc_ids, pos_ids = stream.next("cpu")
++            expected = StandInLoader(2, 8).global_batch(n)
++            for got, i in zip((x, y, lengths, doc_ids, pos_ids), range(5)):
++                self.assertTrue(torch.equal(got.long(), expected[:, i]))
++            self.assertEqual([t.dtype for t in (x, y, lengths, doc_ids, pos_ids)],
++                             [torch.int64] * 3 + [torch.int32] * 2)
++
++    def test_wrong_shape_is_refused(self):
++        stream = mixture_source.MixtureStream(StandInLoader(2, 8), 4, 8)
++        with self.assertRaisesRegex(ValueError, "run.batch_size=4"):
++            stream.next("cpu")
++
++    def test_state_round_trip_through_the_checkpoint_adapter(self):
++        stream = mixture_source.MixtureStream(StandInLoader(2, 8), 2, 8)
++        progress = CheckpointProgress(stream, "identity", "run")
++        for _ in range(3):
++            stream.next("cpu")
++        saved = json.loads(json.dumps(progress.state_dict()))  # what Team 7 writes is JSON
++        following = [stream.next("cpu") for _ in range(2)]
++        other = mixture_source.MixtureStream(StandInLoader(2, 8), 2, 8)
++        CheckpointProgress(other, "identity", "run").load_state_dict(saved)
++        for a, b in zip(following, [other.next("cpu") for _ in range(2)]):
++            self.assertTrue(all(torch.equal(u, v) for u, v in zip(a, b)))
++
++    def test_next_batch_id_is_the_loaders(self):
++        loader = StandInLoader(2, 8)
++        progress = CheckpointProgress(mixture_source.MixtureStream(loader, 2, 8), "identity", "run")
++        self.assertEqual(progress.next_batch_id(), loader.next_batch_id())
++        self.assertEqual(loader.position, 0)  # asking for the id does not use a batch
++
++
++class TrainerTests(unittest.TestCase):
++    """The trainer on --mixture-config: a straight run and a stopped-and-resumed run give the same losses."""
++
++    def test_resume_continues_the_same_data_and_losses(self):
++        cfg, byte_rows, _ = fixture()
++        cfg["model"].update(ke_max_pos=byte_rows.shape[1], mtp_weight=0.0)
++        cfg["run"]["pack"] = True
++        artifacts = SimpleNamespace(
++            bytes=byte_rows, lengths=np.ones(len(byte_rows), dtype=np.int16), pos_dim=byte_rows.shape[1],
++            bos_id=BOS, pad_id=PAD, encode=lambda text: [ord(c) - ord("a") + 2 for c in text],
++            identity=lambda: {}, normalize_input=False,
++        )
++        team7 = TEAM.parent / "07-infrastructure"
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            val = root / "val.jsonl"
++            val.write_text('{"text":"bbbb"}\n', encoding="utf8")
++            common = [
++                "train_week2.py", "--config", "fixture.yaml", "--tokenizer", "fixture.json",
++                "--byte-table", "fixture.npz", "--mixture-config", "mixture.yaml", "--heldout-data", str(val),
++                "--smoke", "--smoke-steps", "6", "--smoke-batch-size", "2",
++            ]
++            committed = ["--checkpoint-store", str(root / "store"), "--run-id", "mix"]
++
++            def run(name, *args):
++                out = root / name
++                clock = itertools.count(0, 300)
++                with (
++                    patch.object(sys, "argv", [*common, "--out", str(out), *args]),
++                    patch.object(train_week2, "checkpoint_clock", side_effect=lambda: next(clock)),
++                ):
++                    train_week2.main()
++                return out
++
++            with (
++                patch.object(train_week2, "load_runtime", return_value=cfg),
++                patch.object(train_week2, "Artifacts", return_value=artifacts),
++                patch.object(mixture_source, "load_loader", side_effect=lambda path: StandInLoader(2, 8)),
++                patch.object(sys, "path", [str(team7), *sys.path]),
++                patch.dict(os.environ, {"INTERVAL_S": "600", "V5_RUNS_DIR": str(root / "exit-notes")}),
++            ):
++                straight = run("straight")
++                run("first", *committed, "--stop-after", "3")
++                resumed = run("resumed", *committed, "--resume-committed")
++            self.assertEqual((resumed / "losses.txt").read_bytes(), (straight / "losses.txt").read_bytes())
++            manifest = json.loads((straight / "manifest.json").read_text())
++            self.assertEqual(manifest["batch_source"]["config_sha256"], "stand-in")
++            self.assertIsNone(manifest["train_documents"])
++
++    def test_mixture_needs_packed_rows_and_one_data_source(self):
++        cfg, byte_rows, _ = fixture()
++        cfg["model"].update(ke_max_pos=byte_rows.shape[1], mtp_weight=0.0)
++        cfg["run"]["pack"] = False
++        artifacts = SimpleNamespace(
++            bytes=byte_rows, lengths=np.ones(len(byte_rows), dtype=np.int16), pos_dim=byte_rows.shape[1],
++            bos_id=BOS, pad_id=PAD, encode=lambda text: [2], identity=lambda: {}, normalize_input=False,
++        )
++        base = ["t", "--config", "c", "--tokenizer", "t", "--byte-table", "b", "--heldout-data", "h", "--out", "o",
++                "--smoke"]
++        for extra in ([], ["--train-data", "a", "--mixture-config", "m"]):
++            with patch.object(sys, "argv", base + extra), self.assertRaises(SystemExit) as failure:
++                train_week2.main()
++            self.assertEqual(failure.exception.code, 2)
++        with (
++            patch.object(sys, "argv", base + ["--mixture-config", "m"]),
++            patch.object(train_week2, "load_runtime", return_value=cfg),
++            patch.object(train_week2, "Artifacts", return_value=artifacts),
++            patch.object(mixture_source, "load_loader", side_effect=lambda path: StandInLoader(1, 8)),
++            self.assertRaises(SystemExit) as failure,
++        ):
++            train_week2.main()
++        self.assertEqual(failure.exception.code, 2)
++
++
++@unittest.skipUnless(os.environ.get("G6_MIXTURE_CONFIG"), "set G6_MIXTURE_CONFIG to run on Team 6's real loader")
++class RealLoaderTests(unittest.TestCase):
++    def setUp(self):
++        # Before #991 merges, G6_TEAM6_DIR can point at a checkout of its teams/06-performance.
++        if os.environ.get("G6_TEAM6_DIR"):
++            patcher = patch.object(mixture_source, "TEAM6", Path(os.environ["G6_TEAM6_DIR"]))
++            patcher.start()
++            self.addCleanup(patcher.stop)
++
++    def test_real_loader_rows_and_resume(self):
++        path = os.environ["G6_MIXTURE_CONFIG"]
++        first = mixture_source.load_loader(path)
++        rows, seq_len = (int(v) for v in first.next().shape[::2])
++        first = mixture_source.load_loader(path)
++        stream = mixture_source.MixtureStream(first, rows, seq_len)
++        reference = [first.global_batch(n) for n in range(4)]
++        got = [stream.next("cpu") for _ in range(2)]
++        for n in range(2):
++            self.assertTrue(all(torch.equal(got[n][i].long(), reference[n][:, i]) for i in range(5)))
++        saved = json.loads(json.dumps(CheckpointProgress(stream, "i", "r").state_dict()))
++        other = mixture_source.MixtureStream(mixture_source.load_loader(path), rows, seq_len)
++        CheckpointProgress(other, "i", "r").load_state_dict(saved)
++        for n in (2, 3):
++            batch = other.next("cpu")
++            self.assertTrue(all(torch.equal(batch[i].long(), reference[n][:, i]) for i in range(5)))
++
++
++if __name__ == "__main__":
++    unittest.main()

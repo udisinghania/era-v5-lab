@@ -1,0 +1,41 @@
+{
+  "repo": "saitej123/ERA-V1--PyTorch",
+  "path": "",
+  "url": "https://github.com/saitej123/ERA-V1--PyTorch/tree/master",
+  "branch": "master",
+  "commit": "c1b7835662839c9acdc40323dbbf369961adad01",
+  "items": [
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "S5.ipynb",
+      "path": "S5.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "model.py",
+      "path": "model.py",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "utils.py",
+      "path": "utils.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,11 @@
+arm_id: T2-BASE  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+experiment: BASELINE  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+profile: T2  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+seeds: [1234, 5678]  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_wall_hours_per_seed: 3.0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_devices: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+hypothesis: Common T2 baseline shared across eligible comparisons.  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+primary_metric: val/bpb  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+readiness: blocked_pending_shared_contracts  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+additional_blocker: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+overrides: {}  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum

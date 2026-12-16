@@ -1,0 +1,18 @@
+{
+  "login": "nitinranjansharma",
+  "contributions": 5,
+  "repositories_checked": 25,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "nitinranjansharma/ERA",
+      "branch": "main",
+      "score": 4,
+      "description": "Transformers Basics to Capstone",
+      "fork": false,
+      "url": "https://github.com/nitinranjansharma/ERA"
+    }
+  ],
+  "known": []
+}

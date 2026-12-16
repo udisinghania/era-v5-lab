@@ -1,0 +1,56 @@
+diff --git a/teams/05-architecture/results/gate2_speedup_ab.md b/teams/05-architecture/results/gate2_speedup_ab.md
+new file mode 100644
+index 0000000..a7b7062
+--- /dev/null
++++ b/teams/05-architecture/results/gate2_speedup_ab.md
+@@ -0,0 +1,50 @@
++# Gate 2 trainer speedup A/B evidence
++
++This draft builds on [#521](https://github.com/theschoolofai/era-v5-lab/pull/521) at `d93bfb9` and evaluates the dispatch and step-check proposals from [#441](https://github.com/theschoolofai/era-v5-lab/pull/441). With all switches off, the trainer uses the #521 execution path.
++
++## Variants
++
++| Variant | Trainer switch | Purpose |
++| --- | --- | --- |
++| Baseline | Default arguments | Reference Gate 2 execution path |
++| Consolidated checks | `--consolidate-step-checks` | Read the microbatch losses and pre-clip gradient norm together before the optimizer update. Retain the post-update weight check. |
++| Sparse experts | `--sparse-experts` | Batch valid top-k routes by expert while preserving the baseline's idle-expert gradient behavior. The implementation still reads capacity once per dispatch and pads to the busiest expert group. |
++| Global attention | `--global-attention sdpa` or `--global-attention flash` | Use SDPA for global GQA while retaining eager attention on local layers. The `flash` choice requires FlashAttention and surfaces an error if it cannot run. |
++| Padding trim | `--trim-padding` | Crop training microbatches to their longest real window, preserving sample order, scored targets, UTF-8 byte counts, and loss normalization. |
++| Combined | All four optimizations enabled | Test how the candidates interact. |
++
++## Local screening results
++
++RTX 3070 Laptop GPU, PyTorch 2.5.1, BF16, T2 Muon, context 512, global batch 8, microbatch 2, seed 1234, and local text fixtures. Each run completed six steps. The timing, scored-token throughput, and peak allocation columns use steps 3–6. The ratio is baseline median step time divided by variant median step time.
++
++| Variant | Median step | Before ÷ after | Scored tokens/sec | Peak GPU allocation | Final held-out BPB |
++| --- | ---: | ---: | ---: | ---: | ---: |
++| Baseline | 1.253 s | 1.00× | 3,124 | 7.15 GiB | 3.8293676 |
++| Consolidated checks | 0.828 s | 1.51× | 4,883 | 6.25 GiB | 3.8293676 |
++| Sparse experts | 1.182 s | 1.06× | 3,306 | 7.03 GiB | 3.8291173 |
++| Global SDPA | 1.265 s | 0.99× | 3,190 | 7.12 GiB | 3.8293740 |
++| Padding trim | 1.321 s | 0.95× | 3,127 | 7.15 GiB | 3.8293676 |
++| Combined | 1.073 s | 1.17× | 3,683 | 6.07 GiB | 3.8292247 |
++
++### Measured step times in milliseconds
++
++| Variant | Step 3 | Step 4 | Step 5 | Step 6 |
++| --- | ---: | ---: | ---: | ---: |
++| Baseline | 1,259.97 | 1,246.07 | 1,432.39 | 1,236.17 |
++| Consolidated checks | 821.89 | 829.89 | 832.07 | 826.88 |
++| Sparse experts | 948.62 | 951.12 | 1,578.28 | 1,412.02 |
++| Global SDPA | 1,271.96 | 1,258.66 | 1,285.08 | 1,251.62 |
++| Padding trim | 1,336.90 | 1,326.57 | 1,314.91 | 1,191.57 |
++| Combined | 1,063.85 | 1,058.36 | 1,082.17 | 1,184.85 |
++
++Consolidated checks and padding trim matched the baseline loss traces and final model hashes. Sparse experts, global SDPA, and the combined variant produced different floating-point traces. Sparse experts also ran slower in earlier local repeats. SDPA selected the math backend on this build, and the timed microbatches had no trailing positions for trim to remove. The peak column measures memory allocated by PyTorch during training steps. These short screens use local fixtures.
++
++All 138 G5 tests passed. A separate two-step CUDA smoke with all four optimizations also completed on the pinned trainer with TSAI's published diff.
++
++## Matched official A/B procedure
++
++1. Use the trainer at `71bc0fb` with TSAI's published five-file Gate 2 diff and the follow-up benchmark overlay. The overlay exposes the switches while preserving the pinned trainer's loss calculation. Use the staged `runtime_fast.yaml`, resolution, arm, tokenizer, byte table, train and holdout files, and provenance from the official Gate 2 setup.
++2. Run the same command for every variant with the same GPU, seed, optimizer, precision, context, and batch settings. Give each run a fresh output directory. For a short comparison, use the same `--stop-after` value. Repeat with a different run order to check timing stability.
++3. Compare median `perf/step_ms` over the same post-warmup step IDs and report **before ÷ after**. Record the commands, source and input hashes, scored tokens/sec, peak allocated memory, and whether loss traces and final model hashes matched. Record the attention backend that ran. For sparse routing, route counts and padded expert slots would help explain sensitivity to load imbalance.
++
++**Status:** the official A/B is pending access to TSAI's staged runtime, inputs, and target GPU. The local ratios above are screening results.

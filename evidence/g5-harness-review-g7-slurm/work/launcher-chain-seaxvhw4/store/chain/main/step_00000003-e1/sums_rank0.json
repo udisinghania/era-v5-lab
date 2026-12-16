@@ -1,0 +1,14 @@
+{
+ ".metadata": {
+  "bytes": 51324,
+  "sha256": "bc91550fa2d8d9ef19a9e264275e799ee6d7471c816b453e3d1bddb172d4d330"
+ },
+ "__0_0.distcp": {
+  "bytes": 600576,
+  "sha256": "199b7d436200ef04b9f063388fe531cd894bc22cecdce3bfb3bd545e4ddba2d3"
+ },
+ "extra_rank0.json": {
+  "bytes": 42519,
+  "sha256": "34ce945fc265a9b44835261b574de60d7305936f714c787712b7c38f71b7847b"
+ }
+}

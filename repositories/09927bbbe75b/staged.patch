@@ -1,0 +1,3516 @@
+diff --git a/teams/06-performance/configs/mixture/stage1_placeholder.yaml b/teams/06-performance/configs/mixture/stage1_placeholder.yaml
+new file mode 100644
+index 000000000..43a65c52d
+--- /dev/null
++++ b/teams/06-performance/configs/mixture/stage1_placeholder.yaml
+@@ -0,0 +1,45 @@
++# G6 mixture loader, stage 1. PLACEHOLDER values where marked: swap in the real ones when they are given.
++# Relative paths are relative to this file. Read by dataio.mixture (MixtureLoader, contract_factory via G6_MIXTURE_CONFIG).
++seed: 1234
++
++shards:
++  roots: [$G6_SHARD_ROOT]            # PLACEHOLDER: Team 3's shard-v1 release (or synthetic shards for the proofs)
++  split: train
++  tokenizer_sha256: e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b   # p1536
++  eos_id: 130822
++  bos_id: 130725                     # p1536 BOS (Team 5, #890): first input of each doc
++  pad_id: 130726                     # p1536 pad: input on padding positions
++  verify: full                       # size | full (full also hashes every .bin; once per shard with index_cache_dir)
++  missing: error                     # error | renormalise (renormalise only for partial sample sets; logged)
++
++stages:                              # one stage; seq_len from config (V4: 4096 x 32; 8k planned)
++  - {from_batch: 0, seq_len: 4096, rows: 32}
++
++total_batches: null                  # set for a real run: init refuses it if the caps allow fewer batches
++
++weights:
++  file: weights_equal.yaml           # PLACEHOLDER until the 5 Dec decisions; weights_skewed.yaml is the second test set
++
++byte_table: ../../../04-ke2/results/tables/p1536-s0/raw_table_P32.npz   # Team 4: bytes per token (byte_lengths)
++packing:                             # changes the batches (in config_sha256): a resume needs the same values
++  pool: 16                           # windows a row can choose from for the rest (Team 5's run.pack_pool)
++  always_on:                         # per always-on entry (weights file)
++    min_windows: 64                  # windows its pool tries to hold: choice for the per-batch budget
++    max_windows: 256                 # most windows its pool holds
++    span_batches: [2, 8]             # batches of budget its pool holds: at least, at most (short backlog)
++    max_wait_batches: 2              # a window waiting this long is taken first
++runtime:                             # speed and memory only: batches are the same for any values
++  snapshot_every: 64                 # plan snapshots for random access (one per this many batches)
++  max_open_shards: 256               # open shard files per loader
++  resume_check_batches: 2            # next batches whose layout the state carries; a resume that would differ fails
++  index_cache_dir: null              # a folder shared by the ranks of a node (null: no cache): verified-shard marks,
++                                     # doc tables and epoch orders built once and memory-mapped
++
++sources_file: ../../../01-data-a/jobs/2026-11-19-first-training/approved_inputs.json   # Team 1: packs[].source
++                                     # a pack in neither this file nor its manifest is its own source (noted in the log)
++
++caps:                                # per source, counted on its most-read pack (Admin, 28 Nov)
++  max_source_passes: 3               # reads in total in this run: "3 repeats" = 3 reads
++  max_dataset_epochs: 4              # pre-training and mid-training together
++  prior_epochs: {}                   # source -> epochs read by earlier phases (mid-training: source_epochs from the
++                                     # last line of pre-training's composition log)
+diff --git a/teams/06-performance/configs/mixture/weights_equal.yaml b/teams/06-performance/configs/mixture/weights_equal.yaml
+new file mode 100644
+index 000000000..6288337e5
+--- /dev/null
++++ b/teams/06-performance/configs/mixture/weights_equal.yaml
+@@ -0,0 +1,8 @@
++# Lane weights, test set 1 (PLACEHOLDER until the 5 Dec decisions): the rest of each batch split equally by lane.
++# Inside a lane, packs share by token count. Relative paths are relative to this file.
++lanes: {code: 1, code-adjacent: 1, english: 1, math: 1, science: 1}
++always_on:                           # held at this share of EVERY batch's real tokens (exact per batch)
++  - name: indic
++    select: {lane: indic}               # or {language: es} or {packs: [..]} (manifest fields)
++    share: 0.08                        # native Indic (TSAI, 16 Nov)
++    split_csv: ../../../02-data-b/mix/indic_share_v1.csv   # Team 2 v1; rounded column renormalised to 8%
+diff --git a/teams/06-performance/configs/mixture/weights_skewed.yaml b/teams/06-performance/configs/mixture/weights_skewed.yaml
+new file mode 100644
+index 000000000..13b953fba
+--- /dev/null
++++ b/teams/06-performance/configs/mixture/weights_skewed.yaml
+@@ -0,0 +1,8 @@
++# Lane weights, test set 2 (PLACEHOLDER, for the share test only): a skewed split of the rest of each batch.
++# Inside a lane, packs share by token count. Relative paths are relative to this file.
++lanes: {code: 0.60, code-adjacent: 0.05, english: 0.20, math: 0.10, science: 0.05}
++always_on:                           # held at this share of EVERY batch's real tokens (exact per batch)
++  - name: indic
++    select: {lane: indic}               # or {language: es} or {packs: [..]} (manifest fields)
++    share: 0.08                        # native Indic (TSAI, 16 Nov)
++    split_csv: ../../../02-data-b/mix/indic_share_v1.csv
+diff --git a/teams/06-performance/correctness/test_mixture_cli.py b/teams/06-performance/correctness/test_mixture_cli.py
+new file mode 100644
+index 000000000..c66190fba
+--- /dev/null
++++ b/teams/06-performance/correctness/test_mixture_cli.py
+@@ -0,0 +1,83 @@
++"""The mixture loader command line: data and weights resolve into one config; show, summary and same run."""
++from __future__ import annotations
++
++import json
++
++import pytest
++import yaml
++
++from dataio.mixture import __main__ as cli
++from test_mixture_loader import LANES, PACKING, RUNTIME, SPECIALS, Corpus
++
++
++def _weights(c, tmp_path):
++    path = tmp_path / "w.yaml"
++    path.write_text(yaml.safe_dump({"lanes": LANES, "always_on": c.always_on()}))
++    return path
++
++
++def _base(tmp_path):
++    path = tmp_path / "base.yaml"
++    path.write_text(yaml.safe_dump({"seed": 7, "stages": [{"from_batch": 0, "seq_len": 64, "rows": 8}],
++                                    "byte_table": str(tmp_path / "c" / "bytes.npz"), "packing": PACKING,
++                                    "runtime": RUNTIME,
++                                    "shards": {"split": "train", "verify": "size", "missing": "error", **SPECIALS},
++                                    "caps": {"max_source_passes": 3}}))
++    return path
++
++
++def test_actions_run_on_a_shard_folder(tmp_path, capsys):
++    """show, summary and same on a shard folder, with one manifest's lane fixed from its domain (--fix-lanes)."""
++    c = Corpus(tmp_path / "c")
++    m = next(p for p in sorted(c.root.glob("*.json")) if "en-web" in p.name)
++    m.write_text(json.dumps(json.loads(m.read_text()) | {"capability_lane": "general_language"}))
++    args = ["--data", str(c.root), "--weights", str(_weights(c, tmp_path)), "--config", str(_base(tmp_path)),
++            "--fix-lanes", "general_language", "--batches", "6", "--work", str(tmp_path / "work")]
++    assert cli.main(["show"] + args) == 0
++    out = capsys.readouterr().out
++    assert "fix-lanes: 1 manifests" in out and "batch 0: 8 rows x 64 tokens" in out and "always on indic" in out
++    fixed = tmp_path / "work" / "fixed_lanes"
++    assert json.loads((fixed / m.name).read_text())["capability_lane"] == "english"
++    assert (fixed / m.name.replace(".json", ".bin")).is_symlink()
++    kept = m.read_text()
++    m.write_text(json.dumps({k: v for k, v in json.loads(kept).items() if k != "domain"}))
++    with pytest.raises(SystemExit, match="no domain to take"):
++        cli.fix_lanes(c.root, tmp_path / "nodomain", "general_language")
++    m.write_text(kept)
++    cfg = yaml.safe_load((tmp_path / "work" / "config.yaml").read_text())
++    assert cfg["shards"]["roots"] == [str(fixed)] and cfg["shards"]["missing"] == "error"   # no --allow-missing
++    assert cfg["runtime"]["index_cache_dir"] == str(tmp_path / "work" / "index-cache")
++    assert cli.main(["summary"] + args) == 0
++    assert '"manifest"' in capsys.readouterr().out
++    assert cli.main(["same"] + args) == 0
++    out = capsys.readouterr().out
++    assert out.count("PASS") >= 4 and "FAIL" not in out
++
++
++def format_pieces(doc, seq_len, lengths, bos=130725, eos=130822):
++    """#890's piece rule for one stored doc (tokens end with EOS), written from Team 5's note (section 2)."""
++    doc = [int(t) for t in doc]
++    return [{"input_ids": [bos if s == 0 else doc[s - 1]] + doc[s:s + seq_len][:-1],
++             "targets": doc[s:s + seq_len],
++             "byte_lengths": [0 if t == eos else int(lengths[t]) for t in doc[s:s + seq_len]],
++             "pos_ids": list(range(len(doc[s:s + seq_len])))} for s in range(0, len(doc), seq_len)]
++
++
++@pytest.mark.parametrize("sid, pack, first", [("en-web-train-000001", "en-web", 40),       # 2nd shard: numbers restart
++                                              ("ind-ta-sangraha-v-train-000000", "ind-ta-sangraha-v", 0)])  # small pack
++def test_pieces_dump_matches_the_890_rule(tmp_path, sid, pack, first):
++    import numpy as np
++    from test_mixture_loader import byte_lengths
++    c = Corpus(tmp_path / "c")
++    args = ["--data", str(c.root), "--weights", str(_weights(c, tmp_path)), "--config", str(_base(tmp_path)),
++            "--seq-len", "16", "--rows", "8", "--batches", "40", "--shard", sid, "--work", str(tmp_path / "work")]
++    assert cli.main(["pieces"] + args) == 0
++    got = json.loads((tmp_path / "work" / "pieces.json").read_text())
++    docs = c.docs[pack][first:]
++    lengths = byte_lengths(np.arange(131072))
++    seen = sorted({p["doc"] for p in got})
++    assert len(seen) >= 2
++    for d in seen:
++        mine = sorted((p for p in got if p["doc"] == d), key=lambda p: p["piece"])
++        want = format_pieces(docs[d], 16, lengths)
++        assert [{k: p[k] for k in want[0]} for p in mine] == want, d
+diff --git a/teams/06-performance/correctness/test_mixture_determinism.py b/teams/06-performance/correctness/test_mixture_determinism.py
+new file mode 100644
+index 000000000..bf6b1da3c
+--- /dev/null
++++ b/teams/06-performance/correctness/test_mixture_determinism.py
+@@ -0,0 +1,113 @@
++"""Determinism: same config and shards give the same bytes across runs, processes, access order, shard layout
++and resume. Across code versions and machines the state's resume check does the guarding (see
++test_resume_refuses_a_loader_that_lays_out_differently). CPU, synthetic shards."""
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import random
++import shutil
++import subprocess
++import sys
++from pathlib import Path
++
++import numpy as np
++import pytest
++import torch
++
++from dataio.mixture import loader as ml
++from test_mixture_loader import Corpus
++
++HERE = Path(__file__).resolve().parent
++PKG = HERE.parent                      # teams/06-performance
++N = 40                                 # batches per check; the small packs pass several epochs in this many
++
++
++def hashes(loader, ns):
++    return [ml.batch_sha256(loader.global_batch(n)) for n in ns]
++
++
++def run_next(config, n=N, log=None):
++    loader = ml.MixtureLoader(config, log_path=log)
++    return [ml.batch_sha256(loader.next()) for _ in range(n)]
++
++
++def digest(items) -> str:
++    return hashlib.sha256("\n".join(items).encode()).hexdigest()
++
++
++@pytest.fixture
++def corpus(tmp_path):
++    return Corpus(tmp_path / "c")
++
++
++# ---- one process: any order, any shard layout, other code using the global RNGs ----------------------------------
++
++def test_same_bytes_in_any_order_and_shard_layout(corpus, tmp_path):
++    cfg = corpus.config()
++    ref = run_next(cfg)
++    assert len(set(ref)) == N and run_next(cfg) == ref                # batches differ; a fresh run is the same
++    order = list(range(N))
++    random.Random(5).shuffle(order)
++    loader = ml.MixtureLoader(cfg)
++    np.random.seed(999), torch.manual_seed(999), random.seed(999)     # other code drawing from the global RNGs
++    for n in order + [N - 1, 0, N - 1, 3, 3]:                         # random order, repeats, jumps across epochs
++        np.random.random(17), torch.rand(3), random.random()
++        assert ml.batch_sha256(loader.global_batch(n)) == ref[n], n
++    files = sorted(p for p in corpus.root.iterdir() if p.name != corpus.csv.name)
++    one, two = tmp_path / "x" / "deep" / "one", tmp_path / "y" / "two"
++    one.mkdir(parents=True)
++    two.mkdir(parents=True)
++    groups = {}
++    for p in files:
++        groups.setdefault(p.name.split(".")[0], []).append(p)
++    for i, sid in enumerate(sorted(groups, reverse=True)):        # written in reverse order, split over two roots
++        for p in reversed(groups[sid]):
++            shutil.copyfile(p, (one if i % 2 else two) / p.name)  # new mtimes, new inodes
++    moved = json.loads(json.dumps(cfg))
++    moved["shards"]["roots"] = [str(two), str(one.parent)]       # other root order, one root a parent dir
++    moved_loader = ml.MixtureLoader(moved)
++    assert moved_loader.manifest == ml.MixtureLoader(cfg).manifest and hashes(moved_loader, range(N)) == ref
++
++
++# ---- separate processes --------------------------------------------------------------------------------------------
++
++CHILD = r"""
++import json, random, sys
++import numpy as np, torch
++from dataio.mixture import loader as ml
++cfg_path, out_path, mode, k = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
++np.random.seed(k); torch.manual_seed(k); random.seed(k); torch.set_num_threads(1 + k % 3)
++cfg = json.load(open(cfg_path))
++loader = ml.MixtureLoader(cfg, log_path=out_path + ".log")
++if mode == "resume":
++    loader.load_state_dict(json.load(open(out_path + ".state_in")))
++hs = [ml.batch_sha256(loader.next()) for _ in range(int(sys.argv[5]))]
++json.dump({"hashes": hs, "state": loader.state_dict(), "hash_of_str": hash("probe")}, open(out_path, "w"))
++"""
++
++
++def child(tmp_path, cfg, name, k, n, mode="run", state=None):
++    cfg_path, out = tmp_path / f"{name}.cfg.json", tmp_path / f"{name}.json"
++    cfg_path.write_text(json.dumps(cfg))
++    if state is not None:
++        Path(str(out) + ".state_in").write_text(json.dumps(state))
++    env = dict(os.environ, PYTHONHASHSEED=str(k), PYTHONPATH=str(PKG))
++    subprocess.run([sys.executable, "-c", CHILD, str(cfg_path), str(out), mode, str(k), str(n)],
++                   cwd=tmp_path, env=env, check=True, timeout=300)
++    return json.loads(out.read_text()), Path(str(out) + ".log").read_bytes()
++
++
++def test_separate_processes_agree_and_resume(corpus, tmp_path):
++    """Other PYTHONHASHSEED, global seeds and thread counts per process: same batches, same log; a run stopped at
++    N/2 and resumed in a new process continues with the same batches."""
++    cfg = corpus.config()
++    ref = run_next(cfg)
++    a, log_a = child(tmp_path, cfg, "a", 1, N)
++    b, log_b = child(tmp_path, cfg, "b", 2, N)
++    assert a["hash_of_str"] != b["hash_of_str"]                   # the hash seed really differed
++    assert a["hashes"] == b["hashes"] == ref and log_a == log_b
++    first, _ = child(tmp_path, cfg, "first", 3, N // 2)
++    second, _ = child(tmp_path, cfg, "second", 4, N - N // 2, mode="resume", state=first["state"])
++    assert first["hashes"] + second["hashes"] == ref
+diff --git a/teams/06-performance/correctness/test_mixture_loader.py b/teams/06-performance/correctness/test_mixture_loader.py
+new file mode 100644
+index 000000000..b6c8d6d70
+--- /dev/null
++++ b/teams/06-performance/correctness/test_mixture_loader.py
+@@ -0,0 +1,801 @@
++"""Mixture loader (dataio/mixture/loader.py, dataio/shards.py) on synthetic shard-v1 data. CPU only, no download.
++
++Every non-EOS token id in the fixture is unique, and the fixture keeps each pack's docs, so every piece is checked
++against the #890 format rules from the stored document alone.
++"""
++from __future__ import annotations
++
++import hashlib
++import importlib.util
++import json
++import os
++from pathlib import Path
++
++import numpy as np
++import pytest
++import torch
++import yaml
++
++from dataio.mixture import config as mixture_config, loader as ml
++from dataio.prepare_fineweb import write_shard
++from dataio.mixture.shards import manifest_sha256, read_shard, read_shards
++
++REPO = Path(__file__).resolve().parents[3]
++CONTRACT = REPO / "teams" / "07-infrastructure" / "ckpt" / "loader_contract.py"
++
++# pack: (lane, language, docs per shard)
++PACKS = {
++    "code-go": ("code", "go", [40, 30]),
++    "code-py": ("code", "python", [60]),
++    "cadj-commits": ("code-adjacent", "code", [50]),
++    "en-web": ("english", "en", [40, 40]),
++    "math-web": ("math", "en", [60]),
++    "sci-pdf": ("science", "en", [50]),
++    "ind-hi-fw2": ("indic", "hi", [40]),
++    "ind-hi-hplt": ("indic", "hi", [30]),
++    "ind-ta-sangraha-v": ("indic", "ta", [30]),
++    "ind-hi-sangraha-s": ("indic", "hi", [20]),          # translated; inside the 8% (TSAI), so in the split
++}
++P1536_SHA256 = "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b"   # the fixture's tokenizer
++EOS_ID = 130822
++PACKING = {"pool": 16, "always_on": {"min_windows": 64, "max_windows": 256, "span_batches": [2, 8],
++                                    "max_wait_batches": 2}}
++RUNTIME = {"snapshot_every": 64, "max_open_shards": 256, "resume_check_batches": 2, "index_cache_dir": None}
++SPECIALS = {"tokenizer_sha256": P1536_SHA256, "eos_id": EOS_ID, "bos_id": 130725, "pad_id": 130726}
++LANES = {"code": 0.4, "code-adjacent": 0.1, "english": 0.3, "math": 0.1, "science": 0.1}
++SPLIT = [("hi", "ind-hi-fw2 ind-hi-hplt ind-hi-sangraha-s", 5.0), ("ta", "ind-ta-sangraha-v", 3.0),
++         ("ml", "no shard", 0.0)]
++
++
++def byte_lengths(ids):
++    """The fixture's bytes per token id (EOS has 13 in the table, as in Team 4's; the loader must give 0)."""
++    ids = np.asarray(ids)
++    return np.where(ids == EOS_ID, 13, ids % 5 + 1)
++
++
++class Fixed:
++    """integers(lo, hi) from a fixed list of doc lengths (cycled), for exact window edges."""
++
++    def __init__(self, values):
++        self.values, self.i = list(values), 0
++
++    def integers(self, lo, hi):
++        v = self.values[self.i % len(self.values)]
++        self.i += 1
++        return v
++
++
++class Corpus:
++    """Synthetic shard-v1 files in a directory, plus the ground truth: each pack's docs in DocTable order."""
++
++    def __init__(self, root: Path, packs=PACKS, seed=0, max_len=60, split_rows=SPLIT, extra_split=None, rng=None,
++                 sources=None):
++        """rng: any object with integers(lo, hi); default numpy default_rng(seed).
++        sources: pack -> manifest source_id."""
++        self.root, self.docs, self.sources = root, {}, sources or {}
++        root.mkdir(parents=True, exist_ok=True)
++        rng, nxt = rng or np.random.default_rng(seed), 1
++        self.lut = np.full((EOS_ID, 3), -1, dtype=np.int64)          # id -> (pack index, doc, offset)
++        self.names = sorted(packs)
++        for pi, pack in enumerate(self.names):
++            lane, lang, per_shard = packs[pack]
++            self.docs[pack] = []
++            for si, n_docs in enumerate(per_shard):
++                toks, starts = [], [0]
++                for _ in range(n_docs):
++                    n = int(rng.integers(1, max_len))
++                    ids = np.arange(nxt, nxt + n, dtype=np.int64)
++                    nxt += n
++                    assert nxt < EOS_ID
++                    d = len(self.docs[pack])
++                    self.lut[ids] = np.stack([np.full(n, pi), np.full(n, d), np.arange(n)], 1)
++                    doc = np.concatenate([ids, [EOS_ID]])
++                    self.docs[pack].append(doc)
++                    toks.append(doc)
++                    starts.append(starts[-1] + len(doc))
++                self._write(pack, lane, lang, si, np.concatenate(toks), np.array(starts, dtype=np.int64), "train")
++            if extra_split == pack:
++                self._write(pack, lane, lang, 0, np.array([5, EOS_ID]), np.array([0, 2], dtype=np.int64),
++                            "validation")
++        self.byte_table = root / "bytes.npz"            # Team 4's table format: lengths per id, tokenizer sha
++        np.savez(self.byte_table, lengths=byte_lengths(np.arange(131072)).astype(np.int16),
++                 tokenizer_sha256=np.array(P1536_SHA256))
++        self.csv = root / "indic_share.csv"
++        lines = ["lang,packs,native_tokens,share_of_native_tokens,share_of_batch_pct"]
++        lines += [f"{lang},{p},0,0%,{pct}" for lang, p, pct in split_rows]
++        self.csv.write_text("\n".join(lines) + "\n")
++
++    def _write(self, pack, lane, lang, num, tokens, idx, split):
++        sid = f"{pack}-{split}-{num:06d}"
++        write_shard(self.root / f"{sid}.bin", tokens)
++        np.save(self.root / f"{sid}.idx.npy", idx)
++        sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
++        m = {"schema_version": "shard-v1", "dataset_version": "test", "shard_id": sid,
++             "format": "brahmic_u32_v2+doc_index", "token_dtype": "uint32", "payload_uri": f"{sid}.bin",
++             "payload_sha256": sha(self.root / f"{sid}.bin"), "payload_bytes": 1024 + 4 * len(tokens),
++             "index_uri": f"{sid}.idx.npy", "index_sha256": sha(self.root / f"{sid}.idx.npy"),
++             "doc_count": len(idx) - 1, "token_count": len(tokens), "eos_token_id": EOS_ID,
++             "tokenizer_sha256": P1536_SHA256, "pack_id": pack, "language": lang, "script": "Latn",
++             "domain": lane, "capability_lane": lane, "split": split}
++        if pack in self.sources:
++            m["source_id"] = self.sources[pack]
++        (self.root / f"{sid}.json").write_text(json.dumps(m, indent=1))
++
++    def always_on(self, share=0.08):
++        return [{"name": "indic", "select": {"lane": "indic"}, "share": share, "split_csv": str(self.csv)}]
++
++    def config(self, rows=8, seq_len=64, stages=None, caps=None, lanes=LANES, missing="error", total=None, seed=7,
++               always_on=None):
++        return {"seed": seed, "byte_table": str(self.byte_table), "packing": json.loads(json.dumps(PACKING)),
++                "runtime": dict(RUNTIME), "shards": {"roots": [str(self.root)], "split": "train", "verify": "size",
++                                                     "missing": missing, **SPECIALS},
++                "stages": stages or [{"from_batch": 0, "seq_len": seq_len, "rows": rows}],
++                "total_batches": total,
++                "weights": {"lanes": dict(lanes), "always_on": self.always_on() if always_on is None else always_on},
++                "caps": caps if caps is not None else {}}
++
++
++@pytest.fixture
++def corpus(tmp_path):
++    return Corpus(tmp_path)
++
++
++def check_pieces(c: Corpus, batch, loader, n):
++    """Every piece of every row follows the #890 rules, checked against the stored doc: targets are the doc's
++    tokens (EOS last), inputs are BOS or the previous token then targets[:-1], bytes from the table with EOS 0,
++    doc_ids 1, 2, ... per row, pos_ids from 0; windows start at multiples of seq_len; the rest of a row is padding.
++    Returns tokens per pack."""
++    layout = loader.layout(n)
++    seq_len = layout.stage.seq_len
++    assert batch.shape == (layout.stage.rows, 5, seq_len) and batch.dtype == torch.int64
++    per_pack, filled = {}, np.zeros(batch.shape[0], dtype=np.int64)
++    k = {}
++    for j in range(len(layout.length)):
++        pack = loader.packs[int(layout.pack[j])]
++        d, off, m, r, col = (int(v[j]) for v in (layout.doc, layout.off, layout.length, layout.row, layout.col))
++        doc = c.docs[pack][d]
++        k[r] = k.get(r, 0) + 1
++        assert 1 <= m <= seq_len and col == filled[r] and off % seq_len == 0 and m == min(seq_len, len(doc) - off)
++        tg = doc[off:off + m]
++        x = batch[r]
++        assert (x[1, col:col + m].numpy() == tg).all()
++        assert x[0, col].item() == (loader.bos if off == 0 else doc[off - 1])
++        assert (x[0, col + 1:col + m].numpy() == tg[:-1]).all()
++        assert (x[2, col:col + m].numpy() == np.where(tg == EOS_ID, 0, byte_lengths(tg))).all()
++        assert (x[3, col:col + m] == k[r]).all() and (x[4, col:col + m].numpy() == np.arange(m)).all()
++        filled[r] += m
++        per_pack[pack] = per_pack.get(pack, 0) + m
++    for r in range(batch.shape[0]):
++        pad = batch[r, :, int(filled[r]):]
++        assert (pad[0] == loader.pad).all() and (pad[1] == ml.IGNORE).all() and (pad[2:] == 0).all()
++    return per_pack
++
++
++def with_packing(cfg, **kw):
++    """cfg with packing values replaced (pool at the top, the rest under always_on)."""
++    for k, v in kw.items():
++        (cfg["packing"] if k == "pool" else cfg["packing"]["always_on"])[k] = v
++    return cfg
++
++
++def nonzero(d):
++    return {k: v for k, v in d.items() if v}
++
++
++def ranks_to_global(loaders, n):
++    """Global batch n rebuilt from ranks: global row k is rank k % world, local row k // world."""
++    world = len(loaders)
++    parts = [x.batch(n) for x in loaders]
++    rows = [parts[k % world][k // world] for k in range(sum(len(p) for p in parts))]
++    return torch.stack(rows)
++
++
++# ---- pieces and shares ---------------------------------------------------------------------------------------------
++
++@pytest.mark.parametrize("seq_len", [16, 61, 100])
++def test_pieces_follow_the_890_format(tmp_path, seq_len):
++    """Every piece checked against its stored doc, with docs of L - 1, L and L + 1 tokens plus EOS (L = seq_len): a
++    doc of L + 1 tokens ends in a one-token EOS piece."""
++    c = Corpus(tmp_path / "c", rng=Fixed([seq_len - 1, seq_len, seq_len + 1, 7, 30]))
++    loader = ml.MixtureLoader(c.config(rows=4, seq_len=seq_len))
++    seen = set()
++    for n in range(8):
++        check_pieces(c, loader.global_batch(n), loader, n)
++        layout = loader.layout(n)
++        seen |= {(int(m), int(o)) for m, o in zip(layout.length, layout.off)}
++    assert (1, seq_len) in seen
++    f = ml.fields(loader.global_batch(0))
++    assert list(f) == list(ml.FIELDS) and f["doc_ids"].dtype == f["pos_ids"].dtype == torch.int32
++    assert ((f["targets"] == ml.IGNORE) == (f["doc_ids"] == 0)).all()
++    assert (f["byte_lengths"][f["targets"] == EOS_ID] == 0).all()
++
++
++def batch_share(loader, comp, name):
++    e = next(x for x in loader.always_on if x["name"] == name)
++    return sum(comp["by_pack"][pk] for pk in e["packs"])
++
++
++@pytest.mark.parametrize("share", [0.05, 0.20])
++def test_always_on_share_holds_in_every_batch(corpus, share):
++    """Within 1.5% of each batch's real tokens on this tiny corpus (docs up to 61 tokens in 2,048-token batches bound
++    it; on the sample at 32 x 4096 it is within 0.05 points); exact over the run."""
++    loader = ml.MixtureLoader(corpus.config(rows=8, seq_len=256, always_on=corpus.always_on(share)))
++    assert "ind-hi-sangraha-s" in loader.weights
++    total = got_all = 0
++    for n in range(60):
++        comp = loader.composition(n)
++        got = batch_share(loader, comp, "indic")
++        assert abs(got - share * comp["tokens"]) <= 0.015 * comp["tokens"], (n, got)
++        assert comp["always_on"]["indic"]["share"] == pytest.approx(got / comp["tokens"], abs=1e-6)
++        total, got_all = total + comp["tokens"], got_all + got
++    assert abs(got_all / total - share) < 0.002
++    check_pieces(corpus, loader.global_batch(59), loader, 59)
++
++
++def test_always_on_selections(corpus):
++    """A language across lanes and a pack list together; a whole lane; no entry at all."""
++    entries = [{"name": "english", "select": {"language": "en"}, "share": 0.11},
++               {"name": "go", "select": {"packs": ["code-go"]}, "share": 0.05}]
++    cfg = corpus.config(rows=8, seq_len=256, always_on=entries, lanes={"code": 1, "code-adjacent": 1})
++    loader = ml.MixtureLoader(cfg)
++    assert {e["name"]: sorted(e["packs"]) for e in loader.always_on} == {"english": ["en-web", "math-web", "sci-pdf"],
++                                                                    "go": ["code-go"]}
++    for n in range(40):
++        comp = loader.composition(n)
++        assert abs(batch_share(loader, comp, "english") - 0.11 * comp["tokens"]) <= 0.01 * comp["tokens"]
++        assert abs(batch_share(loader, comp, "go") - 0.05 * comp["tokens"]) <= 0.01 * comp["tokens"]
++    maths = ml.MixtureLoader(corpus.config(always_on=[{"name": "maths", "select": {"lane": "math"}, "share": 0.11}]))
++    assert maths.always_on[0]["packs"] == ["math-web"]
++    assert any("lane math: all its packs are always on" in x for x in maths.notes)
++    plain = ml.MixtureLoader(corpus.config(always_on=[], lanes=dict(LANES, indic=0.1)))
++    assert plain.always_on == [] and plain.composition(3)["always_on"] == {}
++
++
++WEIGHT_SETS = {
++    "equal": {"code": 1, "code-adjacent": 1, "english": 1, "math": 1, "science": 1},
++    "skewed": {"code": 0.60, "code-adjacent": 0.05, "english": 0.20, "math": 0.10, "science": 0.05},
++}
++
++
++def _weights_file(c, tmp_path, name, fmt):
++    path = tmp_path / "w" / f"{name}.{fmt}"
++    path.parent.mkdir(exist_ok=True)
++    data = {"lanes": WEIGHT_SETS[name], "always_on": [{"name": "indic", "select": {"lane": "indic"}, "share": 0.08,
++                                                        "split_csv": f"../c/{c.csv.name}"}]}
++    path.write_text(json.dumps(data) if fmt == "json" else yaml.safe_dump(data))
++    cfg = c.config()
++    cfg["weights"] = {"file": str(path)}
++    return cfg, path
++
++
++@pytest.mark.parametrize("name", sorted(WEIGHT_SETS))
++def test_lane_shares_over_the_run(tmp_path, name):
++    """Stated tolerance: over the run each lane within 1% of its share of the tokens read; each pack within its
++    pool span ((pool + max_windows + 1) x seq_len tokens) at every batch."""
++    c = Corpus(tmp_path / "c")
++    cfg, path = _weights_file(c, tmp_path, name, "yaml")
++    loader = ml.MixtureLoader(cfg)
++    w = WEIGHT_SETS[name]
++    target = {lane: 0.92 * v / sum(w.values()) for lane, v in w.items()} | {"indic": 0.08}
++    tol = (loader.pool_size + loader.always_max + 1) * 64
++    total, lanes, packs = 0, dict.fromkeys(target, 0), {}
++    for n in range(40):
++        by_pack = check_pieces(c, loader.global_batch(n), loader, n)
++        comp = loader.composition(n)
++        assert by_pack == nonzero(comp["by_pack"])
++        total += comp["tokens"]
++        for p, v in by_pack.items():
++            lanes[loader.tables[p].lane] += v
++            packs[p] = packs.get(p, 0) + v
++        for p, share in loader.weights.items():
++            assert abs(packs.get(p, 0) - share * total) <= tol, (n, p)
++    for lane, share in target.items():
++        assert abs(lanes[lane] / total - share) < 0.01, lane
++    sha = hashlib.sha256(path.read_bytes()).hexdigest()
++    assert loader.header()["weights_file"] == {"name": path.name, "sha256": sha}
++    from_json = ml.MixtureLoader(_weights_file(c, tmp_path, name, "json")[0]).config_sha256
++    inline = ml.MixtureLoader(c.config(lanes=w)).config_sha256
++    assert loader.config_sha256 == from_json == inline              # same weights, same fingerprint, any source
++
++
++# ---- epochs and caps -----------------------------------------------------------------------------------------------
++
++def test_epochs_read_every_doc_once(tmp_path):
++    """Each epoch places every doc once in a new order; a tiny pack never pools a doc from two epochs; adding a
++    pack leaves the other packs' order unchanged."""
++    c = Corpus(tmp_path / "c")
++    loader = ml.MixtureLoader(c.config())
++    cover = {p: {d: np.zeros(int(loader.tables[p].length[d]), dtype=np.int64) for d in range(loader.tables[p].docs)}
++             for p in ("code-go", "math-web")}
++    for n in range(120):                                          # several epochs of both packs
++        layout = loader.layout(n)
++        for j in range(len(layout.length)):
++            p = loader.packs[int(layout.pack[j])]
++            if p in cover:
++                d, off, m = int(layout.doc[j]), int(layout.off[j]), int(layout.length[j])
++                cover[p][d][off:off + m] += 1
++    for p, docs in cover.items():                                 # every token of every doc read c or c + 1 times
++        reads = [int(v.min()) for v in docs.values()]
++        assert all(v.max() - v.min() <= 1 for v in docs.values()) and max(reads) - min(reads) <= 1, p
++        assert min(reads) >= 2, p
++        e0, e1 = loader._epoch(p, 0)[0], loader._epoch(p, 1)[0]
++        assert sorted(e0) == sorted(e1) == list(range(loader.tables[p].docs)) and (e0 != e1).any()
++    tiny = Corpus(tmp_path / "t", packs=dict(PACKS, **{"math-web": ("math", "en", [3])}), max_len=5)
++    tiny_loader = ml.MixtureLoader(tiny.config())
++    i, read = tiny_loader.pack_ix["math-web"], 0
++    for n in range(40):
++        layout = tiny_loader.layout(n)
++        read += int(layout.length[layout.pack == i].sum())
++        seen = {}
++        for p, x, _, d, _, _ in tiny_loader._plan_at(n + 1).pool:
++            seen.setdefault((p, d), set()).add(x // tiny_loader._supply_of[p])
++        assert all(len(e) == 1 for e in seen.values())
++    assert read / tiny_loader.supply["math-web"] > 3
++    more = Corpus(tmp_path / "m", packs=dict(PACKS, **{"code-rs": ("code", "rust", [30])}))
++    assert (loader._epoch("en-web", 3)[0] == ml.MixtureLoader(more.config())._epoch("en-web", 3)[0]).all()
++
++
++def run_to_cap(loader, why=None):
++    """The first batch the caps refuse; why (a list) gets the CapReached message."""
++    n = 0
++    while True:
++        try:
++            loader.layout(n)
++        except ml.CapReached as e:
++            if why is not None:
++                why.append(str(e))
++            return n
++        n += 1
++
++
++def _state_at(cfg, n):
++    loader = ml.MixtureLoader(cfg)
++    for _ in range(n):
++        loader.next()
++    return loader.state_dict()
++
++
++@pytest.mark.parametrize("caps, limit", [({"max_source_passes": 2, "max_dataset_epochs": 4}, 2),
++                                         ({"max_dataset_epochs": 4, "prior_epochs": {"math-web": 3.5}}, None)])
++def test_caps_stop_before_any_pack_passes_its_cap(corpus, caps, limit):
++    loader = ml.MixtureLoader(corpus.config(caps=caps))
++    why = []
++    stop = run_to_cap(loader, why)
++    passes = loader.passes(stop)
++    if limit:
++        assert max(passes.values()) <= limit
++    else:                                                          # 3.5 epochs before this run, 4 in all
++        assert "3.5 before" in why[0] and 3.5 + passes["math-web"] <= 4
++        assert loader.composition(stop - 1)["source_epochs"]["math-web"] <= 4
++    a = ml.MixtureLoader(corpus.config(caps=caps))
++    a.load_state_dict(_state_at(corpus.config(caps=caps), stop))
++    with pytest.raises(ml.CapReached):
++        a.next()
++    ml.MixtureLoader(corpus.config(caps=caps, total=stop))             # exact: every batch up to stop can be laid out
++    with pytest.raises(ValueError, match="exceeds the caps"):
++        ml.MixtureLoader(corpus.config(caps=caps, total=stop + 1))
++
++
++def test_source_cap_binds_on_its_most_read_pack(tmp_path):
++    """Two packs of one source at different rates: the cap holds on each pack, not only on the source mean."""
++    c = Corpus(tmp_path / "c", sources={"en-web": "hub/web", "math-web": "hub/web"})
++    loader = ml.MixtureLoader(c.config(caps={"max_source_passes": 1}))
++    n = run_to_cap(loader)
++    per = loader.passes(n)
++    assert max(per.values()) <= 1
++    line = loader.composition(n - 1)
++    assert line["source_passes"]["hub/web"] == pytest.approx(max(line["passes"]["en-web"], line["passes"]["math-web"]))
++    assert line["source_passes_mean"]["hub/web"] < line["source_passes"]["hub/web"]          # rates differ
++    assert any("source id = pack id" in x and "code-go" in x for x in loader.notes)   # the assumption is noted
++
++
++# ---- state, resume, stages, ranks, contract ------------------------------------------------------------------------
++
++def test_state_random_access_peek_skip_and_refusals(corpus):
++    run = ml.MixtureLoader(corpus.config())
++    ref = [run.next() for _ in range(70)]                          # past a plan snapshot (every 64 batches)
++    jump = ml.MixtureLoader(corpus.config())
++    for n in (69, 14, 66, 0, 64):
++        assert torch.equal(jump.batch(n), ref[n]), n
++    loader = ml.MixtureLoader(corpus.config())
++    for _ in range(3):
++        loader.next()
++    peek = loader.next_batch_id()
++    assert loader.next_batch_id() == peek and peek["position"] == 3 and peek["sha256"] == ml.batch_sha256(ref[3])
++    st = json.loads(json.dumps(loader.state_dict()))
++    assert set(st) == ml.STATE_KEYS == {"position", "skip", "manifest", "config_sha256", "config", "stages", "plan",
++                                        "next_layouts"}
++    assert [x["n"] for x in st["next_layouts"]] == [3, 4]
++    assert st["plan"]["n"] == 3
++    loader.add_skip(2)
++    assert loader.next_batch_id()["position"] == 5 and torch.equal(loader.next(), ref[5])
++    L2 = ml.MixtureLoader(corpus.config())
++    L2.load_state_dict(json.loads(json.dumps(loader.state_dict())))
++    assert torch.equal(L2.next(), ref[6])
++    calls = []
++    real = L2._step
++    L2.next_batch_id()
++    L2._step = lambda plan, **kw: (kw.get("snapshot", True) and calls.append(plan.n)) or real(plan, **kw)
++    assert L2.state_dict()["plan"]["n"] == 7 and calls == []         # no replay after a peek (look-ahead only)
++    for bad in (dict(st, manifest="0" * 64), dict(st, config_sha256="0" * 64), dict(st, schema="old"),
++                {k: v for k, v in st.items() if k != "next_layouts"}, dict(st, next_layouts=[]),
++                dict(st, position=4)):
++        with pytest.raises(ValueError):
++            ml.MixtureLoader(corpus.config()).load_state_dict(bad)
++    for plan in ({k: v for k, v in st["plan"].items() if k != "rows"}, dict(st["plan"], pool=[[0, 1]])):
++        with pytest.raises(ValueError, match="malformed"):
++            ml.MixtureLoader(corpus.config()).load_state_dict(dict(st, plan=plan))
++    with pytest.raises(ValueError, match=r"config differs from this loader's: seed: 7 -> 8$"):
++        ml.MixtureLoader(corpus.config(seed=8)).load_state_dict(st)
++    with pytest.raises(ValueError, match=r"packing.pool: 16 -> 8"):
++        ml.MixtureLoader(with_packing(corpus.config(), pool=8)).load_state_dict(st)
++    with pytest.raises(ValueError, match=r"per-pack shares .* changed"):
++        ml.MixtureLoader(corpus.config(lanes=dict(LANES, code=0.5))).load_state_dict(st)
++
++
++def test_stages_change_shape_and_resume(corpus):
++    one = ml.MixtureLoader(corpus.config())
++    stages = [{"from_batch": 0, "seq_len": 64, "rows": 8}, {"from_batch": 5, "seq_len": 128, "rows": 2}]
++    two = ml.MixtureLoader(corpus.config(stages=stages))
++    for n in range(5):
++        assert torch.equal(one.batch(n), two.batch(n))
++    assert two.global_batch(5).shape == (2, 5, 128) and (two.layout(5).length <= 128).all()
++    assert one.config_sha256 == two.config_sha256                         # stages are checked by position instead
++    for pos in (0, 3, 5):                                           # nothing before the new stage differs
++        two.load_state_dict(_state_at(corpus.config(), pos))
++        assert two.next_batch_id()["position"] == pos
++    for pos in (6, 9):                                              # batch 5 was already read with the old shape
++        with pytest.raises(ValueError, match="stages before position"):
++            two.load_state_dict(_state_at(corpus.config(), pos))
++    short = ml.MixtureLoader(corpus.config(stages=[{"from_batch": 0, "seq_len": 64, "rows": 8},
++                                               {"from_batch": 3, "seq_len": 16, "rows": 8}]))
++    for n in range(3, 8):                                           # pooled 64-token windows split to fit 16
++        assert (short.layout(n).length <= 16).all()
++        assert len(short._plan_at(n + 1).pool) <= short.pool_size + short.always_max
++
++
++def _contract():
++    spec = importlib.util.spec_from_file_location("loader_contract", CONTRACT)
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++@pytest.mark.parametrize("world", [1, 2, 4])
++def test_team7_contract_and_world_sizes(corpus, tmp_path, monkeypatch, world):
++    cfg = corpus.config()
++    assert _contract().check(lambda r, w: ml.MixtureLoader(cfg, dp_rank=r, dp_world=w), world=world) == []
++    one = ml.MixtureLoader(cfg)
++    ranks = [ml.MixtureLoader(cfg, dp_rank=r, dp_world=world) for r in range(world)]
++    for n in (0, 5, 17):
++        assert torch.equal(ranks_to_global(ranks, n), one.global_batch(n))
++    for r in ranks:                                                       # move every rank to batch 3
++        for _ in range(3):
++            r.next()
++    ids = [r.next_batch_id() for r in ranks]                              # the Checkpointer compares these across
++    assert ids == [{"position": 3, "sha256": ml.batch_sha256(one.global_batch(3))}] * world   # ranks at restore
++    path = tmp_path / "mixture.yaml"
++    path.write_text(yaml.safe_dump(cfg))
++    monkeypatch.setenv("G6_MIXTURE_CONFIG", str(path))
++    assert ml.make_loader is ml.contract_factory
++    x = ml.contract_factory(0, world)
++    x.next()
++    assert torch.equal(x.next_batch_full(), one.global_batch(1)) and x.next_batch_id()["position"] == 1
++    with pytest.raises(AssertionError):
++        ml.MixtureLoader(corpus.config(rows=6), dp_rank=0, dp_world=4)
++
++
++def test_resume_refuses_a_loader_that_lays_out_differently(corpus):
++    """The state carries the next batches' layouts: a loader that would lay them out differently from the saved run
++    (here the same config with another packing rule, as after a code change) is refused; the same loader resumes."""
++    cfg = corpus.config()
++    st = _state_at(cfg, 5)
++    changed = ml.MixtureLoader(cfg)
++    changed._rest_wait_rows = 1                                     # same config, other behaviour
++    with pytest.raises(ValueError, match="lays out batch 5 differently"):
++        changed.load_state_dict(st)
++    same = ml.MixtureLoader(cfg)
++    same.load_state_dict(st)
++    assert torch.equal(same.next(), ml.MixtureLoader(cfg).batch(5))
++    forged = json.loads(json.dumps(st))
++    forged["next_layouts"][1]["sha256"] = "0" * 64
++    with pytest.raises(ValueError, match="lays out batch 6 differently"):
++        ml.MixtureLoader(cfg).load_state_dict(forged)
++
++
++# ---- config: everything from the config, refused when wrong --------------------------------------------------------
++
++def test_config_values_and_errors(corpus, tmp_path_factory):
++    tmp_path = tmp_path_factory.mktemp("cfg")
++    def cfg_with(fn):
++        c = corpus.config()
++        fn(c)
++        return c
++
++    bad_table = tmp_path / "other.npz"
++    np.savez(bad_table, lengths=np.ones(131072, dtype=np.int16), tokenizer_sha256=np.array("0" * 64))
++    small = tmp_path / "small.npz"
++    np.savez(small, lengths=np.ones(100, dtype=np.int16), tokenizer_sha256=np.array(P1536_SHA256))
++    bad_file = tmp_path / "bad.yaml"
++    bad_file.write_text("lanes: {code: 1}\nseed: 3\n")
++    ao = lambda entries: (lambda c: c["weights"].update(always_on=entries))
++    cases = [
++        (lambda c: c.update(pool=16), r"config: missing \[\], unknown \['pool'\]"),
++        (lambda c: c.update(sources={}), r"unknown \['sources'\]"),
++        (lambda c: c.pop("seed"), r"config: missing \['seed'\]"),
++        (lambda c: c.pop("packing"), r"config: missing \['packing'\]"),
++        (lambda c: c.pop("runtime"), r"config: missing \['runtime'\]"),
++        (lambda c: c["packing"]["always_on"].pop("max_wait_batches"), "missing"),
++        (lambda c: c["packing"].update(pool=0), "need pool >= 1"),
++        (lambda c: c["shards"].pop("bos_id"), r"shards: missing \['bos_id'\]"),
++        (lambda c: c["shards"].pop("tokenizer_sha256"), r"shards: missing \['tokenizer_sha256'\]"),
++        (lambda c: c["shards"].update(missin="x"), r"shards: missing \[\], unknown \['missin'\]"),
++        (lambda c: c["shards"].update(roots=["$G6_NOT_SET_ANYWHERE/shards"]), "environment variable that is not set"),
++        (lambda c: c["shards"].update(roots=["relative/shards"]), "relative path .* in a config given as a dict"),
++        (lambda c: c.update(stages=[{"seq_len": 64, "rows": 8}]), "each stage is"),
++        (lambda c: c.update(byte_table=str(bad_table)), "byte table is for tokenizer"),
++        (lambda c: c.pop("byte_table"), "byte_table"),
++        (lambda c: c.update(byte_table=str(small)), "outside the byte table"),
++        (lambda c: c["weights"].update(lanes="supply"), "a dict of lane weights"),
++        (lambda c: c["weights"].update(indic={"share": 0.08}), "weights: unknown keys"),
++        (lambda c: c.update(weights={"file": "x.yaml", "lanes": {}}), "not both"),
++        (lambda c: c.update(weights={"file": str(bad_file)}), "a weights file holds"),
++        (lambda c: c["weights"]["lanes"].update(poetry=0.1), "lane poetry"),
++        (lambda c: c.update(caps={"datasets": {}}), "caps: unknown keys"),
++        (lambda c: c.update(caps={"max_dataset_epochs": 4, "prior_epochs": {"typo": 1}}), "not a source"),
++        (ao([{"name": "a", "select": {"lane": "indic"}, "share": 0.08},
++             {"name": "b", "select": {"language": "hi"}, "share": 0.02}]), "also selected by always_on a"),
++        (ao([{"name": "a", "select": {"lane": "math"}, "share": 0.6},
++             {"name": "b", "select": {"lane": "science"}, "share": 0.5}]), "add up to"),
++        (ao([{"name": "a", "select": {"lane": "poetry"}, "share": 0.1}]), "selects no pack"),
++        (ao([{"name": "a", "select": {"script": "Latn"}, "share": 0.1}]), "select is one of"),
++        (ao([{"name": "a", "select": {"lane": "math"}, "share": 0}]), "need 0 < share < 1"),
++        (ao([{"name": "a", "select": {"lane": "math"}}]), "needs name, select, share"),
++        (ao([{"name": "a", "select": {"lane": "math"}, "share": 0.1},
++             {"name": "a", "select": {"lane": "science"}, "share": 0.1}]), "name used twice"),
++        (ao([{"name": "a", "select": {"language": "en"}, "share": 0.1, "split_csv": str(corpus.csv)}]),
++         "does not match"),
++    ]
++    for fn, msg in cases:
++        with pytest.raises(ValueError, match=msg):
++            ml.MixtureLoader(cfg_with(fn)).global_batch(0)
++    gap = Corpus(tmp_path_factory.mktemp("bn"), split_rows=SPLIT + [("bn", "ind-bn-fw2", 1.0)])
++    with pytest.raises(ValueError, match="ind-bn-fw2"):
++        ml.MixtureLoader(gap.config())
++    assert any("ind-bn-fw2" in n for n in ml.MixtureLoader(gap.config(missing="renormalise")).notes)
++    wrong_lang = Corpus(tmp_path_factory.mktemp("lang"),                 # a Tamil pack filed under hi
++                        split_rows=[("hi", "ind-hi-fw2 ind-hi-hplt ind-hi-sangraha-s ind-ta-sangraha-v", 5.0)])
++    with pytest.raises(ValueError, match="lists pack ind-ta-sangraha-v under hi, but its manifests say language ta"):
++        ml.MixtureLoader(wrong_lang.config())
++    unlisted = Corpus(tmp_path_factory.mktemp("unlisted"),                # a matching pack left out of the split
++                      split_rows=[("hi", "ind-hi-fw2 ind-hi-hplt", 5.0)] + SPLIT[1:])
++    with pytest.raises(ValueError, match=r"packs \['ind-hi-sangraha-s'\] match select .* not in indic_share.csv"):
++        ml.MixtureLoader(unlisted.config())
++    assert any("ind-hi-sangraha-s" in n and "not in the split" in n
++               for n in ml.MixtureLoader(unlisted.config(missing="renormalise")).notes)
++
++    base = ml.MixtureLoader(corpus.config())                 # packing and specials change the config fingerprint ...
++    for kw in ({"pool": 8}, {"min_windows": 16}, {"span_batches": [1, 4]}, {"max_wait_batches": 4}):
++        assert ml.MixtureLoader(with_packing(corpus.config(), **kw)).config_sha256 != base.config_sha256, kw
++    specials = ml.MixtureLoader(cfg_with(lambda c: c["shards"].update(bos_id=7, pad_id=9)))
++    assert specials.config_sha256 != base.config_sha256
++    fast = ml.MixtureLoader(cfg_with(lambda c: c["runtime"].update(snapshot_every=1, max_open_shards=2)))
++    assert fast.config_sha256 == base.config_sha256                                      # ... runtime values do not
++    for n in (0, 7, 3, 12):
++        assert torch.equal(fast.global_batch(n), base.global_batch(n)) and len(fast._mmaps) <= 2
++    special = ml.MixtureLoader(cfg_with(lambda c: c["shards"].update(bos_id=7, pad_id=9)))
++    b, layout = special.global_batch(0), special.layout(0)
++    j = int(np.nonzero(layout.off == 0)[0][0])
++    assert b[int(layout.row[j]), 0, int(layout.col[j])] == 7 and (b[:, 0][b[:, 3] == 0] == 9).all()
++
++
++# ---- sources, shards, log, repo files ------------------------------------------------------------------------------
++
++def _sources_file(tmp_path, rows):
++    path = tmp_path / "approved_inputs.json"
++    path.write_text(json.dumps({"name": "test", "packs": rows}))
++    return path
++
++
++def test_sources_from_the_manifest_and_the_sources_file(tmp_path):
++    c = Corpus(tmp_path / "c", sources={"math-web": "hub/math"})
++    rows = [{"pack_id": "ind-hi-fw2", "source": "HuggingFaceFW/fineweb-2"},
++            {"pack_id": "ind-ta-sangraha-v", "source": "HuggingFaceFW/fineweb-2"},
++            {"pack_id": "math-web", "source": "hub/math"},
++            {"pack_id": "not-in-this-shard-set", "source": "x"}]
++    path = _sources_file(tmp_path, rows)
++    loader = ml.MixtureLoader(dict(c.config(), sources_file=str(path)))
++    assert loader.sources["ind-hi-fw2"] == loader.sources["ind-ta-sangraha-v"] == "HuggingFaceFW/fineweb-2"
++    assert loader.sources["math-web"] == "hub/math" and loader.sources["en-web"] == "en-web"
++    sha = hashlib.sha256(path.read_bytes()).hexdigest()
++    assert loader.header()["sources_file"] == {"name": path.name, "sha256": sha}
++    clash = _sources_file(tmp_path, rows[:2] + [{"pack_id": "math-web", "source": "hub/other"}])
++    with pytest.raises(ValueError, match="in its manifest"):
++        ml.MixtureLoader(dict(c.config(), sources_file=str(clash)))
++    twice = _sources_file(tmp_path, rows + [{"pack_id": "ind-hi-fw2", "source": "y"}])
++    with pytest.raises(ValueError, match="two sources"):
++        ml.MixtureLoader(dict(c.config(), sources_file=str(twice)))
++    second = c.root / "en-web-train-000001.json"                 # one shard of a pack names another source
++    second.write_text(json.dumps(json.loads(second.read_text()) | {"source_id": "hub/elsewhere"}))
++    with pytest.raises(ValueError, match="disagree on source_id"):
++        ml.MixtureLoader(c.config())
++
++
++def test_shard_checks(tmp_path):
++    Corpus(tmp_path, extra_split="en-web")
++    shards = read_shards(tmp_path, P1536_SHA256, EOS_ID)
++    assert all(s.split == "train" for s in shards)
++    sha = manifest_sha256(shards)
++    path = tmp_path / "en-web-train-000000.json"
++    m = json.loads(path.read_text())
++    path.write_text(json.dumps(dict(m, payload_bytes=m["payload_bytes"] + 4)))
++    with pytest.raises(ValueError, match="payload_bytes"):
++        read_shard(path, P1536_SHA256, EOS_ID)
++    path.write_text(json.dumps(dict(m, tokenizer_sha256="0" * 64)))
++    with pytest.raises(ValueError, match="tokenizer"):
++        read_shard(path, P1536_SHA256, EOS_ID)
++    path.write_text(json.dumps(dict(m, payload_sha256="f" * 64)))
++    assert manifest_sha256(read_shards(tmp_path, P1536_SHA256, EOS_ID)) != sha
++    with pytest.raises(ValueError, match="payload_sha256"):
++        read_shard(path, P1536_SHA256, EOS_ID, verify="full")
++    path.write_text(json.dumps(dict(m, payload_uri="renamed.bin")))           # a wrong local name: no fallback
++    with pytest.raises(ValueError, match="is not next to the manifest"):
++        read_shard(path, P1536_SHA256, EOS_ID)
++    path.write_text(json.dumps(dict(m, payload_uri="s3://bucket/en-web-train-000000.bin")))   # remote: local copy
++    assert read_shard(path, P1536_SHA256, EOS_ID).bin_path.name == "en-web-train-000000.bin"
++    path.write_text(json.dumps(m))
++    bad = np.load(tmp_path / "en-web-train-000000.idx.npy")
++    bad[1] -= 1                                                     # a doc boundary off by one: no EOS there
++    np.save(tmp_path / "en-web-train-000000.idx.npy", bad)
++    path.write_text(json.dumps(dict(m, index_sha256=hashlib.sha256(
++        (tmp_path / "en-web-train-000000.idx.npy").read_bytes()).hexdigest())))
++    with pytest.raises(ValueError, match="EOS"):
++        read_shard(path, P1536_SHA256, EOS_ID)
++
++
++def test_composition_log(corpus, tmp_path):
++    log = tmp_path / "comp.jsonl"
++    loader = ml.MixtureLoader(corpus.config(), log_path=log)
++    batches = [loader.next() for _ in range(4)]
++    lines = [json.loads(x) for x in log.read_text().splitlines()]
++    assert "batch" not in lines[0] and lines[0]["manifest"] == loader.manifest
++    assert all("batch" in x for x in lines[1:])
++    assert lines[0]["packing"] == PACKING and lines[0]["byte_table"]["name"] == "bytes.npz"
++    assert [x["batch"] for x in lines[1:]] == [0, 1, 2, 3]
++    assert [x["batch_sha256"] for x in lines[1:]] == [ml.batch_sha256(b) for b in batches]
++    assert set(lines[1]["by_pack"]) == set(lines[1]["by_pack_bytes"]) == set(loader.packs)   # every pack, zeros too
++    assert sum(lines[1]["by_pack"].values()) + lines[1]["padding"] == 8 * 64
++    for line, b in zip(lines[1:], batches):                          # bytes per pack: the batch's byte_lengths
++        layout = loader.layout(line["batch"])
++        want = dict.fromkeys(loader.packs, 0)
++        for j in range(len(layout.length)):
++            r, c, m = int(layout.row[j]), int(layout.col[j]), int(layout.length[j])
++            want[loader.packs[int(layout.pack[j])]] += int(b[r, 2, c:c + m].sum())
++        assert line["by_pack_bytes"] == want and line["bytes"] == int(b[:, 2].sum())
++        assert line["doc_starts"] <= line["docs"] <= line["pieces"]
++    loader._log.close()                                               # the first writer is done
++    with pytest.raises(ValueError, match="another manifest or config"):
++        ml.MixtureLoader(corpus.config(seed=99), log_path=log)
++
++
++def test_repo_config_files_parse():
++    configs = Path(ml.__file__).resolve().parents[2] / "configs" / "mixture"
++    for name in ("weights_equal.yaml", "weights_skewed.yaml"):
++        data = yaml.safe_load((configs / name).read_text())
++        assert set(data["lanes"]) == {"code", "code-adjacent", "english", "math", "science"}
++        (entry,) = data["always_on"]
++        assert entry["select"] == {"lane": "indic"} and entry["share"] == 0.08
++        assert (configs / entry["split_csv"]).is_file()
++    cfg = yaml.safe_load((configs / "stage1_placeholder.yaml").read_text())
++    assert set(cfg) <= mixture_config.CONFIG_KEYS and set(cfg["shards"]) == mixture_config.SHARD_KEYS
++    m, info = mixture_config.read_sources_file(cfg["sources_file"], configs)
++    assert len(m) == 38 and len(set(m.values())) == 14 and info["name"] == "approved_inputs.json"
++    assert (configs / cfg["byte_table"]).is_file()
++
++
++def test_index_cache_gives_the_same_batches_and_rechecks_changed_shards(corpus, tmp_path_factory):
++    """runtime.index_cache_dir: shard checks, doc tables and epoch orders built once, then memory-mapped; batches
++    are the same as without it; a shard file changed after caching is checked again."""
++    cache = tmp_path_factory.mktemp("cache")
++    plain = ml.MixtureLoader(corpus.config())
++    cfg = corpus.config()
++    cfg["runtime"]["index_cache_dir"] = str(cache)
++    first, second = ml.MixtureLoader(cfg), ml.MixtureLoader(cfg)
++    for n in (0, 7, 30):
++        assert torch.equal(first.global_batch(n), plain.global_batch(n))
++        assert torch.equal(second.global_batch(n), plain.global_batch(n))
++    assert first.config_sha256 == plain.config_sha256                     # the cache is not part of the config
++    assert len(list((cache / "verified").iterdir())) == len(list(corpus.root.glob("*-train-*.json")))
++    assert isinstance(second.tables["en-web"].length, np.memmap)
++    assert any((cache / "epochs").iterdir())
++    path = corpus.root / "en-web-train-000000.bin"                        # break a doc end after caching
++    data = bytearray(path.read_bytes())
++    data[-4:] = (5).to_bytes(4, "little")
++    path.write_bytes(bytes(data))
++    with pytest.raises(ValueError, match="does not end with EOS"):
++        ml.MixtureLoader(cfg)
++
++
++def test_composition_log_one_writer_no_duplicates_after_resume_and_crash(corpus, tmp_path):
++    log = tmp_path / "comp.jsonl"
++    a = ml.MixtureLoader(corpus.config(), log_path=log)
++    for _ in range(4):
++        a.next()
++    with pytest.raises(ValueError, match="another process .* writes this log"):
++        ml.MixtureLoader(corpus.config(), log_path=log)               # a second live writer (here: same pid)
++    st = a.state_dict()
++    a._log.close()
++    with log.open("a") as f:                                          # a crash in the middle of a line
++        f.write('{"batch": 4, "tok')
++    b = ml.MixtureLoader(corpus.config(), log_path=log)              # resume one batch earlier than the log
++    b.load_state_dict(dict(_state_at(corpus.config(), 3)))
++    for _ in range(3):
++        b.next()
++    lines = [json.loads(x) for x in log.read_text().splitlines()]
++    assert [x.get("batch") for x in lines] == [None, 0, 1, 2, 3, 4, 5]   # no partial line, batch 3 not twice
++    assert st["position"] == 4
++
++
++def _break_table(cache):
++    f = next((cache / "tables").glob("*.length.npy"))
++    f.write_bytes(f.read_bytes()[:-16])                                   # truncated
++
++
++def _garble_table(cache):
++    next((cache / "tables").glob("*.start.npy")).write_bytes(b"not a npy")
++
++
++def _short_epoch(cache):
++    np.save(next((cache / "epochs").glob("*.cum.npy")), np.arange(5, dtype=np.int64))   # once hung the loader
++
++
++def _read_only(cache):
++    import shutil
++    shutil.rmtree(cache)
++    cache.mkdir()
++    cache.chmod(0o555)
++
++
++@pytest.mark.parametrize("damage", [_break_table, _garble_table, _short_epoch, _read_only])
++def test_stale_or_broken_index_cache_is_rebuilt_not_used(corpus, tmp_path, damage):
++    """A cache file that is truncated, not a .npy, of the wrong shape, or a cache folder that cannot be written:
++    the loader warns, rebuilds (or runs without the cache) and gives the batches of an uncached loader."""
++    if damage is _read_only and os.geteuid() == 0:
++        pytest.skip("root can write a read-only folder")
++    want = [ml.batch_sha256(ml.MixtureLoader(corpus.config()).global_batch(n)) for n in range(12)]
++    cfg = corpus.config()
++    cfg["runtime"]["index_cache_dir"] = str(tmp_path / "cache")
++    ml.MixtureLoader(cfg).global_batch(11)
++    damage(tmp_path / "cache")
++    with pytest.warns(UserWarning, match="index cache"):
++        got = [ml.batch_sha256(ml.MixtureLoader(cfg).global_batch(n)) for n in range(12)]
++    assert got == want
++    (tmp_path / "cache").chmod(0o755)
++
++
++def test_index_cache_written_by_other_code_is_not_read(corpus, tmp_path, monkeypatch):
++    """A loader whose code orders documents differently must not read the old order from the cache: then a rank
++    with the cache and a rank without it would get different data."""
++    cfg = corpus.config()
++    cfg["runtime"]["index_cache_dir"] = str(tmp_path / "cache")
++    ml.MixtureLoader(cfg).global_batch(11)                                # the cache, by the code as it is
++    from dataio.mixture import shards as sh
++    monkeypatch.setattr(sh, "CODE_SHA", "other code")                     # what a code change does to the keys
++    monkeypatch.setattr(ml, "permutation", lambda n, key: np.argsort(np.random.Philox(key=key).random_raw(n))[::-1])
++    cached = [ml.batch_sha256(ml.MixtureLoader(cfg).global_batch(n)) for n in range(12)]
++    plain = [ml.batch_sha256(ml.MixtureLoader(corpus.config()).global_batch(n)) for n in range(12)]
++    assert cached == plain
++
++
++def test_index_cache_rechecks_a_shard_rewritten_with_its_mtime_put_back(corpus, tmp_path):
++    cfg = corpus.config()
++    cfg["runtime"]["index_cache_dir"] = str(tmp_path / "cache")
++    ml.MixtureLoader(cfg)
++    path = corpus.root / "en-web-train-000000.bin"
++    st = path.stat()
++    data = bytearray(path.read_bytes())
++    data[-4:] = (5).to_bytes(4, "little")
++    path.write_bytes(bytes(data))
++    os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns))
++    with pytest.raises(ValueError, match="does not end with EOS"):
++        ml.MixtureLoader(cfg)
+diff --git a/teams/06-performance/dataio/mixture/__init__.py b/teams/06-performance/dataio/mixture/__init__.py
+new file mode 100644
+index 000000000..153cdb9c6
+--- /dev/null
++++ b/teams/06-performance/dataio/mixture/__init__.py
+@@ -0,0 +1,5 @@
++"""Mixture-aware loader for shard-v1 data: `MixtureLoader` (loader.py), config reading (config.py), the shard-v1
++reader (shards.py) and the command line (`python -m dataio.mixture`, __main__.py)."""
++from dataio.mixture.loader import MixtureLoader, contract_factory, fields, make_loader
++
++__all__ = ["MixtureLoader", "contract_factory", "fields", "make_loader"]
+diff --git a/teams/06-performance/dataio/mixture/__main__.py b/teams/06-performance/dataio/mixture/__main__.py
+new file mode 100644
+index 000000000..906c844f0
+--- /dev/null
++++ b/teams/06-performance/dataio/mixture/__main__.py
+@@ -0,0 +1,237 @@
++"""Command line for the mixture loader: pick data and weights, then show, check or prove.
++
++  python -m dataio.mixture --data synthetic --weights skewed --allow-missing   (show is the default)
++  python -m dataio.mixture --data <shard dir> --weights equal same
++  python -m dataio.mixture --data <shard dir> --weights equal --fix-lanes general_language --allow-missing proofs
++
++Actions: summary (log header), show (batch 0), same (determinism checks), proofs (jobs/mixture_proofs.py),
++pieces (this loader's pieces of one shard's docs as JSON, for Team 5's piece_check.py --check).
++Packs or lanes the data lacks are an error unless --allow-missing (then dropped and listed in the notes).
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import importlib.util
++import json
++import os
++import shutil
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++import numpy as np
++import torch
++import yaml
++
++from dataio.mixture import loader as ml
++from dataio.mixture.config import resolve_path
++
++PKG = Path(__file__).resolve().parents[2]                 # teams/06-performance
++CONFIGS = PKG / "configs" / "mixture"
++PROOFS = PKG / "jobs" / "mixture_proofs.py"
++ACTIONS = ("summary", "show", "same", "proofs", "pieces")
++
++
++def fix_lanes(src: Path, dst: Path, value: str) -> int:
++    """Mirror src into dst with symlinks; shard-v1 manifests whose capability_lane is `value` take their domain as
++    the lane instead (for shard sets written before the spec's lane names). Returns the number changed."""
++    if dst.exists():
++        shutil.rmtree(dst)                                   # no stale files from an earlier source folder
++    changed = 0
++    for f in sorted(src.rglob("*")):
++        if f.is_dir():
++            continue
++        out = dst / f.relative_to(src)
++        out.parent.mkdir(parents=True, exist_ok=True)
++        if out.exists() or out.is_symlink():
++            out.unlink()
++        m = json.loads(f.read_text()) if f.suffix == ".json" else None
++        shard_v1 = isinstance(m, dict) and m.get("schema_version") == "shard-v1"
++        if shard_v1 and m.get("capability_lane") == value:
++            if not m.get("domain"):
++                raise SystemExit(f"--fix-lanes: {f.name} has capability_lane {value!r} but no domain to take")
++            out.write_text(json.dumps(dict(m, capability_lane=m["domain"]), indent=1))
++            changed += 1
++        else:
++            out.symlink_to(f.resolve())
++    return changed
++
++
++def build_config(a, work: Path) -> Path:
++    """Resolve --config, --data and --weights into one config file with absolute paths; returns its path."""
++    base = Path(a.config).resolve().parent
++    cfg = yaml.safe_load(Path(a.config).read_text())
++    if a.data == "synthetic":
++        spec = importlib.util.spec_from_file_location("mixture_proofs", PROOFS)
++        proofs = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(proofs)
++        data, done = work / "synthetic", work / "synthetic.json"
++        if done.exists():                                    # the same every time: reuse
++            print("synthetic shards (reused):", done.read_text().strip())
++        else:
++            sc = cfg["shards"]
++            info = proofs.write_synthetic(data, sc["tokenizer_sha256"], int(sc["eos_id"]))
++            done.write_text(json.dumps(info))
++            print("synthetic shards:", json.dumps(info))
++    else:
++        data = Path(a.data).expanduser().resolve()
++        if not data.is_dir():
++            raise SystemExit(f"--data {a.data}: not a directory (use a shard folder or 'synthetic')")
++    if a.fix_lanes:
++        n = fix_lanes(data, work / "fixed_lanes", a.fix_lanes)
++        print(f"fix-lanes: {n} manifests took their lane from domain")
++        data = work / "fixed_lanes"
++    weights = CONFIGS / f"weights_{a.weights}.yaml" if a.weights in ("equal", "skewed") else Path(a.weights).resolve()
++    cfg["shards"] = dict(cfg["shards"], roots=[str(data)])
++    if a.allow_missing:
++        cfg["shards"]["missing"] = "renormalise"              # packs or lanes not in the data are dropped (noted)
++    if not cfg["runtime"].get("index_cache_dir"):
++        cfg["runtime"]["index_cache_dir"] = str(work / "index-cache")
++    if a.seq_len or a.rows:
++        st = cfg["stages"][0]
++        cfg["stages"] = [{"from_batch": 0, "seq_len": a.seq_len or st["seq_len"], "rows": a.rows or st["rows"]}]
++    cfg["weights"] = {"file": str(weights)}
++    for key in ("sources_file", "byte_table"):
++        if cfg.get(key):
++            cfg[key] = str(resolve_path(cfg[key], base, key))
++    path = work / "config.yaml"
++    path.write_text(yaml.safe_dump(cfg, sort_keys=False))
++    return path
++
++
++def show(cfg: Path) -> None:
++    loader = ml.MixtureLoader(str(cfg))
++    b, c = loader.next(), loader.composition(0)
++    r = b[0]
++    print(f"manifest {loader.manifest[:16]}  config {loader.config_sha256[:16]}  packs read {len(loader.packs)}")
++    for note in loader.notes:
++        print("note:", note)
++    print(f"batch 0: {b.shape[0]} rows x {b.shape[2]} tokens, sha {ml.batch_sha256(b)[:16]}")
++    for k, name in enumerate(ml.FIELDS):
++        print(f"row 0 {name:<12} {r[k, :12].tolist()}")
++    print(f"row 0 holds {int(r[3].max())} pieces, {int((r[3] == 0).sum())} padding positions")
++    print(f"batch 0: {c['pieces']} pieces, {c['doc_starts']} start a doc, fill {c['tokens'] / c['positions']:.1%}")
++    for name, v in c["always_on"].items():
++        print(f"always on {name}: {v['share']:.4%} of real tokens (target {v['target']:.2%})")
++    print(f"tokens per lane     {c['by_lane']}")
++    print(f"tokens per language {c['by_language']}")
++
++
++def pieces(cfg: Path, shard_id: str, n: int, out: Path) -> int:
++    """Pieces of `shard_id`'s docs placed in batches 0..n-1, as [{doc, piece, input_ids, targets, byte_lengths,
++    pos_ids}] with doc numbered inside the shard; only docs whose every piece was placed. Returns the doc count."""
++    loader = ml.MixtureLoader(str(cfg))
++    found = [(p, k) for p, t in loader.tables.items() for k, sh in enumerate(t.shards) if sh.shard_id == shard_id]
++    if not found:
++        raise SystemExit(f"shard {shard_id} is not in the data")
++    pack, k = found[0]
++    if pack not in loader.pack_ix:
++        raise SystemExit(f"pack {pack} has no weight in these weights")
++    t, i = loader.tables[pack], loader.pack_ix[pack]
++    first = int(np.nonzero(t.shard == k)[0][0])
++    got = {}
++    for b in range(n):
++        batch_layout, batch = loader.layout(b), loader.global_batch(b)
++        mine = np.nonzero(batch_layout.pack == i)[0]
++        for j in mine[t.shard[batch_layout.doc[mine]] == k]:
++            r, c = int(batch_layout.row[j]), int(batch_layout.col[j])
++            m, off = int(batch_layout.length[j]), int(batch_layout.off[j])
++            f = batch[r, :, c:c + m]
++            got[(int(batch_layout.doc[j]), off)] = {"input_ids": f[0].tolist(), "targets": f[1].tolist(),
++                                           "byte_lengths": f[2].tolist(), "pos_ids": f[4].tolist(), "m": m}
++    rows, docs = [], 0
++    for d in sorted({d for d, _ in got}):
++        parts = sorted((off, v) for (dd, off), v in got.items() if dd == d)
++        if sum(v["m"] for _, v in parts) != int(t.length[d]) or parts[0][0] != 0:
++            continue                                   # a piece of this doc is not placed yet
++        docs += 1
++        for piece, (off, v) in enumerate(parts):
++            rows.append({"doc": d - first, "piece": piece, **{x: v[x] for x in ml.FIELDS if x in v}})
++    out.write_text(json.dumps(rows))
++    print(f"{docs} docs of {shard_id} ({len(rows)} pieces) from {n} batches written to {out}")
++    return docs
++
++
++def hashes(cfg: Path, n: int) -> list:
++    loader = ml.MixtureLoader(str(cfg))
++    return [ml.batch_sha256(loader.next()) for _ in range(n)]
++
++
++def same(cfg: Path, n: int) -> bool:
++    runs = []
++    for k in (1, 2):
++        env = dict(os.environ, PYTHONHASHSEED=str(k), PYTHONPATH=str(PKG))
++        out = subprocess.run([sys.executable, "-m", "dataio.mixture", "_hashes", str(cfg), str(n)], cwd=PKG, env=env,
++                             capture_output=True, text=True, check=True).stdout
++        runs.append(out.split())
++    g = [ml.MixtureLoader(str(cfg)).global_batch(i) for i in range(n)]
++    checks = [(runs[0] == runs[1], f"two separate runs give the same {n} batches"),
++              (runs[0] == [ml.batch_sha256(x) for x in g], "random access gives the same batches as reading in order")]
++    for W in (2, 4):
++        if g[0].shape[0] % W:
++            continue
++        ok = all(torch.equal(ml.MixtureLoader(str(cfg), dp_rank=r, dp_world=W).batch(i), g[i][r::W])
++                 for r in range(W) for i in range(n))
++        checks.append((ok, f"{W} ranks together give the same batches"))
++    A, B = ml.MixtureLoader(str(cfg)), ml.MixtureLoader(str(cfg))
++    for _ in range(n // 2):
++        A.next()
++    B.load_state_dict(A.state_dict())
++    checks.append((all(torch.equal(B.next(), g[i]) for i in range(n // 2, n)),
++                   f"resume at batch {n // 2} continues with the same batches"))
++    for ok, what in checks:
++        print("PASS" if ok else "FAIL", what)
++    return all(ok for ok, _ in checks)
++
++
++def main(argv=None) -> int:
++    argv = sys.argv[1:] if argv is None else argv
++    if argv[:1] == ["_hashes"]:                              # child of `same`
++        print("\n".join(hashes(Path(argv[1]), int(argv[2]))))
++        return 0
++    ap = argparse.ArgumentParser(prog="python -m dataio.mixture", description=__doc__.split("\n")[0])
++    ap.add_argument("action", nargs="?", default="show", choices=ACTIONS, help="default: show")
++    ap.add_argument("--data", required=True, help="'synthetic' or a folder of shard-v1 shards")
++    ap.add_argument("--weights", default="equal", help="equal, skewed, or a weights file")
++    ap.add_argument("--config", default=str(CONFIGS / "stage1_placeholder.yaml"), help="base config (stages, caps)")
++    ap.add_argument("--fix-lanes", metavar="LANE", help="manifests with this capability_lane take their domain instead")
++    ap.add_argument("--allow-missing", action="store_true",
++                    help="drop packs or lanes the data lacks (shards.missing: renormalise); default: the config's rule")
++    ap.add_argument("--batches", type=int, default=20)
++    ap.add_argument("--seq-len", type=int, help="override the first stage's seq_len (one stage)")
++    ap.add_argument("--rows", type=int, help="override the first stage's rows (one stage)")
++    ap.add_argument("--shard", help="pieces: the shard_id whose docs to dump")
++    ap.add_argument("--work", help="folder for the resolved config, cache, synthetic shards and proofs (default: one "
++                                   "folder per set of arguments under the temp dir, reused)")
++    a = ap.parse_args(argv)
++    if a.work:
++        work = Path(a.work).resolve()
++    else:
++        key = {k: v for k, v in sorted(vars(a).items()) if k not in ("action", "batches", "shard")}
++        key["data"] = a.data if a.data == "synthetic" else str(Path(a.data).resolve())
++        work = Path(tempfile.gettempdir()) / "g6-mixture" / hashlib.sha256(json.dumps(key).encode()).hexdigest()[:12]
++    work.mkdir(parents=True, exist_ok=True)
++    cfg = build_config(a, work)
++    print("config:", cfg, flush=True)                       # before any child process prints
++    if a.action == "summary":
++        print(json.dumps(ml.MixtureLoader(str(cfg)).header(), indent=1, sort_keys=True))
++        return 0
++    if a.action == "show":
++        show(cfg)
++        return 0
++    if a.action == "same":
++        return 0 if same(cfg, a.batches) else 1
++    if a.action == "pieces":
++        if not a.shard:
++            raise SystemExit("pieces needs --shard <shard_id>")
++        return 0 if pieces(cfg, a.shard, a.batches, work / "pieces.json") else 1
++    env = dict(os.environ, G6_SHARD_ROOT=yaml.safe_load(cfg.read_text())["shards"]["roots"][0], PYTHONPATH=str(PKG))
++    return subprocess.run([sys.executable, str(PROOFS), "--config", str(cfg), "--out", str(work / "proofs"),
++                           "--batches", str(max(a.batches, 2)), "--resume-at", str(max(a.batches, 2) * 5 // 8 or 1)],
++                          cwd=PKG, env=env).returncode
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/teams/06-performance/dataio/mixture/config.py b/teams/06-performance/dataio/mixture/config.py
+new file mode 100644
+index 000000000..41ba8022a
+--- /dev/null
++++ b/teams/06-performance/dataio/mixture/config.py
+@@ -0,0 +1,304 @@
++"""Mixture loader config: weights (lanes and always-on entries) to a share tree, sources, byte table, key checks.
++
++Everything here only reads and checks config files; the loader (dataio/mixture/loader.py) does the packing.
++"""
++from __future__ import annotations
++
++import csv
++import hashlib
++import json
++import os
++from pathlib import Path
++
++import numpy as np
++
++SELECT = {"lane": "lane", "language": "language", "packs": "pack_id"}   # always_on select key -> DocTable field
++MISSING = ("error", "renormalise")
++CONFIG_REQUIRED = {"seed", "shards", "stages", "weights", "byte_table", "packing", "runtime"}
++CONFIG_KEYS = CONFIG_REQUIRED | {"total_batches", "sources_file", "caps"}
++PACKING_KEYS = {"pool", "always_on"}                                   # all required: they set the batches
++ALWAYS_KEYS = {"min_windows", "max_windows", "span_batches", "max_wait_batches"}
++RUNTIME_KEYS = {"snapshot_every", "max_open_shards", "resume_check_batches", "index_cache_dir"}   # no effect on batches
++SHARD_KEYS = {"roots", "split", "tokenizer_sha256", "eos_id", "bos_id", "pad_id", "verify", "missing"}
++CAP_KEYS = {"max_source_passes", "max_dataset_epochs", "prior_epochs"}
++WEIGHT_KEYS = {"lanes", "always_on"}
++
++
++# ---- weights to shares ------------------------------------------------------------------------------------------
++
++def read_split_csv(path: Path) -> list:
++    """[(language, percent, [packs])] from a split CSV (columns lang, packs, share_of_batch_pct); rows with 0% are
++    left out. Only the relative percents matter: the entry's share sets the total."""
++    rows = []
++    with Path(path).open(newline="") as f:
++        for r in csv.DictReader(f):
++            pct = float(r["share_of_batch_pct"])
++            if pct > 0:
++                rows.append((r["lang"], pct, r["packs"].split()))
++    if not rows:
++        raise ValueError(f"{path}: no language with a positive share")
++    seen = {}
++    for lang, _, packs in rows:
++        for pk in packs:
++            if pk in seen:
++                raise ValueError(f"{path}: pack {pk} is listed under {seen[pk]} and {lang}")
++            seen[pk] = lang
++    return rows
++
++
++def _selected(t, select: dict) -> bool:
++    key, value = next(iter(select.items()))
++    got = getattr(t, SELECT[key])
++    return got in value if key == "packs" else got == value
++
++
++def mix_tree(weights: dict, tables: dict, base_dir: Path, missing: str = "error"):
++    """The weight tree {name: {"w": weight, "children": {...}}} with packs as leaves, plus notes on what was left out.
++    Root children: one node per always-on entry (flag "always_on"; languages then packs, or packs) and one per lane."""
++    if missing not in MISSING:
++        raise ValueError(f"missing={missing!r}: one of {MISSING}")
++    notes, root, taken = [], {}, {}
++
++    def have(pack, where):
++        if pack in tables:
++            return True
++        if missing == "renormalise":
++            notes.append(f"{where}: pack {pack} is not in the shard set; dropped and renormalised")
++            return False
++        raise ValueError(f"{where}: pack {pack} is not in the shard set (set shards.missing: renormalise to allow)")
++
++    entries = weights.get("always_on") or []
++    if not isinstance(entries, list):
++        raise ValueError("always_on: a list of {name, select, share, split_csv}")
++    for e in entries:
++        if not isinstance(e, dict) or not {"name", "select", "share"} <= set(e) <= {"name", "select", "share",
++                                                                                     "split_csv"}:
++            raise ValueError(f"always_on entry {e!r}: needs name, select, share (split_csv optional)")
++        name, sel, share = str(e["name"]), e["select"], float(e["share"])
++        where = f"always_on {name}"
++        if name in root or f"always_on/{name}" in root:
++            raise ValueError(f"{where}: name used twice")
++        if not isinstance(sel, dict) or len(sel) != 1 or next(iter(sel)) not in SELECT:
++            raise ValueError(f"{where}: select is one of {{lane: x}}, {{language: x}}, {{packs: [..]}}, got {sel!r}")
++        if "packs" in sel:
++            sel = {"packs": [str(x) for x in sel["packs"]]}
++            for pk in sel["packs"]:
++                have(pk, where)
++        if not 0 < share < 1:
++            raise ValueError(f"{where}: share={share}: need 0 < share < 1")
++        match = sorted(pk for pk, t in tables.items() if _selected(t, sel))
++        for pk in match:
++            if pk in taken:
++                raise ValueError(f"{where}: pack {pk} is also selected by always_on {taken[pk]}")
++        if e.get("split_csv"):
++            csv_path = resolve_path(e["split_csv"], base_dir, f"{where} split_csv")
++            kids = {}
++            for lang, pct, packs in read_split_csv(csv_path):
++                kept = {pk: {"w": tables[pk].tokens} for pk in packs if have(pk, f"{where} {lang}")}
++                for pk in kept:
++                    if pk not in match:
++                        raise ValueError(f"{where} {lang}: pack {pk} of the split does not match select {sel}")
++                    if tables[pk].language != lang:              # the manifest is the source of a pack's language
++                        raise ValueError(f"{where}: {csv_path.name} lists pack {pk} under {lang}, but its manifests "
++                                         f"say language {tables[pk].language}")
++                if kept:
++                    kids[lang] = {"w": pct, "children": kept}
++                else:
++                    notes.append(f"{where} {lang}: no pack in the shard set; language dropped and renormalised")
++            listed = {pk for v in kids.values() for pk in v["children"]}
++            unlisted = [pk for pk in match if pk not in listed]
++            if unlisted and missing == "error":           # a pack the entry selects would silently not be read
++                raise ValueError(f"{where}: packs {unlisted} match select {sel} but are not in {csv_path.name}; "
++                                 "list them in the split (or shards.missing: renormalise to leave them out)")
++            for pk in unlisted:
++                notes.append(f"{where}: pack {pk} matches but is not in the split; not read")
++        else:
++            kids = {pk: {"w": tables[pk].tokens} for pk in match}
++        if not kids:
++            if missing == "renormalise":
++                notes.append(f"{where}: selects no pack in the shard set; dropped and renormalised")
++                continue
++            raise ValueError(f"{where}: selects no pack in the shard set (set shards.missing: renormalise to allow)")
++        for pk in match:
++            taken[pk] = name
++        root[f"always_on/{name}"] = {"w": share, "children": kids, "always_on": name, "select": sel}
++    fixed = sum(v["w"] for v in root.values())
++    if fixed >= 1:
++        raise ValueError(f"always_on shares add up to {fixed:g}: need less than 1")
++
++    by_lane: dict = {}
++    for pk, t in tables.items():
++        if pk not in taken:
++            by_lane.setdefault(t.lane, {})[pk] = {"w": t.tokens}
++    lanes = weights.get("lanes")
++    if not isinstance(lanes, dict):
++        raise ValueError(f"weights.lanes={lanes!r}: a dict of lane weights")
++    lane_w = {}
++    for lane, w in lanes.items():
++        if float(w) <= 0:
++            continue
++        if lane not in by_lane:
++            if any(tables[pk].lane == lane for pk in taken):
++                notes.append(f"lane {lane}: all its packs are always on; dropped from lanes")
++                continue
++            if missing == "renormalise":
++                notes.append(f"lane {lane}: no pack in the shard set; dropped and renormalised")
++                continue
++            raise ValueError(f"lane {lane}: no pack in the shard set (set shards.missing: renormalise to allow)")
++        lane_w[lane] = float(w)
++    if not lane_w:
++        raise ValueError("no lane outside always_on has a weight")
++    total = sum(lane_w.values())
++    for lane, w in sorted(lane_w.items()):
++        root[lane] = {"w": (1 - fixed) * w / total, "children": by_lane[lane]}
++
++    used = set(_leaves(root))
++    for pk in sorted(set(tables) - used):
++        if pk not in taken:
++            notes.append(f"pack {pk} (lane {tables[pk].lane}) has no weight; not read")
++    return root, notes
++
++
++def _leaves(tree: dict) -> list:
++    out = []
++    for name, node in sorted(tree.items()):
++        out += _leaves(node["children"]) if "children" in node else [name]
++    return out
++
++
++def pack_weights(tree: dict, scale: float = 1.0) -> dict:
++    """pack -> share of the batch before rounding."""
++    out = {}
++    s = sum(v["w"] for v in tree.values())
++    for k, v in tree.items():
++        w = scale * v["w"] / s
++        if "children" in v:
++            out.update(pack_weights(v["children"], w))
++        else:
++            out[k] = w
++    return dict(sorted(out.items()))
++
++
++def read_weights(weights: dict, base: Path):
++    """Read weights from the config or a YAML/JSON file; returns (weights, base dir, file info)."""
++    if "file" not in weights:
++        unknown = sorted(set(weights) - WEIGHT_KEYS)
++        if unknown:
++            raise ValueError(f"weights: unknown keys {unknown} (keys: {sorted(WEIGHT_KEYS)}, or file)")
++        return weights, base, None
++    if set(weights) != {"file"}:
++        raise ValueError(f"weights: give `file` alone or the weights inline, not both: {sorted(weights)}")
++    path = resolve_path(weights["file"], base, "weights.file")
++    raw = path.read_bytes()
++    if path.suffix == ".json":
++        data = json.loads(raw)
++    else:
++        import yaml
++        data = yaml.safe_load(raw)
++    if not isinstance(data, dict) or not set(data) <= WEIGHT_KEYS:
++        raise ValueError(f"{path}: a weights file holds {sorted(WEIGHT_KEYS)} only, got {sorted(data or {})}")
++    return data, path.parent, {"name": path.name, "sha256": hashlib.sha256(raw).hexdigest()}
++
++
++def read_sources_file(path, base: Path):
++    """({pack: source}, {name, sha256} or None) from Team 1's approved_inputs.json (`packs`: [{pack_id, source}])."""
++    if not path:
++        return {}, None
++    path = resolve_path(path, base, "sources_file")
++    raw = path.read_bytes()
++    rows = json.loads(raw).get("packs")
++    if not isinstance(rows, list) or not rows:
++        raise ValueError(f"{path}: no `packs` list")
++    out = {}
++    for r in rows:
++        pack, src = r.get("pack_id"), r.get("source")
++        if not pack or not src:
++            raise ValueError(f"{path}: a pack row without pack_id or source: {r.get('pack_id')}")
++        if out.get(pack, src) != src:
++            raise ValueError(f"{path}: pack {pack} has two sources: {out[pack]!r}, {src!r}")
++        out[pack] = str(src)
++    return out, {"name": path.name, "sha256": hashlib.sha256(raw).hexdigest()}
++
++
++def pack_sources(tables: dict, packs: list, file_map: dict):
++    """Source id per pack: manifest, then the sources file, else the pack id; returns (map, notes)."""
++    out, fallback = {}, []
++    for p in packs:
++        man, fil = tables[p].source_id, file_map.get(p)
++        if man and fil and man != fil:
++            raise ValueError(f"sources: pack {p} is {fil!r} in the sources file but {man!r} in its manifest")
++        out[p] = man or fil or p
++        if not (man or fil):
++            fallback.append(p)
++    notes = [f"source id = pack id for {len(fallback)} pack(s) with no source_id in the manifest and no "
++             f"sources_file row (assumption): {', '.join(fallback)}"] if fallback else []
++    return out, notes
++
++
++def resolve_path(value, base, what: str) -> Path:
++    """A config path: environment variables expanded (an unset one is an error), ~ expanded, relative to `base`
++    (the config file's folder; None for a config given as a dict, where relative paths are refused)."""
++    raw = str(value)
++    expanded = os.path.expandvars(raw)
++    if "$" in expanded:
++        raise ValueError(f"{what}: {raw!r} uses an environment variable that is not set")
++    p = Path(expanded).expanduser()
++    if p.is_absolute():
++        return p
++    if base is None:
++        raise ValueError(f"{what}: relative path {raw!r} in a config given as a dict; use an absolute path or a "
++                         "YAML file (its relative paths are relative to the file)")
++    return Path(base) / p
++
++
++def load_config(src):
++    """(config dict, base dir for its relative paths) from a YAML path or a dict (base None: absolute paths only)."""
++    if isinstance(src, dict):
++        return src, None
++    import yaml
++    path = Path(src).expanduser()
++    return yaml.safe_load(path.read_text()), path.parent
++
++
++def check_keys(d, required: set, where: str, optional: set = frozenset()) -> dict:
++    """d as a mapping with every required key and no unknown one (no defaults in code: values come from config)."""
++    if not isinstance(d, dict):
++        raise ValueError(f"{where}: a mapping with {sorted(required)}, got {d!r}")
++    missing, unknown = sorted(required - set(d)), sorted(set(d) - required - optional)
++    if missing or unknown:
++        raise ValueError(f"{where}: missing {missing}, unknown {unknown} (keys: {sorted(required | optional)})")
++    return d
++
++
++def read_packing(cfg: dict):
++    """(packing, runtime) from the config, checked: packing changes the batches, runtime only speed and memory."""
++    pk = check_keys(cfg["packing"], PACKING_KEYS, "packing")
++    ao = check_keys(pk["always_on"], ALWAYS_KEYS, "packing.always_on")
++    rt = check_keys(cfg["runtime"], RUNTIME_KEYS, "runtime")
++    span = ao["span_batches"]
++    packing = {"pool": int(pk["pool"]), "always_on": {
++        "min_windows": int(ao["min_windows"]), "max_windows": int(ao["max_windows"]),
++        "span_batches": [float(x) for x in span] if isinstance(span, (list, tuple)) else [],
++        "max_wait_batches": int(ao["max_wait_batches"])}}
++    runtime = {k: int(v) for k, v in rt.items() if k != "index_cache_dir"}
++    a = packing["always_on"]
++    if (packing["pool"] < 1 or not 2 <= a["min_windows"] <= a["max_windows"] or len(a["span_batches"]) != 2
++            or not 0 < a["span_batches"][0] <= a["span_batches"][1] or a["max_wait_batches"] < 0
++            or min(runtime.values()) < 1):
++        raise ValueError(f"packing {pk} / runtime {rt}: need pool >= 1, 2 <= min_windows <= max_windows, "
++                         "span_batches [lo, hi] with 0 < lo <= hi, max_wait_batches >= 0, runtime values >= 1")
++    runtime["index_cache_dir"] = rt["index_cache_dir"]             # a path, or null for no cache
++    return packing, runtime
++
++
++def read_byte_table(path, base: Path, tokenizer_sha256: str):
++    """(UTF-8 bytes per token id, {name, sha256}) from Team 4's raw byte table (`lengths`, `tokenizer_sha256`)."""
++    if not path:
++        raise ValueError("config needs byte_table: Team 4's raw byte table for the tokenizer (byte_lengths field)")
++    path = resolve_path(path, base, "byte_table")
++    raw = path.read_bytes()
++    with np.load(path, allow_pickle=False) as z:
++        sha, lengths = str(z["tokenizer_sha256"]), z["lengths"].astype(np.int64)
++    if sha != tokenizer_sha256:
++        raise ValueError(f"{path}: byte table is for tokenizer {sha}, the shards use {tokenizer_sha256}")
++    return lengths, {"name": path.name, "sha256": hashlib.sha256(raw).hexdigest()}
+diff --git a/teams/06-performance/dataio/mixture/loader.py b/teams/06-performance/dataio/mixture/loader.py
+new file mode 100644
+index 000000000..92a1c49c2
+--- /dev/null
++++ b/teams/06-performance/dataio/mixture/loader.py
+@@ -0,0 +1,879 @@
++"""Mixture-aware loader: whole document windows packed into rows in Team 5's five-field format (#890).
++
++The state is one global ledger (batch number, skip list, and the plan below), the same on every rank, so a restore
++at another world size gives the same global batch (Team 7 `ckpt/loader_contract.py`).
++
++1. Shares: `always_on` entries in the weights select data (a lane, a language or a list of packs, from the
++   manifests) and give each a share of every batch; an optional split CSV divides an entry by language, else its
++   packs share by token count. All other data shares the rest by `lanes`, packs inside a lane by token count.
++2. Pieces: each pack is its docs in a Philox order per (seed, pack, epoch). A doc (its tokens end with EOS) is cut
++   into windows of at most L targets; inputs are BOS (first window) or the token before the window, then the
++   targets shifted by one. Packing never cuts a window.
++3. Order: windows are pulled down the weight tree (the child furthest behind its share next) into one pool per
++   always-on entry and one for the rest; pool sizes, waits and spans are `packing` in the config.
++4. Always on, in every batch: each entry gets its share of the batch's real (non-padding) tokens, counted over the
++   run so far (a shortfall carries to the next batch). Its pieces are the subset of its pool closest to that budget
++   (windows waiting 2 batches go first), packed tightly into rows; after the rest is filled, small pieces of an
++   entry still short of its share top up the row ends.
++5. Rows: the rest of each row takes the largest of the other pool's windows that still fits, until none fits; the
++   remainder is padding (Team 5's BatchStream.next_packed rule). A window that has waited `pool` rows opens the
++   next row, so none starves; a window waits while its doc is still pooled from an earlier epoch, so no doc is
++   placed twice close together. The plan (stream positions, pools) is part of the state.
++6. Ranks: data-parallel rank r gets global rows [r::dp_world] (pass the DP rank, not the global rank).
++7. Caps per source (manifest source_id, else `sources_file`, else the pack id), counted on its most-read pack:
++   max_source_passes in this run, max_dataset_epochs over all phases via prior_epochs. next() raises CapReached.
++8. Resume: the state is one ledger, the same on every rank (position, skips, plan, the config fingerprint
++   `config_sha256`, the manifest), plus the layout hashes of the next batches. A loader whose code, libraries or
++   config would lay those out differently refuses the state; no version strings to bump.
++
++`next()` returns int64 [rows_local, 5, seq_len]: input_ids, targets, byte_lengths, doc_ids, pos_ids (padding:
++PAD, -100, 0, 0, 0). `fields` splits it as Team 5's trainer reads it (doc_ids and pos_ids int32).
++"""
++from __future__ import annotations
++
++import atexit
++import bisect
++import hashlib
++import json
++import math
++import os
++import socket
++from collections import OrderedDict
++from dataclasses import asdict, dataclass
++from typing import NamedTuple
++from pathlib import Path
++
++import numpy as np
++import torch
++
++from dataio.loader import open_shard
++from dataio.mixture.config import (CAP_KEYS, CONFIG_KEYS, CONFIG_REQUIRED, SHARD_KEYS, _leaves, check_keys, load_config,
++                               mix_tree, pack_sources, pack_weights, read_byte_table, read_packing, read_sources_file,
++                               read_weights, resolve_path)
++from dataio.mixture.shards import cache_key, doc_tables, load_cached, manifest_sha256, mapped, read_shards
++
++STATE_KEYS = {"position", "skip", "manifest", "config_sha256", "config", "stages", "plan", "next_layouts"}
++IGNORE = -100
++FIELDS = ("input_ids", "targets", "byte_lengths", "doc_ids", "pos_ids")
++
++
++class CapReached(RuntimeError):
++    """The next batch would read a pack or dataset past its cap."""
++
++
++@dataclass(frozen=True)
++class Stage:
++    from_batch: int
++    seq_len: int
++    rows: int
++
++    @property
++    def tokens(self) -> int:
++        return self.seq_len * self.rows
++
++
++@dataclass
++class Layout:
++    """The global layout of one batch: its pieces in row order. Piece i is targets [off, off + length) of doc `doc`
++    of pack index `pack`, at row `row`, column `col`."""
++    n: int
++    stage: Stage
++    pack: np.ndarray
++    doc: np.ndarray
++    off: np.ndarray
++    length: np.ndarray
++    row: np.ndarray
++    col: np.ndarray
++
++    @property
++    def tokens(self) -> int:
++        return int(self.length.sum())
++
++
++class Window(NamedTuple):
++    """One window in a pool: targets [offset, offset + length) of doc `doc` of pack index `pack`, at stream token
++    `start`; `pooled_at` is the plan's row count when it entered the pool (for the wait rules)."""
++    pack: int
++    start: int
++    length: int
++    doc: int
++    offset: int
++    pooled_at: int
++
++
++@dataclass
++class Plan:
++    """Where the stream is at the start of batch n: rows laid out so far; per pack, stream tokens pulled (into a
++    pool or rows) and placed in rows; one pool per group (-1 the rest, g an always-on entry) of windows (pack,
++    stream start, length, doc, offset in doc, row count when pooled: Window), oldest first."""
++    n: int
++    rows: int
++    pulled_tokens: list
++    placed_tokens: list
++    pools: dict
++
++    @property
++    def pool(self) -> list:
++        return [it for g in sorted(self.pools) for it in self.pools[g]]
++
++    def copy(self) -> "Plan":
++        return Plan(self.n, self.rows, list(self.pulled_tokens), list(self.placed_tokens),
++                    {g: list(v) for g, v in self.pools.items()})
++
++    def to_json(self) -> dict:
++        return {"n": self.n, "rows": self.rows, "pulled_tokens": list(self.pulled_tokens),
++                "placed_tokens": list(self.placed_tokens),
++                "pool": [[w.pack, w.start, w.length, w.pooled_at] for w in self.pool]}
++
++
++# ---- counter-based randomness ------------------------------------------------------------------------------------
++
++def _key(seed: int, *parts) -> np.ndarray:
++    """A Philox key (2 x uint64) from the seed and a purpose: no state, no dependence on other packs."""
++    digest = hashlib.sha256(json.dumps([int(seed), *parts]).encode()).digest()
++    return np.frombuffer(digest[:16], dtype="<u8").copy()
++
++
++def permutation(n: int, key: np.ndarray) -> np.ndarray:
++    """A permutation of range(n) from raw Philox output (fixed by the Philox spec, not by numpy's samplers)."""
++    return np.argsort(np.random.Philox(key=key).random_raw(n), kind="stable")
++
++
++def _canon(obj) -> str:
++    return json.dumps(obj, sort_keys=True, separators=(",", ":"))
++
++
++def _diff(saved: dict, now: dict, where: str = "") -> list:
++    """['packing.pool: 16 -> 8', ...]: what differs between two config summaries."""
++    out = []
++    for k in sorted(set(saved) | set(now)):
++        a, b = saved.get(k), now.get(k)
++        if isinstance(a, dict) and isinstance(b, dict):
++            out += _diff(a, b, f"{where}{k}.")
++        elif a != b:
++            if k.endswith("sha256"):
++                what = {"pack_shares_sha256": "the per-pack shares (weights file, split CSV or packs read)",
++                        "byte_table_sha256": "the byte table"}.get(k, k)
++                out.append(f"{where}{what} changed")
++            else:
++                out.append(f"{where}{k}: {a!r} -> {b!r}")
++    return out
++
++
++def batch_sha256(batch) -> str:
++    """sha256 of a batch tensor's bytes (the same bytes loader_contract hashes)."""
++    return hashlib.sha256(batch.cpu().numpy().tobytes()).hexdigest()
++
++
++class MixtureLoader:
++    """See the module docstring. Config keys: seed, shards {roots, split, tokenizer_sha256, eos_id, verify, missing},
++    stages [{from_batch, seq_len, rows}], weights {lanes, always_on [...]} or {file}, sources_file,
++    byte_table, packing {pool, always_on {min_windows, max_windows, span_batches, max_wait_batches}}, runtime
++    {snapshot_every, max_open_shards}, caps {max_source_passes, max_dataset_epochs, prior_epochs}, total_batches."""
++
++    def __init__(self, config, dp_rank: int = 0, dp_world: int = 1, log_path=None):
++        cfg, base = load_config(config)
++        if not 0 <= dp_rank < dp_world:
++            raise ValueError(f"dp_rank {dp_rank} outside dp_world {dp_world}")
++        check_keys(cfg, CONFIG_REQUIRED, "config", CONFIG_KEYS - CONFIG_REQUIRED)
++        self.dp_rank, self.dp_world, self.seed = dp_rank, dp_world, int(cfg["seed"])
++        self.packing, self.runtime = read_packing(cfg)
++        always_on_cfg = self.packing["always_on"]
++        self.pool_size = self.packing["pool"]          # rest pool, windows (Team 5's run.pack_pool)
++        self._rest_wait_rows = self.pool_size         # rows a rest window may wait before it opens a row
++        self.always_min, self.always_max = always_on_cfg["min_windows"], always_on_cfg["max_windows"]
++        self.max_wait = always_on_cfg["max_wait_batches"]
++        self.span = tuple(always_on_cfg["span_batches"])
++        self.snap_every, self.max_open = self.runtime["snapshot_every"], self.runtime["max_open_shards"]
++        self.resume_check = self.runtime["resume_check_batches"]
++        cache = self.runtime["index_cache_dir"]
++        self.cache = resolve_path(cache, base, "runtime.index_cache_dir") if cache else None
++        self.stages = self._stages(cfg["stages"])
++        for stage in self.stages:
++            if stage.rows % dp_world:                    # AssertionError: the contract skips such a world size
++                raise AssertionError(f"rows={stage.rows} (from batch {stage.from_batch}) is not divisible by "
++                                     f"dp_world={dp_world}")
++        self._stage_starts = [stage.from_batch for stage in self.stages]
++
++        shard_cfg = check_keys(cfg["shards"], SHARD_KEYS, "shards")
++        roots = [resolve_path(r, base, "shards.roots") for r in shard_cfg["roots"]]
++        tok_sha, self.eos = str(shard_cfg["tokenizer_sha256"]), int(shard_cfg["eos_id"])
++        shards = read_shards(roots, tokenizer_sha256=tok_sha, eos_id=self.eos, split=shard_cfg["split"],
++                             verify=shard_cfg["verify"], cache=self.cache)
++        self.manifest = manifest_sha256(shards)
++        self.tables = doc_tables(shards, self.cache)
++        self.byte_len, self.byte_table = read_byte_table(cfg["byte_table"], base, tok_sha)
++        self.bos, self.pad = int(shard_cfg["bos_id"]), int(shard_cfg["pad_id"])
++        if max(self.eos, self.bos, self.pad) >= len(self.byte_len):
++            raise ValueError(f"special id {max(self.eos, self.bos, self.pad)} is outside the byte table "
++                             f"({len(self.byte_len)} ids)")
++        self.byte_len[self.eos] = 0                   # EOS stands for no text (#890)
++        weights, wbase, self.weights_file = read_weights(cfg["weights"], base)
++        self.tree, self.notes = mix_tree(weights, self.tables, wbase, shard_cfg["missing"])
++        self.weights = pack_weights(self.tree)
++        self.packs = sorted(self.weights)
++        self.pack_ix = {p: i for i, p in enumerate(self.packs)}
++        self.supply = {p: self.tables[p].tokens for p in self.packs}
++        self._share_of = [self.weights[p] for p in self.packs]
++        self._supply_of = [self.supply[p] for p in self.packs]
++        self._group = [-1] * len(self.packs)         # always-on entry index of each pack, -1 for the rest
++        self.always_on = []                           # [{name, select, share, packs}]
++        self._group_nodes = []
++        for key in sorted(k for k, v in self.tree.items() if v.get("always_on")):
++            v = self.tree[key]
++            packs = [pk for pk in _leaves(v["children"]) if pk in self.pack_ix]
++            for pk in packs:
++                self._group[self.pack_ix[pk]] = len(self.always_on)
++            self.always_on.append({"name": v["always_on"], "select": v["select"], "share": v["w"], "packs": packs})
++            self._group_nodes.append(self._tree_nodes(v["children"]))
++        self._group_ix = [[self.pack_ix[pk] for pk in g["packs"]] for g in self.always_on]
++        self._nodes_rest = self._tree_nodes({k: v for k, v in self.tree.items() if not v.get("always_on")})
++
++        weights_sha = hashlib.sha256(_canon({p: repr(w) for p, w in self.weights.items()}).encode()).hexdigest()
++        self.config = {"seed": self.seed, "packing": self.packing, "bos_id": self.bos, "pad_id": self.pad,
++                       "byte_table_sha256": self.byte_table["sha256"], "pack_shares_sha256": weights_sha}
++        self.config_sha256 = hashlib.sha256(_canon(self.config).encode()).hexdigest()   # stages: by position
++
++        file_map, self.sources_file = read_sources_file(cfg.get("sources_file"), base)
++        self.sources, notes = pack_sources(self.tables, self.packs, file_map)
++        self.notes += notes
++        self.source_packs: dict = {}
++        for p in self.packs:
++            self.source_packs.setdefault(self.sources[p], []).append(p)
++        self.source_supply = {src: sum(self.supply[p] for p in ps) for src, ps in sorted(self.source_packs.items())}
++        self.prior_epochs, self.caps = self._caps(cfg.get("caps") or {})
++        self._cap_of = [(math.inf, "")] * len(self.packs)
++        for name, _, cap, packs in self.caps:
++            i = self.pack_ix[packs[0]]
++            if cap < self._cap_of[i][0]:
++                self._cap_of[i] = (cap, name)
++
++        self.position, self.skip = 0, []
++        self._mmaps, self._epochs, self._peek = OrderedDict(), {}, None
++        self._snapshots = {0: Plan(0, 0, [0] * len(self.packs), [0] * len(self.packs),
++                               {g: [] for g in range(-1, len(self.always_on))})}
++        self._plan_next = self._plan_last = self._snapshots[0].copy()
++        self._layouts: OrderedDict = OrderedDict()
++        total = cfg.get("total_batches")
++        if total is not None:                         # exact: batch_layout out (no token reads) up to the last batch
++            try:
++                self._plan_at(int(total))
++            except CapReached as e:
++                raise ValueError(f"total_batches={total} exceeds the caps ({e})") from None
++        self._log = CompositionLog(log_path, self.header()) if (log_path and dp_rank == 0) else None
++
++    @staticmethod
++    def _stages(raw) -> list:
++        if not raw:
++            raise ValueError("config needs stages: [{from_batch: 0, seq_len, rows}]")
++        if any(not isinstance(s, dict) or set(s) != {"from_batch", "seq_len", "rows"} for s in raw):
++            raise ValueError(f"each stage is {{from_batch, seq_len, rows}}: {raw}")
++        stages = sorted((Stage(int(s["from_batch"]), int(s["seq_len"]), int(s["rows"])) for s in raw),
++                        key=lambda s: s.from_batch)
++        if stages[0].from_batch != 0 or len({s.from_batch for s in stages}) != len(stages):
++            raise ValueError("stages must start at from_batch 0, with distinct from_batch values")
++        if any(s.seq_len < 1 or s.rows < 1 for s in stages):
++            raise ValueError("seq_len and rows must be positive")
++        return stages
++
++    # ---- caps --------------------------------------------------------------------------------------------------
++
++    def _caps(self, caps: dict):
++        """Per-source cap rows (passes this run, epochs over all phases) and prior epochs."""
++        unknown = sorted(set(caps) - CAP_KEYS)
++        if unknown:
++            raise ValueError(f"caps: unknown keys {unknown} (known: {sorted(CAP_KEYS)})")
++        prior = {str(k): float(v) for k, v in (caps.get("prior_epochs") or {}).items()}
++        unknown = sorted(set(prior) - set(self.source_packs))
++        if unknown:
++            raise ValueError(f"caps.prior_epochs: {unknown} not a source of this run ({sorted(self.source_packs)})")
++        if any(v < 0 for v in prior.values()):
++            raise ValueError(f"caps.prior_epochs must be >= 0: {prior}")
++        prior = {src: prior.get(src, 0.0) for src in self.source_packs}
++        out = []
++        reads, ep = caps.get("max_source_passes"), caps.get("max_dataset_epochs")
++        for src, packs in sorted(self.source_packs.items()):
++            for p in packs:                        # a source's count is its most-read pack: one cap per pack
++                S = self.supply[p]
++                if reads is not None:
++                    out.append((f"source {src} at {reads} passes (pack {p})", S, math.floor(float(reads) * S), [p]))
++                if ep is not None:
++                    left = max(0.0, float(ep) - prior[src])
++                    out.append((f"source {src} at {ep} epochs, {prior[src]:g} before this run (pack {p})", S,
++                                math.floor(left * S), [p]))
++        return dict(sorted(prior.items())), out
++
++    def passes(self, n: int) -> dict:
++        """pack -> passes over its docs after batches 0..n-1."""
++        used = self._plan_at(n).placed_tokens
++        return {p: used[i] / self._supply_of[i] for i, p in enumerate(self.packs)}
++
++    # ---- streams, windows and the plan ------------------------------------------------------------------------
++
++    def stage(self, n: int) -> Stage:
++        return self.stages[bisect.bisect_right(self._stage_starts, n) - 1]
++
++    def _epoch(self, pack: str, e: int):
++        """(doc order, prefix sums of doc lengths in that order) for epoch e of a pack; the last two are kept. With
++        the index cache they are saved once and memory-mapped (shared by the ranks of a node)."""
++        cache = self._epochs.setdefault(pack, OrderedDict())
++        if e not in cache:
++            t = self.tables[pack]
++            files = None
++            if self.cache is not None:
++                key = cache_key(self.seed, pack, e, t.key)
++                files = {n: self.cache / "epochs" / f"{pack}-{key}.{n}.npy" for n in ("order", "cum")}
++
++            def ok(a):
++                return (a["order"].dtype == np.int64 and a["cum"].dtype == np.int64
++                        and a["order"].shape == (t.docs,) and a["cum"].shape == (t.docs + 1,)
++                        and int(a["cum"][0]) == 0 and int(a["cum"][-1]) == t.tokens
++                        and int(a["order"].min()) >= 0 and int(a["order"].max()) < t.docs)
++
++            arrays = load_cached(files, ok) if files else None
++            if arrays is None:
++                perm = permutation(t.docs, _key(self.seed, "docs", pack, e)).astype(np.int64)
++                cum = np.zeros(t.docs + 1, dtype=np.int64)
++                np.cumsum(t.length[perm], out=cum[1:])
++                arrays = mapped(files, {"order": perm, "cum": cum}) if files else {"order": perm, "cum": cum}
++            cache[e] = (arrays["order"], arrays["cum"])
++            while len(cache) > 2:
++                cache.popitem(last=False)
++        cache.move_to_end(e)
++        return cache[e]
++
++    def _locate(self, i: int, x: int):
++        """(doc, offset in doc, doc length) of stream token x of pack index i."""
++        pack = self.packs[i]
++        e, o = divmod(x, self._supply_of[i])
++        perm, cum = self._epoch(pack, e)
++        j = int(np.searchsorted(cum, o, "right")) - 1
++        d = int(perm[j])
++        return d, o - int(cum[j]), int(self.tables[pack].length[d])
++
++    def _tree_nodes(self, tree: dict) -> list:
++        """The weight tree as [(share among siblings, pack indexes below, children or None, pack index or None)]."""
++        total = sum(v["w"] for v in tree.values())
++        out = []
++        for name in sorted(tree):
++            v = tree[name]
++            if "children" in v:
++                kids = self._tree_nodes(v["children"])
++                if kids:
++                    out.append((v["w"] / total, [i for k in kids for i in k[1]], kids, None))
++            elif name in self.pack_ix:
++                out.append((v["w"] / total, [self.pack_ix[name]], None, self.pack_ix[name]))
++        return out
++
++    def _pull(self, plan: Plan, L: int, g: int) -> bool:
++        """The next window of one subtree (always-on entry g, or -1 the rest) into the pool, or False if every pack
++        there is waiting:
++        a pack waits while its next window's doc is still in the pool from an earlier epoch (no doc twice nearby)."""
++        pool, older = plan.pools[g], {}
++        for w in pool:
++            if w.start // self._supply_of[w.pack] < plan.pulled_tokens[w.pack] // self._supply_of[w.pack]:
++                older.setdefault(w.pack, set()).add(w.doc)
++        waiting = {p for p, docs in older.items() if self._locate(p, plan.pulled_tokens[p])[0] in docs}
++        nodes, i = (self._group_nodes[g] if g >= 0 else self._nodes_rest), None
++        while i is None:
++            best = None
++            for share, packs, kids, leaf in nodes:
++                if all(k in waiting for k in packs):
++                    continue
++                key = sum(plan.pulled_tokens[k] for k in packs) / share
++                if best is None or key < best[0]:
++                    best = (key, kids, leaf)
++            if best is None:
++                return False
++            nodes, i = best[1], best[2]
++        x = plan.pulled_tokens[i]
++        d, off, dl = self._locate(i, x)
++        m = min(L, dl - off)
++        cap, name = self._cap_of[i]
++        if x + m > cap:
++            raise CapReached(f"batch {plan.n}: {name}")
++        plan.pulled_tokens[i] = x + m
++        pool.append(Window(i, x, m, d, off, plan.rows))
++        return True
++
++    def _fill(self, plan: Plan, L: int, g: int, tokens: int = 0) -> None:
++        """Top up a pool: the rest to `pool` windows. Always-on entry g: at least 2 batches of its budget (share x
++        tokens) or min_windows, whichever is more, but never more than 8 batches of budget (so its backlog stays
++        short and close to arrival order) or max_windows (packing.always_on in the config)."""
++        pool = plan.pools[g]
++        if g < 0:
++            while len(pool) < self.pool_size and self._pull(plan, L, g):
++                pass
++            return
++        have, held = len(pool), sum(w.length for w in pool)
++        budget = self.always_on[g]["share"] * tokens
++        lo, hi = self.span[0] * budget, self.span[1] * budget
++        while (have < 2 or (have < self.always_max and held < hi and (held < lo or have < self.always_min))) \
++                and self._pull(plan, L, g):
++            have, held = have + 1, held + pool[-1].length
++
++    @staticmethod
++    def _take(pool: list, k: int, seq_len: int):
++        """Remove item k of a pool (at most L of it: a window longer than L after a stage change is split here, its
++        rest stays in place) and return (pack, doc, offset, length)."""
++        w = pool[k]
++        take = min(w.length, seq_len)
++        if w.length > take:
++            pool[k] = w._replace(start=w.start + take, length=w.length - take, offset=w.offset + take)
++        else:
++            pool.pop(k)
++        return w.pack, w.doc, w.offset, take
++
++    def _positions_before(self, n: int) -> int:
++        total = 0
++        for k, stage in enumerate(self.stages):
++            end = self.stages[k + 1].from_batch if k + 1 < len(self.stages) else n
++            total += max(0, min(n, end) - stage.from_batch) * stage.tokens
++        return total
++
++    def _budget(self, plan: Plan, n: int, stage: Stage, g: int) -> int:
++        """Tokens of always-on entry g for batch n: its share of the run's real tokens after this batch, minus what
++        it has read."""
++        before = self._positions_before(n)
++        real = sum(plan.placed_tokens)
++        fill = real / before if before else 1.0
++        share = self.always_on[g]["share"]
++        return int(round(share * (real + stage.tokens * fill) - sum(plan.placed_tokens[i] for i in self._group_ix[g])))
++
++    def _choose(self, plan: Plan, n: int, stage: Stage, g: int) -> list:
++        """Indexes into pool g of batch n's pieces of always-on entry g: windows that waited max_wait_batches, oldest
++        first, while they fit the budget (the oldest one even if it does not, when the budget is positive, so none
++        starves); then the subset of its other windows whose sum comes closest to the rest of the budget without
++        passing it."""
++        L = stage.seq_len
++        self._fill(plan, L, g, stage.tokens)
++        pool = plan.pools[g]
++        indexes = range(len(pool))
++        size = {k: min(pool[k].length, L) for k in indexes}
++        cap = self._budget(plan, n, stage, g)
++        chosen = []
++        for k in indexes:
++            overdue = plan.rows - pool[k].pooled_at >= self.max_wait * stage.rows
++            if overdue and (size[k] <= cap or (not chosen and cap > 0)):
++                chosen.append(k)
++                cap -= size[k]
++        free = [k for k in indexes if k not in chosen]
++        if cap > 0 and free:
++            mask = (1 << (cap + 1)) - 1
++            reach = [1]
++            for k in free:
++                reach.append((reach[-1] | (reach[-1] << size[k])) & mask)
++            t = reach[-1].bit_length() - 1
++            for j in range(len(free), 0, -1):             # newest first: an older window is dropped last
++                if not (reach[j - 1] >> t) & 1:
++                    chosen.append(free[j - 1])
++                    t -= size[free[j - 1]]
++        return chosen
++
++    def _step(self, plan: Plan, snapshot: bool = True) -> Layout:
++        """Lay out batch plan.n and advance the plan to the next batch (snapshot=False for a plan not yet trusted)."""
++        n = plan.n
++        if snapshot and n % self.snap_every == 0 and n not in self._snapshots:
++            self._snapshots[n] = plan.copy()
++        stage = self.stage(n)
++        L, R = stage.seq_len, stage.rows
++        rows, free, where = [[] for _ in range(R)], [L] * R, {}
++        size = lambda slot: min(plan.pools[slot[0]][slot[1]].length, L)
++        picked = [(g, k) for g in range(len(self.always_on)) for k in self._choose(plan, n, stage, g)]
++        for slot in sorted(picked, key=lambda slot: (-size(slot), slot)):
++            fit = [r for r in range(R) if free[r] >= size(slot)]  # tightest row first: always-on pieces pack densely
++            if fit:                                   # a piece that fits no row stays in its pool
++                where[slot] = min(fit, key=lambda r: (free[r], r))
++                free[where[slot]] -= size(slot)
++        for g, k in sorted(where, reverse=True):      # take from the end so pool indexes stay valid
++            rows[where[(g, k)]].append(self._take(plan.pools[g], k, L))
++        for r in range(R):
++            rows[r].sort(key=lambda q: -q[3])
++        out = []
++        for r in range(R):
++            col = 0
++            for i, d, off, m in rows[r]:
++                out.append((i, d, off, m, r, col))
++                plan.placed_tokens[i] += m
++                col += m
++            rest = plan.pools[-1]
++            while True:
++                self._fill(plan, L, -1)
++                best = -1
++                if col == 0 and rest and plan.rows - rest[0].pooled_at >= self._rest_wait_rows:
++                    best = 0                          # the oldest window has waited long enough
++                else:
++                    for k, w in enumerate(rest):
++                        m = min(w.length, L)
++                        if m <= L - col and (best < 0 or m > min(rest[best].length, L)):
++                            best = k
++                if best < 0:
++                    break
++                i, d, off, m = self._take(rest, best, L)
++                out.append((i, d, off, m, r, col))
++                plan.placed_tokens[i] += m
++                col += m
++            free[r] = L - col
++            plan.rows += 1
++        for r in range(R):                            # top up row ends with pieces of entries short of their share
++            while free[r] > 0 and self.always_on:
++                real = sum(plan.placed_tokens)
++                best = None
++                for g, e in enumerate(self.always_on):
++                    gap = e["share"] * real - sum(plan.placed_tokens[i] for i in self._group_ix[g])
++                    if gap <= 0:
++                        continue
++                    self._fill(plan, L, g, stage.tokens)
++                    for k, w in enumerate(plan.pools[g]):
++                        m = min(w.length, L)
++                        if m <= free[r] and m * (1 - e["share"]) <= 2 * gap and (best is None or m > best[2]):
++                            best = (g, k, m)
++                if best is None:
++                    break
++                i, d, off, m = self._take(plan.pools[best[0]], best[1], L)
++                out.append((i, d, off, m, r, L - free[r]))
++                plan.placed_tokens[i] += m
++                free[r] -= m
++        plan.n = n + 1
++        out.sort(key=lambda q: (q[4], q[5]))
++        cols = list(zip(*out)) if out else [[]] * 6
++        pack, doc, off, length, row, col = (np.array(c, dtype=np.int64) for c in cols)
++        return Layout(n=n, stage=stage, pack=pack, doc=doc, off=off, length=length, row=row, col=col)
++
++    def _plan_at(self, n: int) -> Plan:
++        """A copy of the plan at the start of batch n (replayed from the nearest snapshot)."""
++        if n < 0:
++            raise ValueError(f"batch {n} < 0")
++        for p in (self._plan_next, self._plan_last):
++            if p.n == n:
++                return p.copy()
++        k = max(s for s in self._snapshots if s <= n)
++        plan = (self._plan_next if k <= self._plan_next.n <= n else self._snapshots[k]).copy()
++        while plan.n < n:
++            self._step(plan)
++        return plan
++
++    def layout(self, n: int) -> Layout:
++        """The global packed layout of batch n (no tokens read)."""
++        if n in self._layouts:
++            self._layouts.move_to_end(n)
++            return self._layouts[n]
++        plan = self._plan_at(n)
++        prev = plan.copy()
++        batch_layout = self._step(plan)
++        self._plan_last, self._plan_next = prev, plan
++        self._layouts[n] = batch_layout
++        while len(self._layouts) > 4:
++            self._layouts.popitem(last=False)
++        return batch_layout
++
++    def _mmap(self, pack: str, shard: int):
++        """An open shard; at most runtime.max_open_shards stay open (least recently used closed first)."""
++        key = (pack, int(shard))
++        if key not in self._mmaps:
++            self._mmaps[key] = open_shard(self.tables[pack].shards[int(shard)].bin_path)
++            while len(self._mmaps) > self.max_open:
++                self._mmaps.popitem(last=False)       # the map closes when its last reference goes
++        self._mmaps.move_to_end(key)
++        return self._mmaps[key]
++
++    def rows(self, batch_layout: Layout, which) -> np.ndarray:
++        """int64 [len(which), 5, seq_len] (FIELDS) for global rows `which` of a layout."""
++        L = batch_layout.stage.seq_len
++        which = list(which)
++        at = {k: i for i, k in enumerate(which)}
++        out = np.zeros((len(which), 5, L), dtype=np.int64)
++        out[:, 0] = self.pad
++        out[:, 1] = IGNORE
++        piece = {}
++        for j in range(len(batch_layout.length)):
++            r = int(batch_layout.row[j])
++            if r not in at:
++                continue
++            i, piece[r] = at[r], piece.get(r, 0) + 1
++            pack = self.packs[int(batch_layout.pack[j])]
++            t, d = self.tables[pack], int(batch_layout.doc[j])
++            off, m, c = int(batch_layout.off[j]), int(batch_layout.length[j]), int(batch_layout.col[j])
++            shard_map, s = self._mmap(pack, t.shard[d]), int(t.start[d]) + off
++            targets = np.asarray(shard_map[s:s + m], dtype=np.int64)
++            out[i, 0, c] = self.bos if off == 0 else int(shard_map[s - 1])
++            out[i, 0, c + 1:c + m] = targets[:-1]
++            out[i, 1, c:c + m] = targets
++            if int(targets.max()) >= len(self.byte_len):
++                raise ValueError(f"{pack} doc {d}: token id {int(targets.max())} is outside the byte table")
++            out[i, 2, c:c + m] = self.byte_len[targets]
++            out[i, 3, c:c + m] = piece[r]
++            out[i, 4, c:c + m] = np.arange(m)
++        return out
++
++    def batch(self, n: int) -> torch.Tensor:
++        """This rank's rows of global batch n, without touching the state."""
++        batch_layout = self.layout(n)
++        return torch.from_numpy(self.rows(batch_layout, range(self.dp_rank, batch_layout.stage.rows, self.dp_world)))
++
++    def global_batch(self, n: int) -> torch.Tensor:
++        """All rows of global batch n."""
++        batch_layout = self.layout(n)
++        return torch.from_numpy(self.rows(batch_layout, range(batch_layout.stage.rows)))
++
++    # ---- contract: state, peek, next, skip --------------------------------------------------------------------
++
++    def _resolve(self) -> int:
++        skip, n = set(self.skip), self.position
++        while n in skip:
++            n += 1
++        return n
++
++    def _get(self, n: int) -> torch.Tensor:
++        if self._peek is None or self._peek[0] != n:
++            self._peek = (n, self.batch(n))
++        return self._peek[1]
++
++    def next_batch_id(self) -> dict:
++        """{"position": global batch number, "sha256": hash of the whole next global batch}, without consuming it.
++        The same on every rank: the Checkpointer saves rank 0's and every rank checks its own against it at restore."""
++        n = self._resolve()
++        return {"position": n, "sha256": batch_sha256(self.global_batch(n))}
++
++    def next_batch_full(self) -> torch.Tensor:
++        """All rows of the next global batch, without consuming it."""
++        return self.global_batch(self._resolve())
++
++    def next(self) -> torch.Tensor:
++        n = self._resolve()
++        b = self._get(n)
++        self.position, self._peek = n + 1, None
++        self.skip = [x for x in self.skip if x > n]
++        if self._log is not None:
++            full = b if self.dp_world == 1 else self.global_batch(n)
++            self._log.write(self.composition(n, batch_sha256(full), full))
++        return b
++
++    def add_skip(self, k: int) -> None:
++        """Skip the next k global batch numbers that are not already skipped."""
++        skip, n = set(self.skip), self.position
++        while k > 0:
++            if n not in skip:
++                skip.add(n)
++                k -= 1
++            n += 1
++        self.skip, self._peek = sorted(skip), None
++
++    def _next_layouts(self, plan: Plan) -> list:
++        """[{n, sha256}] of the layouts of the next runtime.resume_check_batches batches from `plan` (no token reads):
++        a loader that would lay them out differently (other code, library or config) is refused on resume."""
++        plan, out = plan.copy(), []
++        for _ in range(self.resume_check):
++            try:
++                lay = self._step(plan, snapshot=False)
++            except CapReached:
++                break
++            parts = [lay.pack, lay.doc, lay.off, lay.length, lay.row, lay.col]
++            h = hashlib.sha256(json.dumps([lay.stage.seq_len, lay.stage.rows]).encode())
++            for a in parts:
++                h.update(np.ascontiguousarray(a, dtype="<i8").tobytes())
++            out.append({"n": lay.n, "sha256": h.hexdigest()})
++        return out
++
++    def state_dict(self) -> dict:
++        """One global ledger, the same on every rank (no rank or world in it): position, skips, the plan there, and
++        the layouts of the next batches (the resume check)."""
++        plan = self._plan_at(self.position)
++        return {"position": self.position, "skip": list(self.skip),
++                "manifest": self.manifest, "config_sha256": self.config_sha256, "config": self.config,
++                "stages": [asdict(s) for s in self.stages], "plan": plan.to_json(),
++                "next_layouts": self._next_layouts(plan)}
++
++    def load_state_dict(self, d: dict) -> None:
++        """Raises ValueError on another shard list, another config, stages that differ before the saved position
++        (stages from the saved position on may differ: that is how a later stage is added on resume), or when this
++        loader lays out the next batches differently from the saved run (changed code, library or config)."""
++        check_keys(d, STATE_KEYS, "state")
++        if d.get("manifest") != self.manifest:
++            raise ValueError(f"state manifest {d.get('manifest')!r} is not this loader's shard list {self.manifest}")
++        if d.get("config_sha256") != self.config_sha256:
++            raise ValueError("the saved run's config differs from this loader's: "
++                             + ("; ".join(_diff(d.get("config") or {}, self.config)) or "config_sha256 differs"))
++        pos = int(d["position"])
++        before = lambda stages: [dict(s) for s in stages if int(s["from_batch"]) < pos]
++        if before(d["stages"]) != before(asdict(s) for s in self.stages):
++            raise ValueError(f"stages before position {pos} differ from the saved run's: {d['stages']}")
++        p = d.get("plan") or {}
++        k = len(self.packs)
++        if p.get("n") != pos or len(p.get("pulled_tokens", [])) != k or len(p.get("placed_tokens", [])) != k:
++            raise ValueError(f"state plan does not match position {pos} and {k} packs")
++        try:
++            pools = {g: [] for g in range(-1, len(self.always_on))}
++            for i, x, m, a in p["pool"]:
++                doc, off, _ = self._locate(int(i), int(x))
++                pools[self._group[int(i)]].append(Window(int(i), int(x), int(m), doc, off, int(a)))
++            plan = Plan(pos, int(p["rows"]), [int(v) for v in p["pulled_tokens"]],
++                        [int(v) for v in p["placed_tokens"]], pools)
++        except (KeyError, TypeError, ValueError, IndexError) as e:
++            raise ValueError(f"state plan is malformed: {e!r}") from None
++        saved, mine = d.get("next_layouts"), self._next_layouts(plan)
++        if not isinstance(saved, list):
++            raise ValueError("state next_layouts is not a list (the resume check)")
++        if not saved and mine:
++            raise ValueError("the saved run had reached its caps here, this loader has not (changed code, library or "
++                             "config): refusing to resume")
++        stage_then = lambda n: max((s for s in d["stages"] if int(s["from_batch"]) <= n),
++                                   key=lambda s: int(s["from_batch"]))
++        for k, then in enumerate(saved):
++            if dict(stage_then(int(then["n"]))) != asdict(self.stage(int(then["n"]))):
++                break                                 # a new stage from here on: nothing left to compare
++            if k >= len(mine) or then != mine[k]:
++                raise ValueError(f"this loader lays out batch {then['n']} differently from the saved run (changed "
++                                 "code, library or config): refusing to resume")
++        self._snapshots[pos], self._plan_next, self._plan_last = plan.copy(), plan, plan.copy()
++        self._layouts = OrderedDict()
++        self.position, self.skip, self._peek = pos, sorted(int(x) for x in d.get("skip", [])), None
++
++    # ---- composition log --------------------------------------------------------------------------------------
++
++    def header(self) -> dict:
++        return {"manifest": self.manifest, "config_sha256": self.config_sha256,
++                "seed": self.seed,
++                "packing": self.packing, "runtime": self.runtime,
++                "specials": {"bos_id": self.bos, "pad_id": self.pad, "eos_id": self.eos}, "always_on": self.always_on,
++                "stages": [asdict(s) for s in self.stages], "weights": self.weights,
++                "supply": self.supply, "weights_file": self.weights_file, "sources_file": self.sources_file,
++                "byte_table": self.byte_table,
++                "sources": {src: {"packs": ps, "supply": self.source_supply[src],
++                                  "prior_epochs": self.prior_epochs[src]}
++                            for src, ps in sorted(self.source_packs.items())},
++                "caps": [{"cap": c[0], "supply": c[1], "cap_tokens": c[2]} for c in self.caps],
++                "notes": self.notes}
++
++    def composition(self, n: int, sha=None, batch=None) -> dict:
++        """One composition-log line for global batch n (deterministic; any rank or an offline CLI can make it).
++        `batch` is the global batch if the caller has it (bytes per pack come from its byte_lengths field)."""
++        batch_layout = self.layout(n)
++        if batch is None:
++            batch = self.global_batch(n)
++        per = np.bincount(batch_layout.pack, weights=batch_layout.length, minlength=len(self.packs)).astype(np.int64)
++        by_pack = {p: int(per[i]) for i, p in enumerate(self.packs)}
++        nbytes = batch[:, 2].numpy()
++        by_bytes = dict.fromkeys(self.packs, 0)
++        for j in range(len(batch_layout.length)):
++            r, c, m = int(batch_layout.row[j]), int(batch_layout.col[j]), int(batch_layout.length[j])
++            by_bytes[self.packs[int(batch_layout.pack[j])]] += int(nbytes[r, c:c + m].sum())
++        by_lane, by_lang = {}, {}
++        for p, v in by_pack.items():
++            t = self.tables[p]
++            by_lane[t.lane] = by_lane.get(t.lane, 0) + v
++            by_lang[t.language] = by_lang.get(t.language, 0) + v
++        passes = self.passes(n + 1)
++        src = {s: max(passes[p] for p in ps) for s, ps in sorted(self.source_packs.items())}
++        mean = {s: sum(passes[p] * self.supply[p] for p in ps) / self.source_supply[s]
++                for s, ps in sorted(self.source_packs.items())}
++        stage, real = batch_layout.stage, batch_layout.tokens
++        return {"batch": n, "positions": stage.tokens, "tokens": real, "rows": stage.rows, "seq_len": stage.seq_len,
++                "padding": stage.tokens - real, "pieces": len(batch_layout.length),
++                "doc_starts": int((batch_layout.off == 0).sum()),
++                "docs": len(set(zip(batch_layout.pack.tolist(), batch_layout.doc.tolist()))),
++                "bytes": sum(by_bytes.values()), "by_pack": by_pack, "by_pack_bytes": by_bytes,
++                "always_on": {e["name"]: {"target": round(e["share"], 6),
++                                          "share": round(sum(by_pack[pk] for pk in e["packs"]) / max(real, 1), 6)}
++                              for e in self.always_on},
++                "by_lane": dict(sorted(by_lane.items())), "by_language": dict(sorted(by_lang.items())),
++                "passes": {p: round(v, 6) for p, v in passes.items()},
++                "source_passes": {k: round(v, 6) for k, v in src.items()},
++                "source_passes_mean": {k: round(v, 6) for k, v in mean.items()},
++                "source_epochs": {k: round(v + self.prior_epochs[k], 6) for k, v in src.items()},
++                "batch_sha256": sha if sha is not None else batch_sha256(batch)}
++
++
++class CompositionLog:
++    """JSONL, self-describing: a header line (the run's manifest, config, weights, caps; no "batch" key), then one
++    line per batch (with "batch"). One writer only: a `<log>.lock` file holds its pid and host, and a second live
++    writer is refused (pass log_path on one process, the global rank 0). Reopening an existing log (a resume) needs
++    the same manifest and config, cuts a half-written last line, and skips batches already in the file."""
++
++    def __init__(self, path, header: dict):
++        self.path = Path(path)
++        self.lock = self.path.with_name(self.path.name + ".lock")
++        self._take_lock()
++        self.last = -1
++        if self.path.exists() and self.path.stat().st_size:
++            raw = self.path.read_bytes()
++            if not raw.endswith(b"\n"):                               # a crash mid-line: drop the partial line
++                raw = raw[:raw.rfind(b"\n") + 1]
++                self.path.write_bytes(raw)
++            lines = [json.loads(x) for x in raw.decode().splitlines() if x.strip()]
++            first = lines[0] if lines else {}
++            if (first.get("manifest"), first.get("config_sha256")) != (header["manifest"], header["config_sha256"]):
++                raise ValueError(f"{self.path}: log was written for another manifest or config")
++            self.last = max((x["batch"] for x in lines if "batch" in x), default=-1)
++        else:
++            self.path.parent.mkdir(parents=True, exist_ok=True)
++            self._append(header)
++
++    def _take_lock(self):
++        me = f"{os.getpid()}@{socket.gethostname()}"
++        try:
++            fd = os.open(self.lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
++        except FileExistsError:
++            owner = self.lock.read_text().strip()
++            pid, _, host = owner.partition("@")
++            alive = host == socket.gethostname() and pid.isdigit() and _alive(int(pid))
++            if alive or host != socket.gethostname():
++                raise ValueError(f"{self.path}: another process ({owner}) writes this log; pass log_path on one "
++                                 f"process only (global rank 0), or remove {self.lock.name} if that run is gone")
++            self.lock.unlink()                                       # a stale lock from a process that is gone
++            fd = os.open(self.lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
++        with os.fdopen(fd, "w") as f:
++            f.write(me)
++        atexit.register(self.close)
++
++    def close(self) -> None:
++        """Release the lock (also done at exit)."""
++        try:
++            if self.lock.read_text().strip() == f"{os.getpid()}@{socket.gethostname()}":
++                self.lock.unlink()
++        except FileNotFoundError:
++            pass
++
++    def _append(self, line: dict) -> None:
++        with self.path.open("a") as f:
++            f.write(json.dumps(line, sort_keys=True) + "\n")
++
++    def write(self, line: dict) -> None:
++        """Append one batch line; a batch already in the log (written before a resume) is skipped."""
++        if line["batch"] <= self.last:
++            return
++        self._append(line)
++        self.last = line["batch"]
++
++
++def _alive(pid: int) -> bool:
++    try:
++        os.kill(pid, 0)
++    except ProcessLookupError:
++        return False
++    except PermissionError:
++        return True
++    return True
++
++
++# ---- helpers for the trainer --------------------------------------------------------------------------------------
++
++def fields(batch: torch.Tensor) -> dict:
++    """The five fields of a [R, 5, L] batch as Team 5 reads them: doc_ids and pos_ids int32, the rest int64."""
++    out = {name: batch[:, i] for i, name in enumerate(FIELDS)}
++    out["doc_ids"], out["pos_ids"] = out["doc_ids"].to(torch.int32), out["pos_ids"].to(torch.int32)
++    return out
++
++
++# ---- contract factory --------------------------------------------------------------------------------------------
++
++def contract_factory(rank: int, world: int) -> MixtureLoader:
++    """factory(rank, world) for loader_contract.py (its rank and world are the data-parallel ones); the config path
++    is in G6_MIXTURE_CONFIG."""
++    path = os.environ.get("G6_MIXTURE_CONFIG")
++    if not path:
++        raise RuntimeError("set G6_MIXTURE_CONFIG to a mixture config YAML")
++    return MixtureLoader(path, dp_rank=rank, dp_world=world)
++
++
++make_loader = contract_factory                         # the name Team 6's acceptance tests use
+diff --git a/teams/06-performance/dataio/mixture/shards.py b/teams/06-performance/dataio/mixture/shards.py
+new file mode 100644
+index 000000000..3bb9a23fd
+--- /dev/null
++++ b/teams/06-performance/dataio/mixture/shards.py
+@@ -0,0 +1,285 @@
++"""Shard-v1 reader for the mixture loader: manifests, document indexes, checks and the shard-list sha256.
++
++Format: teams/01-data-a/shards/shard_format_v1.md. One shard is `<shard_id>.json` (manifest), `<shard_id>.bin`
++(1,024-byte header, then uint32 tokens; the same layout dataio.loader.open_shard reads) and `<shard_id>.idx.npy`
++(int64, doc_count + 1 start offsets, the last one = token_count). Every document ends with one EOS.
++
++The shard list is one `<payload_sha256>  <shard_id>` line per shard, sorted by shard_id; its sha256 is the loader
++state's `manifest` (shard format "Dataset level"; ADR 0001 section 7), so a resume on another shard set is refused.
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import re
++import warnings
++from dataclasses import dataclass, field
++from pathlib import Path
++
++import numpy as np
++
++from dataio.loader import HEADER_BYTES, open_shard
++
++SCHEMA = "shard-v1"
++SHARD_NAME = re.compile(r"^(?P<pack>.+)-(?P<split>train|validation)-(?P<num>\d{6})\.json$")
++VERIFY = ("size", "full")            # size: header, sizes and index checks; full: also the sha256 of every .bin
++
++
++@dataclass(frozen=True)
++class Shard:
++    shard_id: str
++    pack_id: str
++    lane: str
++    language: str
++    split: str
++    token_count: int
++    doc_count: int
++    payload_sha256: str
++    bin_path: Path
++    idx_path: Path
++    manifest: dict = field(repr=False, compare=False, hash=False)
++    source_id: str | None = None       # manifest `source_id` (one Hub ID or URL); not in shard-v1 yet
++
++
++@dataclass
++class DocTable:
++    """The documents of one pack, over its shards in shard_id order. `shard` indexes the pack's `shards` list;
++    `start` is the document's first token inside that shard; `length` includes the EOS."""
++    pack_id: str
++    lane: str
++    language: str
++    shards: list
++    shard: np.ndarray
++    start: np.ndarray
++    length: np.ndarray
++    source_id: str | None = None
++    key: str = ""                      # sha256 of the pack's shard list and indexes (names its cache files)
++
++    @property
++    def tokens(self) -> int:
++        return int(self.length.sum())
++
++    @property
++    def docs(self) -> int:
++        return len(self.length)
++
++
++def _sha256_file(path: Path, chunk: int = 1 << 24) -> str:
++    h = hashlib.sha256()
++    with path.open("rb") as f:
++        while b := f.read(chunk):
++            h.update(b)
++    return h.hexdigest()
++
++
++def _local(manifest_path: Path, uri: str, fallback: str) -> Path:
++    """A manifest's payload/index URI as a file next to the manifest. A remote URI (scheme://...) or no URI uses
++    `<shard_id>` next to the manifest; a local name that is missing is an error (no silent fallback)."""
++    if not uri or "://" in uri:
++        return manifest_path.parent / fallback
++    p = manifest_path.parent / Path(uri).name
++    if not p.exists():
++        raise ValueError(f"{manifest_path.name}: {uri!r} is not next to the manifest")
++    return p
++
++
++def _code_sha() -> str:
++    """sha256 of this package's code and the numpy version: part of every cache key, so a cache written by other
++    code (another doc order, another check) is never read."""
++    h = hashlib.sha256(np.__version__.encode())
++    for f in sorted(Path(__file__).parent.glob("*.py")):
++        h.update(f.read_bytes())
++    return h.hexdigest()
++
++
++CODE_SHA = _code_sha()
++
++
++def cache_key(*parts) -> str:
++    return hashlib.sha256(json.dumps([CODE_SHA, *parts], default=str).encode()).hexdigest()[:24]
++
++
++def save_npy(path: Path, array) -> None:
++    """Write a .npy atomically (temp file, then rename), so ranks writing the same cache file cannot clash. A cache
++    that cannot be written is not an error: the run goes on with the arrays in memory (a warning says so)."""
++    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
++    try:
++        path.parent.mkdir(parents=True, exist_ok=True)
++        with tmp.open("wb") as f:
++            np.save(f, array, allow_pickle=False)
++        os.replace(tmp, path)
++    except OSError as e:
++        warnings.warn(f"index cache: cannot write {path} ({e}); going on without it")
++        tmp.unlink(missing_ok=True)
++
++
++def load_cached(files: dict, check) -> dict | None:
++    """The cached arrays memory-mapped, or None (then they are rebuilt and written again) when a file is missing,
++    unreadable, or fails `check(arrays)`: a stale or broken cache is never used."""
++    if not all(f.exists() for f in files.values()):
++        return None
++    try:
++        arrays = {n: np.load(f, mmap_mode="r", allow_pickle=False) for n, f in files.items()}
++        if check(arrays):
++            return arrays
++    except (OSError, ValueError, EOFError):
++        pass
++    warnings.warn(f"index cache: {sorted(str(f) for f in files.values())[0]} is stale or broken; rebuilding it")
++    return None
++
++
++def mapped(files: dict, arrays: dict) -> dict:
++    """Write the arrays to the cache and return them memory-mapped (or as they are, if the cache is not writable)."""
++    for n, f in files.items():
++        save_npy(f, arrays[n])
++    try:
++        return {n: np.load(f, mmap_mode="r", allow_pickle=False) for n, f in files.items()}
++    except (OSError, ValueError):
++        return arrays
++
++
++def read_shard(path: Path, tokenizer_sha256: str, eos_id: int, verify: str = "size",
++               cache: Path | None = None) -> Shard:
++    """One shard-v1 manifest and its files, checked. Raises ValueError naming the shard and the check that failed.
++    With a cache folder, the costly checks (every doc ends with EOS; with verify full, the .bin sha256) run once per
++    shard: a marker keyed by the manifest, the .bin size and mtime, the tokenizer, EOS and verify skips them later."""
++    if verify not in VERIFY:
++        raise ValueError(f"verify={verify!r}: one of {VERIFY}")
++    m = json.loads(Path(path).read_text())
++    sid = m.get("shard_id", Path(path).stem)
++
++    def bad(why):
++        return ValueError(f"shard {sid} ({path}): {why}")
++
++    if m.get("schema_version") != SCHEMA:
++        raise bad(f"schema_version {m.get('schema_version')!r}, expected {SCHEMA!r}")
++    if m.get("tokenizer_sha256") != tokenizer_sha256:
++        raise bad(f"tokenizer_sha256 {m.get('tokenizer_sha256')!r}, expected {tokenizer_sha256}")
++    if m.get("eos_token_id") != eos_id:
++        raise bad(f"eos_token_id {m.get('eos_token_id')!r}, expected {eos_id}")
++    if m.get("token_dtype") != "uint32":
++        raise bad(f"token_dtype {m.get('token_dtype')!r}, expected uint32")
++    n_tok, n_doc = int(m["token_count"]), int(m["doc_count"])
++    if n_tok <= 0 or n_doc <= 0:
++        raise bad("empty shard")
++    if int(m["payload_bytes"]) != HEADER_BYTES + 4 * n_tok:
++        raise bad(f"payload_bytes {m['payload_bytes']} != {HEADER_BYTES} + 4 x token_count {n_tok}")
++    bin_path = _local(Path(path), m.get("payload_uri", ""), f"{sid}.bin")
++    idx_path = _local(Path(path), m.get("index_uri", ""), f"{sid}.idx.npy")
++    for p in (bin_path, idx_path):
++        if not p.exists():
++            raise bad(f"missing {p.name}")
++    if bin_path.stat().st_size != int(m["payload_bytes"]):
++        raise bad(f"{bin_path.name} is {bin_path.stat().st_size} bytes, manifest says {m['payload_bytes']}")
++    if _sha256_file(idx_path) != m.get("index_sha256"):
++        raise bad(f"{idx_path.name} sha256 differs from index_sha256")
++    st = bin_path.stat()
++    marker = None
++    if cache is not None:                    # ctime and inode change on any write, even if mtime is put back
++        key = cache_key(str(bin_path.resolve()), m.get("payload_sha256"), m.get("index_sha256"), st.st_size,
++                        st.st_mtime_ns, st.st_ctime_ns, st.st_ino, tokenizer_sha256, eos_id, verify)
++        marker = Path(cache) / "verified" / f"{sid}-{key}"
++    checked = marker is not None and marker.exists()
++    if verify == "full" and not checked and _sha256_file(bin_path) != m.get("payload_sha256"):
++        raise bad(f"{bin_path.name} sha256 differs from payload_sha256")
++    tokens = open_shard(bin_path)                       # header magic/version/count and file size
++    if len(tokens) != n_tok:
++        raise bad(f"header token count {len(tokens)} != token_count {n_tok}")
++    idx = np.load(idx_path, allow_pickle=False)
++    if idx.dtype != np.int64 or idx.ndim != 1 or len(idx) != n_doc + 1:
++        raise bad(f"index must be int64 [doc_count + 1], got {idx.dtype} {idx.shape}")
++    if idx[0] != 0 or idx[-1] != n_tok or (np.diff(idx) <= 0).any():
++        raise bad("index must start at 0, end at token_count and increase strictly")
++    if not checked and (np.asarray(tokens[idx[1:] - 1]) != eos_id).any():
++        raise bad("a document does not end with EOS")
++    for key in ("pack_id", "capability_lane", "language", "split", "payload_sha256"):
++        if not m.get(key):
++            raise bad(f"no {key}")
++    if marker is not None and not checked:
++        try:
++            marker.parent.mkdir(parents=True, exist_ok=True)
++            marker.touch()
++        except OSError as e:
++            warnings.warn(f"index cache: cannot write {marker} ({e}); going on without it")
++    return Shard(shard_id=sid, pack_id=m["pack_id"], lane=m["capability_lane"], language=m["language"],
++                 split=m["split"], token_count=n_tok, doc_count=n_doc, payload_sha256=m["payload_sha256"],
++                 bin_path=bin_path, idx_path=idx_path, manifest=m, source_id=m.get("source_id") or None)
++
++
++def find_manifests(roots) -> list:
++    """Every `<pack>-<split>-<6 digits>.json` under the roots (quality reports and summaries are not matched)."""
++    out = []
++    for root in [roots] if isinstance(roots, (str, Path)) else roots:
++        root = Path(root).expanduser()
++        if not root.is_dir():
++            raise FileNotFoundError(f"shard root {root} is not a directory")
++        out += [p for p in root.rglob("*.json") if SHARD_NAME.match(p.name)]
++    return sorted(out)
++
++
++def read_shards(roots, tokenizer_sha256: str, eos_id: int, split: str = "train", verify: str = "size",
++                cache: Path | None = None) -> list:
++    """The checked shards of one split under the roots, sorted by shard_id. Other splits are left out."""
++    shards = [read_shard(p, tokenizer_sha256, eos_id, verify, cache) for p in find_manifests(roots)]
++    shards = sorted((s for s in shards if s.split == split), key=lambda s: s.shard_id)
++    if not shards:
++        raise FileNotFoundError(f"no {split} shard-v1 manifests under {roots}")
++    ids = [s.shard_id for s in shards]
++    if len(set(ids)) != len(ids):
++        dup = sorted({i for i in ids if ids.count(i) > 1})
++        raise ValueError(f"shard_id found more than once: {dup}")
++    return shards
++
++
++def shard_list(shards) -> str:
++    """`<payload_sha256>  <shard_id>` per shard, sorted by shard_id, newline-terminated."""
++    return "".join(f"{s.payload_sha256}  {s.shard_id}\n" for s in sorted(shards, key=lambda s: s.shard_id))
++
++
++def manifest_sha256(shards) -> str:
++    """The loader state's `manifest`: sha256 of the shard list."""
++    return hashlib.sha256(shard_list(shards).encode()).hexdigest()
++
++
++def doc_tables(shards, cache: Path | None = None) -> dict:
++    """pack_id -> DocTable. A pack's shards must agree on lane, language and source_id. With a cache folder, each
++    pack's arrays are built once, saved, and memory-mapped, so the ranks on a node share one copy."""
++    by_pack: dict = {}
++    for s in sorted(shards, key=lambda s: s.shard_id):
++        by_pack.setdefault(s.pack_id, []).append(s)
++    tables = {}
++    for pack, group in sorted(by_pack.items()):
++        lanes, langs = {s.lane for s in group}, {s.language for s in group}
++        if len(lanes) > 1 or len(langs) > 1:
++            raise ValueError(f"pack {pack}: shards disagree on lane {sorted(lanes)} or language {sorted(langs)}")
++        srcs = {s.source_id for s in group}
++        if len(srcs) > 1:
++            raise ValueError(f"pack {pack}: shards disagree on source_id {sorted(map(str, srcs))}")
++        key = cache_key([(s.shard_id, s.payload_sha256, s.manifest.get("index_sha256")) for s in group])
++        files = {n: Path(cache) / "tables" / f"{pack}-{key}.{n}.npy" for n in ("shard", "start", "length")} \
++            if cache is not None else None
++        n_doc, n_tok = sum(s.doc_count for s in group), sum(s.token_count for s in group)
++
++        def ok(a, group=group, n_doc=n_doc, n_tok=n_tok):
++            return (a["shard"].dtype == np.int32 and a["start"].dtype == a["length"].dtype == np.int64
++                    and a["shard"].shape == a["start"].shape == a["length"].shape == (n_doc,)
++                    and int(a["length"].sum()) == n_tok and int(a["length"].min()) > 0
++                    and 0 <= int(a["shard"].min()) and int(a["shard"].max()) < len(group))
++
++        arrays = load_cached(files, ok) if files else None
++        if arrays is None:
++            shard_ix, starts, lengths = [], [], []
++            for i, s in enumerate(group):
++                idx = np.load(s.idx_path, allow_pickle=False)
++                starts.append(idx[:-1])
++                lengths.append(np.diff(idx))
++                shard_ix.append(np.full(len(idx) - 1, i, dtype=np.int32))
++            arrays = {"shard": np.concatenate(shard_ix), "start": np.concatenate(starts).astype(np.int64),
++                      "length": np.concatenate(lengths).astype(np.int64)}
++            if files:
++                arrays = mapped(files, arrays)
++        tables[pack] = DocTable(pack_id=pack, lane=group[0].lane, language=group[0].language, shards=group,
++                                shard=arrays["shard"], start=arrays["start"], length=arrays["length"],
++                                source_id=group[0].source_id, key=key)
++    return tables
+diff --git a/teams/06-performance/docs/G6_W5_evidence.md b/teams/06-performance/docs/G6_W5_evidence.md
+index def6c4586..1093b10f6 100644
+--- a/teams/06-performance/docs/G6_W5_evidence.md
++++ b/teams/06-performance/docs/G6_W5_evidence.md
+@@ -10,9 +10,9 @@ Bring-up rows must say GPU, seeds, and “not official 2×” until the baseline
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | Metrics three fields (PR-C) | `pytest correctness/test_throughput_rates.py` (+ mfu guards) | class [#888](https://github.com/theschoolofai/era-v5-lab/pull/888) | `63b2d314` (merge) | old `tokens_per_s` kept; added `positions_per_s`, `scored_tokens_per_s`, `bytes_per_s`. Headline for 2× = scored tokens/s | **MERGED** | Raj |
+ | #805 SDPA vs eager | TSAI job comment on [#805](https://github.com/theschoolofai/era-v5-lab/pull/805) | job folder `summary.json` / `metrics.jsonl` | (job) | 1.33× wall, 1.48× median tok/s; quality **no claim** (eval ranges after step 600) | Result in | Raj / Varshith tip fill |
+-| Loader contract 1/2/4 | `loader_contract.py --factory dataio.mixloader:make_loader` | | | | | Tharun / Vaibhav |
+-| Resume proof | `python correctness/prove_resume.py` | | | | | Tharun / Vaibhav |
+-| Composition log sample | | | | | | Vaibhav |
++| Loader contract 1/2/4 | `G6_MIXTURE_CONFIG=configs/mixture/stage1_placeholder.yaml python ../07-infrastructure/ckpt/loader_contract.py --factory dataio.mixture:make_loader`; world 1/2/4 also in `python -m dataio.mixture --data <shards> --weights equal --fix-lanes general_language --allow-missing proofs` | [`jobs/2026-11-29-loader-proofs.md`](../jobs/2026-11-29-loader-proofs.md); `proofs.json` → `contract` | `02a246bb` | pass at world 1, 2, 4 (and 8) and through the contract CLI, sample-v0 shards, macOS arm64 and Linux x86_64 CPU | Pass on sample (CPU), fork #109 | Tharun / Vaibhav |
++| Resume proof | `python -m dataio.mixture --data <shards> --weights equal --fix-lanes general_language --allow-missing proofs` (`jobs/mixture_proofs.py`) | [`jobs/2026-11-29-loader-proofs.md`](../jobs/2026-11-29-loader-proofs.md); `proofs.json` → `resume` | `02a246bb` | same world, 4→2 and 2→4 byte-identical to the straight run, each loader in its own process; a state saved on macOS resumes on Linux 12/12 identical | Pass on sample (CPU), fork #109 | Tharun / Vaibhav |
++| Composition log sample | same `proofs` command | [`jobs/2026-11-29-loader-proofs.md`](../jobs/2026-11-29-loader-proofs.md); `composition.jsonl` (self-describing JSONL) | `02a246bb` | per batch: tokens and bytes per pack, lane, language, docs, always-on share vs target (native Indic 8%: worst batch 0.057 points off at 32 × 4096), passes per source | Pass on sample (CPU), fork #109 | Vaibhav |
+ | KAS loss-goes-down (PR-B) | | | | | | Sunil |
+ | Baseline 1(b) | | | | scored / positions / bytes per s, peak mem, bpb, ≥2 seeds | | Sunil |
+ | Design 3 packing (bring-up) | | class [#940](https://github.com/theschoolofai/era-v5-lab/pull/940) | | Colab T4 / small model — not official 2×; official V4 arms = window + packed-no-mask until mask patch | Bring-up | Shashank |
+diff --git a/teams/06-performance/docs/MIXTURE_LOADER.md b/teams/06-performance/docs/MIXTURE_LOADER.md
+new file mode 100644
+index 000000000..1c921288a
+--- /dev/null
++++ b/teams/06-performance/docs/MIXTURE_LOADER.md
+@@ -0,0 +1,238 @@
++# Mixture loader (G6, Lab 5 Task 2)
++
++`dataio/mixture/` reads shard-v1 shards and gives each training step a batch of full rows in Team 5's packed-row
++format (#890), with chosen data held at an exact share of every batch (8% native Indic in this run), caps per
++source, and a state that resumes the same data at any world size.
++
++Run every command from `teams/06-performance` with `PYTHONPATH=$PWD`.
++
++## 1. Look at the data
++
++```bash
++python -m dataio.mixture --data synthetic --weights skewed --allow-missing    # batch 0 of synthetic shards
++python -m dataio.mixture --data <shard dir> --weights equal --allow-missing  # batch 0 of real shards
++python -m dataio.mixture --data <shard dir> --weights equal --allow-missing summary   # shares, caps, sources
++```
++
++- `--weights`: `equal`, `skewed` (both in `configs/mixture/`) or a weights file.
++- `--allow-missing`: drop packs or lanes the shards lack, and packs an always-on split CSV does not list (listed in
++  the notes); without it both are an error. Synthetic shards follow Team 1's approved inputs, which have 7 Indic
++  packs `indic_share_v1.csv` does not list, so synthetic runs need it until Team 2's v2.
++- `--fix-lanes general_language`: for the sample-v0 shards, whose manifests say `general_language` for English and
++  Indic (the shard spec says `english` / `indic`); the lane is taken from the manifest's `domain`.
++- `--seq-len N --rows R`: another batch shape. `--config`: another base config (default `stage1_placeholder.yaml`).
++- `--work DIR`: where the resolved config, cache and outputs go (default: one reused folder per set of arguments).
++
++## 2. Check it
++
++```bash
++python -m dataio.mixture --data <shards> --weights equal --allow-missing same     # determinism, PASS / FAIL
++python -m dataio.mixture --data <shards> --weights equal --allow-missing proofs   # contract, resume, shares
++python -m dataio.mixture --data <shards> --weights equal --allow-missing --seq-len 2048 --rows 32 \
++    --shard en-fineweb-edu-train-000000 pieces                                     # pieces for Team 5's check
++python ../05-architecture/lab5/packed_rows/piece_check.py --shard <shards>/en-fineweb-edu-train-000000.bin \
++    --byte-table ../04-ke2/results/tables/p1536-s0/raw_table_P32.npz --seq-len 2048 --check <work>/pieces.json
++```
++
++| Command | Checks | Output |
++|---|---|---|
++| `same` | two processes (other hash seeds) give the same batches; random access = reading in order; 2 and 4 ranks rebuild the same global batch; resume at batch N/2 continues the same | one PASS / FAIL line each |
++| `proofs` | Team 7's `loader_contract.py` (its CLI and world 1, 2, 4); resume in new processes at the same world and 4 -> 2, 2 -> 4; every always-on entry within 0.25 points of its share in every batch | `<work>/proofs/proofs.json`, `composition.jsonl` |
++| `pieces` + `piece_check.py` | every piece of a shard's docs matches the #890 rule built from the shard alone | `document N: matches` per doc |
++
++Team 7's contract on its own: `G6_MIXTURE_CONFIG=<config.yaml> python ../07-infrastructure/ckpt/loader_contract.py
++--factory dataio.mixture:make_loader`.
++
++Always-on share per batch, from any composition log:
++
++```python
++import json
++lines = [json.loads(x) for x in open("<work>/proofs/composition.jsonl")]
++for x in lines[1:]:                                           # line 0 is the header
++    for name, v in x["always_on"].items():
++        print(x["batch"], name, f"{v['share']:.4%} (target {v['target']:.2%})")
++```
++
++A row as text (the tokenizer is not needed: Team 4's byte table holds each token's bytes):
++
++```python
++import numpy as np
++from dataio.mixture import MixtureLoader, fields
++loader = MixtureLoader("<work>/config.yaml")
++f = fields(loader.global_batch(0))
++t = np.load("../04-ke2/results/tables/p1536-s0/raw_table_P32.npz")
++text = b"".join(t["bytes"][i, :t["lengths"][i]].tobytes() for i in f["targets"][0].tolist() if i >= 0)
++print(text.decode("utf8", "replace")[:500])
++```
++
++## 3. Use it in training
++
++```python
++from dataio.mixture import MixtureLoader, fields
++
++loader = MixtureLoader(config_path, dp_rank=dp_rank, dp_world=dp_world)   # the data-parallel rank and world
++if resuming:
++    loader.load_state_dict(checkpoint["loader"])        # refuses a state it cannot continue exactly
++for step in range(steps):
++    f = fields(loader.next())                          # this rank's rows of the next global batch
++    # f["input_ids"], f["targets"], f["byte_lengths"]: int64 [rows, L]; f["doc_ids"], f["pos_ids"]: int32
++    mask = causal & (f["doc_ids"][:, :, None] == f["doc_ids"][:, None, :])  # a piece sees only itself
++    logits = model(f["input_ids"], pos_ids=f["pos_ids"], mask=mask)        # positions restart per piece
++    loss_sum = F.cross_entropy(logits.flatten(0, 1), f["targets"].flatten(), ignore_index=-100, reduction="sum")
++    bits_per_byte = loss_sum / (math.log(2) * f["byte_lengths"].sum())   # padding and EOS carry 0 bytes
++    ...
++    if checkpoint_now:
++        save({"model": ..., "optimizer": ..., "loader": loader.state_dict()})   # about 1 KB of JSON
++```
++
++- One row is several pieces end to end; a piece is a window of at most L targets of one document. Its first input
++  is BOS (130725) at a document start, else the token before the window; EOS is the document's last target
++  (byte length 0). The rest of a row is padding: input PAD, target -100, bytes 0, doc_id 0, pos_id 0.
++- Pass the data-parallel rank and world, not the global rank: every GPU of one model replica gets the same rows.
++  The rows of a batch must divide by the world size.
++- `state_dict()` is the same on every rank (one global ledger); a resume at another world size continues the same
++  global batch. The trainer must give the Checkpointer the loader (or forward next / add_skip / state_dict /
++  load_state_dict / manifest to it).
++- Composition log: `MixtureLoader(cfg, ..., log_path=...)` on one process only (the global rank 0).
++
++## 4. Config
++
++`configs/mixture/stage1_placeholder.yaml` is the full example; every key is required (no defaults in code) and an
++unknown key is refused.
++
++| Section | Keys | Changes the batches |
++|---|---|---|
++| `seed` | | yes |
++| `shards` | `roots`, `split`, `tokenizer_sha256`, `eos_id`, `bos_id`, `pad_id`, `verify` (`size` / `full`), `missing` (`error` / `renormalise`) | ids yes; the rest select and check |
++| `stages` | `[{from_batch, seq_len, rows}]`; a later stage may be added on resume | yes |
++| `weights` | `{file: ...}` or inline `{lanes, always_on}` | yes |
++| `byte_table` | Team 4's raw byte table (bytes per token id) | yes (byte_lengths) |
++| `packing` | `pool`, `always_on: {min_windows, max_windows, span_batches, max_wait_batches}` | yes |
++| `runtime` | `snapshot_every`, `max_open_shards`, `resume_check_batches`, `index_cache_dir` | no |
++| `caps` | `max_source_passes`, `max_dataset_epochs`, `prior_epochs` (optional) | the stop point |
++| `sources_file`, `total_batches` | optional | no |
++
++Weights file:
++
++```yaml
++lanes: {code: 1, code-adjacent: 1, english: 1, math: 1, science: 1}   # the rest of each batch, by weight
++always_on:                                   # held at this share of EVERY batch's real tokens; 0, 1 or more entries
++  - name: indic
++    select: {lane: indic}                    # or {language: es} or {packs: [math-finemath, math-megamath]}
++    share: 0.08
++    split_csv: ../../../02-data-b/mix/indic_share_v1.csv    # optional: split by language inside the entry
++```
++
++Packing values and special ids are part of `config_sha256`, so a saved run resumes only with the same values;
++`runtime` values can change at any time. `index_cache_dir` (a folder shared by the ranks of a node) makes the
++shard checks, document tables and epoch orders a one-time cost: start-up on the 41 sample shards goes from about
++6 s to 0.05 s.
++
++## 5. When something is wrong
++
++| Situation | What the loader does |
++|---|---|
++| Resume with another seed, weights or packing value | `ValueError: the saved run's config differs from this loader's: seed: 1234 -> 99` (names each change) |
++| Resume on another shard set | `ValueError: state manifest ... is not this loader's shard list ...` |
++| Resume on code, libraries or a config that lay batches out differently | `ValueError: this loader lays out batch N differently from the saved run ...` |
++| Resume with a stage changed before the saved batch | `ValueError: stages before position N differ from the saved run's` |
++| An old-format or edited state | `ValueError: state: missing [...], unknown [...]` or the layout error |
++| `total_batches` beyond the caps | `ValueError: total_batches=... exceeds the caps (batch N: source ... at 3 passes (pack ...))` |
++| A run reaches its caps | `next()` raises `CapReached` naming the cap |
++| A typo or a missing key in the config | `ValueError: config: missing [...], unknown [...]` |
++| An unset environment variable in a path | `ValueError: shards.roots: '$X/...' uses an environment variable that is not set` |
++| A pack or lane in the weights but not in the shards | `ValueError: lane ...: no pack in the shard set` (unless `missing: renormalise`) |
++| A split CSV that files a pack under another language than its manifests | `ValueError: always_on indic: indic_share_v1.csv lists pack ... under hi, but its manifests say language ta` |
++| A pack an always-on entry selects but its split CSV does not list | `ValueError: always_on indic: packs [...] match select ... but are not in indic_share_v1.csv` (unless `missing: renormalise`, which leaves them out with a note) |
++| A shard whose doc does not end with EOS, wrong sizes, wrong sha (with `verify: full`) | `ValueError: shard ...: <the check that failed>` |
++| A second process writing the same composition log | `ValueError: ... another process (pid@host) writes this log` |
++| World size that does not divide the rows | `AssertionError` (Team 7's contract skips such a world size) |
++
++## 6. Files
++
++- Composition log (JSONL): a header line (no `batch` key: manifest, config, weights, caps, sources), then one line
++  per batch: tokens and bytes per pack, lane, language, docs, pieces, padding, always-on share vs target, passes
++  per pack and source, the batch's sha256. Reopened on a resume, it skips batches already written and cuts a
++  half-written last line.
++- Index cache: `verified/` (one marker per checked shard), `tables/` and `epochs/` (`.npy`, memory-mapped). Every
++  key includes the sha256 of the loader's code and the numpy version, so files from other code are never read. A
++  marker is tied to the shard file's path, size, mtime, ctime and inode, so any rewrite is checked again. A cached
++  file that is unreadable or has the wrong shape or sums is rebuilt, with a warning. A folder that cannot be
++  written gives a warning and the run goes on without the cache; the batches are the same either way. Old files
++  are not deleted; the folder can be removed at any time.
++
++## 7. Tests
++
++`correctness/test_mixture_loader.py`, `test_mixture_determinism.py`, `test_mixture_cli.py` (synthetic shards, CPU,
++about 10 s). Random access to a batch from a fresh loader replays the plan from batch 0 (about 2 ms per batch);
++training resumes from the state and does not replay.
++
++## 8. Token Superposition Training (TST): what it needs from the loader
++
++TSAI's recipe (G5 `harness/week2/tst.py`, "unconfirmed on KE2"): for the first `tst_frac` of the steps (0.3),
++position j's input is the mean embedding of tokens [s·j, s·j + s) and it predicts the next bag of s tokens
++(s = `tst_bag`, 6). After that, normal training.
++
++- **Sequence length.** Set in config (`stages: seq_len, rows`), in tokens, and not changed by TST: a row of L
++  tokens is L / s bags while TST is on and L positions after. The data and its order are the same on both sides
++  of the switch, so the switch needs nothing from the loader and a resume across it is exact. G5 needs
++  L >= 2s (refused otherwise); every stage here is far above that.
++- **Packing.** Today #890 refuses `run.pack` with `run.tst` (not tested together). The reason: `tst.py` cuts bags
++  by column, so in a packed row a bag can hold the end of one piece and the start of the next, and its next-bag
++  target can come from another document. Packing with TST needs one of:
++  1. *Trainer side, no loader change:* a bag counts only if its s inputs and its s targets share one `doc_ids`
++     value (others are masked like padding); bag j's position is `pos_ids[s·j] / s`; the bag-level attention
++     mask is the same-piece mask taken every s columns. Cost: about one bag lost per piece boundary.
++  2. *Loader side:* start every piece at a column that is a multiple of s (padding in between), so no bag ever
++     spans two pieces and every `pos_ids[s·j]` is a multiple of s. On the sample, at 32 x 4096 with about 4 pieces
++     per row, this costs 0.14% of positions at s = 4, 0.24% at s = 6, 0.34% at s = 8 and 0.72% at s = 16. It
++     would be one packing value (`packing.align`, default 1), so it is part of `config_sha256`; to keep the data
++     order the same across the switch it should stay on for the whole run rather than turn off at 30%. Not built.
++- **Targets and bytes.** EOS stays the last target of each document, so a bag may predict EOS; padding targets
++  are -100, which `tst.py` already skips. `byte_lengths` is not used by the TST loss; bits per byte after the
++  switch is unchanged.
++- **Proposal:** option 1 first (no change to the data, so a run with and without TST reads the same tokens), and
++  option 2 only if the lost bags matter. Either way the change is agreed with Team 5, who own the trainer and the
++  #890 switch.
++
++## 9. Context in bytes or in positions (design task 2)
++
++When units get longer (a unit list with more bytes per token), a fixed context can be held fixed in positions
++(tokens per row) or in bytes (text per row). Team 3's design units (#977, bytes per token over the 12 brief
++domains) give the size of the effect at 4096 positions:
++
++| Unit list | Ids | Bytes per token (mean) | Bytes per row at 4096 positions | Positions for p1536's bytes per row |
++|---|---:|---:|---:|---:|
++| p1536 (frozen) | 131,072 | 5.84 | 23.9 KB | 4096 |
++| plain 1GB, 130,816 merges | 131,072 | 6.27 | 25.7 KB | 3815 |
++| plain 1GB, 199,749 merges | 200,005 | 6.60 | 27.0 KB | 3624 |
++| SuperBPE 1GB t80k, 130,816 merges | 131,003 | 6.75 | 27.6 KB | 3544 |
++| SuperBPE 1GB t80k, 199,749 merges | 199,910 | 7.21 | 29.5 KB | 3318 |
++
++**Choice: hold the context fixed in positions; hold the training budget fixed in bytes.**
++
++- Compute, memory and kernel shapes per step depend on positions, not bytes; fixed positions keep step time,
++  activation memory and the throughput metrics (`positions_per_s`, `scored_tokens_per_s`) comparable across unit
++  lists, and keep one compiled shape per stage.
++- Bytes per token differ about 3x across domains (C++ 3.5, Tamil 10.5 for p1536), and a row mixes domains, so
++  "fixed bytes per row" cannot be exact for any row; it would only hold on average.
++- Longer units then show up as more text per step, which is their point. To compare unit lists on equal data,
++  fix the bytes trained on, not the row: set the number of steps (`total_batches`) so that steps x bytes per
++  step is the same, and compare bits per byte. The loader logs bytes per batch (`bytes`, `by_pack_bytes` in the
++  composition log), so the bytes seen so far are known at every step.
++- The always-on share is counted in tokens today; if TSAI or Team 2 move it to bytes (Team 2 said the unit may
++  move), the budget per batch needs bytes per pack, which the loader already reads (the byte table); that is the
++  only code change the move would bring.
++
++**Loader rows of the stage table.** The stages come from config (`stages: [{from_batch, seq_len, rows}]`, a new
++stage may be added on resume); the growth stages themselves are not defined yet (TSAI / G6 lead).
++
++| Per stage | Formula | 32 x 4096 (placeholder stage) |
++|---|---|---|
++| Positions per global batch | rows x seq_len | 131,072 |
++| Bytes per global batch | positions x fill x bytes per token of the mix | about 590 KB on the sample (99.6% fill; this mix averages about 4.5 B/token, below the 12-domain mean of 5.84, as code and English weigh more) |
++| Batch tensor per global batch (host) | rows x 5 x seq_len x 8 B (int64) | 5.2 MB; each rank holds its rows (1/world) |
++| Loader index memory | 20 B per document (tables) + 16 B per document per cached epoch (2 kept) | 52 B per document; with `index_cache_dir` memory-mapped and shared by the ranks of a node |
++| Loader time per global batch | measured | 2-5 ms (layout and rows), CPU |
++
++GPU memory and step time per stage belong to the training arm (G5 / G6 timing), not the loader.
+diff --git a/teams/06-performance/jobs/2026-11-29-loader-proofs.md b/teams/06-performance/jobs/2026-11-29-loader-proofs.md
+new file mode 100644
+index 000000000..5bfcd1eb3
+--- /dev/null
++++ b/teams/06-performance/jobs/2026-11-29-loader-proofs.md
+@@ -0,0 +1,101 @@
++# Mixture loader proofs (Lab 5 Task 2), 29 Nov 2026
++
++What was run to show that `dataio.mixture` gives Team 5's packed rows (#890), holds the always-on share in every
++batch, meets Team 7's loader contract, and resumes exactly, on one machine, across world sizes and across
++machines. Usage: `docs/MIXTURE_LOADER.md`.
++
++Git SHA: `b3bfeb4d`. Final run there: sample-v0, equal weights, 40 batches, `proofs` pass (contract and its CLI;
++resume same world, 4 -> 2, 2 -> 4; Indic worst batch 0.057 points). The same commands on macOS and Linux gave
++identical batches (logs in the PR's gist).
++
++## Environments
++
++| Where | Machine | Python | numpy | torch |
++|---|---|---|---|---|
++| Laptop | macOS arm64, CPU | 3.12.14 | 2.5.4 | 2.14.1 |
++| Modal | Linux x86_64, 20 CPUs, no GPU | 3.12.16 | 2.5.4 | 2.14.1+cpu |
++
++Data: the sample-v0 shard set (shard-v1, tokenizer p1536), shard-list sha256 `67ccf1ba...e6b6d`, read with
++`--fix-lanes general_language` (its manifests say `general_language` for English and Indic) and
++`--allow-missing` (it has no code-adjacent shards). Batch 32 rows x 4096. Weights `weights_equal.yaml` (lanes
++equal, always-on native Indic 8% split by `indic_share_v1.csv`) and `weights_skewed.yaml`.
++
++## Commands
++
++```bash
++cd teams/06-performance && export PYTHONPATH=$PWD
++python -m pytest -q correctness/test_mixture_loader.py correctness/test_mixture_determinism.py \
++    correctness/test_mixture_cli.py
++python -m dataio.mixture --data <sample-v0 shards> --weights equal --fix-lanes general_language --allow-missing \
++    --batches 40 same
++python -m dataio.mixture --data <sample-v0 shards> --weights equal --fix-lanes general_language --allow-missing \
++    --batches 40 proofs                                   # writes <work>/proofs/proofs.json, composition.jsonl
++python -m dataio.mixture --data <sample-v0 shards> --weights equal --fix-lanes general_language --allow-missing \
++    --seq-len 2048 --rows 32 --shard en-fineweb-edu-train-000000 pieces
++python ../05-architecture/lab5/packed_rows/piece_check.py --shard <shards>/en-fineweb-edu-train-000000.bin \
++    --byte-table ../04-ke2/results/tables/p1536-s0/raw_table_P32.npz --seq-len 2048 --check <work>/pieces.json
++```
++
++Cross-machine check: the same synthetic corpus and config on both machines; the laptop writes the sha256 of
++batches 0-19 and its state after batch 8; the Linux machine compares its own batches and resumes from that state.
++
++## Results
++
++| Check | Result |
++|---|---|
++| Loader tests, laptop | 36 passed |
++| Loader tests, Modal Linux | 35 passed, 1 skipped (the read-only cache folder test: root can write it) |
++| Full `teams/06-performance` suite, laptop | 596 passed, 0 failed |
++| Same config, two processes (`same`) | batches identical; random access = reading in order; 2 and 4 ranks rebuild the same global batch |
++| Same config, laptop vs Linux | 20/20 batches identical; same shard-list sha256 and `config_sha256` |
++| State saved on the laptop, resumed on Linux | 12/12 batches identical to the laptop's run |
++| Team 7's `loader_contract.py` | pass at world 1, 2, 4 and through its CLI (world 8 also passes in the tests) |
++| Resume in new processes, at batch 25 of 40 | same world, 4 -> 2 and 2 -> 4: byte-identical to the straight run; state identical on every rank |
++| Native Indic 8%, every batch (40 batches) | worst batch 0.057 points off (equal weights), 0.070 (skewed); mean error 0.00001 points; tolerance 0.25 |
++| Lanes over the run | code 23.00%, english 22.99%, math 23.03%, science 22.97% (targets 23%); indic 8.00% |
++| Packs | each within 1.3 windows of its share of the tokens read |
++| Fill | 99.64% of positions are real tokens at 4096 (99.3% at 2048) |
++| Team 5's `piece_check.py` (#890 rule from the shard alone) | all pieces match: L 2048 and 4096, English, Hindi, Tamil, code, science, maths shards |
++| Training loop (tiny model, checkpoint at step 3, resume) | 6/6 steps bit-identical loss to the run without the stop |
++| Speed | 2-5 ms per 32 x 4096 global batch; logging on rank 0 adds 4-6 ms |
++| Start-up on the sample | 6.4 s without the index cache, 0.06 s with it (first start 1.0 s; 4.0 s with `verify: full`) |
++
++## Refusals (each checked with its message)
++
++| Case | Message |
++|---|---|
++| Resume with another seed | `the saved run's config differs from this loader's: seed: 1234 -> 99` |
++| Resume with another packing value | `... packing.pool: 16 -> 8` |
++| Resume with another weights file | `... the per-pack shares (weights file, split CSV or packs read) changed` |
++| Resume on another shard set | `state manifest ... is not this loader's shard list` |
++| Resume on code or a config that lays out batches differently | `this loader lays out batch N differently from the saved run` |
++| Stage changed before the saved batch | `stages before position N differ from the saved run's` |
++| Old-format or edited state | `state: missing [...], unknown [...]` |
++| `total_batches` beyond the caps | `total_batches=... exceeds the caps (batch N: source ... at 3 passes ...)` |
++| Run reaches a cap | `next()` raises `CapReached` naming it |
++| Unknown or missing config key | `config: missing [...], unknown [...]` |
++| Unset environment variable in a path | `... uses an environment variable that is not set` |
++| Doc without EOS, wrong sizes or sha | `shard ...: <the check that failed>` |
++| Second writer on the composition log | `another process (pid@host) writes this log` |
++
++## Index cache, stale or broken
++
++Each case gives the batches of a loader without the cache, or the right error:
++
++| Case | Result |
++|---|---|
++| Epoch file of the wrong length | rebuilt with a warning (before the fix: the loader never returned) |
++| Loader code changed after caching | old files not read, as the key holds the code's sha256 (before: the old doc order was used) |
++| Table file cut short, or not a `.npy` | rebuilt with a warning (before: crash) |
++| Shard `.bin` rewritten with its mtime put back | checked again: `a document does not end with EOS` (before: not caught) |
++| Cache folder not writable | warning, run goes on without it (before: crash) |
++| Half-written temp file left over | ignored |
++
++## Limits
++
++- The sample has no code-adjacent shards; that lane was dropped (`--allow-missing`) and the others renormalised.
++- `indic_share_v1.csv` is not final (v2 due Wed); the three translated `sangraha-s` packs in the sample are not in
++  v1's split and were not read.
++- The real Checkpointer restart and the 2 -> 1 world resume are Team 7's runs on the candidate SHA.
++- Random access to a batch from a fresh loader replays the plan from batch 0 (about 2 ms per batch); training
++  resumes from the state.
+diff --git a/teams/06-performance/jobs/mixture_proofs.py b/teams/06-performance/jobs/mixture_proofs.py
+new file mode 100644
+index 000000000..8293cc3f8
+--- /dev/null
++++ b/teams/06-performance/jobs/mixture_proofs.py
+@@ -0,0 +1,308 @@
++"""Loader proofs (CPU, loader only): Team 7 contract at world 1/2/4, resume (same world, 4->2, 2->4, separate
++processes), and shares from the composition log (always-on entries in every batch, every pack over the run).
++
++  python jobs/mixture_proofs.py --out <dir> [--config <yaml>] [--synthetic <dir>] [--batches 40] [--resume-at 25]
++
++Without --synthetic, G6_SHARD_ROOT must point at shards. Writes <out>/proofs.json; exit 0 when all pass.
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import importlib.util
++import json
++import os
++import platform
++import subprocess
++import sys
++import time
++from pathlib import Path
++
++import yaml
++
++PKG = Path(__file__).resolve().parents[1]                 # teams/06-performance
++REPO = PKG.parents[1]
++if str(PKG) not in sys.path:
++    sys.path.insert(0, str(PKG))
++
++CONTRACT = REPO / "teams" / "07-infrastructure" / "ckpt" / "loader_contract.py"
++APPROVED = REPO / "teams" / "01-data-a" / "jobs" / "2026-11-19-first-training" / "approved_inputs.json"
++DEFAULT_CONFIG = PKG / "configs" / "mixture" / "stage1_placeholder.yaml"
++
++
++# ---- synthetic shard-v1 -------------------------------------------------------------------------------------------
++
++def write_synthetic(root: Path, tokenizer_sha256: str, eos_id: int, tokens_per_pack: int = 600_000,
++                    shards_per_pack: int = 2, seed: int = 0) -> dict:
++    """Synthetic shard-v1 files for every approved pack (random tokens, lognormal doc lengths)."""
++    import numpy as np
++    from dataio.prepare_fineweb import write_shard
++
++    root.mkdir(parents=True, exist_ok=True)
++    packs = json.loads(APPROVED.read_text())["packs"]
++    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
++    total = 0
++    for row in packs:
++        pack = row["pack_id"]
++        rng = np.random.default_rng([seed, int(hashlib.sha256(pack.encode()).hexdigest()[:8], 16)])
++        per = tokens_per_pack // shards_per_pack
++        for num in range(shards_per_pack):
++            lens = []
++            while sum(lens) < per:
++                lens.append(int(np.clip(rng.lognormal(np.log(600), 1.0), 8, 16384)))
++            toks = rng.integers(0, 130_000, size=sum(lens), dtype=np.int64)
++            ends = np.cumsum(lens)
++            toks[ends - 1] = eos_id
++            idx = np.concatenate([[0], ends]).astype(np.int64)
++            sid = f"{pack}-train-{num:06d}"
++            write_shard(root / f"{sid}.bin", toks)
++            np.save(root / f"{sid}.idx.npy", idx)
++            m = {"schema_version": "shard-v1", "dataset_version": "synthetic-g6", "shard_id": sid,
++                 "format": "brahmic_u32_v2+doc_index", "token_dtype": "uint32", "payload_uri": f"{sid}.bin",
++                 "payload_sha256": sha(root / f"{sid}.bin"), "payload_bytes": 1024 + 4 * len(toks),
++                 "index_uri": f"{sid}.idx.npy", "index_sha256": sha(root / f"{sid}.idx.npy"),
++                 "doc_count": len(lens), "token_count": len(toks), "eos_token_id": eos_id,
++                 "tokenizer_sha256": tokenizer_sha256, "pack_id": pack, "language": row["language"],
++                 "script": row["script"], "domain": row["domain"], "capability_lane": row["lane"],
++                 "license": row.get("license"), "license_source": row.get("license_source"), "split": "train",
++                 "created_by": "teams/06-performance/jobs/mixture_proofs.py (synthetic)"}
++            (root / f"{sid}.json").write_text(json.dumps(m, indent=1))
++            total += len(toks)
++    info = {"packs": len(packs), "shards": len(packs) * shards_per_pack, "tokens": total,
++            "tokens_per_pack": tokens_per_pack, "seed": seed, "approved_inputs_sha256": sha(APPROVED)}
++    (root / "synthetic_info.txt").write_text(json.dumps(info, indent=1) + "\n")
++    return info
++
++
++# ---- child process: one rank, some batches ------------------------------------------------------------------------
++
++def child(a) -> int:
++    from dataio.mixture import loader as ml
++    loader = ml.MixtureLoader(a.config, dp_rank=a.rank, dp_world=a.world, log_path=a.log or None)
++    if a.state_in:
++        loader.load_state_dict(json.loads(Path(a.state_in).read_text()))
++    start, rows, batch_sha = loader.position, [], []
++    for _ in range(a.batches):
++        b = loader.next()
++        rows.append([hashlib.sha256(r.numpy().tobytes()).hexdigest() for r in b])
++        batch_sha.append(ml.batch_sha256(b))
++    if a.state_out:
++        Path(a.state_out).write_text(json.dumps(loader.state_dict(), sort_keys=True))
++    Path(a.result).write_text(json.dumps({"rank": a.rank, "world": a.world, "start": start, "rows": rows,
++                                          "batch_sha256": batch_sha, "state": loader.state_dict()}))
++    return 0
++
++
++def run_ranks(cfg: Path, out: Path, tag: str, world: int, batches: int, state_in=None, save=False, log=None,
++              hash_seed=0) -> list:
++    """One process per rank, in parallel. Returns the ranks' result dicts in rank order."""
++    procs, results = [], []
++    for r in range(world):
++        res = out / "runs" / f"{tag}-r{r}.json"
++        res.parent.mkdir(parents=True, exist_ok=True)
++        cmd = [sys.executable, str(Path(__file__).resolve()), "_child", "--config", str(cfg), "--rank", str(r),
++               "--world", str(world), "--batches", str(batches), "--result", str(res)]
++        if state_in:
++            cmd += ["--state-in", str(state_in)]
++        if save:
++            cmd += ["--state-out", str(out / "states" / f"{tag}-r{r}.json")]
++            (out / "states").mkdir(parents=True, exist_ok=True)
++        if log and r == 0:
++            cmd += ["--log", str(log)]
++        env = dict(os.environ, PYTHONHASHSEED=str(hash_seed + r), PYTHONPATH=str(PKG))
++        procs.append((subprocess.Popen(cmd, env=env, cwd=PKG), res))
++    for p, res in procs:
++        if p.wait() != 0:
++            raise RuntimeError(f"{tag}: a rank process failed (exit {p.returncode})")
++        results.append(json.loads(res.read_text()))
++    return results
++
++
++def global_digests(results: list) -> list:
++    """Per batch: sha256 over the row hashes in global row order."""
++    world = len(results)
++    out = []
++    for i in range(len(results[0]["rows"])):
++        parts = [r["rows"][i] for r in results]
++        n_rows = sum(len(p) for p in parts)
++        out.append(hashlib.sha256("".join(parts[k % world][k // world] for k in range(n_rows)).encode()).hexdigest())
++    return out
++
++
++# ---- proofs -------------------------------------------------------------------------------------------------------
++
++def proof_contract(cfg: Path) -> dict:
++    env = dict(os.environ, G6_MIXTURE_CONFIG=str(cfg), PYTHONPATH=str(PKG))
++    cli = subprocess.run([sys.executable, str(CONTRACT), "--factory", "dataio.mixture:contract_factory"],
++                         env=env, cwd=PKG, capture_output=True, text=True, timeout=1800)
++    try:
++        cli_out = json.loads(cli.stdout)
++    except json.JSONDecodeError:
++        cli_out = {"pass": False, "problems": [f"no JSON from the CLI: {cli.stdout[-400:]} {cli.stderr[-400:]}"]}
++    os.environ["G6_MIXTURE_CONFIG"] = str(cfg)
++    spec = importlib.util.spec_from_file_location("loader_contract", CONTRACT)
++    lc = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(lc)
++    from dataio.mixture import contract_factory
++    by_world = {}
++    for w in (1, 2, 4):
++        probs = lc.check(contract_factory, world=w)
++        by_world[str(w)] = {"pass": not probs, "problems": probs}
++    ok = cli.returncode == 0 and cli_out.get("pass") and all(v["pass"] for v in by_world.values())
++    return {"pass": bool(ok), "cli": {"exit": cli.returncode, **cli_out}, "check": by_world}
++
++
++def proof_resume(cfg: Path, out: Path, total: int, cut: int) -> dict:
++    log = out / "composition.jsonl"
++    if log.exists():
++        log.unlink()
++    a = run_ranks(cfg, out, "A-w1", 1, total, log=log, hash_seed=100)
++    ref = global_digests(a)
++    res = {"A": {"world": 1, "batches": total, "digests": ref, "batch_sha256": a[0]["batch_sha256"]}}
++
++    b1 = run_ranks(cfg, out, "B1-w1", 1, cut, save=True, hash_seed=200)
++    b2 = run_ranks(cfg, out, "B2-w1", 1, total - cut, state_in=out / "states" / "B1-w1-r0.json", hash_seed=300)
++    got = global_digests(b1) + global_digests(b2)
++    res["B"] = {"pass": got == ref, "saved_at": cut, "first_diff": _first_diff(got, ref)}
++
++    for name, w_save, w_load in (("C_4_to_2", 4, 2), ("C_2_to_4", 2, 4)):
++        s = run_ranks(cfg, out, f"{name}-save-w{w_save}", w_save, cut, save=True, hash_seed=400 + w_save)
++        states = {json.dumps(r["state"], sort_keys=True) for r in s}
++        l = run_ranks(cfg, out, f"{name}-load-w{w_load}", w_load, total - cut,
++                      state_in=out / "states" / f"{name}-save-w{w_save}-r0.json", hash_seed=500 + w_load)
++        got = global_digests(s) + global_digests(l)
++        res[name] = {"pass": got == ref and len(states) == 1, "states_identical_across_ranks": len(states) == 1,
++                     "saved_at": cut, "first_diff": _first_diff(got, ref)}
++    res["pass"] = all(v["pass"] for k, v in res.items() if k != "A")
++    return res
++
++
++def _first_diff(got, ref):
++    if got == ref:
++        return None
++    return next((i for i, (x, y) in enumerate(zip(got, ref)) if x != y), min(len(got), len(ref)))
++
++
++def proof_shares(cfg: Path, log: Path, tol_points: float = 0.25) -> dict:
++    """Shares from the composition log of run A. Pass: in every batch each always-on entry is within tol_points of
++    its share of the real tokens, and every pack is within its pool span ((pool + max_windows + 1) x loader tokens) of
++    its share of the tokens read. Reported: the measured per-batch error of each entry, lane shares, the fill."""
++    from dataio.mixture import loader as ml
++    loader = ml.MixtureLoader(cfg)
++    lines = [json.loads(x) for x in log.read_text().splitlines()]
++    head, body = lines[0], lines[1:]
++    target: dict = {}
++    for p, w in loader.weights.items():
++        target[loader.tables[p].lane] = target.get(loader.tables[p].lane, 0.0) + w
++    got, lanes, total, positions, worst_pack, ok = {}, dict.fromkeys(target, 0), 0, 0, 0.0, True
++    err = {e["name"]: [] for e in head["always_on"]}
++    for line in body:
++        st = loader.stage(line["batch"])
++        tol = (loader.pool_size + loader.always_max + 1) * st.seq_len
++        total, positions = total + line["tokens"], positions + line["positions"]
++        for p, v in line["by_pack"].items():
++            got[p] = got.get(p, 0) + v
++        for p, w in loader.weights.items():
++            dev = abs(got.get(p, 0) - w * total)
++            worst_pack = max(worst_pack, dev / st.seq_len)
++            ok &= dev <= tol
++        for lane in target:
++            lanes[lane] += line["by_lane"].get(lane, 0)
++        for name, v in line["always_on"].items():
++            err[name].append(100 * (v["share"] - v["target"]))
++    worst = {k: round(max((abs(x) for x in v), default=0.0), 4) for k, v in err.items()}
++    ok &= all(v <= tol_points for v in worst.values())
++    return {"pass": bool(ok and len(body) > 0), "batches": len(body),
++            "fill": round(total / positions, 6) if positions else None,
++            "always_on": {e["name"]: {"target": e["share"], "worst_error_per_batch_points": worst[e["name"]],
++                                      "mean_error_points": round(sum(err[e["name"]]) / max(len(body), 1), 5)}
++                          for e in head["always_on"]},
++            "lane_target_share": {k: round(v, 6) for k, v in sorted(target.items())},
++            "lane_share_over_run": {k: round(v / total, 6) for k, v in sorted(lanes.items())} if total else {},
++            "pack_worst_deviation_windows": round(worst_pack, 3),
++            "tolerance": f"each always-on entry within {tol_points:g} points of its share in every batch; each pack "
++                         "within (pool + max_windows + 1) x loader tokens of its share of the tokens read"}
++
++
++def _git(*args) -> str | None:
++    """git output, or None where git or the repository is not there (a container): the proofs do not need it."""
++    try:
++        out = subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True)
++    except OSError:
++        return None
++    return out.stdout.strip() if out.returncode == 0 else None
++
++
++def environment(cfg: Path, git_sha: str | None = None) -> dict:
++    import numpy as np
++    import torch
++    from dataio.mixture import loader as ml
++    loader = ml.MixtureLoader(cfg)
++    status = _git("status", "--porcelain")
++    return {"date": time.strftime("%Y-%m-%d %H:%M:%S %z"), "python": platform.python_version(),
++            "numpy": np.__version__, "torch": torch.__version__, "platform": platform.platform(),
++            "git_head": git_sha or _git("rev-parse", "HEAD") or "unknown",
++            "git_dirty_files": len(status.splitlines()) if status is not None else "unknown",
++            "config": str(cfg), "config_file_sha256": hashlib.sha256(cfg.read_bytes()).hexdigest(),
++            "manifest": loader.manifest, "config_sha256": loader.config_sha256, "packing": loader.packing,
++            "byte_table": loader.byte_table,
++            "stages": loader.header()["stages"], "packs_read": len(loader.packs),
++            "always_on": loader.always_on, "weights_file": loader.weights_file, "sources_file": loader.sources_file,
++            "notes": loader.notes}
++
++
++def main(argv=None) -> int:
++    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
++    sub = ap.add_subparsers(dest="cmd")
++    c = sub.add_parser("_child")
++    for k in ("--config", "--result"):
++        c.add_argument(k, required=True)
++    c.add_argument("--rank", type=int, default=0)
++    c.add_argument("--world", type=int, default=1)
++    c.add_argument("--batches", type=int, required=True)
++    c.add_argument("--state-in")
++    c.add_argument("--state-out")
++    c.add_argument("--log")
++    ap.add_argument("--out")
++    ap.add_argument("--git-sha", help="the commit to record where git is not available (default: git rev-parse HEAD)")
++    ap.add_argument("--config", default=str(DEFAULT_CONFIG))
++    ap.add_argument("--synthetic", help="write synthetic shard-v1 shards here and use them")
++    ap.add_argument("--tokens-per-pack", type=int, default=600_000)
++    ap.add_argument("--batches", type=int, default=40)
++    ap.add_argument("--resume-at", type=int, default=25)
++    a = ap.parse_args(argv)
++    if a.cmd == "_child":
++        return child(a)
++    if not a.out:
++        ap.error("--out is required")
++    if not 0 < a.resume_at < a.batches:
++        ap.error("need 0 < --resume-at < --batches")
++    out = Path(a.out).resolve()
++    out.mkdir(parents=True, exist_ok=True)
++    cfg = Path(a.config).resolve()
++    report = {}
++    if a.synthetic:
++        root = Path(a.synthetic).resolve()
++        sc = yaml.safe_load(cfg.read_text())["shards"]
++        report["synthetic"] = write_synthetic(root, sc["tokenizer_sha256"], int(sc["eos_id"]), a.tokens_per_pack)
++        os.environ["G6_SHARD_ROOT"] = str(root)
++    elif not os.environ.get("G6_SHARD_ROOT"):
++        ap.error("set G6_SHARD_ROOT or pass --synthetic")
++    report["shard_root"] = os.environ["G6_SHARD_ROOT"]
++    report["environment"] = environment(cfg, a.git_sha)
++    t = time.time()
++    report["contract"] = proof_contract(cfg)
++    report["resume"] = proof_resume(cfg, out, a.batches, a.resume_at)
++    report["shares"] = proof_shares(cfg, out / "composition.jsonl")
++    report["seconds"] = round(time.time() - t, 1)
++    report["pass"] = all(report[k]["pass"] for k in ("contract", "resume", "shares"))
++    (out / "proofs.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
++    print(json.dumps({"pass": report["pass"], "contract": report["contract"]["pass"],
++                      "resume": {k: v["pass"] for k, v in report["resume"].items() if k not in ("A", "pass")},
++                      "shares": report["shares"]["pass"], "seconds": report["seconds"],
++                      "out": str(out / "proofs.json")}, indent=1))
++    return 0 if report["pass"] else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())

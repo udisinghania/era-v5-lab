@@ -1,0 +1,31 @@
+0 errors
+{
+  "profile": "T1",
+  "width": 256,
+  "layers": 6,
+  "heads": 4,
+  "kv_heads": 2,
+  "expert_ffn": 512,
+  "context": 1024,
+  "output_head": "dense_untied",
+  "baseline_approval": "pending",
+  "provenance": {
+    "arm_sources": [
+      {
+        "path": "configs/arms/t1.yaml",
+        "sha256": "706b315400fd98e3b472b64bafb72078cbb4020d79ebf7f8878ea63e73589ca0"
+      }
+    ],
+    "runtime_sha256": "05b7c635c2fa3e08e269631eacca10568d1fd2843f66a02b0b7e7be85751ffd4",
+    "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+    "plan_hash_normalization": "UTF-8 with LF newlines",
+    "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+    "expert_width_source": "intended.instructor_expert_ffn",
+    "lead_explicit_choices": {
+      "model.reversible": false,
+      "model.mtp": false
+    },
+    "g6_inheritance": "not loaded; explicit G5 declarations only"
+  }
+}
+Runtime specification valid; smoke-only status is not experimental approval

@@ -1,0 +1,18 @@
+Checking config_v0.yaml (+ lr_schedule.yaml, data_mix.yaml)
+  WAITING tokenizer.path                           config_v0.yaml:25        G3, frozen tokenizer with sha256, 14 Nov
+  WAITING model.num_hidden_layers                  config_v0.yaml:37        TSAI, 31 Oct (S13 settles 96 layers so pipeline stages divide evenly)
+  WAITING model.hidden_size                        config_v0.yaml:38        TSAI, 31 Oct (S8: decide the width first, then the attention geometry)
+  WAITING model.num_attention_heads                config_v0.yaml:39        TSAI, 31 Oct (follows from the width, S8)
+  WAITING model.num_key_value_heads                config_v0.yaml:40        TSAI, 31 Oct (S13 mentions 8 key-value heads; S14 reference model has 4)
+  WAITING model.head_dim                           config_v0.yaml:41        TSAI, 31 Oct (follows from the width, S8)
+  WAITING model.intermediate_size                  config_v0.yaml:42        TSAI, 31 Oct (feed-forward width of the dense layers)
+  WAITING model.max_position_embeddings            config_v0.yaml:43        TSAI sets the context length per phase (plan sheet, G5 week 3)
+  WAITING moe.num_experts                          config_v0.yaml:62        TSAI, 31 Oct (S14: number of experts is open; EXP-3)
+  WAITING moe.num_experts_per_tok                  config_v0.yaml:63        TSAI, 31 Oct (S14 reference model uses 8; refs use 4 to 16)
+  WAITING moe.moe_intermediate_size                config_v0.yaml:64        TSAI, 31 Oct (expert width; S14 reference model uses 768)
+  WAITING output_head.ke2_output_shape             config_v0.yaml:79        G4, KE2 output shape, 27 Oct
+  WAITING training.global_batch_tokens             config_v0.yaml:101       TSAI, 31 Oct (V4 prod used 131,072 tokens per step)
+  WAITING training.sequence_length                 config_v0.yaml:102       TSAI sets the context length per phase (plan sheet)
+  WAITING schedule.total_steps                     lr_schedule.yaml:10      TSAI, 31 Oct (follows from tokens and batch size)
+  WAITING production.mix                           data_mix.yaml:5          TSAI sets the data mix of the first training weeks (plan sheet, Data A week 3)
+Result: 88 ok, 16 waiting (open, with a source), 0 errors

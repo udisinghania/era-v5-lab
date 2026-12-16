@@ -1,0 +1,23 @@
+{
+  "tool": "survivor_loss.py",
+  "code_sha256": "cdd10fbacc0e3eab9921d298b7d759e33ab94517de498c2f633866762a3bd838",
+  "groups_sha256": "165d62e24323dda3f89f9f862437a7478779f382105866d9e4fa4a8a839bdd58",
+  "set_sha256": "2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a",
+  "f2_reports": 4,
+  "groups": {
+    "total": 2,
+    "with_survivor": 2,
+    "without_survivor": 0,
+    "with_several_survivors": 1,
+    "lost": 1,
+    "partly_hit": 1,
+    "untouched": 0
+  },
+  "survivors_dropped_by_f2": 2,
+  "survivor_rows_by_pack": {
+    "code-go": {
+      "lost": 1,
+      "partly_hit": 1
+    }
+  }
+}

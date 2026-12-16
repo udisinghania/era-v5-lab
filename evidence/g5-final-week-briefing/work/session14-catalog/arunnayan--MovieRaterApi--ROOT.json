@@ -1,0 +1,46 @@
+{
+  "repo": "arunnayan/MovieRaterApi",
+  "path": "",
+  "url": "https://github.com/arunnayan/MovieRaterApi",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": ".idea",
+      "path": ".idea",
+      "contentType": "directory"
+    },
+    {
+      "name": "api",
+      "path": "api",
+      "contentType": "directory"
+    },
+    {
+      "name": "movierater",
+      "path": "movierater",
+      "contentType": "directory"
+    },
+    {
+      "name": "venv",
+      "path": "venv",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "db.sqlite3",
+      "path": "db.sqlite3",
+      "contentType": "file"
+    },
+    {
+      "name": "manage.py",
+      "path": "manage.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,259 @@
+{
+  "team5_results.zip": {
+    "tiny_ddp_a": {
+      "completed": {
+        "steps": 20,
+        "status": "COMPLETE"
+      },
+      "steps": 20,
+      "parameters": 18744960,
+      "backend": "ddp",
+      "world_size": 2,
+      "gpu": "Tesla T4",
+      "precision": "fp32",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+      "first_train_loss": 11.80156311366869,
+      "last_train_loss": 11.72368900224691,
+      "first_val_loss": 11.818545197143868,
+      "last_val_loss": 11.75208410475424,
+      "valid_training_targets": 7962,
+      "valid_validation_targets": 1949,
+      "tokens_per_second": 2192.9583374595622,
+      "training_step_seconds": 3.630711930999837,
+      "rank0_peak_GiB": 0.5412931442260742,
+      "finite": true,
+      "source_hashes": {
+        "common.py": "53203e7325d181a5eda648d31882fb2b3b41d24ebafe0a060387e8ee66a54836",
+        "compare_runs.py": "b6defd66a077992520578826ffb507ec24cc165fd0a537410bac645b3d94f8be",
+        "data.py": "f64023378f70e870955eb09ab85255a2829f7916ef25105957c68feb8b75e543",
+        "model.py": "818dfa2ff8306a14f910d65e053ec7554a37c444716430c4c63804c860b5046b",
+        "run.py": "7ae680c04e18b40f9515bb046246ccf954a5d7053bb2871431bf9ba1be826bcd",
+        "vendor/kronecker_embeddings/__init__.py": "49cccd4d77955a534f672973f2d8ba515bd2c70e21c5db0b82f2a6cf0e88b056",
+        "vendor/kronecker_embeddings/_version.py": "e71bcdfe06fad6729eab94c44797527dc02b4cfdc355ab1918dfcc42ae5d3690",
+        "vendor/kronecker_embeddings/codec.py": "d9613ac99f437ee8d309450eef3d3b43e729d1cbb780d835bf3a9b36353e516a",
+        "vendor/kronecker_embeddings/embedding.py": "623bd6a169cb7dd3f3ac13f8f741da69ae76471901ca5ebcc26a5cfc8beddb0b",
+        "vendor/kronecker_embeddings/tokenizer_utils.py": "76a1a39391093207b8f043a9a8a542982c8eb60b04e1f3900675b40ef0e43bbd"
+      }
+    },
+    "tiny_ddp_b": {
+      "completed": {
+        "steps": 20,
+        "status": "COMPLETE"
+      },
+      "steps": 20,
+      "parameters": 18744960,
+      "backend": "ddp",
+      "world_size": 2,
+      "gpu": "Tesla T4",
+      "precision": "fp32",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+      "first_train_loss": 11.80156311366869,
+      "last_train_loss": 11.72368900224691,
+      "first_val_loss": 11.818545197143868,
+      "last_val_loss": 11.75208410475424,
+      "valid_training_targets": 7962,
+      "valid_validation_targets": 1949,
+      "tokens_per_second": 2266.760006047237,
+      "training_step_seconds": 3.5125024170000643,
+      "rank0_peak_GiB": 0.5412931442260742,
+      "finite": true,
+      "source_hashes": {
+        "common.py": "53203e7325d181a5eda648d31882fb2b3b41d24ebafe0a060387e8ee66a54836",
+        "compare_runs.py": "b6defd66a077992520578826ffb507ec24cc165fd0a537410bac645b3d94f8be",
+        "data.py": "f64023378f70e870955eb09ab85255a2829f7916ef25105957c68feb8b75e543",
+        "model.py": "818dfa2ff8306a14f910d65e053ec7554a37c444716430c4c63804c860b5046b",
+        "run.py": "7ae680c04e18b40f9515bb046246ccf954a5d7053bb2871431bf9ba1be826bcd",
+        "vendor/kronecker_embeddings/__init__.py": "49cccd4d77955a534f672973f2d8ba515bd2c70e21c5db0b82f2a6cf0e88b056",
+        "vendor/kronecker_embeddings/_version.py": "e71bcdfe06fad6729eab94c44797527dc02b4cfdc355ab1918dfcc42ae5d3690",
+        "vendor/kronecker_embeddings/codec.py": "d9613ac99f437ee8d309450eef3d3b43e729d1cbb780d835bf3a9b36353e516a",
+        "vendor/kronecker_embeddings/embedding.py": "623bd6a169cb7dd3f3ac13f8f741da69ae76471901ca5ebcc26a5cfc8beddb0b",
+        "vendor/kronecker_embeddings/tokenizer_utils.py": "76a1a39391093207b8f043a9a8a542982c8eb60b04e1f3900675b40ef0e43bbd"
+      }
+    },
+    "tiny_ddp_comparison": {
+      "training_trace_byte_identical": true,
+      "validation_trace_byte_identical": true,
+      "manifest_identical": true
+    },
+    "correctness": {
+      "status": "PASS",
+      "tests_run": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "torch_version": "2.11.0+cu128",
+      "cuda_available": true,
+      "gpu": "Tesla T4",
+      "scope": "Correctness only; forward/backward with NO optimizer updates. Training repeatability and distributed modes NOT RUN."
+    }
+  },
+  "team5_results_100m_ddp.zip": {
+    "model100m_ddp_a": {
+      "completed": {
+        "steps": 20,
+        "status": "COMPLETE"
+      },
+      "steps": 20,
+      "parameters": 100686720,
+      "backend": "ddp",
+      "world_size": 2,
+      "gpu": "Tesla T4",
+      "precision": "fp32",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+      "first_train_loss": 11.848418422773772,
+      "last_train_loss": 11.321402033283922,
+      "first_val_loss": 11.84837570732705,
+      "last_val_loss": 11.399271218877075,
+      "valid_training_targets": 15989,
+      "valid_validation_targets": 14632,
+      "tokens_per_second": 854.3840769358482,
+      "training_step_seconds": 18.714065993999725,
+      "rank0_peak_GiB": 2.9636917114257812,
+      "finite": true,
+      "source_hashes": {
+        "common.py": "53203e7325d181a5eda648d31882fb2b3b41d24ebafe0a060387e8ee66a54836",
+        "compare_runs.py": "b6defd66a077992520578826ffb507ec24cc165fd0a537410bac645b3d94f8be",
+        "data.py": "f64023378f70e870955eb09ab85255a2829f7916ef25105957c68feb8b75e543",
+        "model.py": "818dfa2ff8306a14f910d65e053ec7554a37c444716430c4c63804c860b5046b",
+        "run.py": "7ae680c04e18b40f9515bb046246ccf954a5d7053bb2871431bf9ba1be826bcd",
+        "vendor/kronecker_embeddings/__init__.py": "49cccd4d77955a534f672973f2d8ba515bd2c70e21c5db0b82f2a6cf0e88b056",
+        "vendor/kronecker_embeddings/_version.py": "e71bcdfe06fad6729eab94c44797527dc02b4cfdc355ab1918dfcc42ae5d3690",
+        "vendor/kronecker_embeddings/codec.py": "d9613ac99f437ee8d309450eef3d3b43e729d1cbb780d835bf3a9b36353e516a",
+        "vendor/kronecker_embeddings/embedding.py": "623bd6a169cb7dd3f3ac13f8f741da69ae76471901ca5ebcc26a5cfc8beddb0b",
+        "vendor/kronecker_embeddings/tokenizer_utils.py": "76a1a39391093207b8f043a9a8a542982c8eb60b04e1f3900675b40ef0e43bbd"
+      }
+    },
+    "model100m_ddp_b": {
+      "completed": {
+        "steps": 20,
+        "status": "COMPLETE"
+      },
+      "steps": 20,
+      "parameters": 100686720,
+      "backend": "ddp",
+      "world_size": 2,
+      "gpu": "Tesla T4",
+      "precision": "fp32",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+      "first_train_loss": 11.848418422773772,
+      "last_train_loss": 11.321402033283922,
+      "first_val_loss": 11.84837570732705,
+      "last_val_loss": 11.399271218877075,
+      "valid_training_targets": 15989,
+      "valid_validation_targets": 14632,
+      "tokens_per_second": 857.7535848685826,
+      "training_step_seconds": 18.64055164800004,
+      "rank0_peak_GiB": 2.9636917114257812,
+      "finite": true,
+      "source_hashes": {
+        "common.py": "53203e7325d181a5eda648d31882fb2b3b41d24ebafe0a060387e8ee66a54836",
+        "compare_runs.py": "b6defd66a077992520578826ffb507ec24cc165fd0a537410bac645b3d94f8be",
+        "data.py": "f64023378f70e870955eb09ab85255a2829f7916ef25105957c68feb8b75e543",
+        "model.py": "818dfa2ff8306a14f910d65e053ec7554a37c444716430c4c63804c860b5046b",
+        "run.py": "7ae680c04e18b40f9515bb046246ccf954a5d7053bb2871431bf9ba1be826bcd",
+        "vendor/kronecker_embeddings/__init__.py": "49cccd4d77955a534f672973f2d8ba515bd2c70e21c5db0b82f2a6cf0e88b056",
+        "vendor/kronecker_embeddings/_version.py": "e71bcdfe06fad6729eab94c44797527dc02b4cfdc355ab1918dfcc42ae5d3690",
+        "vendor/kronecker_embeddings/codec.py": "d9613ac99f437ee8d309450eef3d3b43e729d1cbb780d835bf3a9b36353e516a",
+        "vendor/kronecker_embeddings/embedding.py": "623bd6a169cb7dd3f3ac13f8f741da69ae76471901ca5ebcc26a5cfc8beddb0b",
+        "vendor/kronecker_embeddings/tokenizer_utils.py": "76a1a39391093207b8f043a9a8a542982c8eb60b04e1f3900675b40ef0e43bbd"
+      }
+    },
+    "tiny_ddp_a": {
+      "completed": {
+        "steps": 20,
+        "status": "COMPLETE"
+      },
+      "steps": 20,
+      "parameters": 18744960,
+      "backend": "ddp",
+      "world_size": 2,
+      "gpu": "Tesla T4",
+      "precision": "fp32",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+      "first_train_loss": 11.80156311366869,
+      "last_train_loss": 11.72368900224691,
+      "first_val_loss": 11.818545197143868,
+      "last_val_loss": 11.75208410475424,
+      "valid_training_targets": 7962,
+      "valid_validation_targets": 1949,
+      "tokens_per_second": 2192.9583374595622,
+      "training_step_seconds": 3.630711930999837,
+      "rank0_peak_GiB": 0.5412931442260742,
+      "finite": true,
+      "source_hashes": {
+        "common.py": "53203e7325d181a5eda648d31882fb2b3b41d24ebafe0a060387e8ee66a54836",
+        "compare_runs.py": "b6defd66a077992520578826ffb507ec24cc165fd0a537410bac645b3d94f8be",
+        "data.py": "f64023378f70e870955eb09ab85255a2829f7916ef25105957c68feb8b75e543",
+        "model.py": "818dfa2ff8306a14f910d65e053ec7554a37c444716430c4c63804c860b5046b",
+        "run.py": "7ae680c04e18b40f9515bb046246ccf954a5d7053bb2871431bf9ba1be826bcd",
+        "vendor/kronecker_embeddings/__init__.py": "49cccd4d77955a534f672973f2d8ba515bd2c70e21c5db0b82f2a6cf0e88b056",
+        "vendor/kronecker_embeddings/_version.py": "e71bcdfe06fad6729eab94c44797527dc02b4cfdc355ab1918dfcc42ae5d3690",
+        "vendor/kronecker_embeddings/codec.py": "d9613ac99f437ee8d309450eef3d3b43e729d1cbb780d835bf3a9b36353e516a",
+        "vendor/kronecker_embeddings/embedding.py": "623bd6a169cb7dd3f3ac13f8f741da69ae76471901ca5ebcc26a5cfc8beddb0b",
+        "vendor/kronecker_embeddings/tokenizer_utils.py": "76a1a39391093207b8f043a9a8a542982c8eb60b04e1f3900675b40ef0e43bbd"
+      }
+    },
+    "tiny_ddp_b": {
+      "completed": {
+        "steps": 20,
+        "status": "COMPLETE"
+      },
+      "steps": 20,
+      "parameters": 18744960,
+      "backend": "ddp",
+      "world_size": 2,
+      "gpu": "Tesla T4",
+      "precision": "fp32",
+      "torch": "2.11.0+cu128",
+      "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+      "first_train_loss": 11.80156311366869,
+      "last_train_loss": 11.72368900224691,
+      "first_val_loss": 11.818545197143868,
+      "last_val_loss": 11.75208410475424,
+      "valid_training_targets": 7962,
+      "valid_validation_targets": 1949,
+      "tokens_per_second": 2266.760006047237,
+      "training_step_seconds": 3.5125024170000643,
+      "rank0_peak_GiB": 0.5412931442260742,
+      "finite": true,
+      "source_hashes": {
+        "common.py": "53203e7325d181a5eda648d31882fb2b3b41d24ebafe0a060387e8ee66a54836",
+        "compare_runs.py": "b6defd66a077992520578826ffb507ec24cc165fd0a537410bac645b3d94f8be",
+        "data.py": "f64023378f70e870955eb09ab85255a2829f7916ef25105957c68feb8b75e543",
+        "model.py": "818dfa2ff8306a14f910d65e053ec7554a37c444716430c4c63804c860b5046b",
+        "run.py": "7ae680c04e18b40f9515bb046246ccf954a5d7053bb2871431bf9ba1be826bcd",
+        "vendor/kronecker_embeddings/__init__.py": "49cccd4d77955a534f672973f2d8ba515bd2c70e21c5db0b82f2a6cf0e88b056",
+        "vendor/kronecker_embeddings/_version.py": "e71bcdfe06fad6729eab94c44797527dc02b4cfdc355ab1918dfcc42ae5d3690",
+        "vendor/kronecker_embeddings/codec.py": "d9613ac99f437ee8d309450eef3d3b43e729d1cbb780d835bf3a9b36353e516a",
+        "vendor/kronecker_embeddings/embedding.py": "623bd6a169cb7dd3f3ac13f8f741da69ae76471901ca5ebcc26a5cfc8beddb0b",
+        "vendor/kronecker_embeddings/tokenizer_utils.py": "76a1a39391093207b8f043a9a8a542982c8eb60b04e1f3900675b40ef0e43bbd"
+      }
+    },
+    "tiny_ddp_comparison": {
+      "training_trace_byte_identical": true,
+      "validation_trace_byte_identical": true,
+      "manifest_identical": true
+    },
+    "model100m_ddp_comparison": {
+      "training_trace_byte_identical": true,
+      "validation_trace_byte_identical": true,
+      "manifest_identical": true
+    },
+    "correctness": {
+      "status": "PASS",
+      "tests_run": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "torch_version": "2.11.0+cu128",
+      "cuda_available": true,
+      "gpu": "Tesla T4",
+      "scope": "Correctness only; forward/backward with NO optimizer updates. Training repeatability and distributed modes NOT RUN."
+    }
+  }
+}

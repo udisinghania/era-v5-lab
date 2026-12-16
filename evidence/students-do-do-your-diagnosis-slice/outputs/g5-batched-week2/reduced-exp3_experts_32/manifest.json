@@ -1,0 +1,149 @@
+{
+  "config": {
+    "intended": {
+      "arm": "exp3-experts-32",
+      "official_step_time": false,
+      "instructor_expert_ffn": 768,
+      "loaded_expert_ffn": null,
+      "mlp_ratio": null,
+      "activation_intended": "SwiGLU",
+      "position_intended": "RoPE",
+      "tied_embeddings_intended": true,
+      "profile": "T2",
+      "lead_intent": {
+        "arm": "exp3-experts-32",
+        "official_step_time": false,
+        "instructor_expert_ffn": 768,
+        "loaded_expert_ffn": null,
+        "mlp_ratio": null,
+        "activation_intended": "SwiGLU",
+        "position_intended": "RoPE",
+        "tied_embeddings_intended": true
+      }
+    },
+    "model": {
+      "activation": "swiglu",
+      "position": "rope",
+      "rope_theta": 10000.0,
+      "rotary_fraction": 1.0,
+      "norm_eps": 1e-05,
+      "mtp_weight": 0.0,
+      "moe": {
+        "bias": false,
+        "bias_gamma": 0.0,
+        "num_experts": 32,
+        "top_k": 2,
+        "num_shared": 1,
+        "dispatch": "batched",
+        "ffn_hidden": 768
+      },
+      "embedding": "ke1",
+      "attn_impl": "eager",
+      "mtp": false,
+      "reversible": false,
+      "ce_impl": "torch",
+      "vocab_size": 131072,
+      "block_size": 8,
+      "n_layer": 8,
+      "n_head": 8,
+      "n_kv_head": 2,
+      "n_embd": 512,
+      "ke_max_pos": 32
+    },
+    "optim": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "schedule": "constant",
+      "name": "adamw",
+      "lr": 0.001,
+      "weight_decay": 0.0
+    },
+    "run": {
+      "micro_batch_size": 1,
+      "eval_every_steps": 50,
+      "compile": false,
+      "flush_every_steps": 10,
+      "steps": 1,
+      "max_time_min": 90,
+      "seed": 1234,
+      "batch_size": 8,
+      "grad_clip": 1.0,
+      "dtype": "fp32"
+    },
+    "approval": {
+      "status": "pending",
+      "reference": null
+    },
+    "evaluation": {
+      "boundary_policy": "bos_then_all_text_tokens_document_isolated",
+      "approved": false
+    },
+    "provenance": {
+      "arm_sources": [
+        {
+          "path": "configs/arms/exp3_experts_32.yaml",
+          "sha256": "f3d829131018073e2e4c9814cf1b101a9e534934e054d37f72dc68b7abcf7264"
+        },
+        {
+          "path": "configs/arms/t2.yaml",
+          "sha256": "919ed81e8faac57e4f1f681d082d0c445aba75f2455c060ac733fd801c4b3c4a"
+        }
+      ],
+      "runtime_sha256": "05b7c635c2fa3e08e269631eacca10568d1fd2843f66a02b0b7e7be85751ffd4",
+      "plan_sha256": "b9edabe7696d5e33ed1e885bcba02d5cb2db61724007306e63966c8d11a3f0c5",
+      "plan_hash_normalization": "UTF-8 with LF newlines",
+      "lead_snapshot": "3a2f898b990d253d8422419f31e147ae65ec1747",
+      "expert_width_source": "intended.instructor_expert_ffn",
+      "lead_explicit_choices": {
+        "model.reversible": false,
+        "model.mtp": false
+      },
+      "g6_inheritance": "not loaded; explicit G5 declarations only"
+    }
+  },
+  "artifacts": {
+    "tokenizer_sha256": "2de039f20d17afd17615095c406c43087359673b767ed0fe2c480b995f2af8e5",
+    "table_file_sha256": "0b2b499e58ae644362c6ef7f6413aef833cf4707d41433931f47bc4990ad72b0",
+    "table_content_sha256": "47d411a9c6cae6fa2075935567243e51f4efbc377ccef3eef42c32fce66f869f",
+    "vocab_size": 131072,
+    "pos_dim": 32,
+    "bos_id": 130725,
+    "pad_id": 130726
+  },
+  "train_sha256": "e33f2d828f6046542115c5246584fa14fa4b4561203ca1ddcb8cfac422aa22f3",
+  "heldout_sha256": "95252cce726acc932f841ef5c95cacd7b620b81921e1e4255b9026a65013f13b",
+  "heldout_sources_sha256": null,
+  "heldout_checksum_sha256": null,
+  "sources": {
+    "train_week2.py": "88caf007cf9046aeed4cb2ac0277411f7dc864e3513ae5ebd5f1b36165c7f3d6",
+    "artifacts.py": "e28fcca21107dddd544671c2e69b1fd08f4db2f1f7437dd92533cfb799e456c3",
+    "config.py": "ab9aace8a876297a232295770a291fbbd65c01a7cdf55514dd187a7b4f4ebb84",
+    "data.py": "e9975943e197d65b9595b28b1305f7bd73de717b7905c59d9bc252cd70ccd536",
+    "evaluation.py": "d7acaf0fd0c08e1297f68c6e5d2c200bf4142ed39edbfd14ce2b87409e7edbec",
+    "model.py": "92bd83b7ce238f00bd17d098247140906b11534bff46a6a7e8ae925386de3210",
+    "optim.py": "9ec55ea1587596f71eb2fbc7b37803b298c912e70408df78c944ad7b0f33076b",
+    "scoring.py": "36c2e2478140deedd915affa905530d34f43fb7f8f57944509a1d9f042ade113",
+    "__init__.py": "7df6cb65c461da9498d38962670e74f923d01d718a36f244d7e7711a4f34ea26"
+  },
+  "device": "cpu",
+  "torch": "2.5.1",
+  "smoke": true,
+  "identity_sha256": "b9fc7a7e37b3e98f864281a9de5446e5631eaa819bae5108812ee6c156563da4",
+  "baseline_commit": "3a2f898b990d253d8422419f31e147ae65ec1747",
+  "parameters": 388112896,
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.001,
+    "parameters": 388112896
+  },
+  "gpu": null,
+  "status": "SMOKE_NOT_A_QUALITY_RESULT",
+  "heldout_provenance": null,
+  "g8_external_writer": false,
+  "token_budget_note": "Input positions include right padding; scored tokens/bytes reported separately",
+  "train_documents": 1,
+  "heldout_documents": 1
+}

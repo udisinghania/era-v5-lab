@@ -1,0 +1,127 @@
+{
+  "repo": "TharunSivamani/ERA-V1",
+  "path": "",
+  "url": "https://github.com/TharunSivamani/ERA-V1/tree/main",
+  "branch": "main",
+  "commit": "01c8f475a4a7d668c92da5eba5708569a7a9c1ef",
+  "items": [
+    {
+      "name": "Capstone",
+      "path": "Capstone",
+      "contentType": "directory"
+    },
+    {
+      "name": "Results",
+      "path": "Results",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 10",
+      "path": "Session 10",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 11",
+      "path": "Session 11",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 12",
+      "path": "Session 12",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 13",
+      "path": "Session 13",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 15",
+      "path": "Session 15",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 16",
+      "path": "Session 16",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 17",
+      "path": "Session 17",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 18",
+      "path": "Session 18",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 19",
+      "path": "Session 19",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 20",
+      "path": "Session 20",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 21",
+      "path": "Session 21",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 22",
+      "path": "Session 22",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 24",
+      "path": "Session 24",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 25",
+      "path": "Session 25",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 27",
+      "path": "Session 27",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 5",
+      "path": "Session 5",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 6/S6",
+      "path": "Session 6/S6",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session 7",
+      "path": "Session 7",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 8",
+      "path": "Session 8",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session 9",
+      "path": "Session 9",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,299 @@
+diff --git a/teams/07-infrastructure/ckpt/candidates.py b/teams/07-infrastructure/ckpt/candidates.py
+index f9a18b5d9..dfb1fb746 100644
+--- a/teams/07-infrastructure/ckpt/candidates.py
++++ b/teams/07-infrastructure/ckpt/candidates.py
+@@ -9,17 +9,37 @@ different failure behavior: a restore may treat a missing file as empty, and sta
+ """
+ 
+ 
++def allowed_after_rollback(rollback):
++    """The commits a restart may fall back to after a rollback (Team 7 on #1694).
++
++    In simple words: a rollback abandons the commits after its step on the branch it came from. A restart
++    may use what the rollback attempt (or a later one) committed, or the source branch at or before the
++    rollback step. It never goes back to the abandoned commits. `rollback` is latest.json's "rollback"
++    record (None: no rollback, every commit is allowed). Commits from attempts before the rollback have a
++    lower epoch; a commit line without "epoch" is from before epochs existed (0).
++    """
++    if not rollback:
++        return lambda c: True
++    epoch, source, step = int(rollback["epoch"]), rollback["source_branch"], int(rollback["from_step"])
++    return lambda c: int(c.get("epoch") or 0) >= epoch or (c["branch"] == source and c["step"] <= step)
++
++
+ def pick_candidates(commits: list, latest, from_step: int = None) -> list:
+     """Commits to try, newest first.
+ 
+     commits    the parsed lines of commits.jsonl, oldest first
+     latest     the parsed latest.json, or None when the file does not exist
+     from_step  a rollback: only the newest commit at that step, whatever latest.json says
++
++    After a rollback (latest.json has a "rollback" record), the fallback list leaves out the commits the
++    rollback abandoned: see allowed_after_rollback. If none of the allowed ones is usable, the restore stops
++    (no usable checkpoint, exit 78) rather than continue from an abandoned commit.
+     """
+     if from_step is not None:
+         return [c for c in reversed(commits) if c["step"] == from_step][:1]
+     if latest is None:
+         return []
+-    rest = [c for c in reversed(commits) if c["path"] != latest.get("path")]
++    allowed = allowed_after_rollback(latest.get("rollback"))
++    rest = [c for c in reversed(commits) if c["path"] != latest.get("path") and allowed(c)]
+     # a claim with no commit yet has path None: only the commit history is left to try
+     return ([latest] if latest.get("path") else []) + rest
+diff --git a/teams/07-infrastructure/ckpt/ckpt.py b/teams/07-infrastructure/ckpt/ckpt.py
+index 6405bc806..6d81c725c 100644
+--- a/teams/07-infrastructure/ckpt/ckpt.py
++++ b/teams/07-infrastructure/ckpt/ckpt.py
+@@ -605,6 +605,7 @@ class Checkpointer:
+         self.last_commit_time = None
+         self.epoch = None        # this attempt's claim on latest.json (fencing); set by claim()
+         self._ptr_ver = None     # version of latest.json this attempt last wrote (S3 ETag)
++        self._rollback = None    # latest.json's rollback record, carried into every commit (see restore)
+         self.fenced = False      # rank 0: a commit was refused because a newer attempt took over
+         self._frozen_ref = None  # frozen fingerprints of the last restore or save, for the check at save
+         os.makedirs(self.local_run, exist_ok=True)
+@@ -815,7 +816,8 @@ class Checkpointer:
+             try:
+                 self._ptr_ver = st.put_json_if("latest.json", {
+                     "step": step, "branch": self.branch, "path": rel, "epoch": self.epoch,
+-                    "job": os.environ.get("SLURM_JOB_ID"), "host": platform.node()}, self._ptr_ver)
++                    "job": os.environ.get("SLURM_JOB_ID"), "host": platform.node(),
++                    **({"rollback": self._rollback} if self._rollback else {})}, self._ptr_ver)
+             except Conflict:
+                 now = st.get_json_ver("latest.json")[0] or {}
+                 raise FencedError(f"step {step} not committed: attempt epoch {now.get('epoch')} (job "
+@@ -874,20 +876,40 @@ class Checkpointer:
+             return []
+         return [json.loads(line) for line in self.store.get_text("commits.jsonl").splitlines() if line.strip()]
+ 
+-    def candidates(self, from_step: int = None) -> list:
++    def _latest(self):
++        return self.store.get_json("latest.json") if self.store.exists("latest.json") else None
++
++    def candidates(self, from_step: int = None, latest=None) -> list:
+         """The commits restore may try, newest first. The rule is ckpt/candidates.py, shared with start-mode."""
+         commits = self.commits()
+-        latest = None
+-        if from_step is None and self.store.exists("latest.json"):
+-            latest = self.store.get_json("latest.json")
++        if from_step is not None:
++            latest = None
++        elif latest is None:
++            latest = self._latest()
+         return pick_candidates(commits, latest, from_step)
+ 
+     def restore(self, model, optim, loader, probe_fn, from_step: int = None, skip: int = 0,
+                 new_branch: str = None, allow_env_change: bool = False):
+-        """Load the newest good checkpoint. Returns a dict about the restore, or None for a fresh start."""
++        """Load the newest good checkpoint. Returns a dict about the restore, or None for a fresh start.
++
++        Rollback (from_step): restores the newest commit at that step. Once every rank has restored it, rank 0
++        records the rollback in latest.json (the restored commit, the new branch and a "rollback" record),
++        written only if latest.json is still this attempt's claim. So an attempt that dies before its first
++        save is resumed from the rollback, not from the abandoned commits, and later fallbacks never return
++        to them (ckpt/candidates.py). Every later commit carries the record forward.
++
++        Branch after a restore: new_branch when given, used exactly as given: no "-resharded-wN" suffix
++        even when the world size changed (Team 7 decision on #1694; the change stays visible in restore.done
++        as resharded, saved_world and world, and in each new commit's world_size). Otherwise the branch in
++        latest.json when restoring what latest.json points to, the rollback branch when falling back to the
++        source branch of a recorded rollback, else the commit's own branch; "-resharded-wN" is added to these
++        when the world size changed.
++        """
+         check_pins(env_manifest(self.config_path, self.code_paths))  # before the claim: a refusal changes nothing
+         self.claim()             # before reading anything: from here on an older attempt cannot commit
+-        cands = self.candidates(from_step)
++        latest = None if from_step is not None else self._latest()
++        rollback = (latest or {}).get("rollback") if from_step is None else None
++        cands = self.candidates(from_step, latest=latest)
+         if not cands:
+             if from_step is not None:
+                 raise CheckpointError(f"no committed checkpoint at step {from_step}")
+@@ -898,11 +920,19 @@ class Checkpointer:
+                 info = self._restore_one(c, model, optim, loader, probe_fn, skip, allow_env_change)
+                 if new_branch:
+                     self.branch = new_branch
+-                    info["branch"] = new_branch
+-                elif info["resharded"]:
+-                    self.branch = f"{c['branch']}-resharded-w{world()}"
+                 else:
+-                    self.branch = c["branch"]
++                    if latest is not None and c is latest:
++                        base = latest["branch"]          # e.g. rollback-<id> before its first commit
++                    elif rollback and int(c.get("epoch") or 0) < int(rollback["epoch"]):
++                        base = rollback["branch"]        # a fallback to the source branch stays on the rollback
++                    else:
++                        base = c["branch"]
++                    self.branch = f"{base}-resharded-w{world()}" if info["resharded"] else base
++                info["branch"] = self.branch
++                self._rollback = rollback
++                if from_step is not None:
++                    self._record_rollback(c)
++                    info["rollback"] = self._rollback
+                 if rank() == 0:
+                     emit("restore.done", **info)
+                 return info
+@@ -916,6 +946,33 @@ class Checkpointer:
+         raise CheckpointError(f"no usable checkpoint: every committed checkpoint failed its checks ({len(cands)} "
+                               f"tried); last: {last}")
+ 
++    def _record_rollback(self, c: dict):
++        """Point latest.json at the restored commit, with this attempt's branch and a rollback record. Called on
++        every rank after the restore: all_true waits until every rank got here, then rank 0 writes, only if
++        latest.json is still the version this attempt's claim wrote. A newer attempt's claim wins: FencedError."""
++        all_true(True)
++        record = {"from_step": c["step"], "source_branch": c["branch"], "source_path": c["path"],
++                  "branch": self.branch, "epoch": self.epoch, "at": time.time()}
++        err = None
++        if rank() == 0:
++            st = self.store
++            try:
++                self._ptr_ver = st.put_json_if("latest.json", {
++                    "step": c["step"], "branch": self.branch, "path": c["path"], "epoch": self.epoch,
++                    "job": os.environ.get("SLURM_JOB_ID"), "host": platform.node(), "rollback": record},
++                    self._ptr_ver)
++                emit("checkpoint.rollback_recorded", **record)
++            except Conflict:
++                now = st.get_json_ver("latest.json")[0] or {}
++                err = (f"rollback to step {c['step']} not recorded: attempt epoch {now.get('epoch')} owns the "
++                       f"run, this attempt is epoch {self.epoch}")
++                emit("checkpoint.fenced", phase="rollback", epoch=self.epoch, detail=err)
++        err = broadcast_obj(err)
++        if err:
++            self.fenced = True
++            raise FencedError(err)
++        self._rollback = record
++
+     def _restore_one(self, c, model, optim, loader, probe_fn, skip, allow_env_change) -> dict:
+         t = Timer()
+         st = self.store
+diff --git a/teams/07-infrastructure/common/reasons.py b/teams/07-infrastructure/common/reasons.py
+index 06a470959..1b895aab0 100644
+--- a/teams/07-infrastructure/common/reasons.py
++++ b/teams/07-infrastructure/common/reasons.py
+@@ -128,6 +128,19 @@ CAUSES = {
+         auto="restore refused; the differences are listed in the job log",
+         you_do="if the change is intended and approved, resubmit with TRAIN_EXTRA=--allow-env-change (it is "
+                "logged); otherwise go back to the old image", alert="CK-06"),
++    "PinMissingError": dict(
++        title="tokenizer or dictionary hash not set: held", severity="high",
++        meaning="A production run (V5_PRODUCTION=1) started with TOKENIZER_SHA or DICTIONARY_SHA unset, so its "
++                "checkpoints could not be checked against the tokenizer later (#1524).",
++        auto="save and restore refused before the claim; nothing written",
++        you_do="set TOKENIZER_SHA and DICTIONARY_SHA to the full pinned sha256 values in the launch, then "
++               "resubmit", alert="CK-06"),
++    "PinFormatError": dict(
++        title="tokenizer or dictionary hash malformed: held", severity="high",
++        meaning="A production run (V5_PRODUCTION=1) set TOKENIZER_SHA or DICTIONARY_SHA to something that is not a "
++                "full sha256 (64 lowercase hex characters), e.g. the 8-character short form (#1697).",
++        auto="save and restore refused before the claim; nothing written",
++        you_do="use the full pinned value (not a short form) and resubmit", alert="CK-06"),
+     "CheckpointError": dict(
+         title="no usable checkpoint: held", severity="high",
+         meaning="Every committed checkpoint failed its checks, or the requested step does not exist.",
+diff --git a/teams/07-infrastructure/support/tests/test_ckpt.py b/teams/07-infrastructure/support/tests/test_ckpt.py
+index a00bd70ba..1e27eb235 100644
+--- a/teams/07-infrastructure/support/tests/test_ckpt.py
++++ b/teams/07-infrastructure/support/tests/test_ckpt.py
+@@ -1334,3 +1334,100 @@ def test_t51_production_refuses_a_short_pin_before_saving(env):
+     fatal = _fatal(env, "pf")
+     assert fatal and fatal[-1]["cause"] == "PinFormatError" and "tokenizer_sha" in fatal[-1]["detail"]
+     assert not Checkpointer("pf", env.local, env.remote).commits()
++
++
++# ---- T52-T57: rollback recovery (Team 7 fix found reviewing #1694; Suresh's five points)
++
++def _rollback_then_crash(env, run_id, steps=20, which=1, branch="rb1"):
++    """Train `steps` steps with a commit every step, roll back to commits()[which] on `branch`, crash two
++    steps later before any save. Returns (k, head) where head is latest.json before the rollback."""
++    env.run("--run-id", run_id, "--steps", steps, "--interval-s", 0, "--step-sleep", 0.01, check=0)
++    head = env.latest(run_id)
++    k = Checkpointer(run_id, env.local, env.remote).commits()[which]["step"]
++    env.run("--run-id", run_id, "--steps", k + 10, "--from-step", k, "--branch", branch,
++            "--interval-s", 999, "--crash-at", k + 2, check=1)
++    return k, head
++
++
++def test_t52_rollback_survives_a_crash_before_its_first_commit(env):
++    """Rollback -> crash before its first commit -> ordinary resume: it restores the rollback step and stays
++    on the rollback branch, never the abandoned head (fails on main before this change)."""
++    k, head = _rollback_then_crash(env, "rr")
++    latest = env.latest("rr")
++    assert latest["step"] == k and latest["branch"] == "rb1"
++    assert latest["rollback"]["from_step"] == k and latest["rollback"]["source_branch"] == "main"
++    env.run("--run-id", "rr", "--steps", k + 4, "--interval-s", 999, check=0)
++    done = env.events_named("restore.done")[-1]
++    assert done["step"] == k and done["branch"] == "rb1"
++    assert env.latest("rr")["branch"] == "rb1" and env.latest("rr")["step"] == k + 4
++    assert head["step"] > k + 4                         # the head really was the abandoned, newer commit
++
++
++def test_t53_damaged_rollback_checkpoint_never_falls_back_to_the_abandoned_head(env):
++    """The rolled-back-to checkpoint is damaged: the resume falls back only to the source branch at or before
++    the rollback step (and stays on the rollback branch); with nothing allowed left usable it holds (78)."""
++    k, head = _rollback_then_crash(env, "rd", which=1)
++    ck = Checkpointer("rd", env.local, env.remote)
++    first = ck.commits()[0]
++    env.store("rd").corrupt_for_test(f"{env.latest('rd')['path']}/__0_0.distcp")
++    env.run("--run-id", "rd", "--steps", k + 4, "--interval-s", 999, check=0)
++    done = env.events_named("restore.done")[-1]
++    assert done["step"] == first["step"] < k and done["branch"] == "rb1"
++    tried = {e["step"] for e in env.events_named("restore.failed")}
++    assert tried == {k}                                 # never an abandoned commit (steps > k on main)
++
++
++def test_t54_damaged_and_nothing_older_holds(env):
++    """Rollback to the first commit, crash, damage it: no allowed commit is left, so the resume holds with 78
++    instead of resuming the abandoned head."""
++    k, head = _rollback_then_crash(env, "rh", which=0)
++    env.store("rh").corrupt_for_test(f"{env.latest('rh')['path']}/__0_0.distcp")
++    env.run("--run-id", "rh", "--steps", k + 4, "--interval-s", 999, check=78)
++    assert not [e for e in env.events_named("restore.done") if e["step"] > k]
++    assert env.latest("rh")["path"].startswith("main/") and env.latest("rh")["step"] == k
++
++
++def test_t55_rollback_record_carried_after_the_first_commit(env):
++    """After the rollback attempt commits, latest.json keeps the rollback record; damaging the new commit falls
++    back to the rollback step, not to the abandoned head."""
++    env.run("--run-id", "rc", "--steps", 20, "--interval-s", 0, "--step-sleep", 0.01, check=0)
++    k = Checkpointer("rc", env.local, env.remote).commits()[1]["step"]
++    env.run("--run-id", "rc", "--steps", k + 3, "--from-step", k, "--branch", "rb1", "--interval-s", 999, check=0)
++    latest = env.latest("rc")
++    assert latest["branch"] == "rb1" and latest["step"] == k + 3 and latest["rollback"]["from_step"] == k
++    env.store("rc").corrupt_for_test(f"{latest['path']}/__0_0.distcp")
++    env.run("--run-id", "rc", "--steps", k + 5, "--interval-s", 999, check=0)
++    done = env.events_named("restore.done")[-1]
++    assert done["step"] == k and done["branch"] == "rb1"
++
++
++def test_t56_the_shared_rule():
++    """pick_candidates (restore and start-mode use it): after a rollback record, only post-rollback commits
++    and the source branch at or before the rollback step; without a record, unchanged."""
++    from ckpt.candidates import allowed_after_rollback, pick_candidates
++    commits = [{"step": s, "branch": "main", "path": f"main/{s}", "epoch": 1} for s in (1, 2, 3, 4)]
++    commits.append({"step": 3, "branch": "rb1", "path": "rb1/3", "epoch": 3})
++    rb = {"from_step": 2, "source_branch": "main", "source_path": "main/2", "branch": "rb1", "epoch": 3}
++    latest = {"step": 3, "branch": "rb1", "path": "rb1/3", "epoch": 4, "rollback": rb}
++    assert [c["path"] for c in pick_candidates(commits, latest)] == ["rb1/3", "main/2", "main/1"]
++    plain = dict(latest)
++    del plain["rollback"]
++    assert [c["path"] for c in pick_candidates(commits, plain)] == ["rb1/3", "main/4", "main/3", "main/2", "main/1"]
++    old = [{"step": 1, "branch": "main", "path": "main/1"}]               # a commit line from before epochs
++    assert allowed_after_rollback(rb)(old[0]) and not allowed_after_rollback(rb)(commits[3])
++    assert [c["path"] for c in pick_candidates(commits, latest, from_step=4)] == ["main/4"]
++
++
++@needs(2)
++def test_t57_rollback_with_a_world_change_keeps_the_given_branch(env):
++    """Naming (Team 7 decision on #1694): save on 2 ranks, roll back on 1 with --branch rbw. The branch is
++    exactly rbw (no -resharded-wN suffix); the world change is in restore.done and the new commit's manifest."""
++    env.run("--run-id", "rw", "--steps", 12, "--interval-s", 0, "--step-sleep", 0.01, world=2, check=0)
++    k = Checkpointer("rw", env.local, env.remote).commits()[1]["step"]
++    env.run("--run-id", "rw", "--steps", k + 2, "--from-step", k, "--branch", "rbw", "--interval-s", 999,
++            world=1, check=0)
++    done = env.events_named("restore.done")[-1]
++    assert done["branch"] == "rbw" and done["resharded"] and done["saved_world"] == 2 and done["world"] == 1
++    latest = env.latest("rw")
++    assert latest["branch"] == "rbw" and latest["path"].startswith("rbw/")
++    assert env.store("rw").get_json(latest["path"] + "/MANIFEST.json")["world_size"] == 1

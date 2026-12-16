@@ -1,0 +1,12 @@
+Run from the Codex workspace root:
+
+$g='outputs/g5-441-tsai-integration/teams/05-architecture'
+$a='outputs/team5-pilot-tokenizer-v0-2026-11-01/artifacts'
+$d='outputs/g5-exp1-cpu-job-evidence-a163b14-2026-11-04'
+$py='C:/Users/udisi/Documents/Codex/2026-08-01/now/outputs/Assignment_6/.trainenv/Scripts/python.exe'
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+& $py "$g/harness/train_week2.py" --config "$g/configs/arms/exp2_muon.yaml" --tokenizer "$a/tokenizer_v0.json" --byte-table "$a/raw_table_v0_P32.npz" --train-data "$d/train.jsonl" --heldout-data "$d/heldout.jsonl" --device cuda --seed 1234 --out outputs/g5-441-tsai-integration/smoke --smoke --smoke-steps 3 --smoke-seq-len 32 --smoke-batch-size 2 --no-checkpoint
+
+For a repeat, select a fresh output directory. This is synthetic smoke using the published harness diff, not a Gate 2 replay with runtime_fast.yaml.

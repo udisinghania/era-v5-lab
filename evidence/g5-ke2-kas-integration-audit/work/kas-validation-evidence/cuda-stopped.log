@@ -1,0 +1,21 @@
+metrics_writer: skipping unknown metric 'val/encoded_utf8_bytes'
+metrics_writer: skipping unknown metric 'loss'
+Traceback (most recent call last):
+  File "C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\kas-validation\teams\05-architecture\harness\train_week2.py", line 903, in <module>
+    main()
+  File "C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\kas-validation\teams\05-architecture\harness\train_week2.py", line 656, in main
+    if not save_committed("start"):
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\kas-validation\teams\05-architecture\harness\train_week2.py", line 596, in save_committed
+    saved = checkpointer.save(
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\kas-validation\teams\07-infrastructure\ckpt\ckpt.py", line 628, in save
+    "env": env_manifest(self.config_path, self.code_paths),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\kas-validation\teams\07-infrastructure\ckpt\ckpt.py", line 385, in env_manifest
+    "nccl": ".".join(map(str, torch.cuda.nccl.version())) if torch.cuda.is_available() else "none",
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\cuda-test-deps\torch\cuda\nccl.py", line 45, in version
+    ver = torch._C._nccl_version()
+          ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'torch._C' has no attribute '_nccl_version'

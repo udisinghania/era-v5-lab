@@ -1,0 +1,31 @@
+{
+  "repo": "bedathurihari/ERA-V5_Hari",
+  "path": "Session-14/Assignment-1",
+  "url": "https://github.com/bedathurihari/ERA-V5_Hari/tree/HEAD/Session-14/Assignment-1",
+  "branch": "eb7610c95f928d0668183c497df10e7c8bc04e3e",
+  "commit": "eb7610c95f928d0668183c497df10e7c8bc04e3e",
+  "items": [
+    {
+      "name": "README.md",
+      "path": "Session-14/Assignment-1/README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "session14_linear_to_moe.ipynb",
+      "path": "Session-14/Assignment-1/session14_linear_to_moe.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "train.py",
+      "path": "Session-14/Assignment-1/train.py",
+      "contentType": "file"
+    },
+    {
+      "name": "training_logs.csv",
+      "path": "Session-14/Assignment-1/training_logs.csv",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "Session 14 \u2014 From Linear Model to Mixture of Experts\n\n\nObjective\n\n\nI trained a linear regression model and then \nconverted its learned weights\n into a 3-expert Mixture of Experts (MoE). I continued training, verified that loss continued to decrease, and committed the \nactual training logs\n.\n\n\nMy setup\n\n\n\n\nFramework: PyTorch; CPU experiment, fixed seed 14, 2 CPU threads\n\n\nData: 1,024 reproducibly generated synthetic regression samples, 8 features\n\n\nSplit: first 800 samples for training; last 224 for validation\n\n\nTarget: linear component with ReLU and feature-interaction nonlinear terms, allowing MoE to outperform a single linear model\n\n\nBaseline: one \nnn.Linear(8, 1)\n, Adam (learning rate 0.025), 120 updates\n\n\nConverted MoE: 3 \nnn.Linear(8, 1)\n experts, input-dependent softmax router, all experts active (dense MoE), Adam (learning rate 0.025), 240 additional updates\n\n\nMetric: mean squared error (MSE)\n\n\n\n\nConversion method\n\n\nI copied the trained linear layer's weight and bias into \neach\n expert. The gate receives the same input and computes three softmax probabilities. The MoE prediction is the probability-weighted sum of the three expert outputs. Because all experts have identical outputs immediately after copying, the new MoE returns the same prediction as the linear baseline, independent of the initial router probabilities.\n\n\nI used a \nrandom nonuniform router initialization\n to break gradient symmetry. A zero-initialized, uniform gate with identical experts can trap the model in a symmetric solution, yielding virtually no specialization. After conversion, expert and router parameters are jointly updated.\n\n\nConversion check (maximum absolute difference on held-out inputs): \n9.5367431640625e-07\n.\n\n\nMeasured results\n\n\n\n\n\n\n\n\nModel stage\n\n\nTrain MSE\n\n\nValidation MSE\n\n\n\n\n\n\n\n\n\n\nLinear, step 0\n\n\n4.847176\n\n\n4.460445\n\n\n\n\n\n\nLinear, step 120\n\n\n0.133020\n\n\n0.132206\n\n\n\n\n\n\nMoE, conversion step 0\n\n\n0.133020\n\n\n0.132206\n\n\n\n\n\n\nMoE, continuation step 40\n\n\n0.029934\n\n\n0.027532\n\n\n\n\n\n\nMoE, continuation step 120\n\n\n0.026967\n\n\n0.025696\n\n\n\n\n\n\nMoE, continuation step 240\n\n\n0.025791\n\n\n0.024812\n\n\n\n\n\n\n\n\nThese numbers were recorded in a local execution using PyTorch 2.10.0+cpu. The exact per-step checkpoints are included in \ntraining_logs.csv\n. The MoE validation MSE decreased by approximately \n81.2%\n from the converted baseline.\n\n\nWhat I learned\n\n\n\n\nModel \nconversion\n should be verified independently from subsequent MoE optimization. Duplicating trained weights gives function preservation at step zero.\n\n\nIdentical experts + a uniform router\n can prevent the experts from specializing. An input-dependent, nonuniform router lets their gradients diverge.\n\n\nThe higher-capacity MoE learned nonlinear structure the single linear model could not fit as well.\n\n\nThis is a \ndense soft-gated MoE\n, not sparse top-k token routing: all three experts execute. This assignment demonstrates conversion and continued loss reduction, \nnot\n sparse inference speedups.\n\n\nTraining and held-out validation curves both improved, so this run provides stronger evidence than training loss alone. This does not establish generalization beyond the synthetic distribution.\n\n\n\n\nFiles\n\n\n\n\ntrain.py\n: self-contained training and weight conversion code\n\n\ntraining_logs.csv\n: real captured train/validation MSE by stage\n\n\nsession14_linear_to_moe.ipynb\n: notebook with runnable end-to-end experiment and recorded output\n\n\n\n\nReproduce\n\n\npip install torch\npython train.py\n\n\nNo external dataset is needed. Different devices or library versions may change the final decimals.\n\n\nAssignment checklist\n\n\n\n\n Train a linear model\n\n\n Convert trained linear model weights into a multi-expert architecture\n\n\n Verify prediction equivalence at conversion\n\n\n Continue training and demonstrate falling loss\n\n\n Save training logs in the repository\n\n\n Include executable code and notebook\n\n\n\n",
+  "error": null
+}

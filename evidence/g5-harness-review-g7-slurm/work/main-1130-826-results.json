@@ -1,0 +1,55 @@
+{
+  "main": "0ff20d306b4ebba387e40387292a9bc47f892941",
+  "pr826": "df9fc765df6bb15dca093286d189fc1980054f71",
+  "pr956_merge": "d48fb8b1fb830e75765eac2b6eb59009c9524bb5",
+  "clean_merge": true,
+  "launcher_tests": {
+    "passed": 58
+  },
+  "g5_g8_full_cpu": {
+    "passed": 367,
+    "failed": 3,
+    "skipped": 13,
+    "subtests_passed": 96
+  },
+  "targeted_cuda_checkpoint": {
+    "passed": 22,
+    "failed": 3,
+    "subtests_passed": 19
+  },
+  "baseline_main_verification": {
+    "g5_restore_cases": "Same missing-state KeyError reproduced without #826; 2 failures, 1 pass, 2 subtests passed",
+    "g7_test_t33": "Both idle_guard=False and True fail on pristine main with KeyError e2.weight"
+  },
+  "failure": {
+    "where": "teams/07-infrastructure/ckpt/ckpt.py:917 -> torch.distributed.checkpoint.state_dict._split_optim_state_dict:849",
+    "symptom": "Missing optimizer-state entry for parameters recorded as never updated",
+    "examples": [
+      "embedding.projection.weight",
+      "blocks.0.moe.experts.3.gate.weight",
+      "e2.weight"
+    ],
+    "environment": "PyTorch 2.5.1 CPU and 2.5.1+cu121; G5 requirements-week2.txt pins 2.5.1",
+    "not_introduced_by_pr826": true
+  },
+  "launcher_fixture_result": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-25\\g5-harness-review-g7-slurm\\work\\launcher-chain-7m_pgxjh\\result.json",
+  "limitations": [
+    "Synthetic smoke fixtures",
+    "Mocked SLURM",
+    "Linux-to-Windows CUDA bridge",
+    "No S3 or target-cluster acceptance"
+  ],
+  "verdict": "Latest-main+#826 CPU suite passes on PyTorch 2.14.1+cpu. Earlier optimizer-state restore failures remain reproducible on 2.5.1; CUDA 2.14 was not available or tested.",
+  "torch_214_retest": {
+    "date": "2026-11-30",
+    "torch": "2.14.1+cpu",
+    "python": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-native-muon-idle-guard\\work\\venv-current\\Scripts\\python.exe",
+    "cuda_available": false,
+    "scope": "Full G5 suite + G8 adapter + both G7 T33 cases on isolated latest-main+#826",
+    "passed": 370,
+    "skipped": 13,
+    "failed": 0,
+    "subtests_passed": 98,
+    "earlier_restore_failures_resolved": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "repo": "f20201351h-maker/assignment-14-dense-to-moe-upcycling",
+  "path": "results",
+  "url": "https://github.com/f20201351h-maker/assignment-14-dense-to-moe-upcycling/tree/main/results",
+  "branch": "main",
+  "commit": "0bb0835b5235fedab46c587c16bb81a959268a00",
+  "items": [
+    {
+      "name": "bench_throughput.json",
+      "path": "results/bench_throughput.json",
+      "contentType": "file"
+    },
+    {
+      "name": "checks_random_init.txt",
+      "path": "results/checks_random_init.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "checks_stage1_checkpoint.txt",
+      "path": "results/checks_stage1_checkpoint.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "data_meta.json",
+      "path": "results/data_meta.json",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_vs_moe_table.md",
+      "path": "results/dense_vs_moe_table.md",
+      "contentType": "file"
+    },
+    {
+      "name": "eval_by_train_overlap.json",
+      "path": "results/eval_by_train_overlap.json",
+      "contentType": "file"
+    },
+    {
+      "name": "headline.json",
+      "path": "results/headline.json",
+      "contentType": "file"
+    },
+    {
+      "name": "modal_cost.json",
+      "path": "results/modal_cost.json",
+      "contentType": "file"
+    },
+    {
+      "name": "tokenizer.json",
+      "path": "results/tokenizer.json",
+      "contentType": "file"
+    },
+    {
+      "name": "train_val_overlap.json",
+      "path": "results/train_val_overlap.json",
+      "contentType": "file"
+    },
+    {
+      "name": "val_split_sets.json",
+      "path": "results/val_split_sets.json",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

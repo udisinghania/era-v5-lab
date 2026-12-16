@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "parameters": 99122560,
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "xai_on_off_loss_equal": true,
+  "all_parameter_gradients_byte_identical": true,
+  "global_cpu_and_cuda_rng_unchanged": true,
+  "sae_metrics_all_8_layers": true,
+  "logit_lens_kl_all_8_layers": true,
+  "seconds": 1.9222093999997014,
+  "optimizer_steps": 0,
+  "scope": "Actual 99.1M local CUDA forward/backward; two-rank Kaggle isolation/resume still to be run"
+}

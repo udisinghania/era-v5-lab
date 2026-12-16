@@ -1,0 +1,9 @@
+{
+  "scope": "Six-update engineering continuation, not scientific quality evidence",
+  "source_guard_head": "938000fb47291742fb0b46d18140aba06767788e",
+  "schedule": {
+    "steps": 6,
+    "warmup_steps": 2
+  },
+  "kill_after_step": 2
+}

@@ -1,0 +1,114 @@
+{
+  "login": "vpw",
+  "contributions": 15,
+  "repositories_checked": 35,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "vpw/era-v5-s14",
+      "branch": "main",
+      "score": 18,
+      "description": "ERA V5 Session 14 assignment",
+      "fork": false,
+      "url": "https://github.com/vpw/era-v5-s14"
+    },
+    {
+      "repo": "vpw/era-v5-s13",
+      "branch": "main",
+      "score": 9,
+      "description": "TSAI ERA V5 Session 13 assignment",
+      "fork": false,
+      "url": "https://github.com/vpw/era-v5-s13"
+    },
+    {
+      "repo": "vpw/era-v5-s12",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/vpw/era-v5-s12"
+    },
+    {
+      "repo": "vpw/era-v5-s11",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/vpw/era-v5-s11"
+    },
+    {
+      "repo": "vpw/era-v5-s10",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 10",
+      "fork": false,
+      "url": "https://github.com/vpw/era-v5-s10"
+    },
+    {
+      "repo": "vpw/era-v5-s9",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 9",
+      "fork": false,
+      "url": "https://github.com/vpw/era-v5-s9"
+    },
+    {
+      "repo": "vpw/era-v5-s8",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 8",
+      "fork": false,
+      "url": "https://github.com/vpw/era-v5-s8"
+    },
+    {
+      "repo": "vpw/era-v5-s7",
+      "branch": "main",
+      "score": 9,
+      "description": "ERA V5 Session 7",
+      "fork": false,
+      "url": "https://github.com/vpw/era-v5-s7"
+    },
+    {
+      "repo": "vpw/era-v5-s6",
+      "branch": "main",
+      "score": 9,
+      "description": "TSAI ERA v5 S6",
+      "fork": false,
+      "url": "https://github.com/vpw/era-v5-s6"
+    },
+    {
+      "repo": "vpw/TSAI",
+      "branch": "master",
+      "score": 5,
+      "description": "The school of AI",
+      "fork": false,
+      "url": "https://github.com/vpw/TSAI"
+    },
+    {
+      "repo": "vpw/TSAI-ERAv2-base",
+      "branch": "master",
+      "score": 5,
+      "description": "Base repo structure for further TSAI ERAv2 assignments",
+      "fork": true,
+      "url": "https://github.com/vpw/TSAI-ERAv2-base"
+    },
+    {
+      "repo": "vpw/TSAI-ERAv2",
+      "branch": "main",
+      "score": 5,
+      "description": "The school of AI, ERAv2 coursework",
+      "fork": false,
+      "url": "https://github.com/vpw/TSAI-ERAv2"
+    },
+    {
+      "repo": "vpw/TSAI-END3",
+      "branch": "main",
+      "score": 5,
+      "description": "TSAI course on Extensive NLP using Deep learning models",
+      "fork": false,
+      "url": "https://github.com/vpw/TSAI-END3"
+    }
+  ],
+  "known": []
+}

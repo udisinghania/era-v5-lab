@@ -1,0 +1,32 @@
+[
+  {
+    "profile": "T1",
+    "actual_tied_ke_parameters": 24526080,
+    "head_mode": "projected_ke2_tied",
+    "source": "canonical lead arm + explicit provisional smoke choices",
+    "construction": "meta device only; no real T2/T3 runtime claimed",
+    "batch": 8,
+    "context": 1024,
+    "steps": 245
+  },
+  {
+    "profile": "T2",
+    "actual_tied_ke_parameters": 169943552,
+    "head_mode": "projected_ke2_tied",
+    "source": "canonical lead arm + explicit provisional smoke choices",
+    "construction": "meta device only; no real T2/T3 runtime claimed",
+    "batch": 8,
+    "context": 2048,
+    "steps": 1221
+  },
+  {
+    "profile": "T3",
+    "actual_tied_ke_parameters": 307643520,
+    "head_mode": "projected_ke2_tied",
+    "source": "canonical lead arm + explicit provisional smoke choices",
+    "construction": "meta device only; no real T2/T3 runtime claimed",
+    "batch": 8,
+    "context": 2048,
+    "steps": 1221
+  }
+]

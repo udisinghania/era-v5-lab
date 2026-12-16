@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "splits": {
+    "train": {
+      "documents": 200530,
+      "content_tokens": 31664159,
+      "stored_tokens": 31864689,
+      "utf8_text_bytes": 156841011,
+      "independently_retokenized_samples": 256,
+      "all_source_text_and_metadata_preserved": true,
+      "all_document_offsets_eos_and_byte_counts_verified": true
+    },
+    "validation": {
+      "documents": 5729,
+      "content_tokens": 2694054,
+      "stored_tokens": 2699783,
+      "utf8_text_bytes": 12709572,
+      "independently_retokenized_samples": 256,
+      "all_source_text_and_metadata_preserved": true,
+      "all_document_offsets_eos_and_byte_counts_verified": true
+    }
+  },
+  "all_file_hashes_match": true,
+  "g9_full_check": "NOT_RUN",
+  "model_training_started": false
+}

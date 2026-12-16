@@ -1,0 +1,99 @@
+{
+  "login": "nikshrimali",
+  "contributions": 5,
+  "candidate_repositories": 7,
+  "repositories_screened": [
+    {
+      "repo": "nikshrimali/TSAI_END",
+      "error": null,
+      "url": "https://github.com/nikshrimali/TSAI_END"
+    },
+    {
+      "repo": "nikshrimali/TSAI_EVA",
+      "error": null,
+      "url": "https://github.com/nikshrimali/TSAI_EVA"
+    },
+    {
+      "repo": "nikshrimali/TSAI_EPA",
+      "error": null,
+      "url": "https://github.com/nikshrimali/TSAI_EPA"
+    },
+    {
+      "repo": "nikshrimali/fmnist_keras",
+      "error": null,
+      "url": "https://github.com/nikshrimali/fmnist_keras"
+    },
+    {
+      "repo": "nikshrimali/moe_conversion",
+      "error": null,
+      "url": "https://github.com/nikshrimali/moe_conversion"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "nikshrimali/TSAI_EVA",
+      "path": "14_MiDaS_PlaneRCNN",
+      "url": "https://github.com/nikshrimali/TSAI_EVA/tree/HEAD/14_MiDaS_PlaneRCNN",
+      "branch": "1724ea28764416c294f68fe8ef1e664935202ae0",
+      "commit": "1724ea28764416c294f68fe8ef1e664935202ae0",
+      "items": [
+        {
+          "name": "assets",
+          "path": "14_MiDaS_PlaneRCNN/assets",
+          "contentType": "directory"
+        },
+        {
+          "name": "MidasCNN.ipynb",
+          "path": "14_MiDaS_PlaneRCNN/MidasCNN.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "PlaneRCNN.ipynb",
+          "path": "14_MiDaS_PlaneRCNN/PlaneRCNN.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "14_MiDaS_PlaneRCNN/README.md",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "PlaneRCNN and MiDaS\n\n\n\n\nSubmitted by - Nikhil Shrimali\n\n\n\n\nAgenda - Generating depth information of the images\n\n\nNow as we already have helmet, mask, PPE, and boots dataset from last assignment's collective efforts at TSAI, the next task is to get depth information out from the images, we use below two models\n\n\n\n\n\n\nMiDaS\n Mixing Datasets for Zero-shot Cross-dataset Transfer from Intel\n\n\n\n\n\n\nPlaneRCNN\n This model proposes a deep neural architecture, PlaneR-CNN, that detects arbitrary number of planes, and reconstructs piecewise planar surfaces from a single RGB image.\n\n\n\n\n\n\nOutput Generated:\n\n\nDataset Output\n \n <- Drive link to the output generated from above models\n\n\nMiDaS Output\n\n\n\n\nPlaneRCNNS Output\n\n\n\n",
+      "error": null
+    },
+    {
+      "repo": "nikshrimali/TSAI_EPA",
+      "path": "14_OneWithIterables&Iterators",
+      "url": "https://github.com/nikshrimali/TSAI_EPA/tree/HEAD/14_OneWithIterables%26Iterators",
+      "branch": "cee0b7f3351495b4cebfcc01458afe7f476fe3c5",
+      "commit": "cee0b7f3351495b4cebfcc01458afe7f476fe3c5",
+      "items": [
+        {
+          "name": "README.md",
+          "path": "14_OneWithIterables&Iterators/README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "polygons.py",
+          "path": "14_OneWithIterables&Iterators/polygons.py",
+          "contentType": "file"
+        },
+        {
+          "name": "polyiter.py",
+          "path": "14_OneWithIterables&Iterators/polyiter.py",
+          "contentType": "file"
+        },
+        {
+          "name": "rough.ipynb",
+          "path": "14_OneWithIterables&Iterators/rough.ipynb",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "One With Iterables and Iterators\n\n\nIn the last assignment our focus was to build a sequence types, in this assignment that code has been modified to create a Iterables and Iterators\n\n\nWhat is an Iterator?\n\n\nAn iterator is an object that provides you the values sequentially\nIt implements two methods\n\n\n\n\niter\n - Returns itself\n\n\nnext\n\n\n\n\nIn Iterators looping through for loop is enabled. Once the iterator is exhausted, we cannot reuse it. Using next method over it will throw a StopIteration and looping it using for loops will return nothing as for loops provides\nexception handling for StopIteration errors.\n\n\nWhat is an Iterable?\n\n\n\n\n\n\nIterables comes in handy when we want to loop something again and again without worrying about exhausting of the elements.\n\n\n\n\n\n\nA list, tuple and dictionaries are iterables. Every time you call them, they will start the index from 0 and will never get exhausted\n\n\n\n\n\n\nThis is achieved as implementations of below methods.\n\n\n\n\niter\n - Returns an iterator not itself\n\n\nnext\n\n\ngetitem\n - Enable sequencing functionality to the Itearable\n\n\n\n\n\n\n\n\nThe code for these classes along with the unit tests for the Polygon class are below if you want to use those as your starting point. But use whatever you came up with in the last project.\n\n\n\n\nGoal 1\nRefactor the Polygon class so that all the calculated properties are lazy properties, i.e. they should still be calculated properties, but they should not have to get recalculated more than once (since we made our Polygon class \"immutable\").\n\n\n\n\n\n\nGoal 2\nRefactor the Polygons (sequence) type, into an iterable. Make sure also that the elements in the iterator are computed lazily - i.e. you can no longer use a list as an underlying storage mechanism for your polygons.\n\n\n\n\nYou'll need to implement both an iterable, and an iterator.\n\n",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

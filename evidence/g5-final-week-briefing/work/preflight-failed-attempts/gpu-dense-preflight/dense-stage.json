@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "stage_id": "dense-preflight",
+  "kind": "dense"
+}

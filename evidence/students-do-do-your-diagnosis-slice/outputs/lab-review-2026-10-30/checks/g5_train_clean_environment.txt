@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\lab-review-2026-10-30\snapshot\teams\05-architecture\harness\train.py", line 18, in <module>
+    from kronecker_embeddings import KroneckerEmbedding
+ModuleNotFoundError: No module named 'kronecker_embeddings'

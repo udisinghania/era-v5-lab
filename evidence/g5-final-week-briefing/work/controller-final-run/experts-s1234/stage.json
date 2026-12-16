@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "stage_id": "experts-s1234",
+  "kind": "experts",
+  "parent": {
+    "checkpoint_sha256": "4516f18dbf67e490a33b3e2fecb10a24278bd973a246913cc7a58e42f0294473",
+    "manifest_sha256": "a1d4f8f3b1b7552f549bf833ed22dff1860259d5b2f9bec6ade0370815711f6c"
+  },
+  "conversion": {
+    "perturbation_rms": 0.001,
+    "seed": 201234
+  }
+}

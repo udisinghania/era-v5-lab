@@ -1,0 +1,62 @@
+{
+  "repo": "arunnayan/ScalerAcademy",
+  "path": "",
+  "url": "https://github.com/arunnayan/ScalerAcademy",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": ".github/workflows",
+      "path": ".github/workflows",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": ".vscode",
+      "path": ".vscode",
+      "contentType": "directory"
+    },
+    {
+      "name": "Educative",
+      "path": "Educative",
+      "contentType": "directory"
+    },
+    {
+      "name": "Leetcode",
+      "path": "Leetcode",
+      "contentType": "directory"
+    },
+    {
+      "name": "Scaler",
+      "path": "Scaler",
+      "contentType": "directory"
+    },
+    {
+      "name": "Useful",
+      "path": "Useful",
+      "contentType": "directory"
+    },
+    {
+      "name": "problems",
+      "path": "problems",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "ScalerAcademy.code-workspace",
+      "path": "ScalerAcademy.code-workspace",
+      "contentType": "file"
+    },
+    {
+      "name": "approaches.png",
+      "path": "approaches.png",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

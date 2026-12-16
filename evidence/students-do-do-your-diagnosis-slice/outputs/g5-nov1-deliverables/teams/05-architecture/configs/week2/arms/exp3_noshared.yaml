@@ -1,0 +1,13 @@
+arm_id: EXP3-NOSHARED  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+experiment: EXP-3  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+profile: T2  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+seeds: [1234, 5678]  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_wall_hours_per_seed: 3.0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_devices: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+hypothesis: An always-active shared expert improves BPB enough to justify its cost.  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+primary_metric: val/bpb  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+readiness: blocked_pending_shared_contracts  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+additional_blocker: null  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+overrides:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+  moe:  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+    num_shared_experts: 0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum

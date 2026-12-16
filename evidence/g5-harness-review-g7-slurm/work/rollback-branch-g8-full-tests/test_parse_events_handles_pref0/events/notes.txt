@@ -1,0 +1,1 @@
+{"schema": "v5-event/1", "time": "2026-11-24T10:00:00.000Z", "host": "node-17.cluster.internal", "run_id": "dryrun2-1234", "job_id": "4242", "event": "restore.done", "step": 1}

@@ -1,0 +1,145 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 1bfaef6..a3e12c6 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -154,6 +154,11 @@ def main():
+     )
+     p.add_argument("--seed", type=int)
+     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
++    p.add_argument(
++        "--experimental-sparse-dispatch",
++        action="store_true",
++        help="Benchmark selected-route MoE dispatch against TSAI's Gate 2 implementation",
++    )
+     p.add_argument(
+         "--smoke",
+         action="store_true",
+@@ -299,7 +304,10 @@ def main():
+             p.error(
+                 "Heldout report must bind this file/document count to full-set zero matches"
+             )
+-    model = LanguageModel(cfg["model"], artifacts.bytes, artifacts.lengths).to(device)
++    model = LanguageModel(
++        cfg["model"], artifacts.bytes, artifacts.lengths,
++        sparse_dispatch=args.experimental_sparse_dispatch,
++    ).to(device)
+     # Use the optimizer selected by the resolved arm configuration.
+     optimizer = build_optimizer(model, cfg["optim"])
+     stream = BatchStream(train, cfg["run"]["batch_size"], seed)
+@@ -315,6 +323,7 @@ def main():
+     sources = {f.name: sha256(f) for f in source_files}
+     identity = {
+         "config": cfg,
++        "expert_dispatch": "sparse" if args.experimental_sparse_dispatch else "gate2_dense",
+         "artifacts": artifacts.identity(),
+         "train_sha256": train_hash,
+         "heldout_sha256": heldout_hash,
+diff --git a/teams/05-architecture/harness/week2/model.py b/teams/05-architecture/harness/week2/model.py
+index 34fed8d..2982291 100644
+--- a/teams/05-architecture/harness/week2/model.py
++++ b/teams/05-architecture/harness/week2/model.py
+@@ -197,12 +197,13 @@ class SwiGLU(nn.Module):
+ 
+ 
+ class MoE(nn.Module):
+-    def __init__(self, m):
++    def __init__(self, m, *, sparse_dispatch=False):
+         super().__init__()
+         w = m["n_embd"]
+         h = m["moe"]["ffn_hidden"]
+         cfg = m["moe"]
+         self.topk = cfg["top_k"]
++        self.sparse_dispatch = sparse_dispatch
+         self.router = nn.Linear(w, cfg["num_experts"], bias=False)
+         self.experts = nn.ModuleList(
+             SwiGLU(w, h, cfg["bias"]) for _ in range(cfg["num_experts"])
+@@ -219,6 +220,16 @@ class MoE(nn.Module):
+             scores = F.linear(flat.float(), self.router.weight.float()).softmax(-1)
+         gates, choice = scores.topk(self.topk, dim=-1)
+         gates = gates / gates.sum(-1, keepdim=True)
++        output = (
++            self.sparse_experts(flat, active, choice, gates)
++            if self.sparse_dispatch
++            else self.dense_experts(flat, active, choice, gates, scores)
++        )
++        for expert in self.shared:
++            output = output + expert(flat) * active[:, None]
++        return output.reshape(shape)
++
++    def dense_experts(self, flat, active, choice, gates, scores):
+         output = torch.zeros_like(flat)
+         # Execution-only fast path (TSAI): every expert runs on every token in one batched product, then each
+         # token keeps only its selected experts with their normalised gates. Same value as the loop below,
+@@ -235,18 +246,51 @@ class MoE(nn.Module):
+         hu = torch.einsum("td,ehd->teh", xe, Wu.to(dt))
+         y = torch.einsum("teh,edh->ted", F.silu(hg) * hu, Wd.to(dt))
+         output = torch.einsum("te,ted->td", gate_dense.float(), y.float()).to(flat.dtype)
+-        for expert in self.shared:
+-            output = output + expert(flat) * active[:, None]
+-        return output.reshape(shape)
++        return output
++
++    def sparse_experts(self, flat, active, choice, gates):
++        """Group selected, valid routes without a route-by-expert mask."""
++        num_experts = len(self.experts)
++        route_experts = choice.masked_fill(~active[:, None], num_experts).flatten()
++        sorted_experts, order = route_experts.sort(stable=True)
++        boundaries = torch.arange(num_experts + 1, device=flat.device)
++        offsets = torch.searchsorted(sorted_experts, boundaries)
++        counts = offsets.diff()
++
++        # Batched GEMM needs a common width. Use one host read and ignore padded slots.
++        capacity = max(1, int(counts.max()))
++        positions = torch.arange(capacity, device=flat.device)
++        live = positions < counts[:, None]
++        packed_order = (offsets[:-1, None] + positions).masked_fill(~live, 0)
++        tokens = order[packed_order] // self.topk
++        packed = flat[tokens].masked_fill(~live[..., None], 0)
++        gate = torch.stack([expert.gate.weight for expert in self.experts])
++        up = torch.stack([expert.up.weight for expert in self.experts])
++        down = torch.stack([expert.down.weight for expert in self.experts])
++        hidden = F.silu(packed.bmm(gate.transpose(1, 2))) * packed.bmm(
++            up.transpose(1, 2)
++        )
++        values = hidden.bmm(down.transpose(1, 2)).flatten(0, 1)
++
++        group = sorted_experts.clamp_max(num_experts - 1)
++        within_expert = torch.arange(order.numel(), device=flat.device) - offsets[group]
++        packed_slots = (group * capacity + within_expert).masked_fill(
++            sorted_experts == num_experts, 0
++        )
++        slots = torch.empty_like(order).index_copy(0, order, packed_slots)
++        routed = values[slots].reshape(len(flat), self.topk, flat.size(-1))
++        routed = routed.masked_fill(~active[:, None, None], 0)
++        # Keep zero gradients for idle experts, as in the TSAI dense path.
++        return (routed.float() * gates[..., None]).sum(1).to(flat.dtype)
+ 
+ 
+ class Block(nn.Module):
+-    def __init__(self, m, layer_index=0):
++    def __init__(self, m, layer_index=0, *, sparse_dispatch=False):
+         super().__init__()
+         self.n1 = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.n2 = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.attn = GQA(m, layer_index)
+-        self.moe = MoE(m)
++        self.moe = MoE(m, sparse_dispatch=sparse_dispatch)
+ 
+     def forward(self, x, valid):
+         # Normalize before attention, then add its output to the residual stream.
+@@ -256,11 +300,13 @@ class Block(nn.Module):
+ 
+ 
+ class LanguageModel(nn.Module):
+-    def __init__(self, m, rows, lengths):
++    def __init__(self, m, rows, lengths, *, sparse_dispatch=False):
+         super().__init__()
+         self.spec = m
+         self.embedding = KE2(rows, lengths, m["n_embd"])
+-        self.blocks = nn.ModuleList(Block(m, i) for i in range(m["n_layer"]))
++        self.blocks = nn.ModuleList(
++            Block(m, i, sparse_dispatch=sparse_dispatch) for i in range(m["n_layer"])
++        )
+         self.norm = RMSNorm(m["n_embd"], m["norm_eps"])
+         self.mtp_head = (
+             nn.Linear(m["n_embd"], m["vocab_size"], bias=False) if m["mtp"] else None

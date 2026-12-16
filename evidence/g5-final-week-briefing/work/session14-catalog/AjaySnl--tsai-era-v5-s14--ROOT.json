@@ -1,0 +1,36 @@
+{
+  "repo": "AjaySnl/tsai-era-v5-s14",
+  "path": "",
+  "url": "https://github.com/AjaySnl/tsai-era-v5-s14",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "results",
+      "path": "results",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "gen_notebook.py",
+      "path": "gen_notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "session14_assignment.ipynb",
+      "path": "session14_assignment.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "validate.py",
+      "path": "validate.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

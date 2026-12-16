@@ -1,0 +1,834 @@
+{
+  "kind": "METRIC_AND_ALERT_CONTRACT_NOT_IMPLEMENTED_LOGGER",
+  "sources": {
+    "S15": {
+      "authority": "Session15 course direction or case study as specified by each field",
+      "reference": "C:\\Users\\udisi\\Downloads\\session 15.pdf",
+      "sha256": "b2b8a85dcaf6aab3fb95f7b2b61cd4c21e90be7a9de9f98b162e743986ddb513",
+      "pdf_pages": [
+        15,
+        16,
+        17,
+        24,
+        27,
+        28,
+        35,
+        36,
+        37,
+        42,
+        43
+      ]
+    },
+    "TEAM5": {
+      "authority": "Team5 explicit proposal",
+      "reference": "This review,25Oct2026"
+    }
+  },
+  "readiness": "All course thresholds are provisional;1000-step detectors cannot be validated by50-step training.",
+  "record_vs_flush": "Record scalar observations every step; flush buffered records every10steps.",
+  "metrics": [
+    {
+      "name": "loss_ntp",
+      "scope": "run",
+      "definition": "sum next-token CE / number of valid prediction targets",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "present_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "loss_output_z",
+      "scope": "run",
+      "definition": "mean_valid(logsumexp(vocabulary logits)^2) before multiplying its coefficient",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Not router z-loss or balancing loss."
+    },
+    {
+      "name": "loss_router_balance",
+      "scope": "run/layer",
+      "definition": "Report exact implemented balance objective and coefficient, separately",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "partial_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Current reference objective differs from desired bias+sequence loss."
+    },
+    {
+      "name": "loss_mtp",
+      "scope": "run",
+      "definition": "Future predictor objective; report each predictor and weighted contribution",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "not_applicable_until_mtp",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "validation_loss_ntp",
+      "scope": "fixed_split/domain/language",
+      "definition": "Token-weighted CE on versioned held-out text; fixed strata and counts",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "partial_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "V2 has fixed32windows, not full stratified evaluation."
+    },
+    {
+      "name": "gradient_norm_pre_clip",
+      "scope": "run",
+      "definition": "L2 norm across all TRAINABLE gradients before one global clip",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "present_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "clip_fraction",
+      "scope": "run/window",
+      "definition": "Number of clipped optimizer steps / observed optimizer steps",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "derivable_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "effective_learning_rate",
+      "scope": "optimizer/role",
+      "definition": "Actual scheduled rate for Muon/body, AdamW input/head/norm roles",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "partial_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "update_weight_ratio",
+      "scope": "layer/role",
+      "definition": "L2(actual parameter change) / max(L2(pre-update parameter),eps); aggregate squared sums across shards",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "partial_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "V2 reports per parameter; do not average ratios to get a layer ratio."
+    },
+    {
+      "name": "attention_logit_max",
+      "scope": "layer/head",
+      "definition": "Maximum PRE-softmax scaled QK logit over valid causal pairs; record norm/clip stage",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Do not allocate full long-context attention matrix solely to log this; kernel hooks or diagnostic samples."
+    },
+    {
+      "name": "input_activation_rms",
+      "scope": "input/layer",
+      "definition": "RMS of post-Kronecker-projection activation on valid tokens",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Team5 diagnostic for embedding scale; do not blindly copy learned-table initialization."
+    },
+    {
+      "name": "router_maxvio",
+      "scope": "layer",
+      "definition": "After summing routed assignment counts globally: (max(count)-mean(count))/mean(count)",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          5,
+          16
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Exclude shared experts; empty denominator => N/A."
+    },
+    {
+      "name": "router_dead_fraction",
+      "scope": "layer/window",
+      "definition": "Fraction of routed experts with zero assignments over stated window",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          16,
+          36
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Tiny batch zeros are expected; avoid interpreting a single step as persistent death."
+    },
+    {
+      "name": "router_entropy",
+      "scope": "layer",
+      "definition": "Mean_valid(-sum_e q_e log(q_e)); q is unbiased positive score normalized over ALL experts",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          16
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Also report H/log(E); require E>1. Define score transformation."
+    },
+    {
+      "name": "router_intervention_slot_fraction",
+      "scope": "layer",
+      "definition": "Mean_valid(1 - size(intrinsic_topk intersect selected_topk)/k)",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          15,
+          16
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Proposed slot replacement definition; agree with G6/G8. Without selection bias mark N/A, not proven healthy."
+    },
+    {
+      "name": "router_intervention_token_fraction",
+      "scope": "layer",
+      "definition": "Fraction of valid tokens whose intrinsic/selected expert SETS differ",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          15,
+          16
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Different from slot replacement; do not call both the same metric."
+    },
+    {
+      "name": "router_intrinsic_topk_mass",
+      "scope": "layer",
+      "definition": "Mean_valid(sum(q_e for intrinsic unbiased top-k experts))",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          15,
+          16
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "router_selected_topk_mass",
+      "scope": "layer",
+      "definition": "Mean_valid(sum(q_e for actually selected experts))",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          15,
+          16
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Use UNBIASED q; post-selection renormalization would erase the diagnostic."
+    },
+    {
+      "name": "router_selected_intrinsic_mass_ratio",
+      "scope": "layer",
+      "definition": "selected_mass / intrinsic_mass with stated epsilon",
+      "record_every_steps": 10,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          15,
+          16
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Team5 derived diagnostic; no universal alarm threshold yet."
+    },
+    {
+      "name": "expert_assignment_counts",
+      "scope": "layer/expert",
+      "definition": "Valid token assignments summed globally; sum over experts = valid_tokens*k",
+      "record_every_steps": 100,
+      "owner": "G5/G8",
+      "implementation_status": "present_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "V2 logs every step; production proposal reduces heatmap cadence. Shared experts separate."
+    },
+    {
+      "name": "zero_gradient_fraction",
+      "scope": "role/layer",
+      "definition": "Count exact-zero gradient ELEMENTS / elements with gradients; report missing gradients separately",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          27
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Sparse unused experts can legitimately have zero gradients."
+    },
+    {
+      "name": "missing_gradient_parameter_count",
+      "scope": "role",
+      "definition": "Trainable parameters with grad is None after backward",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          27
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Treat unused branches according to explicit execution policy."
+    },
+    {
+      "name": "frozen_gradient_violation_count",
+      "scope": "role",
+      "definition": "Frozen parameters with unexpected gradients",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "not_applicable_without_freezing",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          24,
+          27
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "frozen_hash_changed",
+      "scope": "role/checkpoint",
+      "definition": "Baseline frozen-weight digest differs from checkpoint digest",
+      "record_every_steps": "checkpoint",
+      "owner": "G5/G8",
+      "implementation_status": "not_applicable_without_freezing",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          28
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "observed_data_token_fraction",
+      "scope": "domain/language/window",
+      "definition": "Actual valid-target token count per stratum / total, versus planned mix",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          32
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Compare tokens with tokens, not document fractions."
+    },
+    {
+      "name": "tokens_per_second",
+      "scope": "run/rank",
+      "definition": "Global contributing tokens / maximum rank optimizer-step duration",
+      "record_every_steps": 1,
+      "owner": "G6/G8",
+      "implementation_status": "present_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "step_time_parts",
+      "scope": "rank/component",
+      "definition": "Data/forward/backward/clip/Muon/AdamW/communication durations with agreed CUDA protocol",
+      "record_every_steps": 1,
+      "owner": "G6/G8",
+      "implementation_status": "not_implemented",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "G6 owns timers; avoid summing nested overlapping intervals."
+    },
+    {
+      "name": "memory_peak_allocated",
+      "scope": "rank",
+      "definition": "CUDA peak allocated bytes in stated interval",
+      "record_every_steps": 1,
+      "owner": "G6/G8",
+      "implementation_status": "present_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "mfu",
+      "scope": "run",
+      "definition": "Hardware- and architecture-specific useful FLOPs / elapsed-time peak capacity",
+      "record_every_steps": 1,
+      "owner": "G6/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Need agreed sparse active compute and recomputation accounting."
+    },
+    {
+      "name": "communication_fraction",
+      "scope": "run/rank",
+      "definition": "Agreed exposed communication critical-path time / step duration",
+      "record_every_steps": 1,
+      "owner": "G6/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": "Raw overlapping collective durations cannot simply be summed into a step fraction."
+    },
+    {
+      "name": "checkpoint_save_seconds",
+      "scope": "checkpoint",
+      "definition": "Measured wall duration plus blocking/async semantics and success/checksum",
+      "record_every_steps": "checkpoint",
+      "owner": "G7/G6/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          37
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "gpu_health",
+      "scope": "rank/node",
+      "definition": "Temperature, Xid/ECC events and collective/heartbeat status",
+      "record_every_steps": 1,
+      "owner": "G7/G8",
+      "implementation_status": "proposed",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          29,
+          36
+        ],
+        "reason": "Course metric name/direction; exact formula/cadence/aggregation is our explicit proposal."
+      },
+      "notes": ""
+    },
+    {
+      "name": "loss_total",
+      "scope": "run",
+      "definition": "NTP + explicitly weighted output-z/router-z/balance/MTP terms; log every coefficient and unweighted term",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "partial_v2",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          35,
+          42
+        ],
+        "reason": "Course objective monitoring; exact composed objective is an explicit Team5 contract."
+      },
+      "notes": "Must not merge different regularizers under a generic loss name."
+    },
+    {
+      "name": "loss_router_z",
+      "scope": "run",
+      "definition": "Router logsumexp-squared regularizer with its own coefficient; separate from output z-loss",
+      "record_every_steps": 1,
+      "owner": "G5/G8",
+      "implementation_status": "not_implemented",
+      "source": {
+        "ids": [
+          "S15",
+          "TEAM5"
+        ],
+        "pdf_pages": [
+          14,
+          16
+        ],
+        "reason": "Course objective monitoring; exact composed objective is an explicit Team5 contract."
+      },
+      "notes": "Must not merge different regularizers under a generic loss name."
+    }
+  ],
+  "alerts": [
+    {
+      "name": "nonfinite",
+      "trigger": "any nonfinite loss/gradient",
+      "action": "stop immediately",
+      "source_pages": [
+        36,
+        42
+      ]
+    },
+    {
+      "name": "rolling_spike",
+      "trigger": ">=7 sigma versus previous1000 observations",
+      "min_history": 1000,
+      "action": "page/replay protocol",
+      "source_pages": [
+        17,
+        36
+      ]
+    },
+    {
+      "name": "ema_gradient_spike",
+      "trigger": "z>2.5",
+      "ema_alpha": 0.97,
+      "action": "warn",
+      "source_pages": [
+        17,
+        36
+      ],
+      "note": "Baseline initialization, variance floor and readiness need agreement; evaluate before updating baseline."
+    },
+    {
+      "name": "attention_logit",
+      "trigger": "max>100",
+      "action": "warn",
+      "source_pages": [
+        36
+      ],
+      "note": "Course starting value, depends on metric stage/attention kind."
+    },
+    {
+      "name": "imbalance",
+      "trigger": "MaxVio>1 for1000steps",
+      "action": "warn",
+      "source_pages": [
+        36
+      ]
+    },
+    {
+      "name": "dead_expert",
+      "trigger": "dead fraction>0 for1000steps",
+      "action": "warn",
+      "source_pages": [
+        36
+      ],
+      "note": "Require adequate assignment volume and precise observation window."
+    },
+    {
+      "name": "intervention",
+      "trigger": "intervention>0.9",
+      "action": "warn",
+      "source_pages": [
+        36
+      ],
+      "note": "Course limit, but exact token-versus-slot definition must first be agreed; N/A without bias."
+    },
+    {
+      "name": "zero_gradient_rise",
+      "trigger": "sudden rise relative to phase baseline",
+      "action": "warn",
+      "source_pages": [
+        36
+      ],
+      "note": "No numeric threshold specified."
+    },
+    {
+      "name": "frozen_mutation",
+      "trigger": "any changed frozen-weight hash",
+      "action": "stop",
+      "source_pages": [
+        36
+      ]
+    },
+    {
+      "name": "throughput_drop",
+      "trigger": ">10percent drop for100steps",
+      "action": "warn",
+      "source_pages": [
+        36
+      ],
+      "note": "Baseline must exclude evaluation/checkpoint/intentional sequence changes or label them."
+    },
+    {
+      "name": "hardware_fault",
+      "trigger": "Xid79/94/95 or ECC error",
+      "action": "G7 page/quarantine protocol",
+      "source_pages": [
+        36
+      ],
+      "note": "Contract, not permission for our logger to remove nodes."
+    }
+  ],
+  "rollups": {
+    "bucket_steps": [
+      10,
+      100,
+      1000,
+      10000
+    ],
+    "fields": [
+      "min",
+      "max",
+      "first",
+      "last",
+      "mean"
+    ],
+    "extra_proposal": [
+      "valid_count",
+      "extrema_step_indices",
+      "window_bounds"
+    ]
+  },
+  "owners": {
+    "G5": "Define model signals, semantics and architecture hooks",
+    "G6": "Correct kernels, timing and MFU",
+    "G7": "Checkpoint/replay/health/restart",
+    "G8": "Storage, alerts, dashboards and retention"
+  }
+}

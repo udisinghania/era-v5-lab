@@ -1,0 +1,10 @@
+13bd540 | shivman | shivman: read n_head and top_k, train a second head, and step a new batch each time.
+395abee | shivman | shivman: add a week-1 config, checker, and a tiny MoE that repeats seed 1234.
+9aa4fcf | revantg | revantg: final code (Kaggle v6) - review fixes, config_small (G6 file), plan_v0, review, MoE no-balancing arm + repeat, refreshed README/index
+0fec6d1 | revantg | revantg: redesign index.html (arctic, interactive charts, sortable table) + build_index.py generator
+e1bedd9 | revantg | revantg: tiny MoE harness v0 + Kaggle 2xT4 layout matrix + MoE sweep (README, index.html)
+9367082 | Deepjyoti Saha | deepjyotisaha: G5 config v0, config check and tiny-model harness
+2226928 | Udit Singhania | Delete Udit/README.md
+70098c7 | Udit Singhania | Delete Udit/AUDIT.md
+71ec8b6 | Udit Singhania | udit-files
+6c5daf9 | Udit Singhania | Initial commit

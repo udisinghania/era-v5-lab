@@ -1,0 +1,9 @@
+ 
+Collpse nd blncing. Tokens flow to 1 experts over trining steps.
+Run it with no blncing, with n uxiliry loss, nd with the bis
+method, nd wtch the lods nd the count of ded experts.
+Crry this forwrd:  per-expert bis used only for choosing blnces
+the lod without touching the lnguge loss, nd it is the method most
+current models use.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 32/53

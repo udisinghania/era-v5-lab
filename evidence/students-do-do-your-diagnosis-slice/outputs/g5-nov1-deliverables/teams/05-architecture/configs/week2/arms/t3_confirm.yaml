@@ -1,0 +1,11 @@
+arm_id: T3-CONFIRM  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+experiment: CONFIRMATION  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+profile: T3  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+seeds: [1234, 5678]  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_wall_hours_per_seed: 3.0  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+max_devices: 1  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+hypothesis: Confirm one selected winner against a matched T3 control.  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+primary_metric: val/bpb  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+readiness: blocked_pending_shared_contracts  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+additional_blocker: Two arms (control and winner) required; winner diff pending. This file is a template, not a complete confirmation experiment.  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum
+overrides: {}  # source: G5 draft proposal 31 Oct 2026; requires lead/TSAI approval, not a measured optimum

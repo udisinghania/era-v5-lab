@@ -1,0 +1,166 @@
+{
+  "login": "sourav-dhar",
+  "contributions": 15,
+  "candidate_repositories": 5,
+  "repositories_screened": [
+    {
+      "repo": "sourav-dhar/era-v5-s14-moe",
+      "error": null,
+      "url": "https://github.com/sourav-dhar/era-v5-s14-moe/tree/main"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "sourav-dhar/era-v5-s14-moe",
+      "path": "",
+      "url": "https://github.com/sourav-dhar/era-v5-s14-moe/tree/main",
+      "branch": "main",
+      "commit": "53ed645b690f3cfa32e251a6c588738dd01891b2",
+      "items": [
+        {
+          "name": "docs",
+          "path": "docs",
+          "contentType": "directory"
+        },
+        {
+          "name": "figures",
+          "path": "figures",
+          "contentType": "directory"
+        },
+        {
+          "name": "logs/full",
+          "path": "logs/full",
+          "contentType": "directory",
+          "hasSimplifiedPath": true
+        },
+        {
+          "name": "notebooks",
+          "path": "notebooks",
+          "contentType": "directory"
+        },
+        {
+          "name": "results/full",
+          "path": "results/full",
+          "contentType": "directory",
+          "hasSimplifiedPath": true
+        },
+        {
+          "name": "s14",
+          "path": "s14",
+          "contentType": "directory"
+        },
+        {
+          "name": "tests",
+          "path": "tests",
+          "contentType": "directory"
+        },
+        {
+          "name": "tools",
+          "path": "tools",
+          "contentType": "directory"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "requirements.txt",
+          "path": "requirements.txt",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    },
+    {
+      "repo": "sourav-dhar/era-v5-s14-moe",
+      "path": "s14",
+      "url": "https://github.com/sourav-dhar/era-v5-s14-moe/tree/main/s14",
+      "branch": "main",
+      "commit": "53ed645b690f3cfa32e251a6c588738dd01891b2",
+      "items": [
+        {
+          "name": "__init__.py",
+          "path": "s14/__init__.py",
+          "contentType": "file"
+        },
+        {
+          "name": "analysis.py",
+          "path": "s14/analysis.py",
+          "contentType": "file"
+        },
+        {
+          "name": "data.py",
+          "path": "s14/data.py",
+          "contentType": "file"
+        },
+        {
+          "name": "experiments.py",
+          "path": "s14/experiments.py",
+          "contentType": "file"
+        },
+        {
+          "name": "gif.py",
+          "path": "s14/gif.py",
+          "contentType": "file"
+        },
+        {
+          "name": "model.py",
+          "path": "s14/model.py",
+          "contentType": "file"
+        },
+        {
+          "name": "moe.py",
+          "path": "s14/moe.py",
+          "contentType": "file"
+        },
+        {
+          "name": "probe.py",
+          "path": "s14/probe.py",
+          "contentType": "file"
+        },
+        {
+          "name": "profiles.py",
+          "path": "s14/profiles.py",
+          "contentType": "file"
+        },
+        {
+          "name": "store.py",
+          "path": "s14/store.py",
+          "contentType": "file"
+        },
+        {
+          "name": "theory.py",
+          "path": "s14/theory.py",
+          "contentType": "file"
+        },
+        {
+          "name": "train.py",
+          "path": "s14/train.py",
+          "contentType": "file"
+        },
+        {
+          "name": "upcycle.py",
+          "path": "s14/upcycle.py",
+          "contentType": "file"
+        },
+        {
+          "name": "viz.py",
+          "path": "s14/viz.py",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

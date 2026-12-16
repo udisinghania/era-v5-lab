@@ -1,0 +1,124 @@
+{
+  "login": "rjvim",
+  "contributions": 15,
+  "candidate_repositories": 10,
+  "repositories_screened": [
+    {
+      "repo": "rjvim/era-v5-session14-moe-upcycling",
+      "error": null,
+      "url": "https://github.com/rjvim/era-v5-session14-moe-upcycling/tree/main"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "rjvim/era-v5-session14-moe-upcycling",
+      "path": "",
+      "url": "https://github.com/rjvim/era-v5-session14-moe-upcycling/tree/main",
+      "branch": "main",
+      "commit": "e2c00ebca7436b31949b9c8e5b88a782d49235ff",
+      "items": [
+        {
+          "name": "configs",
+          "path": "configs",
+          "contentType": "directory"
+        },
+        {
+          "name": "runs/cpu_tiny",
+          "path": "runs/cpu_tiny",
+          "contentType": "directory",
+          "hasSimplifiedPath": true
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "conversion_fidelity.py",
+          "path": "conversion_fidelity.py",
+          "contentType": "file"
+        },
+        {
+          "name": "data.py",
+          "path": "data.py",
+          "contentType": "file"
+        },
+        {
+          "name": "expert_load.png",
+          "path": "expert_load.png",
+          "contentType": "file"
+        },
+        {
+          "name": "loss_curves.png",
+          "path": "loss_curves.png",
+          "contentType": "file"
+        },
+        {
+          "name": "make_readme.py",
+          "path": "make_readme.py",
+          "contentType": "file"
+        },
+        {
+          "name": "model.py",
+          "path": "model.py",
+          "contentType": "file"
+        },
+        {
+          "name": "report.py",
+          "path": "report.py",
+          "contentType": "file"
+        },
+        {
+          "name": "run_all.py",
+          "path": "run_all.py",
+          "contentType": "file"
+        },
+        {
+          "name": "run_cpu_tiny.log",
+          "path": "run_cpu_tiny.log",
+          "contentType": "file"
+        },
+        {
+          "name": "session14_moe_upcycling_colab.ipynb",
+          "path": "session14_moe_upcycling_colab.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "summary.json",
+          "path": "summary.json",
+          "contentType": "file"
+        },
+        {
+          "name": "test_invariants.py",
+          "path": "test_invariants.py",
+          "contentType": "file"
+        },
+        {
+          "name": "test_readme.py",
+          "path": "test_readme.py",
+          "contentType": "file"
+        },
+        {
+          "name": "train.py",
+          "path": "train.py",
+          "contentType": "file"
+        },
+        {
+          "name": "upcycle.py",
+          "path": "upcycle.py",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

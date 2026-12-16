@@ -1,0 +1,17 @@
+{
+  "scope": "Untrained initialization diagnostic, same weights/data, no updates and no approved scale selection",
+  "d_model": 256,
+  "valid_tokens": 64,
+  "logit_std": 33.145145416259766,
+  "mean_max_logit": 232.46875,
+  "mean_input_token_logit": 232.46875,
+  "mean_target_token_logit": 29.9307861328125,
+  "top1_equals_input_fraction": 1.0,
+  "mean_ce_by_diagnostic_logit_multiplier": {
+    "1.0": 202.5387420654297,
+    "0.0625": 14.092840194702148,
+    "0.00390625": 11.742775917053223
+  },
+  "implementation_unchanged": true,
+  "status": "Scale needs an explicit design decision; finite execution alone does not establish useful initialization"
+}

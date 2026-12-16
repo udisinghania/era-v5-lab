@@ -1,0 +1,129 @@
+{
+  "login": "theschoolofai",
+  "contributions": 71,
+  "candidate_repositories": 2,
+  "repositories_screened": [
+    {
+      "repo": "theschoolofai/S14Code",
+      "error": null,
+      "url": "https://github.com/theschoolofai/S14Code/tree/main"
+    },
+    {
+      "repo": "theschoolofai/S14Proof",
+      "error": null,
+      "url": "https://github.com/theschoolofai/S14Proof/tree/main"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "theschoolofai/S14Code",
+      "path": "",
+      "url": "https://github.com/theschoolofai/S14Code/tree/main",
+      "branch": "main",
+      "commit": "a34a222784aa9e854f98f496ab03aaa89916c8e0",
+      "items": [
+        {
+          "name": ".github",
+          "path": ".github",
+          "contentType": "directory"
+        },
+        {
+          "name": "proofs",
+          "path": "proofs",
+          "contentType": "directory"
+        },
+        {
+          "name": "s13code",
+          "path": "s13code",
+          "contentType": "directory"
+        },
+        {
+          "name": "tests",
+          "path": "tests",
+          "contentType": "directory"
+        },
+        {
+          "name": ".env.example",
+          "path": ".env.example",
+          "contentType": "file"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "LICENSE",
+          "path": "LICENSE",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "modal_app.py",
+          "path": "modal_app.py",
+          "contentType": "file"
+        },
+        {
+          "name": "pyproject.toml",
+          "path": "pyproject.toml",
+          "contentType": "file"
+        },
+        {
+          "name": "uv.lock",
+          "path": "uv.lock",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    },
+    {
+      "repo": "theschoolofai/S14Proof",
+      "path": "",
+      "url": "https://github.com/theschoolofai/S14Proof/tree/main",
+      "branch": "main",
+      "commit": "d2f0f6ae92261364a73fadb62f51fe964d734b58",
+      "items": [
+        {
+          "name": "tests",
+          "path": "tests",
+          "contentType": "directory"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "pyproject.toml",
+          "path": "pyproject.toml",
+          "contentType": "file"
+        },
+        {
+          "name": "run_benchmark.py",
+          "path": "run_benchmark.py",
+          "contentType": "file"
+        },
+        {
+          "name": "uv.lock",
+          "path": "uv.lock",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

@@ -1,0 +1,32 @@
+{
+  "head": "27f608b1fc5a34cb3b1b39de095e9fb5313e18bd",
+  "base": "90a51169723f6ba3ef0f992d453798145929cce5",
+  "results": {
+    "full_g5": {
+      "summary": "863 passed, 23 skipped, 56 warnings, 219 subtests passed in 435.52s (0:07:15)",
+      "log": "D:\\codex-validation\\pr1750-20261209\\full-g5.log"
+    },
+    "linux_g5_g8_joint": {
+      "summary": "18 passed, 23 warnings in 122.96s (0:02:02)",
+      "log": "D:\\codex-validation\\pr1750-20261209\\1750-linux-g5g8-native.log"
+    },
+    "full_g8": {
+      "summary": "1 failed, 843 passed, 27 skipped, 1 xfailed in 34.53s",
+      "log": "D:\\codex-validation\\pr1750-20261209\\1750-linux-g8-complete.log"
+    },
+    "g7_checkpoint_storage": {
+      "summary": {
+        "passed": 96,
+        "skipped": 19
+      },
+      "unique_cases": 115,
+      "split_run": true,
+      "rerun_reason": "NTFS temporary capture errors; shard/store tests rerun on native Linux tmp",
+      "logs": [
+        "D:\\codex-validation\\pr1750-20261209\\1750-linux-g7.log",
+        "D:\\codex-validation\\pr1750-20261209\\1750-linux-g7-remainder.log"
+      ]
+    }
+  },
+  "g8_main_control": "test_end_to_end_with_team02_stream_v1 reproduces the same bad-part/source-list refusal on main 90a51169"
+}

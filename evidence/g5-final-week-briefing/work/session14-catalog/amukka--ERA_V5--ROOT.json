@@ -1,0 +1,86 @@
+{
+  "repo": "amukka/ERA_V5",
+  "path": "",
+  "url": "https://github.com/amukka/ERA_V5/tree/main",
+  "branch": "main",
+  "commit": "494159532878703a7f5606645ae8763a029f21a4",
+  "items": [
+    {
+      "name": "session10_Training_Loop",
+      "path": "session10_Training_Loop",
+      "contentType": "directory"
+    },
+    {
+      "name": "session11_Optimizers",
+      "path": "session11_Optimizers",
+      "contentType": "directory"
+    },
+    {
+      "name": "session12_DataParallel_Zero",
+      "path": "session12_DataParallel_Zero",
+      "contentType": "directory"
+    },
+    {
+      "name": "session13_Distributed_Training",
+      "path": "session13_Distributed_Training",
+      "contentType": "directory"
+    },
+    {
+      "name": "session14",
+      "path": "session14",
+      "contentType": "directory"
+    },
+    {
+      "name": "session1_transformers",
+      "path": "session1_transformers",
+      "contentType": "directory"
+    },
+    {
+      "name": "session2_tokenizer",
+      "path": "session2_tokenizer",
+      "contentType": "directory"
+    },
+    {
+      "name": "session4_data_cleaning_dedup",
+      "path": "session4_data_cleaning_dedup",
+      "contentType": "directory"
+    },
+    {
+      "name": "session5_Data_Mixtures",
+      "path": "session5_Data_Mixtures",
+      "contentType": "directory"
+    },
+    {
+      "name": "session6_building_dataset",
+      "path": "session6_building_dataset",
+      "contentType": "directory"
+    },
+    {
+      "name": "session7_Embeddings_Model_Internals",
+      "path": "session7_Embeddings_Model_Internals",
+      "contentType": "directory"
+    },
+    {
+      "name": "session8_ModernAttentionVariants",
+      "path": "session8_ModernAttentionVariants",
+      "contentType": "directory"
+    },
+    {
+      "name": "session9_LossFunctions_Outputs",
+      "path": "session9_LossFunctions_Outputs",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "site.zip",
+      "path": "site.zip",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

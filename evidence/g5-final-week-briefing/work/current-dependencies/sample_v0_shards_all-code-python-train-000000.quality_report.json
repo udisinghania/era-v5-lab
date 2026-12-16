@@ -1,0 +1,125 @@
+{
+  "shard_id": "code-python-train-000000",
+  "rows_read": 53259,
+  "docs_in_shard": 53221,
+  "left_out": {
+    "secret": 31,
+    "empty": 0,
+    "special": 7,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "e540391c60511e5a",
+      "35d51f4e3e593305",
+      "21c51a2b18c56a4c",
+      "06ec72c0ee92dedd",
+      "355478055faf4b80",
+      "274435f3b24bdfd3",
+      "4b08a182836643a5",
+      "a40fa0d79b95fce3",
+      "1a072da7e0562b18",
+      "594a8e473d66f5a2",
+      "fbb08827d038d47d",
+      "5cedece688198238",
+      "dc2a99227bd983e1",
+      "752310360a280944",
+      "09ec44b901cdc03e",
+      "46a3ee1302323c85",
+      "4f43a228428c831b",
+      "5e1eaf60040d01a2",
+      "4b900921411e859a",
+      "738e1ea4be67181d",
+      "4deac86dbd350fd5",
+      "4c2c58f26791f53a",
+      "a5de3bb56a3c1b53",
+      "0172b0c700298332",
+      "9d7b9bddc7096c97",
+      "ffd7957f1d3d47d6",
+      "1d7a21599fc1169d",
+      "55f63585ad0a5287",
+      "f29346f0076948d9",
+      "6f3736e9f84d230c",
+      "cb44f799f0da27f6"
+    ],
+    "empty": [],
+    "special": [
+      {
+        "doc_id": "f6daa8e31804a754",
+        "ids": [
+          130822
+        ]
+      },
+      {
+        "doc_id": "3e25287ef048abf0",
+        "ids": [
+          130822
+        ]
+      },
+      {
+        "doc_id": "54218200a78aab29",
+        "ids": [
+          130822
+        ]
+      },
+      {
+        "doc_id": "4a455e9fbca2c26b",
+        "ids": [
+          130822
+        ]
+      },
+      {
+        "doc_id": "b9d6ad41ed68b5b4",
+        "ids": [
+          130822
+        ]
+      },
+      {
+        "doc_id": "fa05df7a6d584ea8",
+        "ids": [
+          130822
+        ]
+      },
+      {
+        "doc_id": "09372397f9649b71",
+        "ids": [
+          130822
+        ]
+      }
+    ],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.132,
+    "median": 0.246,
+    "p99": 0.42,
+    "max": 1.408
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "2420a7eb4c00fead",
+      "n_tokens": 1509,
+      "n_chars": 1072
+    },
+    {
+      "doc_id": "989e08608f416e88",
+      "n_tokens": 478,
+      "n_chars": 466
+    },
+    {
+      "doc_id": "e90b6c61725d1e52",
+      "n_tokens": 3026,
+      "n_chars": 3094
+    },
+    {
+      "doc_id": "dda1238834a16505",
+      "n_tokens": 5259,
+      "n_chars": 5386
+    },
+    {
+      "doc_id": "b089290e3c00827e",
+      "n_tokens": 272,
+      "n_chars": 310
+    }
+  ]
+}

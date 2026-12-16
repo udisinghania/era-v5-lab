@@ -1,0 +1,43 @@
+{
+  "main": "d8b311754c8ab0f60bda666403065836f6f5762d",
+  "date": "2026-12-02",
+  "commits": {
+    "d3-main-1202": "6e4a72cb53cde2d05d9194943d686ad21c592788",
+    "d4-main-1202": "beb2aea158c8d2e7fffcf6e76ceacdb75cdf7ac4",
+    "combined": "cbc357976360b62ff7a3cb9d39c32356b4c46a9d"
+  },
+  "runtime": "PyTorch 2.14.1+cpu",
+  "d3_full": {
+    "passed": 643,
+    "skipped": 18,
+    "subtests_passed": 146
+  },
+  "d4_focused": {
+    "passed": 8,
+    "skipped": 3,
+    "subtests_passed": 22
+  },
+  "combined_focused": {
+    "passed": 36,
+    "skipped": 2,
+    "subtests_passed": 36
+  },
+  "combined_full": {
+    "passed": 646,
+    "skipped": 20,
+    "subtests_passed": 160
+  },
+  "launcher_tests_passed": 58,
+  "override_rejection_regression": {
+    "passed": 1,
+    "subtests_passed": 10
+  },
+  "fixture_result": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-25\\g5-harness-review-g7-slurm\\work\\launcher-chain-ml7rb64a\\result.json",
+  "limitations": [
+    "CUDA 2.14 unavailable",
+    "No real Slurm/S3/target-cluster acceptance",
+    "Launcher still holds claim-only and rejects from-step"
+  ],
+  "pushed": false,
+  "live_prs_edited": false
+}

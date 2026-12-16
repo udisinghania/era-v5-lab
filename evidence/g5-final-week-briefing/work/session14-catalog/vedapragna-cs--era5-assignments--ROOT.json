@@ -1,0 +1,66 @@
+{
+  "repo": "vedapragna-cs/era5-assignments",
+  "path": "",
+  "url": "https://github.com/vedapragna-cs/era5-assignments",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "S11",
+      "path": "S11",
+      "contentType": "directory"
+    },
+    {
+      "name": "S12",
+      "path": "S12",
+      "contentType": "directory"
+    },
+    {
+      "name": "S13",
+      "path": "S13",
+      "contentType": "directory"
+    },
+    {
+      "name": "S14",
+      "path": "S14",
+      "contentType": "directory"
+    },
+    {
+      "name": "S4",
+      "path": "S4",
+      "contentType": "directory"
+    },
+    {
+      "name": "S5",
+      "path": "S5",
+      "contentType": "directory"
+    },
+    {
+      "name": "S6",
+      "path": "S6",
+      "contentType": "directory"
+    },
+    {
+      "name": "S7-kronecker",
+      "path": "S7-kronecker",
+      "contentType": "directory"
+    },
+    {
+      "name": "S7-rank",
+      "path": "S7-rank",
+      "contentType": "directory"
+    },
+    {
+      "name": "S8",
+      "path": "S8",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,35 @@
+Rank 0: initializing gloo rendezvous
+DDP initialized: 2 ranks; 4,473,056 total parameters
+step=1 ce=11.830927 tokens=20 tok/s=17.90
+step=2 ce=11.770457 tokens=20 tok/s=47.52
+{
+  "status": "STOPPED",
+  "completed_steps": 2,
+  "parameters": 4473056,
+  "world_size": 2,
+  "initial_validation": {
+    "ce": 11.810998704698351,
+    "perplexity": 134726.04572558505,
+    "bpb": 2.7385182738022955,
+    "tokens": 9,
+    "bytes": 56
+  },
+  "final_validation": {
+    "ce": 11.81918207804362,
+    "perplexity": 135833.0827276761,
+    "bpb": 2.7404156846824144,
+    "tokens": 9,
+    "bytes": 56
+  },
+  "train_first_ce": 11.83092737197876,
+  "train_last_ce": 11.77045660018921,
+  "every_train_step_decreased": true,
+  "nan_count": 0,
+  "rank_models_identical": true,
+  "final_model_sha256": "4bcd7e37ce3fcdf42afcfeb3231536421085feacb636545da5d675ea0ad24fd6",
+  "tokens_seen": 40,
+  "wall_seconds": 1.7195367000094848,
+  "note": "Stability/completion only; real-data step losses may rise"
+}
+
+Rank 1: initializing gloo rendezvous

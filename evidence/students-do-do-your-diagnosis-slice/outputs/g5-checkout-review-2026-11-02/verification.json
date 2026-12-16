@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "pytest",
+    "unittest",
+    "artifact_preflight",
+    "run_a",
+    "run_b",
+    "checkpoint_segment",
+    "resumed"
+  ],
+  "repeated_loss_trace": "byte-identical",
+  "scope": "CPU T1 dimensions with full vocabulary; two steps, reduced sequence 8 and batch 1; not experiment result",
+  "canonical_metrics_present": true,
+  "resume_trace_and_final_weights": "identical"
+}

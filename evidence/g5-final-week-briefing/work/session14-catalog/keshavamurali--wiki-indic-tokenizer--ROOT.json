@@ -1,0 +1,56 @@
+{
+  "repo": "keshavamurali/wiki-indic-tokenizer",
+  "path": "",
+  "url": "https://github.com/keshavamurali/wiki-indic-tokenizer/tree/main",
+  "branch": "main",
+  "commit": "227d95445cb757cc0d0a54b154ee085d914fca8d",
+  "items": [
+    {
+      "name": "corpus",
+      "path": "corpus",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "Tokenizer.json",
+      "path": "Tokenizer.json",
+      "contentType": "file"
+    },
+    {
+      "name": "app.js",
+      "path": "app.js",
+      "contentType": "file"
+    },
+    {
+      "name": "bpe.js",
+      "path": "bpe.js",
+      "contentType": "file"
+    },
+    {
+      "name": "bpe_vocabulary.txt",
+      "path": "bpe_vocabulary.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "index.html",
+      "path": "index.html",
+      "contentType": "file"
+    },
+    {
+      "name": "metrics.json",
+      "path": "metrics.json",
+      "contentType": "file"
+    },
+    {
+      "name": "tokenizer_viewer.html",
+      "path": "tokenizer_viewer.html",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

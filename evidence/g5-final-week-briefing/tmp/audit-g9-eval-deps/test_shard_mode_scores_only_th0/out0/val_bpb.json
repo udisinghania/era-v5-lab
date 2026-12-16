@@ -1,0 +1,100 @@
+{
+ "mode": "shards",
+ "header": {
+  "command": "val_bpb.py --max-batch-tokens 64 --shards shards --allow-flat-shards --repo . --model-config config.json --tokenizer unused --random-init --out out0",
+  "metric": "metric_v1 (#971): summed -log2 p / UTF-8 bytes as stored, no cross-doc context; production rule: one leading EOS, final EOS scored (0 bytes)",
+  "rule": "production",
+  "segmentation": "bpb@tokwin (16-token windows)",
+  "tokenizer": "unused",
+  "tokenizer_sha256": "stand-in",
+  "byte_table": "teams/04-ke2/results/tables/p1536-s0/raw_table_P32.npz",
+  "byte_table_sha256": "e19a6cae8a6e9e5f74c47748f459df4b156bb61b8cec2af485b439c7132a39b0",
+  "model_config": "config.json",
+  "model_config_sha256": "26ddfdd643d9f17042b331233e99d84d0dddf036b235ab040c92c705266395ba",
+  "pack_table_sha256": "629f7a871b26a9d2418c92aaf3aab4fda5e771945f490d46b4ba166859c1cc0a",
+  "shard_catalog": {
+   "selection": "flat",
+   "catalog_sha256": "f210c96402bd00b07b405b729cc2b47a10a4320a7a72f35bb1a94eca7c1ffb7d",
+   "manifests": 1,
+   "profile": {
+    "native": false,
+    "tokenizer_sha256": "stand-in",
+    "dictionary_sha256": null,
+    "encoder_sha256": null,
+    "eos_id": null,
+    "valid_vocab": 131072,
+    "fixture": true,
+    "profile_sha256": "96f72f6db3b4c514c0fdb679460d07312473415e1df7c5d8a3deb8f5a9504152"
+   },
+   "profile_source": "fixture"
+  },
+  "input": "shards",
+  "sources": null,
+  "weights": {
+   "random_init": true
+  },
+  "device": "cpu",
+  "precision": "float32",
+  "max_docs_per_pack": null,
+  "max_batch_tokens": 64,
+  "vocab_size": 131072,
+  "ids_above_p1536": 0,
+  "torch": "2.14.1+cpu",
+  "python": "3.10.14",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "seconds": 0.1206905001308769,
+  "tokens_per_second": 240.28403203692395
+ },
+ "result": {
+  "packs": [
+   {
+    "pack": "en-dclm",
+    "lane": "english",
+    "docs": 2,
+    "utf8_bytes": 127,
+    "normalized_bytes": 127,
+    "scored_tokens": 29,
+    "nll_nats": 326.8007609844208,
+    "bits": 471.4738372309633,
+    "bpb": 3.7123924191414432,
+    "seconds": 0.1,
+    "ids_above_p1536": 0,
+    "lane_checked_shards": 1,
+    "shards": [
+     {
+      "manifest": "en-dclm-validation-000000.json",
+      "manifest_sha256": "0bc99f938c4de013355779155262aed4b801ac2691b23a96cc87200a4c965122",
+      "docs_used": 2,
+      "doc_count": 2,
+      "lane": "english",
+      "cleaning_pipeline_sha256": null
+     }
+    ]
+   }
+  ],
+  "lanes": {
+   "english": {
+    "packs": 1,
+    "docs": 2,
+    "utf8_bytes": 127,
+    "scored_tokens": 29,
+    "nll_nats": 326.8007609844208,
+    "bits": 471.4738372309633,
+    "bpb_pooled": 3.7123924191414432,
+    "bpb_pack_mean": 3.7123924191414432,
+    "ids_above_p1536": 0
+   }
+  },
+  "all": {
+   "packs": 1,
+   "docs": 2,
+   "utf8_bytes": 127,
+   "scored_tokens": 29,
+   "nll_nats": 326.8007609844208,
+   "bits": 471.4738372309633,
+   "bpb_pooled": 3.7123924191414432,
+   "bpb_pack_mean": 3.7123924191414432,
+   "ids_above_p1536": 0
+  }
+ }
+}

@@ -1,0 +1,8 @@
+ 
+The router. One token's logits for 8 experts, turned into scores by
+softmx or by sigmoid, with the top k kept nd rescled into weights.
+Token A is the exmple worked bove.
+Crry this forwrd: the router turns one mtrix product into scores,
+keeps the top k, nd rescles them into weights tht dd up to one.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 19/53

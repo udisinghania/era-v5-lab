@@ -1,0 +1,3 @@
+# Local timing experiment; not a baseline decision.
+run:
+  micro_batch_size: 2

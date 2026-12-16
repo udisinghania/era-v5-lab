@@ -1,0 +1,19 @@
+{
+  "original_bundle": "kas-export-rehearsal-2026-11-24.zip",
+  "checkpoint": "model.safetensors in the original bundle",
+  "checkpoint_file_sha256": "464011f3cbec0f528af3cbc5392776c1e95c324563aa176b8d0f937745b389e0",
+  "native_model_sha256": "759addd5a9eb1d4343c60d9e701b4ca305a340937737f8ff7b82433b5487e215",
+  "original_manifest_sha256": "6083cdb0363b3954969964f056ed76beeb6a8e1874927fd2150b12ec30cd0765",
+  "tokenizer_sha256": "e6b93a93a60520d7b1af2e9242485f443b5596a1e116b8f8798d83bbad25a64b",
+  "checkpoint_scope": "Three-step synthetic checkpoint, NOT Dry Run 2.",
+  "reference": {
+    "device": "cpu",
+    "dtype": "float32",
+    "autocast": false,
+    "threads": 1,
+    "torch": "2.5.1+cpu",
+    "eval": true,
+    "head_unigram": "preserved from checkpoint",
+    "router_selection_bias": "preserved from checkpoint"
+  }
+}

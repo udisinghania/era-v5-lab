@@ -1,0 +1,18 @@
+{
+  "login": "ranjani-cse",
+  "contributions": 5,
+  "repositories_checked": 45,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "ranjani-cse/S14Code",
+      "branch": "main",
+      "score": 13,
+      "description": "Session 14: declarative agent-generated UI \u2014 A2UI catalog, AG-UI event stream, HITL, validated surfaces",
+      "fork": true,
+      "url": "https://github.com/ranjani-cse/S14Code"
+    }
+  ],
+  "known": []
+}

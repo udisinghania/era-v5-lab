@@ -1,0 +1,61 @@
+{
+  "repo": "rahulni/Synthetic-Data-Self-Distillation",
+  "path": "",
+  "url": "https://github.com/rahulni/Synthetic-Data-Self-Distillation/tree/main",
+  "branch": "main",
+  "commit": "53d0fd06437069ad0dba20908480130ccc679cbc",
+  "items": [
+    {
+      "name": "output",
+      "path": "output",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "cot_generator.py",
+      "path": "cot_generator.py",
+      "contentType": "file"
+    },
+    {
+      "name": "cot_templates.py",
+      "path": "cot_templates.py",
+      "contentType": "file"
+    },
+    {
+      "name": "dataset_writer.py",
+      "path": "dataset_writer.py",
+      "contentType": "file"
+    },
+    {
+      "name": "model_manager.py",
+      "path": "model_manager.py",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "run_pipeline.py",
+      "path": "run_pipeline.py",
+      "contentType": "file"
+    },
+    {
+      "name": "seed_generator.py",
+      "path": "seed_generator.py",
+      "contentType": "file"
+    },
+    {
+      "name": "skills_config.yaml",
+      "path": "skills_config.yaml",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

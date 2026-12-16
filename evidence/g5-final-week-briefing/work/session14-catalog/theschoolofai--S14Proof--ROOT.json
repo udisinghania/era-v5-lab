@@ -1,0 +1,41 @@
+{
+  "repo": "theschoolofai/S14Proof",
+  "path": "",
+  "url": "https://github.com/theschoolofai/S14Proof/tree/main",
+  "branch": "main",
+  "commit": "d2f0f6ae92261364a73fadb62f51fe964d734b58",
+  "items": [
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "path": "pyproject.toml",
+      "contentType": "file"
+    },
+    {
+      "name": "run_benchmark.py",
+      "path": "run_benchmark.py",
+      "contentType": "file"
+    },
+    {
+      "name": "uv.lock",
+      "path": "uv.lock",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

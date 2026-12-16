@@ -1,0 +1,12 @@
+{
+  "muon_attention_fixture_repeat_resume": [
+    "baseline",
+    "mqa",
+    "local",
+    "partial",
+    "gate"
+  ],
+  "default_smoke_norm_eps": 1e-05,
+  "approvals_unchanged": true,
+  "scope": "tiny CPU integration fixtures; gate uses explicit provisional test choices; no quality experiment"
+}

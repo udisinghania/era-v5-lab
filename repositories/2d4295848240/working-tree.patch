@@ -1,0 +1,195 @@
+diff --git a/teams/05-architecture/docs/ATTEMPT_LINEAGE_PROPOSAL.md b/teams/05-architecture/docs/ATTEMPT_LINEAGE_PROPOSAL.md
+index cd7b2d780..3aaf1a2b2 100644
+--- a/teams/05-architecture/docs/ATTEMPT_LINEAGE_PROPOSAL.md
++++ b/teams/05-architecture/docs/ATTEMPT_LINEAGE_PROPOSAL.md
+@@ -22,7 +22,10 @@ After restoring state, before replaying metrics or training, the trainer writes
+ - `reason`: `fresh` without a restored checkpoint, `rollback` for explicit
+   `--from-step`, otherwise `resume`. An ordinary resume of rollback lineage says
+   `resume`; its existing rollback records and permanent quality exclusion remain.
+-  Native growth/puzzle initializers also follow the restored-state `resume` path.
++  Opt-in `--growth-initial` / `--puzzle-initial` invocations start a new stage:
++  they retain the attempt block, IDs and lineage, but omit only the `reason` key.
++  No null, fallback `resume` or new stage label is emitted. A later ordinary
++  checkpoint resume within that stage records `resume` normally.
+ - `start_step`: restored step, or 0 for fresh startup.
+ 
+ Every newly created row, including initial evaluation at step 0, receives
+@@ -85,6 +88,33 @@ G8 must use each row's producer `attempt_id`, not overwrite replayed rows with
+ the current manifest attempt ID. This proposal supplies metadata only; it does
+ not change the existing G8 adapter or validate the pending G8 implementation.
+ 
+-Before publishing: confirm these field names and parent fallback with G8/G7 and
+-Shivanshu. In particular, confirm treating restored native initializers as `resume`
+-and the deployment implications of strict source identity. No landing date is promised.
++Before marking ready: G7/G8 must agree the optional metadata and the missing
++initializer reason. G8 #1480 `d852a3c7` currently requires a reason, so initializer
++external-writer integration is pending its agreed validation update. This PR
++stays draft. Strict source-identity rollout remains separate.
++
++## Initializer reason correction and joint test (5 Dec 2026)
++
++The initializer exception is limited to the opt-in flags, not all growth runs.
++Growth enablement, model initialization and scientific validation are unchanged.
++The metadata test exercises initializer policy in the real trainer; it does not
++construct a full scientific initializer. It verifies IDs in the manifest, native
++checkpoint and actual G7 loader history, reason absence, and a later ordinary
++resume with the correct parent and `resume` reason.
++
++The optional real-trainer/G8 test is in `test_week2_attempt.py`. It skips when
++G8's lineage adapter is absent. It verifies writer ordering and per-row producer
++IDs for fresh start, committed resume, explicit rollback and native resume.
++It suppresses only the two existing rollback logger errors in a test mock;
++production guards are unchanged. Initializer-with-G8 integration is deliberately
++not claimed while its adapter still requires `reason`.
++
++
++Current correction validation on PyTorch 2.14.1+cpu: with G8 #1480 `d852a3c7`,
++G5 attempt tests, G8 adapter tests and G5 rollback tests passed with **42 passed,
++2 CUDA-only skips, 14 subtests passed**. The initializer metadata fixture retains
++IDs and parent/start-step fields and omits only reason; its subsequent ordinary
++resume preserves the producer and records resume. The four-case joint adapter
++test covers fresh, committed resume, explicit rollback and native resume, with
++real trainer rows and writer-order assertions. It does not claim G8 acceptance
++of a reason-less initializer block while that adapter validation is pending.
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 26c124a7d..33da81933 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -1047,7 +1047,7 @@ def main():
+     attempt = attempt_record(
+         rows, completed,
+         "rollback" if rollback_requested else "resume" if checkpoint is not None or args.resume_committed else "fresh",
+-        source_attempt,
++        source_attempt, stage_initializer=bool(args.growth_initial or args.puzzle_initial),
+     )
+     manifest["attempt"] = attempt
+     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
+diff --git a/teams/05-architecture/harness/week2/attempt.py b/teams/05-architecture/harness/week2/attempt.py
+index 2230d3688..daf4320ee 100644
+--- a/teams/05-architecture/harness/week2/attempt.py
++++ b/teams/05-architecture/harness/week2/attempt.py
+@@ -4,7 +4,7 @@ from uuid import uuid4
+ import torch.distributed as dist
+ 
+ 
+-def attempt_record(rows, start_step, reason, saved_attempt=None):
++def attempt_record(rows, start_step, reason, saved_attempt=None, *, stage_initializer=False):
+     """Describe this invocation without relabeling any restored metrics.
+ 
+     Prefer the last row's producer, not the checkpoint writer (a restore can
+@@ -19,4 +19,9 @@ def attempt_record(rows, start_step, reason, saved_attempt=None):
+     parent = source.get("attempt_id") if rows else source.get("id")
+     if not isinstance(parent, str) or not parent:
+         parent = None
+-    return {"id": ids[0], "parent_id": parent, "reason": reason, "start_step": start_step}
++    record = {"id": ids[0], "parent_id": parent, "start_step": start_step}
++    # Initializers start a new stage. Keep attribution, but do not invent its
++    # reason or mislabel it as a continuation of the previous stage.
++    if not stage_initializer:
++        record["reason"] = reason
++    return record
+diff --git a/teams/05-architecture/tests/test_week2_attempt.py b/teams/05-architecture/tests/test_week2_attempt.py
+index dbf353c48..d1af59c8c 100644
+--- a/teams/05-architecture/tests/test_week2_attempt.py
++++ b/teams/05-architecture/tests/test_week2_attempt.py
+@@ -1,4 +1,5 @@
+ """Attempt lineage survives real G5 native and G7 checkpoint restores."""
++import argparse
+ import copy
+ from contextlib import contextmanager
+ import json
+@@ -44,6 +45,15 @@ class AttemptRecordTests(unittest.TestCase):
+         self.assertEqual(attempt_record([], 0, "resume", {"id": "step-zero"})["parent_id"], "step-zero")
+         self.assertIsNone(attempt_record([{"step": 1}], 1, "resume", {"id": "not-the-producer"})["parent_id"])
+ 
++    def test_stage_initializer_retains_identity_and_parent_but_omits_reason(self):
++        rows = [{"step": 0, "attempt_id": "source-stage"}]
++        record = attempt_record(rows, 0, "resume", stage_initializer=True)
++        self.assertEqual(UUID(record["id"]).version, 4)
++        self.assertEqual(record["parent_id"], "source-stage")
++        self.assertEqual(record["start_step"], 0)
++        self.assertNotIn("reason", record)
++        self.assertEqual(rows, [{"step": 0, "attempt_id": "source-stage"}])
++
+     def test_nonzero_rank_uses_broadcast_id_without_generating_uuid(self):
+         with patch("torch.distributed.is_available", return_value=True), \
+              patch("torch.distributed.is_initialized", return_value=True), \
+@@ -122,6 +132,78 @@ class AttemptIntegrationTests(unittest.TestCase):
+             self.assertEqual(extra["loader"]["history"]["attempt"], c)
+             self.assertEqual(extra["loader"]["history"]["rows"], rolled_rows)
+ 
++    def test_initializer_policy_keeps_manifest_rows_and_checkpoint_lineage(self):
++        # Exercise the real trainer's initializer metadata policy. Scientific initializer
++        # construction/validation is outside this monitoring-metadata fixture.
++        def initializer_policy(*args, **kwargs):
++            kwargs["stage_initializer"] = True
++            return attempt_record(*args, **kwargs)
++        with TemporaryDirectory() as temp, self.trainer(Path(temp)) as (run, committed):
++            root = Path(temp)
++            with patch.object(train_week2, "attempt_record", side_effect=initializer_policy):
++                manifest, rows, checkpoint = run("stage", *committed, "--checkpoint-at-start")
++            a = manifest["attempt"]
++            self.assertNotIn("reason", a)
++            self.assertEqual(checkpoint["attempt"], a)
++            self.assertTrue(all(row["attempt_id"] == a["id"] for row in rows))
++            store = root / "store/lineage"
++            latest = json.loads((store / "latest.json").read_text())
++            extra = json.loads((store / latest["path"] / "extra_rank0.json").read_text())
++            self.assertEqual(extra["loader"]["history"]["attempt"], a)
++            self.assertEqual(extra["loader"]["history"]["rows"], rows)
++            resumed, replayed, _ = run("resumed-stage", *committed, "--resume-committed")
++            self.assertEqual(resumed["attempt"]["reason"], "resume")
++            self.assertEqual(resumed["attempt"]["parent_id"], a["id"])
++            self.assertEqual(replayed, rows)
++
++    def test_real_trainer_with_g8_lineage_adapter(self):
++        # Optional joint contract test: standalone G5 keeps working with main's
++        # adapter; combining #1480 makes this test execute rather than skip.
++        with patch.object(sys, "path", [str(TEAM.parent / "08-monitoring/metrics_logger"), *sys.path]):
++            import g5_adapter
++        if not hasattr(g5_adapter, "lineage_tags"):
++            self.skipTest("Requires G8 attempt-lineage adapter from #1480")
++        hold_messages = {
++            "Draft rollback keeps --logger-factory on hold pending G8/G9 attempt-history agreement",
++            "Rollback lineage keeps --logger-factory on hold pending G8/G9 attempt-history agreement",
++        }
++        error = argparse.ArgumentParser.error
++        bypassed = []
++        def test_only_hold_bypass(parser, message):
++            if message in hold_messages:
++                bypassed.append(message)
++                return
++            return error(parser, message)
++        factory = g5_adapter.make_writer
++        opened = []
++        def checked_factory(out):
++            manifest = json.loads((Path(out) / "manifest.json").read_text())
++            self.assertIsInstance(manifest.get("attempt"), dict)
++            opened.append(Path(out).name)
++            return factory(out)
++        with TemporaryDirectory() as temp, self.trainer(Path(temp)) as (run, committed), \
++             patch.object(argparse.ArgumentParser, "error", test_only_hold_bypass), \
++             patch.object(g5_adapter, "make_writer", side_effect=checked_factory):
++            root = Path(temp)
++            logger = ["--logger-factory", "g5_adapter:make_writer"]
++            outputs = [
++                ("fresh", run("fresh", *committed, "--checkpoint-at-start", "--stop-after", "1", *logger)),
++                ("resume", run("resume", *committed, "--resume-committed", *logger)),
++                ("rollback", run("rollback", *committed, "--resume-committed", "--from-step", "1", *logger)),
++                ("native", run("native", "--resume", str(root / "rollback/checkpoint.pt"), *logger)),
++            ]
++            for name, (manifest, rows, _) in outputs:
++                emitted = [json.loads(line) for line in (root / name / "g8/metrics.jsonl").read_text().splitlines()]
++                self.assertEqual([r["attempt_id"] for r in emitted], [r["attempt_id"] for r in rows])
++                a = manifest["attempt"]
++                for row in emitted:
++                    self.assertEqual(row["written_by"], a["id"])
++                    self.assertEqual(row.get("parent_id"), a["parent_id"])
++                    self.assertEqual(row["reason"], a["reason"])
++                    self.assertEqual(row["start_step"], a["start_step"])
++        self.assertEqual(opened, ["fresh", "resume", "rollback", "native"])
++        self.assertGreaterEqual(len(bypassed), 2)
++
+     def test_legacy_native_and_committed_history_is_not_relabelled(self):
+         with TemporaryDirectory() as temp, self.trainer(Path(temp)) as (run, committed):
+             root = Path(temp)

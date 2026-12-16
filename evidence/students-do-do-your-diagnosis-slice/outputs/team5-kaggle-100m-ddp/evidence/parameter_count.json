@@ -1,0 +1,14 @@
+{
+  "parameters": 99122560,
+  "parts": {
+    "kronecker_embedding": 3145728,
+    "transformer_body": 45645184,
+    "output_head": 50331648
+  },
+  "config_errors": 0,
+  "training_started": false,
+  "torch": "2.5.1",
+  "tokenizer_sha256": "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff",
+  "fp32_parameter_bytes": 396490240,
+  "note": "Replicated DDP holds the full model on each GPU; memory figure excludes gradients, optimizer, activations and buffers"
+}

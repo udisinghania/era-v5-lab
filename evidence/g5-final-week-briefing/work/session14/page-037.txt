@@ -1,0 +1,62 @@
+METHOD HOW THE EXPERTS START MEASURED RESULT
+Google, 2022 and only the router is new budget
+Partition,
+Qwen1.5-MoE,
+2024
+the network is cut into
+pieces, and each expert
+takes pieces
+64 experts from a 1.8B model,
+with 75% lower training cost
+than a 7B model
+Drop-
+upcycling,
+2025
+each expert is a copy with a
+fraction  of its neurons
+redrawn
+ was best, and the result
+matched a 13B standard model
+at a quarter of the training
+compute
+Branch-Train-
+MiX, Meta,
+2024
+copies are trained
+separately on maths, code
+and Wikipedia, then joined
+as experts
+scored 47.9 against 46.3 for
+sparse upcycling
+Our reference model's shape shows how partition works in numbers. The
+standard width of 6,144 cuts into exactly 8 pieces of 768, and our layer needs
+128 experts. Qwen2's recipe covers that gap in four steps: make about 16
+copies of the network, shuffle each copy's neurons, cut the copies into experts,
+and redraw half of each expert's weights.
+Upcycling saves compute only up to a point. In the original study, a mixture-of-
+experts model trained from scratch caught up after about 120% of the standard
+model's budget. In OLMoE's test it caught up after 25%. Skywork's rule is to
+train from scratch once the mixture-of-experts budget reaches twice the cost
+of the standard model. DeepSeek-V4.1-Flash and MiMo-V2.6 were both trained
+from scratch.
+Three studies from 2026 grow the number of experts inside a mixture-of-
+experts model.
+STUDY GROWTH METHOD RESULT
+Expert
+Upcycling,
+Amazon
+32 →  64
+experts
+copy each
+expert, add tiny
+noise to the
+router biases of
+the copies
+saves 24% to 32% of GPU
+hours; drop-upcycling was
+slightly worse than plain
+copying at this size
+r
+r=0.5
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 37/53

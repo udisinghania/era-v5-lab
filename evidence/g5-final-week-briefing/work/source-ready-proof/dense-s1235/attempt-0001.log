@@ -1,0 +1,23 @@
+usage: train_week2.py [-h] --config CONFIG --tokenizer TOKENIZER --byte-table
+                      BYTE_TABLE --train-data TRAIN_DATA --heldout-data
+                      HELDOUT_DATA --out OUT [--runtime RUNTIME]
+                      [--resolution RESOLUTION]
+                      [--heldout-sources HELDOUT_SOURCES]
+                      [--heldout-sha256 HELDOUT_SHA256]
+                      [--heldout-report HELDOUT_REPORT] [--lr LR]
+                      [--tokenizer-release {frozen-c3,frozen-p1536,v0}]
+                      [--growth-stage GROWTH_STAGE]
+                      [--growth-study GROWTH_STUDY] [--growth-key GROWTH_KEY]
+                      [--prepare-only] [--seed SEED] [--device {cpu,cuda}]
+                      [--consolidate-step-checks | --no-consolidate-step-checks]
+                      [--smoke] [--smoke-steps SMOKE_STEPS]
+                      [--smoke-seq-len SMOKE_SEQ_LEN]
+                      [--smoke-batch-size SMOKE_BATCH_SIZE]
+                      [--logger-factory LOGGER_FACTORY]
+                      [--expert-load-every STEPS] [--run-id RUN_ID]
+                      [--watchdog-s WATCHDOG_S] [--stop-after STOP_AFTER]
+                      [--no-checkpoint] [--checkpoint-store CHECKPOINT_STORE]
+                      [--checkpoint-interval-s CHECKPOINT_INTERVAL_S]
+                      [--checkpoint-at-start]
+                      [--resume RESUME | --resume-committed | --growth-initial GROWTH_INITIAL]
+train_week2.py: error: Official heldout checksum mismatch

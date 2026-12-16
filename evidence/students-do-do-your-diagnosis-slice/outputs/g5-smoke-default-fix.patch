@@ -1,0 +1,112 @@
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -56,12 +56,20 @@
+                 raise ValueError("Resolution conflicts with explicit lead choice: "+key)
+     return merge(cfg,resolution)
+ 
++
++def resolve_run_config(cfg,resolution_path,smoke):
++    """Only an explicitly supplied resolution may override the runtime baseline."""
++    if resolution_path is None:
++        if not smoke:raise ValueError("Baseline choices pending: supply an agreed resolution file")
++        return merge(cfg,{})
++    return apply_resolution(cfg,load(resolution_path))
++
+ def main():
+     p=argparse.ArgumentParser(description=__doc__)
+     for name in ["config","tokenizer","byte-table","train-data","heldout-data","out"]:
+         p.add_argument("--"+name,type=Path,required=True)
+     p.add_argument("--runtime",type=Path,help="Harness-only runtime contract; dimensions remain lead-owned")
+-    p.add_argument("--resolution",type=Path,help="Reviewed baseline choices, separate from fixed sizes")
++    p.add_argument("--resolution",type=Path,help="Explicit baseline overrides; smoke without this option preserves runtime settings")
+     p.add_argument("--heldout-sources",type=Path,help="PR191 per-document source/slice sidecar")
+     p.add_argument("--heldout-sha256",type=Path,help="Official results/heldout_v1.sha256 file")
+     p.add_argument("--heldout-report",type=Path,help="Data-owner JSON provenance; see HARNESS_WEEK2.md")
+@@ -79,10 +87,8 @@
+     args=p.parse_args();started=time.perf_counter()
+     if args.out.exists() and any(args.out.iterdir()):p.error("Use a fresh output directory")
+     cfg=load_runtime(args.config,args.runtime)
+-    if args.resolution is None:
+-        if not args.smoke:p.error("Baseline choices pending: supply an agreed resolution file")
+-        args.resolution=Path(__file__).resolve().parents[1]/"configs/small/smoke_resolution.yaml"
+-    cfg=apply_resolution(cfg,load(args.resolution))
++    try:cfg=resolve_run_config(cfg,args.resolution,args.smoke)
++    except ValueError as error:p.error(str(error))
+     if args.lr is not None:cfg["optim"]["lr"]=args.lr
+     if args.seed is not None:cfg["run"]["seed"]=args.seed
+     if args.smoke:
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_smoke_defaults.py
+@@ -0,0 +1,46 @@
++"""Smoke follows runtime unless a caller explicitly selects a resolution."""
++from pathlib import Path
++import copy,json,subprocess,sys,tempfile,unittest
++from unittest.mock import patch
++TEAM=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(TEAM/"harness"))
++from train_week2 import resolve_run_config
++from week2.config import load_runtime,validate
++
++class SmokeDefaultsTests(unittest.TestCase):
++    def cfg(self):return load_runtime(TEAM/"configs/arms/exp1/lr_1e-3.yaml")
++    def test_default_preserves_all_runtime_settings_and_does_not_read_fixture(self):
++        c=self.cfg()
++        with patch("train_week2.load",side_effect=AssertionError("Implicit file read")):
++            result=resolve_run_config(c,None,True)
++        self.assertEqual(c,result);self.assertEqual(result["model"]["norm_eps"],1e-5)
++        self.assertEqual(result["model"]["rope_theta"],10000);self.assertEqual(validate(result),[])
++    def test_future_runtime_value_not_replaced_with_hardcoded_epsilon(self):
++        c=self.cfg();c["model"]["norm_eps"]=2e-5
++        self.assertEqual(resolve_run_config(c,None,True)["model"]["norm_eps"],2e-5)
++    def test_resolution_result_is_independent(self):
++        c=self.cfg();result=resolve_run_config(c,None,True);result["model"]["norm_eps"]=.01
++        self.assertEqual(c["model"]["norm_eps"],1e-5)
++    def test_default_does_not_grant_approvals(self):
++        c=self.cfg();result=resolve_run_config(c,None,True)
++        self.assertEqual(result["approval"],c["approval"]);self.assertEqual(result["evaluation"],c["evaluation"])
++        self.assertEqual(result["approval"]["status"],"pending");self.assertIs(result["evaluation"]["approved"],False)
++    def test_explicit_development_resolution_still_applies(self):
++        result=resolve_run_config(self.cfg(),TEAM/"configs/small/smoke_resolution.yaml",True)
++        self.assertEqual(result["model"]["norm_eps"],1e-6)
++    def test_non_smoke_without_resolution_still_rejected(self):
++        with self.assertRaisesRegex(ValueError,"supply an agreed resolution"):resolve_run_config(self.cfg(),None,False)
++    def test_explicit_resolution_keeps_allowlist_and_conflict_checks(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p=Path(tmp)/"resolution.yaml";p.write_text("model: {n_embd: 64}\n")
++            with self.assertRaisesRegex(ValueError,"fixed sizes"):resolve_run_config(self.cfg(),p,True)
++            c=self.cfg();c["provenance"]["lead_explicit_choices"]["model.norm_eps"]=1e-5;p.write_text("model: {norm_eps: 0.000001}\n")
++            with self.assertRaisesRegex(ValueError,"conflicts"):resolve_run_config(c,p,True)
++    def test_explicit_empty_resolution_works_for_non_smoke_config_loading(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p=Path(tmp)/"resolution.yaml";p.write_text("{}\n")
++            result=resolve_run_config(self.cfg(),p,False)
++            self.assertEqual(result["model"]["norm_eps"],1e-5)
++            self.assertIs(result["evaluation"]["approved"],False)
++
++if __name__=="__main__":unittest.main()
+--- a/teams/05-architecture/docs/HARNESS_WEEK2.md
++++ b/teams/05-architecture/docs/HARNESS_WEEK2.md
+@@ -8,7 +8,7 @@
+ 
+ `embedding`, `attn_impl`, `mtp`, `reversible`, `ce_impl` and `moe.dispatch` must come explicitly from the arm chain. The native harness does not load mutable G6 defaults. Unknown/unsupported settings fail. Muon and alternate attention are pending owner integration; no DDP/EP implementation is claimed.
+ 
+-RoPE theta, expert bias and normalization are pending. Router bias_gamma 0 and rotary_fraction 1 are implementation limits, not selected experiment values. Smoke choices must not be copied into approved arms. Production runs require an agreement reference, scoring agreement and holdout provenance. G8 writer is optional follow-up integration, not a Monday submission blocker.
++PR #253 supplies test values: RoPE theta 10000, norm epsilon 1e-5, expert bias false and inactive MTP weight 0. These are test settings, not config-v1 decisions. Router bias_gamma 0 and rotary_fraction 1 are implementation limits, not selected experiment values. Smoke choices must not be copied into approved arms. Production runs require an agreement reference, scoring agreement and holdout provenance. G8 writer is optional follow-up integration, not a Monday submission blocker.
+ 
+ ## Run from repository root
+ 
+@@ -17,9 +17,13 @@
+ ```bash
+ python -m pytest teams/05-architecture/tests/test_week2_*.py -q
+ python -m unittest discover -s teams/05-architecture/tests -p 'test_week2*.py' -v
+-python teams/05-architecture/harness/check_week2.py teams/05-architecture/configs/arms/exp1/lr_1e-3.yaml --resolution teams/05-architecture/configs/small/smoke_resolution.yaml --tokenizer /path/tokenizer_v0.json --byte-table /path/raw_table.npz
++python teams/05-architecture/harness/check_week2.py teams/05-architecture/configs/arms/exp1/lr_1e-3.yaml --tokenizer /path/tokenizer_v0.json --byte-table /path/raw_table.npz
+ python teams/05-architecture/harness/train_week2.py --config teams/05-architecture/configs/arms/exp1/lr_1e-3.yaml --tokenizer /path/tokenizer_v0.json --byte-table /path/raw_table.npz --train-data /path/train.jsonl --heldout-data /path/heldout.jsonl --device cpu --seed 1234 --smoke --smoke-steps 2 --smoke-seq-len 8 --smoke-batch-size 1 --out /path/fresh-output
+ ```
++
++Default `--smoke` keeps the current arm/runtime model settings, including #253's norm epsilon 1e-5. It no longer automatically loads `configs/small/smoke_resolution.yaml`. That file remains an explicitly selectable development fixture (norm epsilon 1e-6), not approved experiment settings. An explicit `--resolution` still goes through the same allowlist and arm-choice conflict checks.
++
++Smoke mode still applies its requested step/shape/CPU-precision reductions and always labels outputs as smoke, ineligible for quality comparison. It does not grant approval or change `approval.status` / `evaluation.approved`. Non-smoke runs still require an explicit resolution and all existing approval/data/device checks.
+ 
+ On Windows use explicit test filenames or unittest discovery if the shell does not expand wildcards. Data is materialized in RAM: start with bounded text slices.
+ 

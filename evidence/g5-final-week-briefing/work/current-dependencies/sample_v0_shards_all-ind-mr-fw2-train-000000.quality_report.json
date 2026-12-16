@@ -1,0 +1,50 @@
+{
+  "shard_id": "ind-mr-fw2-train-000000",
+  "rows_read": 11250,
+  "docs_in_shard": 11250,
+  "left_out": {
+    "secret": 0,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.208,
+    "median": 0.273,
+    "p99": 0.339,
+    "max": 0.43
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "5fe017397ae2fa27",
+      "n_tokens": 208,
+      "n_chars": 484
+    },
+    {
+      "doc_id": "028ca9f6ae65dc6f",
+      "n_tokens": 149,
+      "n_chars": 357
+    },
+    {
+      "doc_id": "6b8bebcd848a8efa",
+      "n_tokens": 163,
+      "n_chars": 393
+    },
+    {
+      "doc_id": "8af35317b9a0af1f",
+      "n_tokens": 1189,
+      "n_chars": 2921
+    },
+    {
+      "doc_id": "fdbfadd3b1c57e54",
+      "n_tokens": 459,
+      "n_chars": 1131
+    }
+  ]
+}

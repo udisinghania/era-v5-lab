@@ -1,0 +1,248 @@
+=== PDF PAGE 17 ===
+Weights tend to grow over a long run, and large weights make a model brittle.
+The established remedy is L2 regularization, which adds a penalty for
+magnitude directly to the loss:
+The derivative of that penalty is , which joins the gradient. Under plain
+gradient descent it shrinks every weight by the same fraction on each step.
+Under Adam it does not, because that added  is divided by  along with
+everything else.
+For two weights, both sitting at , with  and , the
+decoupled amount is , and the L2
+route is that same amount divided by :
+PARAMETER SHRINKAGE PER STEP
+A 1.00
+B 0.01
+Parameter B is decayed a hundred times more strongly than Parameter A,
+for a reason unconnected to how large it is. How much regularization a
+weight receives has become a function of its gradient history.
+AdamW applies the shrinkage separately, after the Adam step, where nothing
+divides it:
+7. Weight Decy nd AdmW
+L  =total L+  λw21 2
+λw
+λw  v^
+0.5 λ=0.1 η=0.001
+ηλw=0.001×0.1×0.5=5.0×10−5
+ v^
+ V^
+5.0×10−5
+5.0×10−3
+9/11/26, 10:38 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 17/39
+
+=== PDF PAGE 18 ===
+Both weights above then shrink by .
+A further consequence was established in 2025. The decoupled term makes
+the final weights an exponential moving average of the updates applied along
+the way, with a timescale of  steps. At  and  that is
+33,333 steps, so the model we finish with is an average
+over roughly the last thirty thousand steps of training. It follows that  and 
+are not two independent settings. Their product is the setting.
+We exclude normalization scales and biases from decay, because shrinking
+them changes what the layer computes rather than how large it is.
+Crry this forwrd: decoupled decy shrinks every weight eqully,
+nd  determines how fr bck the finished model verges.
+w←w−η⋅  −
+ +ϵv^
+m^ ηλw
+5.0×10−5
+1/(ηλ) η=0.0003 λ=0.1
+1/(0.0003×0.1)=
+η λ
+ηλ
+9/11/26, 10:38 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 18/39
+
+=== PDF PAGE 25 ===
+Warmup fixes the first part of the learning rate's trajectory, and the rest of it
+must also be specified. Large steps early cover distance quickly and small
+steps late let the model settle, so every schedule rises and then falls. They
+differ in the shape of the fall.
+Cosine decay brings the learning rate from its peak to near zero along a
+cosine curve. It has been the standard choice for several years and it
+performs well, but it carries a structural constraint. The curve is defined in
+terms of the total number of steps, so the length of the run must be fixed
+before the first step is taken. A run stopped early has not completed its
+decay, and the model it leaves behind is worse than one trained to that
+shorter length deliberately.
+WSD, for warmup, stable and decay, holds the peak rate flat for an
+unspecified duration and decays only over the final few percent of the run.
+Because the flat phase has no predetermined end, we can save the weights
+at any point, which is called a checkpoint, and decay separately from there.
+One run therefore yields finished models at many budgets and can continue
+afterwards.
+10. Lerning Rte Schedules
+9/11/26, 10:38 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 25/39
+
+=== PDF PAGE 28 ===
+Session 10 established that the global batch size is chosen independently of
+what fits in memory. That choice has a consequence, because it changes the
+appropriate learning rate.
+A gradient computed from a batch is an estimate, and averaging more
+samples improves it. The average of  independent samples carries 
+of the noise of a single one, so against a batch of 8 the noise is . At
+V4's batch of 56 that is :
+GLOBAL BATCH NOISE, RELATIVE TO 8
+8 1.000
+32 0.500
+56, which V4 used 0.378
+128 0.250
+512 0.125
+A more accurate gradient can be trusted over a longer step, so a larger batch
+supports a larger learning rate. For gradient descent the relationship is
+linear, and four times the batch permits four times the rate. For Adam it is the
+square root, and four times the batch permits twice the rate, because Adam
+has already divided out the magnitude of the gradient and only its
+consistency remains.
+11. Btch Size nd Lerning Rte
+Scling
+N 1/  N
+ 8/N
+ =8/56 0.378
+9/11/26, 10:38 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 28/39
+
+=== PDF PAGE 29 ===
+Two separate mechanisms raise the global batch, and the learning rate
+distinguishes neither of them. Session 10 built gradient accumulation, which
+runs several micro-batches one after another and steps once at the end.
+Data parallelism runs those micro-batches at the same time on several GPUs
+and averages their gradients before the step. To the optimizer these are the
+same change.
+V4 ran a micro-batch of 7 on each of 8 GPUs with no accumulation, which is
+where its global batch of 56 comes from.
+CHANGE GLOBAL BATCH LEARNING RATE UNDER ADAM
+accumulation steps from 1 to 4 x4 x2
+GPUs from 8 to 32 x4 x2
+both together x16 x4
+The trap is in how the gradients are combined. Data parallelism averages
+across GPUs, so nothing further is required. Accumulation adds, so the sum
+has to be divided before the step, and Session 10 showed that dividing by the
+number of micro-batches instead of by the number of tokens is itself a bug.
+Getting this wrong multiplies the learning rate by the accumulation count
+without anyone having chosen to.
+Both relationships have a limit. Past a threshold called the critical batch size
+the gradient is already accurate enough that more samples buy almost
+nothing, and the extra compute is spent for no return. Where that threshold
+sits is a property of the model and the data, and it has to be measured.
+Crry this forwrd: under Adm, four times the btch permits twice
+the lerning rte, up to the criticl btch size. More GPUs nd more
+global batch=micro-batch×GPUs×accumulation steps
+9/11/26, 10:38 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 29/39
+
+=== PDF PAGE 34 ===
+Adam treats a weight matrix as a collection of independent numbers and
+scales each one separately. A matrix is not a collection of independent
+numbers. It maps an input vector to an output vector, and it amplifies some
+input directions more than others. Those amplification factors are the
+matrix's singular values, and when a few of them are much larger than the
+rest, nearly all of the matrix's effect is confined to a few directions while the
+others contribute very little.
+The momentum matrix has exactly this property. Muon replaces it with the
+nearest matrix whose singular values are all equal to 1, so every direction is
+updated by the same amount. It stores only , which puts it at 12 bytes per
+weight against AdamW's 16.
+The reported results:
+FINDING 202
+Speedup over a well tuned AdamW 1.4x at 0.1B, falling to 1.1x at
+1.2B
+Tokens to reach the same loss at very large
+batches 10 to 15% fewer
+Batch size at which AdamW destabilises and
+Muon holds around 100M tokens
+Kimi K2, one trillion parameters 15.5T tokens, zero loss
+spikes
+The first row governs the decision. Most published two-fold speedups were
+measured against an AdamW baseline that had not been tuned to the same
+1. Mtrix Optimizers: Muon,
+MuonClip, Hyperbll
+m
+9/11/26, 10:38 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 34/39
+
+=== PDF PAGE 35 ===
+standard. When both sides are tuned equally the advantage is real but
+modest, and it decreases as the model grows.
+Muon introduces a failure of its own. Making every direction equally strong
+lets the query and key matrices grow without limit, and the attention scores
+of Session 8 then rise past 1,000, at which point the softmax saturates and
+the run fails. MuonClip rescales the query and key matrices directly after
+each update, so the correction lands on the weights rather than after the
+softmax. This is the mechanism that carried Kimi K2 through 15.5 trillion
+tokens without a loss spike.
+Hyperball, published in June 2026, replaces weight decay's indirect control
+of matrix magnitude with a direct projection onto a fixed magnitude after
+every step. It reports 20 to 30% over AdamW at 1.2B, increasing with the
+length of the run, against approximately 10% for Muon with conventional
+decay.
+One constraint holds across every recipe that has been shown to work. Muon
+is applied only to two-dimensional weight matrices. Embeddings,
+normalization scales and the output head stay on AdamW, because they do
+not amplify directions and the argument does not apply to them.
+Crry this forwrd:  reported speedup is  sttement bout
+someone else's bseline until both sides hve been tuned to the sme
+stndrd.
+9/11/26, 10:38 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 35/39
+
+=== PDF PAGE 36 ===
+This session settles four decisions. We train with AdamW and decoupled
+decay, excluding normalization scales and biases from it. We warm up over
+the first few thousand steps, and we log the update-to-weight ratio per layer
+from step one, alongside the grad norm that Session 10 put on the
+dashboard. We treat  as one setting rather than two. The schedule is WSD,
+because the run has to be able to stop, branch and continue.
+Four decisions stay open.
+QUESTION WHAT WOULD SETTLE IT
+AdamW or Muon for the
+two-dimensional matrices?
+A matched short run at our real width with both
+sides tuned to the same standard, taking the 1.1x
+figure as the prior.
+Whether to spend a day on
+a muP sweep at widths 256
+to 2,048.
+The sweep costs about one day and fixes every
+hyperparameter that follows, which makes it the
+highest-value day available to us.
+One learning rate, or a
+separate one for the output
+head?
+The head is 536.9M weights and dense. Log its
+update-to-weight ratio against the body's for a
+thousand steps and compare.
+Whether to decay the
+Kronecker factors from
+Session 7.
+No published result exists. This is an ablation the
+cohort can run.
+1. V5 Decisions
+ηλ
+9/11/26, 10:38 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 36/39
+
+=== PDF PAGE 37 ===
+Reproduce Adam by hand. Take one weight and five gradients, compute ,
+, ,  and the resulting step yourself, then check each against PyTorch.
+They should agree to several decimal places.
+Disable bias correction and plot the first twenty steps both ways. Report the
+number of steps after which the difference stops mattering.
+Log the update-to-weight ratio for every layer, and identify the step at which
+warmup stops changing it.
+Train the same model twice for 300 steps, once under cosine and once
+under WSD, and stop both at step 200. Report both losses and state which
+model you would keep.
+Sweep the learning rate at widths 256, 512 and 1,024, plot loss against
+learning rate, and mark the three minima. State the value you would use at
+width 4,096 and how confident you are in it.
+Tune both sides before ccepting  comprison. Almost every
+optimizer clim tht filed to replicte ws  well tuned method
+mesured ginst  bdly tuned one.
+Transcript
+15. Assignment
+m
+v m^ v^
+9/11/26, 10:38 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms11kq8w4l9r6y3zp7ef/lesson 37/39

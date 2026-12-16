@@ -1,0 +1,13 @@
+intended:  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+  status: explicit_provisional_smoke_choices_not_team_decisions  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+model:  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+  reversible: false  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+  mtp: false  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+  mtp_weight: 1.0  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+  expert_bias: false  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+  rope_theta: 10000.0  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+  head_mode: untied_dense  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+  moe:  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+    bias_gamma: 0.0  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+evaluation:  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement
+  boundary_policy: bos_document_chunk_previous_token  # source: TSAI Week-2 note 31 Oct; G5 lead plan 5730f97; open choices require lead/provider agreement

@@ -1,0 +1,1018 @@
+{
+  "status": "DESIGN_WITH_OPEN_VALUES",
+  "execution_allowed": false,
+  "settings": 168,
+  "source_or_structure_errors": [],
+  "open_values": 94,
+  "pending_implementation": 74,
+  "settings_report": [
+    {
+      "setting": "tokenizer.identifier",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "confirmed_constraint"
+    },
+    {
+      "setting": "tokenizer.vocab_size",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "confirmed_constraint"
+    },
+    {
+      "setting": "tokenizer.sha256",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "confirmed_constraint"
+    },
+    {
+      "setting": "tokenizer.eos_token_id",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "confirmed_constraint"
+    },
+    {
+      "setting": "tokenizer.pad_token_id",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "confirmed_constraint"
+    },
+    {
+      "setting": "embedding.kind",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "confirmed_constraint"
+    },
+    {
+      "setting": "embedding.reference_version",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "prototype_default"
+    },
+    {
+      "setting": "embedding.mode",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "prototype_default"
+    },
+    {
+      "setting": "embedding.byte_mapping",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "prototype_default"
+    },
+    {
+      "setting": "embedding.reference_pos_dim",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "prototype_default"
+    },
+    {
+      "setting": "embedding.ke2_output_shape",
+      "missing_value": true,
+      "implementation": "contract_only",
+      "decision_status": "open"
+    },
+    {
+      "setting": "model.hidden_size",
+      "missing_value": true,
+      "implementation": "contract_only",
+      "decision_status": "open"
+    },
+    {
+      "setting": "model.num_hidden_layers",
+      "missing_value": true,
+      "implementation": "contract_only",
+      "decision_status": "open"
+    },
+    {
+      "setting": "model.total_parameter_target",
+      "missing_value": true,
+      "implementation": "contract_only",
+      "decision_status": "open"
+    },
+    {
+      "setting": "model.active_parameter_target",
+      "missing_value": true,
+      "implementation": "contract_only",
+      "decision_status": "open"
+    },
+    {
+      "setting": "model.layer_types",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "model.mlp_layer_types",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.num_attention_heads",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.num_key_value_heads",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.head_dim",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.value_head_dim",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.kind",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.gate",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "prototype_default"
+    },
+    {
+      "setting": "attention.bias",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "prototype_default"
+    },
+    {
+      "setting": "attention.dropout",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "prototype_default"
+    },
+    {
+      "setting": "attention.sliding_window",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.sparse_top_k",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.compression_ratio_by_layer",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.kv_source_layers",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.cross_chunk_state",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "attention.qk_norm",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "attention.qk_norm_kind",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "reference_hypothesis"
+    },
+    {
+      "setting": "attention.qk_norm_placement",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "reference_hypothesis"
+    },
+    {
+      "setting": "position.kind",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "prototype_default"
+    },
+    {
+      "setting": "position.rope_theta",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "position.partial_rotary_factor",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "position.extension_method",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "position.extension_factor",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "position.native_training_context",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "position.target_context",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "normalization.placement",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "normalization.kind",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "normalization.gain",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "confirmed_constraint"
+    },
+    {
+      "setting": "normalization.epsilon",
+      "missing_value": true,
+      "implementation": "supported_v2",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.layout",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.num_routed_experts",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.num_experts_per_token",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.num_shared_experts",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.routed_expert_intermediate_size",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.shared_expert_intermediate_size",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.latent_hidden_size",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.latent_output_normalization",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.expert_activation",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "moe.expert_activation_limit",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "router.score_function",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "router.selection_bias_enabled",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "router.selection_bias_update_rate",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "reference_hypothesis"
+    },
+    {
+      "setting": "router.sequence_aux_loss_coefficient",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "reference_hypothesis"
+    },
+    {
+      "setting": "router.load_count_scope",
+      "missing_value": false,
+      "implementation": "partially_supported",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "router.normalize_selected_weights",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "router.routed_scaling_factor",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "router.expert_groups",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "router.selected_groups",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "router.compute_dtype",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "router.drop_tokens",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "router.dispatch_backend",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "router.freeze_during_rl",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "output_head.kind",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "output_head.tie_to_input",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "confirmed_constraint"
+    },
+    {
+      "setting": "output_head.factor_rank",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "loss.softmax",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "loss.implementation",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "prototype_default"
+    },
+    {
+      "setting": "loss.chunk_tokens",
+      "missing_value": true,
+      "implementation": "supported_v2",
+      "decision_status": "open"
+    },
+    {
+      "setting": "loss.normalization",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "loss.logit_stability_method",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "loss.z_loss_coefficient",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "reference_hypothesis"
+    },
+    {
+      "setting": "loss.softcap_value",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "loss.z_loss_reduction",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "reference_hypothesis"
+    },
+    {
+      "setting": "loss.router_z_loss_coefficient",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "mtp.intended",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "mtp.head_count",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "mtp.head_type",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "mtp.loss_coefficient",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "mtp.share_output_head",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "mtp.acceptance_pass_bar",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "optimizer.policy",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "optimizer.assignment.body_2d",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "optimizer.assignment.embedding",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "optimizer.assignment.output_head",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "optimizer.assignment.norm_and_bias",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "optimizer.learning_rates.body",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "optimizer.learning_rates.embedding",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "optimizer.learning_rates.output_head",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "optimizer.learning_rates.router",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "optimizer.norm_bias_decay",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "optimizer.embedding_decay",
+      "missing_value": false,
+      "implementation": "partially_supported",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "optimizer.body_decay",
+      "missing_value": true,
+      "implementation": "supported_v2",
+      "decision_status": "open"
+    },
+    {
+      "setting": "schedule.kind",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "schedule.warmup_steps",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "schedule.stable_steps",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "schedule.decay_steps",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "schedule.minimum_lr_ratio",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "training.seed",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "confirmed_constraint"
+    },
+    {
+      "setting": "training.global_batch",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "training.micro_batch",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "training.gradient_clip_threshold",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "training.mfu_stop_threshold",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "precision.parameter_dtype",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "precision.compute_dtype",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "precision.gradient_dtype",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "precision.optimizer_state_dtype",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "precision.expert_storage_dtype",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "precision.kv_cache_dtype",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "reversibility.desired_benchmark_method",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "reversibility.forward_equation",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "reversibility.inverse_equation",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "reversibility.step_size",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "reversibility.blend_coefficient",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "reversibility.startup_rule",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "reversibility.boundary_state_policy",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "reversibility.inverse_error_pass_bar",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "reversibility.deterministic_recompute",
+      "missing_value": false,
+      "implementation": "partially_supported",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "activation_memory.checkpoint_policy",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "activation_memory.checkpoint_layer_ids",
+      "missing_value": true,
+      "implementation": "partially_supported",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.data_parallel_degree",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.tensor_parallel_degree",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.pipeline_parallel_degree",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.context_parallel_degree",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.expert_parallel_degree",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.zero_stage",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.offload_policy",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.pipeline_schedule",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.gradient_bucket_bytes",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "distributed.tensor_parallel_inside_node",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "distributed.sequence_parallel_with_tp",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "logging.gradient_norm",
+      "missing_value": false,
+      "implementation": "partially_supported",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "logging.update_weight_ratio_by_layer",
+      "missing_value": false,
+      "implementation": "partially_supported",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "logging.communication_fraction",
+      "missing_value": false,
+      "implementation": "partially_supported",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "logging.expert_assignment_counts",
+      "missing_value": false,
+      "implementation": "partially_supported",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "hardware.hardware_gpu",
+      "missing_value": true,
+      "implementation": "contract_only",
+      "decision_status": "open"
+    },
+    {
+      "setting": "hardware.gpus_per_node",
+      "missing_value": true,
+      "implementation": "contract_only",
+      "decision_status": "open"
+    },
+    {
+      "setting": "hardware.nodes",
+      "missing_value": true,
+      "implementation": "contract_only",
+      "decision_status": "open"
+    },
+    {
+      "setting": "hardware.serving_memory_limit",
+      "missing_value": true,
+      "implementation": "contract_only",
+      "decision_status": "open"
+    },
+    {
+      "setting": "benchmark_profile.routed_experts",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "benchmark_profile.top_k",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "benchmark_profile.shared_experts",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "freezing.phase_policy",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "freezing.optimizer_trainable_only",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "freezing.zero_gradient_metrics_by_role",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "freezing.frozen_hash_at_checkpoints",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "freezing.rewarm_after_unfreeze_or_merge",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "freezing.transition_warmup_steps",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "recovery.checkpoint_interval_steps",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "recovery.keep_good_checkpoints",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "recovery.strict_state_load",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "recovery.save_complete_training_state",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "reference_hypothesis"
+    },
+    {
+      "setting": "recovery.same_batch_replay",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "recovery.alert_owner",
+      "missing_value": true,
+      "implementation": "not_implemented",
+      "decision_status": "open"
+    },
+    {
+      "setting": "monitoring.scalars_every_steps",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "monitoring.layers_every_steps",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "monitoring.expert_heatmap_every_steps",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "monitoring.flush_every_steps",
+      "missing_value": false,
+      "implementation": "supported_v2",
+      "decision_status": "benchmark_direction"
+    },
+    {
+      "setting": "monitoring.rollup_steps",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "monitoring.rollup_statistics",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "monitoring.store",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "monitoring.team_dashboard",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "monitoring.public_dashboard",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "course_direction"
+    },
+    {
+      "setting": "monitoring.alert_baseline_recalibration",
+      "missing_value": false,
+      "implementation": "not_implemented",
+      "decision_status": "reference_hypothesis"
+    }
+  ]
+}

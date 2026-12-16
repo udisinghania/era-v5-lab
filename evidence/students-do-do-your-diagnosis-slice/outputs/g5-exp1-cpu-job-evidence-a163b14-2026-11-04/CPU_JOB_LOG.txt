@@ -1,0 +1,60 @@
+EXP-1 CPU smoke verification
+Commit: a163b14f368455cfae37248bbdab68ac91958c5f
+Scope: T1 full vocabulary; CPU FP32; 2 steps; sequence 8; batch 1; synthetic input fixtures.
+No official quality score, full-budget runtime or run approval is claimed.
+69 pytest / 69 unittest tests passed.
+All five tokenizer-v0/G4 raw-table preflights: 0 errors.
+
+ARM 1e-4
+Executed argv: ["C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\harness\\train_week2.py", "--config", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\configs\\arms\\exp1\\lr_1e-4.yaml", "--tokenizer", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\tokenizer_v0.json", "--byte-table", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\raw_table_v0_P32.npz", "--train-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\train.jsonl", "--heldout-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\heldout.jsonl", "--device", "cpu", "--seed", "1234", "--smoke", "--smoke-steps", "2", "--smoke-seq-len", "8", "--smoke-batch-size", "1", "--no-checkpoint", "--out", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\cpu_1e-4"]
+Exit code: 0
+norm_eps: 1e-05
+Summary: {"status": "SMOKE", "steps": 2, "wall_seconds": 6.056863799982239, "timed_out": false, "first_ce": 11.741876602172852, "last_ce": 10.383345603942871, "final_model_sha256": "a33de016cdaa1366b9705564f43486aea376bbf46eb395bf2ac8d6e77b9cb9d5", "eligible_for_quality_comparison": false}
+Loss trace:
+0x1.77bd740000000p+3
+0x1.4c445e0000000p+3
+
+
+ARM 3e-4
+Executed argv: ["C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\harness\\train_week2.py", "--config", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\configs\\arms\\exp1\\lr_3e-4.yaml", "--tokenizer", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\tokenizer_v0.json", "--byte-table", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\raw_table_v0_P32.npz", "--train-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\train.jsonl", "--heldout-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\heldout.jsonl", "--device", "cpu", "--seed", "1234", "--smoke", "--smoke-steps", "2", "--smoke-seq-len", "8", "--smoke-batch-size", "1", "--no-checkpoint", "--out", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\cpu_3e-4"]
+Exit code: 0
+norm_eps: 1e-05
+Summary: {"status": "SMOKE", "steps": 2, "wall_seconds": 5.590403999958653, "timed_out": false, "first_ce": 11.741876602172852, "last_ce": 8.652194023132324, "final_model_sha256": "504f3166e3fd03d81beeb1b2c69c72192a632aea4962182a809bc50f2d0360d6", "eligible_for_quality_comparison": false}
+Loss trace:
+0x1.77bd740000000p+3
+0x1.14dec60000000p+3
+
+
+ARM 1e-3
+Executed argv: ["C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\harness\\train_week2.py", "--config", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\configs\\arms\\exp1\\lr_1e-3.yaml", "--tokenizer", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\tokenizer_v0.json", "--byte-table", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\raw_table_v0_P32.npz", "--train-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\train.jsonl", "--heldout-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\heldout.jsonl", "--device", "cpu", "--seed", "1234", "--smoke", "--smoke-steps", "2", "--smoke-seq-len", "8", "--smoke-batch-size", "1", "--no-checkpoint", "--out", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\cpu_1e-3"]
+Exit code: 0
+norm_eps: 1e-05
+Summary: {"status": "SMOKE", "steps": 2, "wall_seconds": 5.934753699984867, "timed_out": false, "first_ce": 11.741876602172852, "last_ce": 6.882532596588135, "final_model_sha256": "e903b59aa4ca722165243a6b0330d81b646b255f34d7b4cbbcf46a2f003cfb59", "eligible_for_quality_comparison": false}
+Loss trace:
+0x1.77bd740000000p+3
+0x1.b87b6a0000000p+2
+
+
+ARM 3e-3
+Executed argv: ["C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\harness\\train_week2.py", "--config", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\configs\\arms\\exp1\\lr_3e-3.yaml", "--tokenizer", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\tokenizer_v0.json", "--byte-table", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\raw_table_v0_P32.npz", "--train-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\train.jsonl", "--heldout-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\heldout.jsonl", "--device", "cpu", "--seed", "1234", "--smoke", "--smoke-steps", "2", "--smoke-seq-len", "8", "--smoke-batch-size", "1", "--no-checkpoint", "--out", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\cpu_3e-3"]
+Exit code: 0
+norm_eps: 1e-05
+Summary: {"status": "SMOKE", "steps": 2, "wall_seconds": 5.67612120002741, "timed_out": false, "first_ce": 11.741876602172852, "last_ce": 6.278509140014648, "final_model_sha256": "20799e5f081f41b20e2c8213d737c14682817802375b1b330cb3f56d90eadc90", "eligible_for_quality_comparison": false}
+Loss trace:
+0x1.77bd740000000p+3
+0x1.91d3180000000p+2
+
+
+ARM 1e-2
+Executed argv: ["C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\harness\\train_week2.py", "--config", "D:\\github_repos\\era-v5-lab\\teams\\05-architecture\\configs\\arms\\exp1\\lr_1e-2.yaml", "--tokenizer", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\tokenizer_v0.json", "--byte-table", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\raw_table_v0_P32.npz", "--train-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\train.jsonl", "--heldout-data", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\heldout.jsonl", "--device", "cpu", "--seed", "1234", "--smoke", "--smoke-steps", "2", "--smoke-seq-len", "8", "--smoke-batch-size", "1", "--no-checkpoint", "--out", "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-exp1-cpu-job-evidence-a163b14-2026-11-04\\cpu_1e-2"]
+Exit code: 0
+norm_eps: 1e-05
+Summary: {"status": "SMOKE", "steps": 2, "wall_seconds": 5.409917399985716, "timed_out": false, "first_ce": 11.741876602172852, "last_ce": 5.843029975891113, "final_model_sha256": "86c6110b1e030dc221c57f3370b88fcd857c5f167495ffb00a701c83ff2d69e2", "eligible_for_quality_comparison": false}
+Loss trace:
+0x1.77bd740000000p+3
+0x1.75f4340000000p+2
+
+
+PASS: repeated LR 1e-3, explicit empty resolution, and checkpoint resume have identical loss files and final model hashes.
+PASS: non-smoke missing resolution, CPU quality mode and pending quality approval are rejected.
+See commands.json and environment.json for exact commands, source hashes and software versions.

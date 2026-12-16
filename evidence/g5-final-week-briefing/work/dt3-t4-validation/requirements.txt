@@ -1,0 +1,5 @@
+numpy
+PyYAML
+tokenizers==0.23.3
+pytest
+# Use installed CUDA Torch; pyarrow not needed for the prepared pool.

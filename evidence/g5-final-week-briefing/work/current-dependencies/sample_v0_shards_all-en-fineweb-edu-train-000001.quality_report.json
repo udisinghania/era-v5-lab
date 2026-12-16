@@ -1,0 +1,78 @@
+{
+  "shard_id": "en-fineweb-edu-train-000001",
+  "rows_read": 17752,
+  "docs_in_shard": 17725,
+  "left_out": {
+    "secret": 27,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "0ba4732389a408a5",
+      "f66ac6db8e3cb95f",
+      "521360a5ac95349f",
+      "223b094dc9720617",
+      "159a45ca38e95b81",
+      "3879effa255ab47c",
+      "6f72bdbce58e4721",
+      "6edfd770aef80f05",
+      "3898646aea61b1da",
+      "97ec229eee526213",
+      "68d24d85501caf88",
+      "2fa1f3b28be8733d",
+      "cf2983cc3cecb187",
+      "0fe6140496db6142",
+      "b82e8b46b662b0e7",
+      "03f836792b404361",
+      "19878498f06bd675",
+      "7c3aca23f0c0b071",
+      "edc4c22dc25c4776",
+      "6fcb46f97521abf3",
+      "edef818ed9376c28",
+      "4e66bf1ae8d01af5",
+      "b20150ce8263fa43",
+      "e1856ed1b9065cd8",
+      "3115cc00150d295c",
+      "d6bb825cfcad4af9",
+      "c5d0028e6d605076"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.151,
+    "median": 0.208,
+    "p99": 0.277,
+    "max": 0.445
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "113eed5d0edcf574",
+      "n_tokens": 516,
+      "n_chars": 1159
+    },
+    {
+      "doc_id": "74ec5256f963521c",
+      "n_tokens": 435,
+      "n_chars": 1049
+    },
+    {
+      "doc_id": "4ec01d4e4babd6f3",
+      "n_tokens": 703,
+      "n_chars": 1860
+    },
+    {
+      "doc_id": "e83c1f9f20deee5a",
+      "n_tokens": 1229,
+      "n_chars": 3321
+    },
+    {
+      "doc_id": "4e641681e4ecd039",
+      "n_tokens": 664,
+      "n_chars": 1828
+    }
+  ]
+}

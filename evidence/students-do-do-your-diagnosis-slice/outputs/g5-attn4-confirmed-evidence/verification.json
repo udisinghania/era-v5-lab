@@ -1,0 +1,8 @@
+{
+  "pytest": "86 passed",
+  "unittest": "86 passed",
+  "legacy_default": "exact losses and final weights",
+  "real_cli_repeat_resume": "byte-identical losses and final model",
+  "scope": "T1 full vocabulary, confirmed normalized/bias-free/plain-Linear gate; two CPU steps, sequence 8, batch 1; integration smoke only",
+  "gate": "Revant-confirmed choices in official attn4 config and repeat/resume fixtures"
+}

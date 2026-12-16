@@ -1,0 +1,63 @@
+{
+  "login": "oddjoker91",
+  "contributions": 5,
+  "candidate_repositories": 2,
+  "repositories_screened": [
+    {
+      "repo": "oddjoker91/erav5",
+      "error": null,
+      "url": "https://github.com/oddjoker91/erav5"
+    },
+    {
+      "repo": "oddjoker91/era-v5-axiom-chat",
+      "error": null,
+      "url": "https://github.com/oddjoker91/era-v5-axiom-chat"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "oddjoker91/erav5",
+      "path": "session-14",
+      "url": "https://github.com/oddjoker91/erav5/tree/HEAD/session-14",
+      "branch": "57006aa1d0be9160194a46336990026b9a4af763",
+      "commit": "57006aa1d0be9160194a46336990026b9a4af763",
+      "items": [
+        {
+          "name": "docs",
+          "path": "session-14/docs",
+          "contentType": "directory"
+        },
+        {
+          "name": "results",
+          "path": "session-14/results",
+          "contentType": "directory"
+        },
+        {
+          "name": "scripts",
+          "path": "session-14/scripts",
+          "contentType": "directory"
+        },
+        {
+          "name": "assignment.txt",
+          "path": "session-14/assignment.txt",
+          "contentType": "file"
+        },
+        {
+          "name": "dense-vs-moe.md",
+          "path": "session-14/dense-vs-moe.md",
+          "contentType": "file"
+        },
+        {
+          "name": "llm-moe-vs-dense.ipynb",
+          "path": "session-14/llm-moe-vs-dense.ipynb",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

@@ -1,0 +1,10 @@
+ 
+Growing experts. One stndrd feed-forwrd network turned into
+experts by copying, prtitioning nd dropping, then cloned into mny.
+Switch the routing between hrd top-k nd probbilistic selection nd
+wtch the clone fmilies.
+Crry this forwrd:  model cn be grown by copying nd perturbing
+experts, nd the new experts must be protected until the router lerns to
+tell them prt.
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 39/53

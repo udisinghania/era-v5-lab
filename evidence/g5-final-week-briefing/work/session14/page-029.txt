@@ -1,0 +1,25 @@
+The auxiliary loss has a drawback. Its gradient flows into the same router
+weights that the language loss is training, so the two objectives pull against
+each other. A study in 2024 measured this directly: a small  let the load
+collapse, and a large  made the model's perplexity worse.
+A second loss targets stability. The router z-loss from the ST-MoE study
+penalizes large logits.
+Large logits cause rounding errors in the router's exponentials. With a
+coefficient of 0.001, all three test runs stayed stable, against four of six runs
+without it.
+Crry this forwrd: n uxiliry loss penlizes uneven lod through the
+router's grdient, nd tht grdient competes with the lnguge loss.
+A method published in 2024 balances the load without adding anything to the
+loss. Every expert gets a bias, a single number that is added to its score only
+α
+α
+L =z
+  (log  e )B
+1 ∑j=1
+B ∑i=1
+N z  
+j,i
+2
+1. Auxiliry-Loss-Free Blncing
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 29/53

@@ -1,0 +1,72 @@
+{
+  "tests_passed": 46,
+  "tests_skipped": 0,
+  "tiny_config_errors": 0,
+  "production_open_expected": "21 errors",
+  "original_suite_unchanged": true,
+  "source_hashes_match": true,
+  "fixture": {
+    "status": "PASS",
+    "initial_probe": {
+      "ce": 11.699239942762587,
+      "bpb": 3.2667939575987734,
+      "perplexity": 120480.10839938256
+    },
+    "final_probe": {
+      "ce": 9.409844292534721,
+      "bpb": 2.6275230380084826,
+      "perplexity": 12207.969956276947
+    },
+    "initial_validation": {
+      "ce": 11.833328247070312,
+      "bpb": 3.1448207330215108,
+      "perplexity": 137768.25584720334
+    },
+    "final_validation": {
+      "ce": 11.481353759765625,
+      "bpb": 3.0512801295615803,
+      "perplexity": 96892.14772499884
+    },
+    "train_first_ce": 11.699239730834961,
+    "train_last_ce": 9.469711303710938,
+    "every_train_step_decreased": true,
+    "wall_seconds": 6.4054928999976255,
+    "nan_count": 0,
+    "note": "No held-out quality claim; compare exact loss.txt across independent runs"
+  },
+  "actual_dataset_slice": {
+    "status": "PASS",
+    "initial_probe": {
+      "ce": 11.822250235218144,
+      "bpb": 4.875335594443715,
+      "perplexity": 136250.47996771944
+    },
+    "final_probe": {
+      "ce": 11.671591905861003,
+      "bpb": 4.813206143526985,
+      "perplexity": 117194.69678904056
+    },
+    "initial_validation": {
+      "ce": 11.818071879220122,
+      "bpb": 4.364885555637492,
+      "perplexity": 135682.3646780211
+    },
+    "final_validation": {
+      "ce": 11.81537977961734,
+      "bpb": 4.363891255823562,
+      "perplexity": 135317.5854692567
+    },
+    "train_first_ce": 11.831428527832031,
+    "train_last_ce": 11.74393081665039,
+    "every_train_step_decreased": false,
+    "wall_seconds": 3.1765388999992865,
+    "nan_count": 0,
+    "note": "No held-out quality claim; compare exact loss.txt across independent runs"
+  },
+  "fixture_loss_traces_identical": true,
+  "actual_dataset_batches_and_non_timing_metrics_identical": true,
+  "fixture_loss_sha256": "3403d9f5da3e317272adce3104c83e7021a199848bfd15d01515c82c914e3ae2",
+  "actual_slice_loss_sha256": "37048a923c0fcda6018931afaa24bbc34639d07ff3df11d9d248365af81da928",
+  "runtime_scope": "FP32 single process, 14.416M tiny reference; ZeRO-3 contract validated, runtime not implemented/tested",
+  "actual_data_scope": "Two documents per split from existing pilot corpus, three updates, no 100M training campaign"
+}

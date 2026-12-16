@@ -1,0 +1,122 @@
+{
+  "login": "deepjyotisaha",
+  "contributions": 10,
+  "repositories_checked": 41,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "deepjyotisaha/era5s14",
+      "branch": "master",
+      "score": 14,
+      "description": "Mixture of Experts",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s14"
+    },
+    {
+      "repo": "deepjyotisaha/era5s13",
+      "branch": "master",
+      "score": 5,
+      "description": "Training with reversibility.",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s13"
+    },
+    {
+      "repo": "deepjyotisaha/era5s12",
+      "branch": "master",
+      "score": 5,
+      "description": "Data parallelism on GPU, and demonstration of Zero-1, Zero-2 and Zero-3.",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s12"
+    },
+    {
+      "repo": "deepjyotisaha/era5s11",
+      "branch": "master",
+      "score": 5,
+      "description": "Learning rates",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s11"
+    },
+    {
+      "repo": "deepjyotisaha/era5s10",
+      "branch": "master",
+      "score": 5,
+      "description": "Training loop, code and shapes of tensors",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s10"
+    },
+    {
+      "repo": "deepjyotisaha/era5s9",
+      "branch": "main",
+      "score": 5,
+      "description": "End to end code to track loss during training.",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s9"
+    },
+    {
+      "repo": "deepjyotisaha/era5s8",
+      "branch": "master",
+      "score": 5,
+      "description": "Evolution of attention!",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s8"
+    },
+    {
+      "repo": "deepjyotisaha/era5s7",
+      "branch": "main",
+      "score": 5,
+      "description": "This repo presents a view on how we can remove the output if we se Kronecker Emdeddings ",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s7"
+    },
+    {
+      "repo": "deepjyotisaha/era5s6",
+      "branch": "main",
+      "score": 5,
+      "description": "Data pipeline execution system for LLM training",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s6"
+    },
+    {
+      "repo": "deepjyotisaha/era5s5",
+      "branch": "master",
+      "score": 5,
+      "description": "Detailed data mix and curriculum for India first LLM",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s5"
+    },
+    {
+      "repo": "deepjyotisaha/era5s4",
+      "branch": "master",
+      "score": 5,
+      "description": "Data pipeline for Indic LLM",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s4"
+    },
+    {
+      "repo": "deepjyotisaha/era5s3",
+      "branch": "master",
+      "score": 5,
+      "description": "Data strategy for an LLM with Indic Perspective",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s3"
+    },
+    {
+      "repo": "deepjyotisaha/era5s2",
+      "branch": "main",
+      "score": 5,
+      "description": "A 10,000-token BPE tokenizer trained on the \"India\" Wikipedia article in four languages, engineered so tokenization efficiency (fertility = tokens \u00f7 words) stays balanced across all four \u2014 not just the language with the most data.",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s2"
+    },
+    {
+      "repo": "deepjyotisaha/era5s1",
+      "branch": "deepjyotisaha85",
+      "score": 5,
+      "description": "This demo teaches concepts related to training Neural Nets. A single self-contained web app that proves four foundational deep learning claims by training real (tiny) models live in the browser \u2014 no server, no backend, no ML library. ",
+      "fork": false,
+      "url": "https://github.com/deepjyotisaha/era5s1"
+    }
+  ],
+  "known": []
+}

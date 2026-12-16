@@ -1,0 +1,17 @@
+{
+ "V": 131149,
+ "forced": [
+  "<EMAIL>",
+  "<PHONE>",
+  "<ADDRESS>",
+  "<NAME>",
+  "<ID>",
+  "<SECRET>",
+  " <EMAIL>",
+  " <PHONE>",
+  " <ADDRESS>",
+  " <NAME>",
+  " <ID>",
+  " <SECRET>"
+ ]
+}

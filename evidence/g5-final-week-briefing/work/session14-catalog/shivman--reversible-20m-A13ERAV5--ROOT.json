@@ -1,0 +1,76 @@
+{
+  "repo": "shivman/reversible-20m-A13ERAV5",
+  "path": "",
+  "url": "https://github.com/shivman/reversible-20m-A13ERAV5/tree/main",
+  "branch": "main",
+  "commit": "61368bcbef3648db651cf9e85a955d1ea51f0e31",
+  "items": [
+    {
+      "name": "data",
+      "path": "data",
+      "contentType": "directory"
+    },
+    {
+      "name": "figures",
+      "path": "figures",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "_build_notebook.py",
+      "path": "_build_notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "_exec_notebook.py",
+      "path": "_exec_notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "extras.py",
+      "path": "extras.py",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    },
+    {
+      "name": "results.json",
+      "path": "results.json",
+      "contentType": "file"
+    },
+    {
+      "name": "results_smoke.json",
+      "path": "results_smoke.json",
+      "contentType": "file"
+    },
+    {
+      "name": "reversible_loop.py",
+      "path": "reversible_loop.py",
+      "contentType": "file"
+    },
+    {
+      "name": "run_50m.sh",
+      "path": "run_50m.sh",
+      "contentType": "file"
+    },
+    {
+      "name": "session13_reversible.ipynb",
+      "path": "session13_reversible.ipynb",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

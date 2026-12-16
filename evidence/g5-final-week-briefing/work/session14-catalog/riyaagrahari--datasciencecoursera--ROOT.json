@@ -1,0 +1,81 @@
+{
+  "repo": "riyaagrahari/datasciencecoursera",
+  "path": "",
+  "url": "https://github.com/riyaagrahari/datasciencecoursera",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "10_Data_Science_Capstone",
+      "path": "10_Data_Science_Capstone",
+      "contentType": "directory"
+    },
+    {
+      "name": "1_Data_Scientist_Toolbox",
+      "path": "1_Data_Scientist_Toolbox",
+      "contentType": "directory"
+    },
+    {
+      "name": "2_R_Programming",
+      "path": "2_R_Programming",
+      "contentType": "directory"
+    },
+    {
+      "name": "3_Getting_and_Cleaning_Data",
+      "path": "3_Getting_and_Cleaning_Data",
+      "contentType": "directory"
+    },
+    {
+      "name": "4_Exploratory_Data_Analysis",
+      "path": "4_Exploratory_Data_Analysis",
+      "contentType": "directory"
+    },
+    {
+      "name": "5_Reproducible_Research",
+      "path": "5_Reproducible_Research",
+      "contentType": "directory"
+    },
+    {
+      "name": "6_ Statistical_Inference",
+      "path": "6_ Statistical_Inference",
+      "contentType": "directory"
+    },
+    {
+      "name": "7_Regression_Models",
+      "path": "7_Regression_Models",
+      "contentType": "directory"
+    },
+    {
+      "name": "8_Practical_Machine_Learning",
+      "path": "8_Practical_Machine_Learning",
+      "contentType": "directory"
+    },
+    {
+      "name": "9_Developing_Data_Products",
+      "path": "9_Developing_Data_Products",
+      "contentType": "directory"
+    },
+    {
+      "name": "Stanford_Machine_Learning",
+      "path": "Stanford_Machine_Learning",
+      "contentType": "directory"
+    },
+    {
+      "name": ".DS_Store",
+      "path": ".DS_Store",
+      "contentType": "file"
+    },
+    {
+      "name": "HelloWorld.md",
+      "path": "HelloWorld.md",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

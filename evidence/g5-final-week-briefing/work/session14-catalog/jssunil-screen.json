@@ -1,0 +1,214 @@
+{
+  "login": "jssunil",
+  "contributions": 15,
+  "candidate_repositories": 8,
+  "repositories_screened": [
+    {
+      "repo": "jssunil/S14Code",
+      "error": null,
+      "url": "https://github.com/jssunil/S14Code/tree/main"
+    },
+    {
+      "repo": "jssunil/mixture-of-experts-impl",
+      "error": null,
+      "url": "https://github.com/jssunil/mixture-of-experts-impl/tree/main"
+    },
+    {
+      "repo": "jssunil/era-v5-g6-tracker",
+      "error": null,
+      "url": "https://github.com/jssunil/era-v5-g6-tracker/tree/main"
+    },
+    {
+      "repo": "jssunil/erav5-006session",
+      "error": null,
+      "url": "https://github.com/jssunil/erav5-006session/tree/main"
+    },
+    {
+      "repo": "jssunil/007_session",
+      "error": null,
+      "url": "https://github.com/jssunil/007_session/tree/main"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "jssunil/S14Code",
+      "path": "",
+      "url": "https://github.com/jssunil/S14Code/tree/main",
+      "branch": "main",
+      "commit": "18b42262bc8940631971e7dd4e842690131fc0ad",
+      "items": [
+        {
+          "name": ".github",
+          "path": ".github",
+          "contentType": "directory"
+        },
+        {
+          "name": "proofs",
+          "path": "proofs",
+          "contentType": "directory"
+        },
+        {
+          "name": "s13code",
+          "path": "s13code",
+          "contentType": "directory"
+        },
+        {
+          "name": "tests",
+          "path": "tests",
+          "contentType": "directory"
+        },
+        {
+          "name": ".env.example",
+          "path": ".env.example",
+          "contentType": "file"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "LICENSE",
+          "path": "LICENSE",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "pyproject.toml",
+          "path": "pyproject.toml",
+          "contentType": "file"
+        },
+        {
+          "name": "uv.lock",
+          "path": "uv.lock",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    },
+    {
+      "repo": "jssunil/mixture-of-experts-impl",
+      "path": "",
+      "url": "https://github.com/jssunil/mixture-of-experts-impl/tree/main",
+      "branch": "main",
+      "commit": "59df83f7e058e1ae701195c95d10d9dde12132c9",
+      "items": [
+        {
+          "name": "docs",
+          "path": "docs",
+          "contentType": "directory"
+        },
+        {
+          "name": "results",
+          "path": "results",
+          "contentType": "directory"
+        },
+        {
+          "name": "tests",
+          "path": "tests",
+          "contentType": "directory"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "REPORT.md",
+          "path": "REPORT.md",
+          "contentType": "file"
+        },
+        {
+          "name": "REPORT_results.md",
+          "path": "REPORT_results.md",
+          "contentType": "file"
+        },
+        {
+          "name": "analyze_experts.py",
+          "path": "analyze_experts.py",
+          "contentType": "file"
+        },
+        {
+          "name": "check_conversion.py",
+          "path": "check_conversion.py",
+          "contentType": "file"
+        },
+        {
+          "name": "convert.py",
+          "path": "convert.py",
+          "contentType": "file"
+        },
+        {
+          "name": "diagnose_jump.py",
+          "path": "diagnose_jump.py",
+          "contentType": "file"
+        },
+        {
+          "name": "explainer.md",
+          "path": "explainer.md",
+          "contentType": "file"
+        },
+        {
+          "name": "make_report.py",
+          "path": "make_report.py",
+          "contentType": "file"
+        },
+        {
+          "name": "model.py",
+          "path": "model.py",
+          "contentType": "file"
+        },
+        {
+          "name": "moe.py",
+          "path": "moe.py",
+          "contentType": "file"
+        },
+        {
+          "name": "prepare_data.py",
+          "path": "prepare_data.py",
+          "contentType": "file"
+        },
+        {
+          "name": "prepare_mix.py",
+          "path": "prepare_mix.py",
+          "contentType": "file"
+        },
+        {
+          "name": "pytest.ini",
+          "path": "pytest.ini",
+          "contentType": "file"
+        },
+        {
+          "name": "requirements.txt",
+          "path": "requirements.txt",
+          "contentType": "file"
+        },
+        {
+          "name": "run_all.sh",
+          "path": "run_all.sh",
+          "contentType": "file"
+        },
+        {
+          "name": "train.py",
+          "path": "train.py",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

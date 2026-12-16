@@ -1,0 +1,11 @@
+{
+  "base": "4d1bfb29e4be08d39580b0b1703b839e93869c4c",
+  "tests": {
+    "passed": 158,
+    "skipped": 4
+  },
+  "cuda_repeated_seed": 1234,
+  "loss_trace_matches_baseline": true,
+  "final_model_matches_baseline": true,
+  "cpu_checkpoint_resume_and_finite_guards": "passed in test_week2_step_checks.py"
+}

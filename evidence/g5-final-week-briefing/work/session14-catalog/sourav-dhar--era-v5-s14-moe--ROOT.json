@@ -1,0 +1,68 @@
+{
+  "repo": "sourav-dhar/era-v5-s14-moe",
+  "path": "",
+  "url": "https://github.com/sourav-dhar/era-v5-s14-moe/tree/main",
+  "branch": "main",
+  "commit": "53ed645b690f3cfa32e251a6c588738dd01891b2",
+  "items": [
+    {
+      "name": "docs",
+      "path": "docs",
+      "contentType": "directory"
+    },
+    {
+      "name": "figures",
+      "path": "figures",
+      "contentType": "directory"
+    },
+    {
+      "name": "logs/full",
+      "path": "logs/full",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "notebooks",
+      "path": "notebooks",
+      "contentType": "directory"
+    },
+    {
+      "name": "results/full",
+      "path": "results/full",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "s14",
+      "path": "s14",
+      "contentType": "directory"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": "tools",
+      "path": "tools",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

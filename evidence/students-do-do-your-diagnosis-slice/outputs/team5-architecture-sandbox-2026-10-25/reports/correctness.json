@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "measurements": {
+    "cpu_reconstruction_gradient_max_abs_error": 6.938893903907228e-18,
+    "cuda_reconstruction_gradient_max_abs_error": 2.3283064365386963e-09,
+    "stack_saved_tensor_elements_including_parameter_references": {
+      "reconstruct": 1544,
+      "autograd": 954644
+    }
+  },
+  "torch": "2.5.1",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU"
+}

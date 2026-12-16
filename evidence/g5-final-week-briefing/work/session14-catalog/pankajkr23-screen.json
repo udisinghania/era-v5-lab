@@ -1,0 +1,16 @@
+{
+  "login": "pankajkr23",
+  "contributions": 1,
+  "candidate_repositories": 1,
+  "repositories_screened": [
+    {
+      "repo": "pankajkr23/awesome-generative-ai-guide",
+      "error": null,
+      "url": "https://github.com/pankajkr23/awesome-generative-ai-guide"
+    }
+  ],
+  "submissions": [],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

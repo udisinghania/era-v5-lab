@@ -1,0 +1,11 @@
+{
+  "status": "INSTANTIATED_CPU_ONLY_NO_FORWARD_NO_TRAINING",
+  "total_parameters": 100821888,
+  "parts": {
+    "kronecker": 3145728,
+    "body": 47344512,
+    "output_head": 50331648
+  },
+  "config": "configs/optional_100m_kaggle.json",
+  "ddp_status": "NOT_VERIFIED_FOR_THIS_NEW_ARCHITECTURE"
+}

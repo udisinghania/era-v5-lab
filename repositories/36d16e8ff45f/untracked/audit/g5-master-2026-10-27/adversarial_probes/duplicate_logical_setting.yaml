@@ -1,0 +1,80 @@
+settings:
+- key: run.seed
+  source: G5 week-1 gate, 24 Oct 2026. Two runs with this seed must match.
+  value: 1234
+- key: run.grad_clip
+  source: The harness sets the clip. DeepSpeed clips at 1.0 by default and plain DDP
+    does not.
+  value: 1.0
+- key: optim.name
+  source: Week-1 harness optimiser. The betas and the learning rate are not taken
+    from a V4 run.
+  value: adamw
+- key: optim.lr
+  open: true
+  source: No production learning rate yet. The tiny file holds a smoke-test step size
+    only.
+  value: null
+- key: tokenizer.name
+  source: G3 week-1 note. BrahmicTokenizer-131K is tokenizer v0. The file arrives
+    28 Oct.
+  value: BrahmicTokenizer-131K
+- key: tokenizer.vocab_size
+  open: true
+  source: G3 special-slot file is due 28 Oct. The vocab size stays empty until that
+    file.
+  value: null
+- key: embedding.type
+  source: https://github.com/theschoolofai/kronecker-embeddings and arXiv 2605.29459.
+  value: kronecker
+- key: embedding.pos_dim
+  source: kronecker-embeddings library default pos_dim. Paper 2605.29459 section 6.9
+    also reports pos_dim 16.
+  value: 32
+- key: embedding.ke2_output_dim
+  open: true
+  source: G4 delivers teams/04-ke2/output_shape.md on 27 Oct.
+  value: null
+- key: model.n_layer
+  open: true
+  source: TSAI fills model sizes on 31 Oct.
+  value: null
+- key: model.d_model
+  open: true
+  source: TSAI fills model sizes on 31 Oct.
+  value: null
+- key: model.n_head
+  open: true
+  source: TSAI fills model sizes on 31 Oct.
+  value: null
+- key: model.d_ff
+  open: true
+  source: TSAI fills model sizes on 31 Oct.
+  value: null
+- key: attention.impl
+  source: Fast attention backward does not repeat. The harness uses eager attention
+    so two seeds can match.
+  value: eager
+- key: moe.n_expert
+  open: true
+  source: TSAI fills model sizes on 31 Oct.
+  value: null
+- key: moe.top_k
+  open: true
+  source: TSAI fills model sizes on 31 Oct.
+  value: null
+- key: loss.train_on
+  source: The logged training loss is next-token loss. A second head is trained on
+    t+2 and logged as loss_mtp.
+  value: ntp
+- key: data.seq_len
+  open: true
+  source: TSAI fills model sizes on 31 Oct.
+  value: null
+- key: precision
+  open: true
+  source: Production precision is not chosen. The tiny run uses fp32 on CPU.
+  value: null
+- key: run.seed
+  source: G5 week-1 gate, 24 Oct 2026. Two runs with this seed must match.
+  value: 1234

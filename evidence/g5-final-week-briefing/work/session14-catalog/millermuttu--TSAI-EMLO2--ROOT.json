@@ -1,0 +1,45 @@
+{
+  "repo": "millermuttu/TSAI-EMLO2",
+  "path": "",
+  "url": "https://github.com/millermuttu/TSAI-EMLO2/tree/master",
+  "branch": "master",
+  "commit": "e465e88a5ac9372766875a2aa87633246a82e3e6",
+  "items": [
+    {
+      "name": "emlov2-session-01-millermuttu",
+      "path": "emlov2-session-01-millermuttu",
+      "contentType": "submodule",
+      "submoduleUrl": "/The-School-of-AI/emlov2-session-01-millermuttu/tree/50d7569b3a41024ea3256fc89e8681527308c3ab",
+      "submoduleDisplayName": "emlov2-session-01-millermuttu @ 50d7569"
+    },
+    {
+      "name": "emlov2-session-02-millermuttu",
+      "path": "emlov2-session-02-millermuttu",
+      "contentType": "directory"
+    },
+    {
+      "name": "pytorchlightning-hydra-template",
+      "path": "pytorchlightning-hydra-template",
+      "contentType": "submodule",
+      "submoduleUrl": "/millermuttu/pytorchlightning-hydra-template/tree/35f9b34fd4b2f11c919ac52363878fa62e027274",
+      "submoduleDisplayName": "pytorchlightning-hydra-template @ 35f9b34"
+    },
+    {
+      "name": ".gitmodules",
+      "path": ".gitmodules",
+      "contentType": "file"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,98 @@
+# Production sizes remain OPEN. Run with --override tiny_moe.yaml for the reference gate.
+meta:
+  schema_version: 1  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  profile: "production_open"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  target: "Code + Indic"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+tokenizer:
+  identifier: "theschoolofai/BrahmicTokenizer-131K"  # source: BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification
+  sha256: "01d968a7970b029c071b29f060abf6104b66168dedf2ff3b1a0290a545739fff"  # source: BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification
+  vocab_size: 131072  # source: BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification
+  pad_multiple: 128  # source: BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification
+  padded_vocab_size: 131072  # source: BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification
+  bos_id: 130725  # source: BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification
+  eos_id: 36  # source: BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification
+  pad_id: 130726  # source: BrahmicTokenizer-131K pinned local artifact audit; instructor G6 tokenizer clarification
+embedding:
+  type: "kronecker"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  implementation: "reference_v1"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  pos_dim: 32  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  output_dim: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  ke2:
+    status: "pending_g4"  # source: G4-KE2-spec due 27 Oct; pending, not inferred
+    layout: "batch_sequence_hidden"  # source: G4-KE2-spec due 27 Oct; pending, not inferred
+    output_dim: null  # source: G4-KE2-spec due 27 Oct; pending, not inferred
+    adapter: "none"  # source: G4-KE2-spec due 27 Oct; pending, not inferred
+model:
+  hidden_size: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  num_layers: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  norm_eps: 1.0e-06  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  norm_type: "rmsnorm"  # source: G5 normalization variant; instructor accepted pre-norm placement, not a mandated norm type
+  norm_position: "pre"  # source: Instructor G6 accepted pre-norm architecture clarification
+  norm_gain: true  # source: Instructor G6 clarification: Muon internal matrices; AdamW embedding/head/norm/bias; retain gains
+  residual: "standard"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+attention:
+  type: "gqa"  # source: Instructor G6 accepted architecture clarification
+  query_heads: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  kv_heads: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  head_dim: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  rope_theta: 1000000.0  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  qk_norm: true  # source: Session 15 V5 decisions; current user specification
+  dropout: 0.0  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  bias: false  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+moe:
+  activation: "swiglu"  # source: Current user architecture requirement; G5 reference expert implementation
+  router_score_function: "softmax"  # source: G5 explicit router reference hypothesis, not production selection
+  type: "standard"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  num_experts: null  # source: TSAI full-scale size injection 31 Oct; G6 benchmark topology is provided only in tiny override
+  num_experts_per_tok: null  # source: TSAI full-scale size injection 31 Oct; G6 benchmark topology is provided only in tiny override
+  shared_experts: null  # source: TSAI full-scale size injection 31 Oct; G6 benchmark topology is provided only in tiny override
+  routed_intermediate_size: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  shared_intermediate_size: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  latent_size: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  normalize_selected_weights: true  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  output_scale: 1.0  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  aux_coefficient: 0.01  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  router_z_coefficient: 0.001  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  dropless: true  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+output:
+  tie_embeddings: false  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  loss_chunk_tokens: 16  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  logit_z_coefficient: 0.0001  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+optimizer:
+  policy: "muon_adamw"  # source: Instructor G6 clarification: Muon internal matrices; AdamW embedding/head/norm/bias; retain gains
+  adamw:
+    learning_rate: 0.0003  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+    beta1: 0.9  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+    beta2: 0.999  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+    eps: 1.0e-08  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+    weight_decay: 0.01  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  muon:
+    learning_rate: 0.002  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+    momentum: 0.95  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+    nesterov: true  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+    ns_steps: 5  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+    eps: 1.0e-07  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+    weight_decay: 0.0  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  embedding_weight_decay: 0.0  # source: Session 15 V5 decisions; current user specification
+training:
+  seed: 1234  # source: Instructor 31 Oct empty-diff gate, seed 1234
+  steps: 30  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  sequence_length: null  # source: TSAI size injection 31 Oct; null is deliberately reported until resolved
+  batch_size: 2  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  precision: "fp32"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  gradient_clip: 1.0  # source: Session 15 V5 decisions; current user specification
+  warmup_steps: 5  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  eval_every: 5  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  flush_every: 10  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+telemetry:
+  enabled: true  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  every_steps: 10  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  logit_lens: false  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  logit_lens_every_steps: 10  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+data:
+  mode: "fixed_smoke_fixture"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  bpb_denominator: "raw_utf8_bytes"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  document_attention: "isolated"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+  loss_normalization: "valid_tokens"  # source: G5 explicit experimental default, 26 Oct; hypothesis rather than TSAI-approved production choice
+
+

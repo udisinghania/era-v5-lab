@@ -1,0 +1,46 @@
+{
+  "repo": "SXD390/ERA_CIFAR_100_ResNET_18",
+  "path": "",
+  "url": "https://github.com/SXD390/ERA_CIFAR_100_ResNET_18",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": "assets",
+      "path": "assets",
+      "contentType": "directory"
+    },
+    {
+      "name": "models",
+      "path": "models",
+      "contentType": "directory"
+    },
+    {
+      "name": "src",
+      "path": "src",
+      "contentType": "directory"
+    },
+    {
+      "name": ".DS_Store",
+      "path": ".DS_Store",
+      "contentType": "file"
+    },
+    {
+      "name": "CIFAR-100_v3.1.ipynb",
+      "path": "CIFAR-100_v3.1.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "training_logs_v2.md",
+      "path": "training_logs_v2.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

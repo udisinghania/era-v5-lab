@@ -1,0 +1,163 @@
+{
+  "status": "PASS_ENGINEERING_ONLY",
+  "stages": {
+    "dense": {
+      "status": "PASS",
+      "parameters": 8590993,
+      "full": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\native-pipeline-78f6aa83\\dense\\full",
+      "replay_checks": {},
+      "quality_result": false
+    },
+    "dense_control": {
+      "status": "PASS",
+      "parameters": 8590993,
+      "full": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\native-pipeline-78f6aa83\\dense_control\\full",
+      "replay_checks": {
+        "model": true,
+        "optimizer": true,
+        "stream": true,
+        "torch_rng": true,
+        "cuda_rng": true,
+        "python_rng": true,
+        "trace": true,
+        "ntp_trace": true,
+        "step": true,
+        "growth_native": true,
+        "numpy_rng": true,
+        "identity": true,
+        "loss_lr_token_trace": true
+      },
+      "quality_result": false
+    },
+    "sparse": {
+      "status": "PASS",
+      "parameters": 8591217,
+      "full": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\native-pipeline-78f6aa83\\sparse\\full",
+      "replay_checks": {
+        "model": true,
+        "optimizer": true,
+        "stream": true,
+        "torch_rng": true,
+        "cuda_rng": true,
+        "python_rng": true,
+        "trace": true,
+        "ntp_trace": true,
+        "step": true,
+        "growth_native": true,
+        "numpy_rng": true,
+        "identity": true,
+        "loss_lr_token_trace": true
+      },
+      "quality_result": false
+    },
+    "depth_stack": {
+      "status": "PASS",
+      "parameters": 8593681,
+      "full": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\native-pipeline-78f6aa83\\depth_stack\\full",
+      "replay_checks": {
+        "model": true,
+        "optimizer": true,
+        "stream": true,
+        "torch_rng": true,
+        "cuda_rng": true,
+        "python_rng": true,
+        "trace": true,
+        "ntp_trace": true,
+        "step": true,
+        "growth_native": true,
+        "numpy_rng": true,
+        "identity": true,
+        "loss_lr_token_trace": true
+      },
+      "quality_result": false
+    },
+    "depth_interposed": {
+      "status": "PASS",
+      "parameters": 8593681,
+      "full": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\native-pipeline-78f6aa83\\depth_interposed\\full",
+      "replay_checks": {
+        "model": true,
+        "optimizer": true,
+        "stream": true,
+        "torch_rng": true,
+        "cuda_rng": true,
+        "python_rng": true,
+        "trace": true,
+        "ntp_trace": true,
+        "step": true,
+        "growth_native": true,
+        "numpy_rng": true,
+        "identity": true,
+        "loss_lr_token_trace": true
+      },
+      "quality_result": false
+    },
+    "depth_interior": {
+      "status": "PASS",
+      "parameters": 8593681,
+      "full": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\native-pipeline-78f6aa83\\depth_interior\\full",
+      "replay_checks": {
+        "model": true,
+        "optimizer": true,
+        "stream": true,
+        "torch_rng": true,
+        "cuda_rng": true,
+        "python_rng": true,
+        "trace": true,
+        "ntp_trace": true,
+        "step": true,
+        "growth_native": true,
+        "numpy_rng": true,
+        "identity": true,
+        "loss_lr_token_trace": true
+      },
+      "quality_result": false
+    },
+    "experts": {
+      "status": "PASS",
+      "parameters": 8594545,
+      "full": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\native-pipeline-78f6aa83\\experts\\full",
+      "replay_checks": {
+        "model": true,
+        "optimizer": true,
+        "stream": true,
+        "torch_rng": true,
+        "cuda_rng": true,
+        "python_rng": true,
+        "trace": true,
+        "ntp_trace": true,
+        "step": true,
+        "growth_native": true,
+        "numpy_rng": true,
+        "identity": true,
+        "loss_lr_token_trace": true
+      },
+      "quality_result": false
+    },
+    "combined": {
+      "status": "PASS",
+      "parameters": 8598673,
+      "full": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\native-pipeline-78f6aa83\\combined\\full-completed",
+      "replay_checks": {
+        "model": true,
+        "optimizer": true,
+        "stream": true,
+        "torch_rng": true,
+        "cuda_rng": true,
+        "python_rng": true,
+        "trace": true,
+        "ntp_trace": true,
+        "step": true,
+        "growth_native": true,
+        "numpy_rng": true,
+        "identity": true,
+        "loss_lr_token_trace": true
+      },
+      "quality_result": false
+    }
+  },
+  "scope": "Eight native EOS-bearing shard-fixture paths; seven exact ordinary stop/resume comparisons",
+  "supervision_note": "The 300-second wrapper ended after seven paths; the final prepared case was completed separately without rerunning the seven successful paths.",
+  "commands_file": "native-eos-completion-commands.json",
+  "quality_result": false
+}

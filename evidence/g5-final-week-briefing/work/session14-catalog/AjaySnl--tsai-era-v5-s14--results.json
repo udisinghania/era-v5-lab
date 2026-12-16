@@ -1,0 +1,46 @@
+{
+  "repo": "AjaySnl/tsai-era-v5-s14",
+  "path": "results",
+  "url": "https://github.com/AjaySnl/tsai-era-v5-s14/tree/main/results",
+  "branch": "main",
+  "commit": "4f8856010263951e72dd05a4a19abe7e6ac8332f",
+  "items": [
+    {
+      "name": "dense_checkpoint.pt",
+      "path": "results/dense_checkpoint.pt",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_loss.csv",
+      "path": "results/dense_loss.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "expert_load.csv",
+      "path": "results/expert_load.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "loss_and_load.png",
+      "path": "results/loss_and_load.png",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_loss.csv",
+      "path": "results/moe_loss.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_routing_stats.png",
+      "path": "results/moe_routing_stats.png",
+      "contentType": "file"
+    },
+    {
+      "name": "summary.json",
+      "path": "results/summary.json",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

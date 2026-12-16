@@ -1,0 +1,64 @@
+{
+  "repo": "udisinghania/ERAv5",
+  "path": "",
+  "url": "https://github.com/udisinghania/ERAv5/tree/main",
+  "branch": "main",
+  "commit": "2fbf965a23f94b6494ed4fe7e3a4ec015cdde334",
+  "items": [
+    {
+      "name": "Week 10",
+      "path": "Week 10",
+      "contentType": "directory"
+    },
+    {
+      "name": "Week 11/adam_optimizer_study",
+      "path": "Week 11/adam_optimizer_study",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Week 12",
+      "path": "Week 12",
+      "contentType": "directory"
+    },
+    {
+      "name": "Week 13",
+      "path": "Week 13",
+      "contentType": "directory"
+    },
+    {
+      "name": "Week 14",
+      "path": "Week 14",
+      "contentType": "directory"
+    },
+    {
+      "name": "Week 5",
+      "path": "Week 5",
+      "contentType": "directory"
+    },
+    {
+      "name": "Week 6/v1",
+      "path": "Week 6/v1",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Week 7/v1",
+      "path": "Week 7/v1",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Week 9",
+      "path": "Week 9",
+      "contentType": "directory"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

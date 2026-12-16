@@ -1,0 +1,20 @@
+ 
+The router multiplies the token's vector by its matrix and gets one number for
+each expert. These numbers are called logits. A function then turns the logits
+into scores, the router keeps the top 8, and the kept scores are rescaled so that
+they add up to one.
+token (2,048 numbers) × router matrix (2,048 × 128)  →   128 logits
+128 logits  →   score function  →   128 scores
+128 scores  →   keep the top 8   →   divide by their sum  →   8 weights that add up
+The detail. Take a small router with 8 experts and , and a token whose
+logits are
+EXPERT 0 1 2   5  7
+logit 2.0 0.5 1.2 −0.3 0.9 1.8 −1.0 0.1
+softmax
+score 0.320 0.071 0.144 0.032 0.107 0.262 0.016 0.048
+sigmoid
+score 0.881 0.622 0.769 0.426 0.711 0.858 0.269 0.525
+7. The Router
+k=2
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 17/53

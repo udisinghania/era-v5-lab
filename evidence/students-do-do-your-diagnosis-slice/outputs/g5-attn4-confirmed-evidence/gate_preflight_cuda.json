@@ -1,0 +1,10 @@
+{
+  "T2_arm_errors": 0,
+  "confirmed_gate": {
+    "input": "normalized",
+    "bias": false,
+    "init": "linear_default"
+  },
+  "cuda_fixture_repeat": true,
+  "scope": "3-step tiny CUDA fixture; not a T2 quality run"
+}

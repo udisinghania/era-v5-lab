@@ -1,0 +1,59 @@
+{
+  "shard_id": "code-cpp-train-000000",
+  "rows_read": 40363,
+  "docs_in_shard": 40355,
+  "left_out": {
+    "secret": 8,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "5aaebd5b189436ce",
+      "38029b9820445a97",
+      "82f9c527836903d1",
+      "208bf51bedb15899",
+      "dc18b2eb63527e93",
+      "7e51f8dfa4f5f01a",
+      "94d0a512dc518f1d",
+      "fabcf4f28f69ab17"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.125,
+    "median": 0.276,
+    "p99": 0.44,
+    "max": 1.028
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "dfca7b7214f586bb",
+      "n_tokens": 8116,
+      "n_chars": 7894
+    },
+    {
+      "doc_id": "0e89943af87eb8f9",
+      "n_tokens": 349,
+      "n_chars": 406
+    },
+    {
+      "doc_id": "cd0b2a29114a2a08",
+      "n_tokens": 69528,
+      "n_chars": 89783
+    },
+    {
+      "doc_id": "f81dd4a4c4ca85cd",
+      "n_tokens": 1186,
+      "n_chars": 1537
+    },
+    {
+      "doc_id": "80810f91f922c1da",
+      "n_tokens": 15681,
+      "n_chars": 20572
+    }
+  ]
+}

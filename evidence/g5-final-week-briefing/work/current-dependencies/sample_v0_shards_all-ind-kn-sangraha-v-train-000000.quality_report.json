@@ -1,0 +1,54 @@
+{
+  "shard_id": "ind-kn-sangraha-v-train-000000",
+  "rows_read": 8357,
+  "docs_in_shard": 8354,
+  "left_out": {
+    "secret": 3,
+    "empty": 0,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "690e10fe6f32f427",
+      "551ea03e4fe8688e",
+      "0cb09f172a066d5d"
+    ],
+    "empty": [],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.209,
+    "median": 0.281,
+    "p99": 0.403,
+    "max": 0.687
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "d698f7154caa68c0",
+      "n_tokens": 6321,
+      "n_chars": 9201
+    },
+    {
+      "doc_id": "e87c08703ede24cf",
+      "n_tokens": 7085,
+      "n_chars": 11924
+    },
+    {
+      "doc_id": "4e41ffa4212fde9e",
+      "n_tokens": 1963,
+      "n_chars": 3434
+    },
+    {
+      "doc_id": "fc71c9689f5cb82f",
+      "n_tokens": 458,
+      "n_chars": 803
+    },
+    {
+      "doc_id": "4340e69c3a41d918",
+      "n_tokens": 1522,
+      "n_chars": 2679
+    }
+  ]
+}

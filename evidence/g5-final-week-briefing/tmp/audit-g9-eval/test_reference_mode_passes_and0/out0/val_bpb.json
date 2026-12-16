@@ -1,0 +1,222 @@
+{
+ "mode": "reference",
+ "header": {
+  "command": "val_bpb.py --max-batch-tokens 64 --jsonl mini.jsonl --sources mini_sources.jsonl --rule lab --repo . --model-config config.json --tokenizer unused --random-init --out out0",
+  "metric": "metric_v1 (#971): summed -log2 p / UTF-8 bytes as stored, no cross-doc context; lab rule: BOS start, final EOS not scored",
+  "rule": "lab",
+  "segmentation": "bpb@tokwin (16-token windows)",
+  "tokenizer": "unused",
+  "tokenizer_sha256": "stand-in",
+  "byte_table": "teams/04-ke2/results/tables/p1536-s0/raw_table_P32.npz",
+  "byte_table_sha256": "e19a6cae8a6e9e5f74c47748f459df4b156bb61b8cec2af485b439c7132a39b0",
+  "model_config": "config.json",
+  "model_config_sha256": "26ddfdd643d9f17042b331233e99d84d0dddf036b235ab040c92c705266395ba",
+  "pack_table_sha256": null,
+  "input": "mini.jsonl",
+  "sources": "mini_sources.jsonl",
+  "weights": {
+   "random_init": true
+  },
+  "device": "cpu",
+  "precision": "float32",
+  "max_docs_per_pack": null,
+  "max_batch_tokens": 64,
+  "vocab_size": 131072,
+  "ids_above_p1536": 0,
+  "torch": "2.14.1+cpu",
+  "python": "3.10.14",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "seconds": 4.176636300049722,
+  "tokens_per_second": 474.065697311597
+ },
+ "result": {
+  "all": {
+   "docs": 15,
+   "utf8_bytes": 15380,
+   "normalized_bytes": 15380,
+   "scored_tokens": 1980,
+   "nll_nats": 20095.912955522537,
+   "bits": 28992.273963068637,
+   "bpb": 1.8850633265974406,
+   "seconds": 4.14,
+   "ids_above_p1536": 0,
+   "non_nfc_docs": 0,
+   "non_nfc_bytes": 0
+  },
+  "slices": {
+   "as": {
+    "bpb": 2.071944597960594,
+    "nll_nats": 2971.420329093933,
+    "utf8_bytes": 2069,
+    "scored_tokens": 268
+   },
+   "bn": {
+    "bpb": 1.844930482359767,
+    "nll_nats": 1826.1383411884308,
+    "utf8_bytes": 1428,
+    "scored_tokens": 166
+   },
+   "code": {
+    "bpb": 5.423622533623533,
+    "nll_nats": 281.95265007019043,
+    "utf8_bytes": 75,
+    "scored_tokens": 24
+   },
+   "en": {
+    "bpb": 3.9808840934859,
+    "nll_nats": 331.1206302642822,
+    "utf8_bytes": 120,
+    "scored_tokens": 31
+   },
+   "gu": {
+    "bpb": 1.723416370033015,
+    "nll_nats": 2120.3816261291504,
+    "utf8_bytes": 1775,
+    "scored_tokens": 229
+   },
+   "hi": {
+    "bpb": 1.5783989942882863,
+    "nll_nats": 902.6018204689026,
+    "utf8_bytes": 825,
+    "scored_tokens": 109
+   },
+   "kn": {
+    "bpb": 1.5724215011213276,
+    "nll_nats": 1603.271628856659,
+    "utf8_bytes": 1471,
+    "scored_tokens": 153
+   },
+   "math": {
+    "bpb": 3.074219303594216,
+    "nll_nats": 317.5020799636841,
+    "utf8_bytes": 149,
+    "scored_tokens": 31
+   },
+   "ml": {
+    "bpb": 1.8504177033896345,
+    "nll_nats": 1669.96058177948,
+    "utf8_bytes": 1302,
+    "scored_tokens": 160
+   },
+   "mr": {
+    "bpb": 1.494536993637295,
+    "nll_nats": 976.8858594894409,
+    "utf8_bytes": 943,
+    "scored_tokens": 109
+   },
+   "or": {
+    "bpb": 2.3360575961487657,
+    "nll_nats": 1609.5163459777832,
+    "utf8_bytes": 994,
+    "scored_tokens": 177
+   },
+   "pa": {
+    "bpb": 2.223209792281007,
+    "nll_nats": 2089.611728668213,
+    "utf8_bytes": 1356,
+    "scored_tokens": 190
+   },
+   "sci": {
+    "bpb": 2.5654446441535192,
+    "nll_nats": 625.9372141361237,
+    "utf8_bytes": 352,
+    "scored_tokens": 64
+   },
+   "ta": {
+    "bpb": 1.480956460536482,
+    "nll_nats": 1170.2337064743042,
+    "utf8_bytes": 1140,
+    "scored_tokens": 113
+   },
+   "te": {
+    "bpb": 1.6708293301122956,
+    "nll_nats": 1599.3784129619598,
+    "utf8_bytes": 1381,
+    "scored_tokens": 156
+   }
+  },
+  "nfc_by_slice": {
+   "en": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "hi": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "bn": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "ta": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "te": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "kn": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "ml": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "mr": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "gu": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "pa": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "or": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "as": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "math": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "sci": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   },
+   "code": {
+    "non_nfc_docs": 0,
+    "non_nfc_bytes": 0,
+    "docs": 1
+   }
+  },
+  "groups": {
+   "val/groups/english_bpb": 3.9808840934859,
+   "val/groups/code_bpb": 5.423622533623533,
+   "val/groups/indic_mean_bpb": 1.804283620169861,
+   "val/three_group_bpb": 3.736263415759765
+  }
+ }
+}

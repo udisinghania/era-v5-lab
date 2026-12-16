@@ -1,0 +1,95 @@
+{
+  "normal": {
+    "status": "ANALYTIC_PROPOSAL_NOT_IMPLEMENTED_NOT_TRAINED",
+    "dimensions": {
+      "hidden_size": 384,
+      "layers": 8,
+      "heads": 6,
+      "kv_heads": 2,
+      "expert_intermediate": 512,
+      "experts": 8,
+      "top_k": 2,
+      "latent_dim": 384,
+      "shared_experts": 1,
+      "initial_context": 256,
+      "later_context": 512
+    },
+    "estimate": {
+      "total": 99140992,
+      "parts": {
+        "kronecker": 3145728,
+        "head": 50331648,
+        "attention": 3164160,
+        "norms": 6528,
+        "qk_norms": 1024,
+        "routed": 37748736,
+        "shared": 4718592,
+        "router": 24576,
+        "latent_projections": 0
+      },
+      "active_routed_matrix_parameters_per_token": 9437184
+    }
+  },
+  "latent_same_topology": {
+    "status": "ANALYTIC_PROPOSAL_NOT_IMPLEMENTED_NOT_TRAINED",
+    "dimensions": {
+      "hidden_size": 384,
+      "layers": 8,
+      "heads": 6,
+      "kv_heads": 2,
+      "expert_intermediate": 512,
+      "experts": 8,
+      "top_k": 2,
+      "latent_dim": 192,
+      "shared_experts": 1,
+      "initial_context": 256,
+      "later_context": 512
+    },
+    "estimate": {
+      "total": 81446272,
+      "parts": {
+        "kronecker": 3145728,
+        "head": 50331648,
+        "attention": 3164160,
+        "norms": 6528,
+        "qk_norms": 1024,
+        "routed": 18874368,
+        "shared": 4718592,
+        "router": 24576,
+        "latent_projections": 1179648
+      },
+      "active_routed_matrix_parameters_per_token": 4718592
+    }
+  },
+  "latent_matched_leading_routed_terms": {
+    "status": "ANALYTIC_PROPOSAL_NOT_IMPLEMENTED_NOT_TRAINED",
+    "dimensions": {
+      "hidden_size": 384,
+      "layers": 8,
+      "heads": 6,
+      "kv_heads": 2,
+      "expert_intermediate": 512,
+      "experts": 16,
+      "top_k": 4,
+      "latent_dim": 192,
+      "shared_experts": 1,
+      "initial_context": 256,
+      "later_context": 512
+    },
+    "estimate": {
+      "total": 100345216,
+      "parts": {
+        "kronecker": 3145728,
+        "head": 50331648,
+        "attention": 3164160,
+        "norms": 6528,
+        "qk_norms": 1024,
+        "routed": 37748736,
+        "shared": 4718592,
+        "router": 49152,
+        "latent_projections": 1179648
+      },
+      "active_routed_matrix_parameters_per_token": 9437184
+    }
+  }
+}

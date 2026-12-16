@@ -1,0 +1,42 @@
+{
+  "repo": "tanmays369/erav5-dynamic-kronecker-embeddings",
+  "path": "",
+  "url": "https://github.com/tanmays369/erav5-dynamic-kronecker-embeddings/tree/main",
+  "branch": "main",
+  "commit": "a2a11507b88060de253d6756d6a10affdefa5a93",
+  "items": [
+    {
+      "name": "artifacts",
+      "path": "artifacts",
+      "contentType": "directory"
+    },
+    {
+      "name": "src/dynamic_kronecker",
+      "path": "src/dynamic_kronecker",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "path": "pyproject.toml",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

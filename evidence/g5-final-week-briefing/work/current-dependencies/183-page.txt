@@ -1,0 +1,973 @@
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  
+  
+  tokenizer: week-2 candidates C1, C2, C3 with v0.1 specials (closes #182) by sohamniyogi · Pull Request #183 · theschoolofai/era-v5-lab · GitHub
+  
+  
+    
+  
+    
+  
+  
+    
+  
+  
+    
+  
+    
+    
+      
+      
+    
+    
+      
+  
+      
+        
+  
+  
+  
+        
+  
+    
+  
+  
+    
+    
+  
+  
+  
+  
+  
+  
+  
+  
+      
+      
+    
+      Skip to content
+      
+      
+  
+  
+      
+        
+  
+  
+            
+                
+  
+  
+Navigation Menu
+Sign in
+Products
+Platform
+GitHubRepository hosting, code review, and collaboration
+CopilotAI coding agent for tasks, projects, and automated work
+Build & Ship
+ActionsCI/CD and automation
+Code QualityQuality analysis, fixes, and enforcement
+CodespacesCloud development environments
+Secure
+Code SecurityVulnerability detection and remediation
+Secret ProtectionSecret scanning and leak prevention
+All Features
+Developers
+Learn
+Documentation
+Training
+Certifications
+Build
+Build with Copilot
+Customize Copilot
+Integrations
+Explore
+Trending repos
+GitHub Sponsors
+Developer articles
+Changelog
+ChangelogYour source for the latest features, improvements, and fixes across GitHub products, all in one place.
+Businesses
+By Stage
+Enterprises
+Team
+Startups
+Nonprofits
+By Industry
+Healthcare
+Financial services
+Manufacturing
+Government
+See all industries
+Evaluate GitHub
+Why GitHub
+Customer Stories
+Business insights
+Trust Center
+Add-ons
+GitHub Advanced SecurityEnterprise-grade code security
+Copilot for businessEnterprise-grade AI features
+Premium SupportEnterprise-grade 24/7 support
+Resources
+Learn & Connect
+Documentation
+Resource center
+Blog
+Events & webinars
+Community Forum
+Customer Stories
+Integrations
+Support
+Customer support
+Training
+GitHub Status
+Company
+About
+Partners
+Changelog
+GitHub Universe
+GitHub UniverseThe event for developers, by developers — talks, workshops, and what’s next for GitHub.
+Pricing
+Search/
+Sign inSign up
+Appearance settings
+      
+  
+    
+          You signed in with another tab or window. Reload to refresh your session.
+          You signed out in another tab or window. Reload to refresh your session.
+          You switched accounts on another tab or window. Reload to refresh your session.
+      
+Dismiss alert
+  
+    
+  
+    
+  
+  
+    
+    
+    
+      
+{{ message }}
+    
+  
+    
+  
+        
+    
+      
+    
+  
+  
+theschoolofai
+era-v5-lab
+Repository navigation
+Code
+Issues10 (10)
+Pull requests53 (53)
+Actions
+Projects
+Security and quality
+Insights
+More items
+  
+    
+    
+    
+    
+  
+  
+tokenizer: week-2 candidates C1, C2, C3 with v0.1 specials (closes #182) - #183#183
+Merged
+rjvim merged 1 commit into
+theschoolofai:maintheschoolofai/era-v5-lab:mainfrom 
+sohamniyogi:tokenizer-c1-c2-v01sohamniyogi/era-v5-lab:tokenizer-c1-c2-v01Copy head branch name to clipboardNov 1, 2026
+ConversationCommits1 (1)ChecksFiles changed
+Merged
+tokenizer: week-2 candidates C1, C2, C3 with v0.1 specials (closes #182)#183
+rjvim merged 1 commit into
+theschoolofai:maintheschoolofai/era-v5-lab:mainfrom 
+sohamniyogi:tokenizer-c1-c2-v01sohamniyogi/era-v5-lab:tokenizer-c1-c2-v01Copy head branch name to clipboard
+Conversation
+  
+  
+          
+  
+    
+      
+      
+      
+            sohamniyogi
+      
+      
+      commented
+        Nov 1, 2026
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+  
+    Contributor
+        
+    
+          
+        
+  
+    
+      
+Closes #182
+What
+These are the week-2 tokenizer candidates. Each adds one change to the one before it. All are trained on the v1 corpus and use the v0.1 special tokens (#173).
+Change
+sha256
+Manifest
+C1
+c0 slots + o200k swap only (slots_c1.json)
+5d386e2e…
+train/c1_manifest.json
+C2
++ the slots_v1 split (slots_v2.json)
+84204d78…
+train/c2_manifest.json
+C3
++ the v1 normalizer: v2 rebuilt with the v0.1 specials
+54f20825…
+train/c3_manifest.json
+Each manifest records corpus hashes, slot table, swap list and verify results.
+Results: held-out check split (FineWeb-2 test / FineWeb / codeparrot; no FLORES)
+C1: English −1.81% and code −1.51% vs C0. That is all of the English gain; both move from about +1.6% above BrahmicTokenizer-131K to level with it. Every Indic language is 0.02–0.08% better.
+C2: Ta −2.44%, Te −1.06%, Kn −1.11% and Or −4.43%, paid for by Gu +4.79% and Pa +3.95% (the known v1 trade-off). Mean Indic is −0.23%.
+C3: Bn −0.29% and As −0.17% from the normalizer. Its merges, vocab ids and normalizer are identical to v2; only the 5 renamed specials differ.
+The full table is in COMPARE.md ("Week 2 candidates").
+Code changes
+train_bpe.py: --special-layout v0 now accepts the v0.1 tokenizer, checked against v0/SHA256SUMS. The manifest records which one was used (v0_tokenizer).
+check_ids.py: accepts a reserved slot (g10_slot, lang_slot, ctrl_slot, reserved) that is filled by renaming it with its id and flags kept, as the README rule allows. Any other change to a special token still fails.
+Checks run
+3 gating verify scripts: PASS for C1, C2 and C3.
+check_ids.py: C1 vs C0 PASS, C2 vs v1-c1 PASS, C3 vs v2 PASS. Negative test: renaming <|im_start|>, or changing a slot's special flag, FAILS as expected.
+v1-c1 (7d2cff92…) and v2 (0862f683…) still rebuild byte-identically with the edited train_bpe.py.
+ruff --select F: clean.
+Notes
+C0's sha differs from its old manifest. The committed c0_v0ids_manifest.json (7e9bb94c…) was built on the older 20 MB Ta/Te/Kn/Ml corpus. The same config on corpus60 gives 53c1047f… with both the current and the tokenizer: v0-compatible special ids + v1 retrain (normalizer, Dravidian rebalance) #137 train_bpe.py, so this is a corpus difference, not a code change.
+README: the "C1 and C2" open row moves to Done as this PR.
+G4 has v2's sha (0862f683…). C3 is the same tokenizer with G10's 5 marker names, so if G4 wants the markers, the sha to use is 54f20825….
+🤖 Generated with Claude Code
+  
+      
+          
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+                    
+          
+  
+    
+      
+        
+    All reactions
+          
+        
+    
+        
+  
+    
+      
+  
+  
+      
+  
+    
+  
+  
+    
+      
+  
+        
+        
+  
+      
+        
+          feat(tokenizer): week-2 candidates C1, C2, C3 with v0.1 specials
+          
+                  …
+      
+      
+        
+    
+    
+    
+  
+      
+      
+        
+          
+    
+    
+  
+  
+    
+        
+      
+        
+          df319b1
+      
+  
+      - C1: c0 slots + o200k swap only (slots_c1.json); C2: + slots_v1; C3: + normalizer v1 (= v2 with v0.1 specials)
+- manifests with corpus hashes in train/c1_manifest.json, c2_manifest.json, c3_manifest.json
+- train_bpe.py accepts the v0.1 tokenizer for --special-layout v0 and records which one in the manifest
+- check_ids.py accepts a reserved slot filled by rename (id and flags kept) and fails other special changes
+- COMPARE.md: held-out ablation (no FLORES); v1-c1 and v2 still rebuild byte-identically
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  
+      
+  
+  
+    
+  
+        
+              
+        
+        
+              sohamniyogi
+                requested review from
+    rjvim and 
+    theschoolofai
+  as code owners
+          November 1, 2026 07:15          
+      
+      
+  
+  
+  
+  
+    
+      
+  
+    
+      
+      
+      
+            github-actions
+    Bot
+      
+      
+      commented
+        Nov 1, 2026
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+        
+    
+      
+        
+  
+      
+pr-guard: all checks pass.
+      
+  
+        
+            
+            
+              
+  
+      
+      
+        
+    All reactions
+          
+        
+    
+            
+      
+      
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+    
+      
+  
+  
+    
+  
+  
+      
+    
+sohamniyogi
+    mentioned this pull request
+      Nov 1, 2026
+  
+    
+      [G3] Week-2 candidates C1 (o200k swap only), C2 (+slots_v1), C3 (v2 with v0.1 specials)
+      #182
+  
+      
+  
+  Closed
+  
+  
+      
+  
+  
+        
+  
+    
+  
+              
+                    rjvim
+              
+              approved these changes
+              
+                    Nov 1, 2026
+              
+            
+            
+                  
+    View reviewed changes
+            
+      
+  
+  
+  
+      
+  
+ 
+    
+  
+            Hide details
+          View details
+    
+        
+              
+        
+              rjvim
+            merged commit 266762c
+          into
+          
+    theschoolofai:main
+        Nov 1, 2026
+          
+            1 check passed
+      
+      
+        
+          
+    
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+      
+      
+  
+  
+  
+  
+    
+      
+  
+    
+      
+      
+      
+            rjvim
+      
+      
+      commented
+        Nov 1, 2026
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+  
+    Collaborator
+        
+    
+      
+        
+  
+      
+Merged, thanks. Before you travel: (1) the brief asks us to build each candidate twice and get the same sha256, so please add that to the manifests or COMPARE.md. (2) Please note in COMPARE.md that C1–C3 use the v1 corpus, and that the Data A tokenizer sample (Thu 12 Nov) means one retrain of the best candidate.
+      
+  
+        
+            
+            
+              
+  
+      
+      
+        
+    All reactions
+          
+        
+    
+            
+      
+      
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+    
+      
+  
+  
+    
+  
+  
+      
+    
+sohamniyogi
+    mentioned this pull request
+      Nov 1, 2026
+  
+    
+      tokenizer: #183 follow-ups (rebuild sha256, corpus note)
+      #187
+  
+      
+   Merged
+  
+  
+      
+    
+      
+  
+    
+    2 tasks done
+  
+  
+  
+    
+  
+    
+  rjvim 
+      pushed a commit
+      that referenced
+      this pull request
+    
+      Nov 1, 2026
+    
+      
+  
+    
+      
+  
+        
+        
+        
+  
+      
+        
+          docs(tokenizer): C1-C3 rebuild sha256 and corpus note (#183 follow-up…
+          
+            …
+      
+      
+          
+    
+    
+  
+    
+      
+      
+          
+    
+    
+  
+  
+    
+      
+      
+        
+          2e5bbc3
+      
+  
+      …s) (#187)
+- Each of C1, C2, C3 built a second time from the same inputs; both
+  builds give the same sha256 (rebuild_sha256 in each manifest).
+- COMPARE.md: C1-C3 use the v1 corpus (corpus60); the Data A tokenizer
+  sample (Thu 12 Nov) means one retrain of the best candidate.
+Co-authored-by: Soham <soham.niyogi@kornchain.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+    
+  
+  
+    
+  
+  
+      
+    
+sohamniyogi
+    mentioned this pull request
+      Nov 1, 2026
+  
+    
+      tokenizer: C1-C3 retrained with the week-2 tokenizer sample v0
+      #195
+  
+      
+   Merged
+  
+  
+      
+    
+      
+  
+    
+    6 tasks done
+  
+  
+  
+    
+  
+    
+  tanmays369 
+      added a commit
+        to tanmays369/era-v5-lab
+      that referenced
+      this pull request
+    
+      Nov 28, 2026
+    
+      
+  
+    
+      
+  
+        
+  
+      
+        
+          G9 v3: add MATH, the one real gap in the lead-8 list (theschoolofai#931)
+          
+            …
+      
+      
+          
+    
+    
+  
+      
+      
+      
+      
+        
+          baa55c1
+      
+  
+      Checked theschoolofai#931's list against v3: 13 of 14 fixed-item benchmarks are covered.
+The three apparent gaps were not all real:
+- ruler and oneruler are already status=skip with the reason that they are
+  synthetic (needles inserted at eval time, no fixed item); nothing to add.
+- indicgenbench is planned because it is GitHub-only and its Flores-IN part is
+  already covered by flores200; needs a reader, not a decision.
+- MATH was the one genuine gap and is now active, so aoPS/DeepMath-derived pools
+  can be checked.
+MATH: EleutherAI/hendrycks_math @21a56338 (public mirror of the gated
+hendrycks/competition_math), 7 subject files, 5,000 items, 638,110 n-grams,
+opaque row ids.
+Immediate payoff: DeepMath-103K's shard 9 now measures 302/3000 rows flagged by
+the MATH fingerprint against 2/3000 in shard 0, independently confirming the
+2,118 exact copies counted earlier. That is why theschoolofai#183 moves it to needs TSAI
+decision.
+v3: 32 benchmarks, 159,594 items, 12,364,348 hashes, 205 MB, largest file <4 MB.
+New set_sha256 876f3b86...91061a. 144 passed, 2 skipped.
+    
+  
+    
+  
+  
+  
+  
+    
+      This file contains hidden or bidirectional Unicode text that may be interpreted or compiled differently than what appears below. To review, open the file in an editor that reveals hidden Unicode characters.
+      Learn more about bidirectional Unicode characters
+  
+            Show hidden characters
+  
+    
+  
+  
+    Sign up for free
+    to join this conversation on GitHub.
+    Already have an account?
+    Sign in to comment
+  
+    
+  
+    
+    
+  
+    Reviewers
+    
+      
+  
+    
+  
+  
+    rjvim
+    
+        
+      
+    rjvim approved these changes
+      
+          
+  
+  
+    theschoolofai
+          
+    
+  
+Awaiting requested review from theschoolofai
+          
+              
+            
+          theschoolofai is a code owner
+      
+    
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+  
+  
+      
+    Assignees
+        
+    No one assigned
+  
+  
+  
+    Labels
+    
+    None yet
+  
+  
+    
+    Projects
+        
+    None yet
+  
+  
+  
+  
+    Milestone
+      No milestone
+    
+          
+  
+    
+      
+          
+    Development
+            
+Successfully merging this pull request may close these issues.
+  
+      [G3] Week-2 candidates C1 (o200k swap only), C2 (+slots_v1), C3 (v2 with v0.1 specials)
+  
+    
+  
+    
+      
+      
+        Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+      
+  
+      
+  
+        
+  
+    
+      3 participants
+    
+        
+        
+        
+    
+  
+  
+  
+Add this suggestion to a batch that can be applied as a single commit.This suggestion is invalid because no changes were made to the code.Suggestions cannot be applied while the pull request is closed.Suggestions cannot be applied while viewing a subset of changes.Only one suggestion per line can be applied in a batch.Add this suggestion to a batch that can be applied as a single commit.Applying suggestions on deleted lines is not supported.You must change the existing code in this line in order to create a valid suggestion.Outdated suggestions cannot be applied.This suggestion has been applied or marked resolved.Suggestions cannot be applied from pending reviews.Suggestions cannot be applied on multi-line comments.Suggestions cannot be applied while the pull request is queued to merge.Suggestion cannot be applied right now. Please check back later.
+  
+    
+  
+  
+  
+Footer
+  
+  
+    
+      
+    
+      
+        © 2026 GitHub, Inc.
+    
+    
+Footer navigation
+      
+          
+            Terms
+          
+            Privacy
+            
+              Security
+            
+              Status
+          
+            Community
+          
+            Docs
+          
+            Contact
+          
+  
+      Manage cookies
+  
+  
+    
+        Do not share my personal information
+    
+      
+  
+    
+  
+    
+    
+    
+    
+    You can’t perform that action at this time.
+    
+    
+      
+    
+      
+    
+    
+  
+  
+    
+    
+    
+      
+    
+  
+    
+    
+      
+    
+    
+    
+  

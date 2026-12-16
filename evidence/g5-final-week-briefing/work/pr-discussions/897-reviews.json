@@ -1,0 +1,44 @@
+[
+  {
+    "id": 6096787705,
+    "node_id": "PRR_kwDOVUobY88AAAABa2WY-Q",
+    "user": {
+      "login": "theschoolofai",
+      "id": 49971681,
+      "node_id": "MDQ6VXNlcjQ5OTcxNjgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/49971681?u=7e1ec314539c5449dfc8d213c025992d52d91906&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/theschoolofai",
+      "html_url": "https://github.com/theschoolofai",
+      "followers_url": "https://api.github.com/users/theschoolofai/followers",
+      "following_url": "https://api.github.com/users/theschoolofai/following{/other_user}",
+      "gists_url": "https://api.github.com/users/theschoolofai/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/theschoolofai/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/theschoolofai/subscriptions",
+      "organizations_url": "https://api.github.com/users/theschoolofai/orgs",
+      "repos_url": "https://api.github.com/users/theschoolofai/repos",
+      "events_url": "https://api.github.com/users/theschoolofai/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/theschoolofai/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "TSAI review.\n\nDraft approach and test-plan note (teams/05-architecture/lab5/growth/README.md) for G5 design task 3: dense-to-MoE upcycling, depth growth and head handling, expert expansion, strict transfer and optimizer state, eight-GPU stage mapping, and the evidence plan.\n\nSuggestions:\n- The note names two target scales (about 30B total with 8%-10% active, about 100B with 2%-3% active) as coming from \"design task 2\"; mark the source (the brief or the Design 1/2 owner's file) explicitly so this note does not look like it is setting the target.\n- The reliance on TSAI's 28 Nov Muon rule is stated correctly as \"by shape, hybrid\", and the note says G5 still has the older grouping; quote the config or `optim.py` line at revision 8440077f that shows the old grouping, so the follow-up is actionable.\n- The body (line 36, \"Pending \u2014 keep draft\") uses an em-dash; the guide asks for no em-dashes in the text that will end up in a report draft.\n\nThis stays a draft until the code and evidence are in. I review it again when you mark it ready.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/theschoolofai/era-v5-lab/pull/897#pullrequestreview-6096787705",
+    "pull_request_url": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/897",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/theschoolofai/era-v5-lab/pull/897#pullrequestreview-6096787705"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/theschoolofai/era-v5-lab/pulls/897"
+      }
+    },
+    "submitted_at": "2026-11-28T08:37:04Z",
+    "commit_id": "af1b4fdb69e1bb62e685577dd3bbeab78064e75e"
+  }
+]

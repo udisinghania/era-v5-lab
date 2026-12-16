@@ -1,0 +1,21 @@
+.....................................................FF..........................................................
+======================================================================
+FAIL: test_muon_not_silently_adamw (test_week2_model.ConfigTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\g5-week3-frozen-c3\pinned-71bc0fb\teams\05-architecture\tests\test_week2_model.py", line 293, in test_muon_not_silently_adamw
+    self.assertTrue(any("Muon" in e for e in validate(c)))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_muon_rate_and_comparison_remain_pending (test_week2_model.ConfigTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\udisi\Documents\Codex\2026-10-24\students-do-do-your-diagnosis-slice\outputs\g5-week3-frozen-c3\pinned-71bc0fb\teams\05-architecture\tests\test_week2_model.py", line 237, in test_muon_rate_and_comparison_remain_pending
+    self.assertIsNone(c["optim"]["muon_lr"])
+AssertionError: 0.01 is not None
+
+----------------------------------------------------------------------
+Ran 113 tests in 7.374s
+
+FAILED (failures=2)

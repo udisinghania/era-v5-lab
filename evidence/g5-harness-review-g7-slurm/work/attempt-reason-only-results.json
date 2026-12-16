@@ -1,0 +1,10 @@
+{
+  "g8_head": "d852a3c7",
+  "passed": 42,
+  "skipped": 2,
+  "subtests": 14,
+  "runtime": "2.14.1+cpu",
+  "initializer": "IDs and lineage retained; reason absent",
+  "g8_initializer_acceptance": "pending",
+  "production_logger_hold": "unchanged"
+}

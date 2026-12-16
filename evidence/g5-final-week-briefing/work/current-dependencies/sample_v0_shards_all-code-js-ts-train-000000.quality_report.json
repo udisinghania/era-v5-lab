@@ -1,0 +1,82 @@
+{
+  "shard_id": "code-js-ts-train-000000",
+  "rows_read": 85538,
+  "docs_in_shard": 85508,
+  "left_out": {
+    "secret": 28,
+    "empty": 2,
+    "special": 0,
+    "roundtrip": 0
+  },
+  "left_out_docs": {
+    "secret": [
+      "bebc18e7702bfeb9",
+      "5590bc4f61c9f72c",
+      "9835cf7dbb2c2844",
+      "f0eb27a877962933",
+      "ba743873697299dc",
+      "e1669355ebeeebbe",
+      "3eaa80f27dc51236",
+      "ffa26e2fcebe8c6f",
+      "c9c08f072991eab1",
+      "ba3cea2e9545831c",
+      "ef94f8a29562df5d",
+      "a6332b921ad5b0e5",
+      "7692f1f23bd79720",
+      "184c6759a6bfae03",
+      "d649389eb21a61f3",
+      "fdd8b17dd291d16b",
+      "53ecfbbd7f60f93a",
+      "cffa1e687bced3eb",
+      "15ea8a91c7ff96de",
+      "9b9fe45e0d82bc29",
+      "56c82ed8e0340e4d",
+      "8046e2f8b8420140",
+      "4eca712aca838e09",
+      "4e9ca43ceabdb556",
+      "cf63471669086163",
+      "38aeb2b1c8390ac5",
+      "50d97ee8a05f06a1",
+      "91c99470ddd731a8"
+    ],
+    "empty": [
+      "a2ffa5d828d9e9ab",
+      "fff1410ec5527f29"
+    ],
+    "special": [],
+    "roundtrip": []
+  },
+  "tokens_per_char": {
+    "min": 0.121,
+    "median": 0.251,
+    "p99": 0.449,
+    "max": 2.096
+  },
+  "most_tokens_per_char": [
+    {
+      "doc_id": "0057859e498139f6",
+      "n_tokens": 7666,
+      "n_chars": 3657
+    },
+    {
+      "doc_id": "61e6a71ca30c3f08",
+      "n_tokens": 1655,
+      "n_chars": 1410
+    },
+    {
+      "doc_id": "c6e23a1c9c01a0ea",
+      "n_tokens": 402,
+      "n_chars": 390
+    },
+    {
+      "doc_id": "b2a15c35bf895c66",
+      "n_tokens": 2,
+      "n_chars": 2
+    },
+    {
+      "doc_id": "d89d49049667e3c5",
+      "n_tokens": 10461,
+      "n_chars": 10541
+    }
+  ]
+}

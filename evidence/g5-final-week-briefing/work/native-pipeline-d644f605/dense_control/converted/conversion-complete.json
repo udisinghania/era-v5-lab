@@ -1,0 +1,6 @@
+{
+  "status": "PREPARED_NOT_TRAINED",
+  "checkpoint_sha256": "f6be869e12d6009f80b3b5c76a74c7e6e2c0c9bf560428afb11ba37594f88391",
+  "conversion_sha256": "036d7bf5f84739190299cc16e4b2187bc6ee6466313804238fe28e34982dc99e",
+  "identity_sha256": "921d93fe7ae3923f77e4b557edb9ea737d8443a2fd471dc5fc94a431081a8eb1"
+}

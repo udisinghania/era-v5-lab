@@ -1,0 +1,119 @@
+........................................................................ [ 24%]
+........................................................................ [ 48%]
+........................................................................ [ 73%]
+........................................................................ [ 97%]
+......F                                                                  [100%]
+================================== FAILURES ===================================
+_______________ test_restore_test_entry_point_writes_provenance _______________
+
+tmp_path = WindowsPath('C:/Users/udisi/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{eedced89-735f-453c-b05d-62aa4eeb9c90}/Temp/pytest-of-udisi/pytest-0/test_restore_test_entry_point_0')
+
+    def test_restore_test_entry_point_writes_provenance(tmp_path):
+        """Hema's repro: the restore test's manifest now names the commit and the code, from any cwd."""
+        env = {k: v for k, v in os.environ.items() if k != "GIT_SHA"}
+        env["CUDA_VISIBLE_DEVICES"] = ""
+>       subprocess.run([sys.executable, str(TEAM / "jobs" / "restore_test" / "restore_test.py"), "--out",
+                        str(tmp_path / "out")], cwd=tmp_path, env=env, check=True, capture_output=True, timeout=300)
+
+teams\07-infrastructure\ckpt\test_provenance.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = 300, check = True
+popenargs = (['C:\\Python312\\python.exe', 'C:\\Users\\udisi\\Documents\\Codex\\2026-11-21\\g5-ke2-kas-integration-audit\\work\\ka...ndbox.{eedced89-735f-453c-b05d-62aa4eeb9c90}\\Temp\\pytest-of-udisi\\pytest-0\\test_restore_test_entry_point_0\\out'],)
+kwargs = {'cwd': WindowsPath('C:/Users/udisi/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{eedced89-735f-453c...ESS_EXECUTOR_ID': '["1565d456-4796-465e-8b9d-5e63b7f12150","native-browser-plugin"]', ...}, 'stderr': -1, 'stdout': -1}
+process = <Popen: returncode: 1 args: ['C:\\Python312\\python.exe', 'C:\\Users\\udisi\...>
+stdout = b''
+stderr = b'Traceback (most recent call last):\r\n  File "C:\\Users\\udisi\\Documents\\Codex\\2026-11-21\\g5-ke2-kas-integration...om kronecker_embeddings import KroneckerEmbedding\r\nModuleNotFoundError: No module named \'kronecker_embeddings\'\r\n'
+retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['C:\\Python312\\python.exe', 'C:\\Users\\udisi\\Documents\\Codex\\2026-11-21\\g5-ke2-kas-integration-audit\\work\\kas-validation\\teams\\07-infrastructure\\jobs\\restore_test\\restore_test.py', '--out', 'C:\\Users\\udisi\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{eedced89-735f-453c-b05d-62aa4eeb9c90}\\Temp\\pytest-of-udisi\\pytest-0\\test_restore_test_entry_point_0\\out']' returned non-zero exit status 1.
+
+C:\Python312\Lib\subprocess.py:571: CalledProcessError
+============================== warnings summary ===============================
+teams/05-architecture/tests/test_week2_expert_load.py::ExpertLoadTests::test_sampled_training_rows_reach_g8_without_changing_model
+teams/05-architecture/tests/test_week2_kas_v2.py::ModelIntegration::test_team7_step_zero_and_committed_resume_with_real_kas_head
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_step_zero_commit_preserves_training_and_resumes
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_wall_clock_commits_and_bit_equal_resume
+  C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\cuda-test-deps\torch\distributed\checkpoint\state_dict_saver.py:143: UserWarning: torch.distributed is unavailable or uninitialized, assuming the intent is to save in a single process.
+    warnings.warn(
+
+teams/05-architecture/tests/test_week2_expert_load.py::ExpertLoadTests::test_sampled_training_rows_reach_g8_without_changing_model
+  C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\cuda-test-deps\torch\distributed\checkpoint\filesystem.py:116: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+    if tensor.storage().size() != tensor.numel():
+
+teams/05-architecture/tests/test_week2_expert_load.py::ExpertLoadTests::test_sampled_training_rows_reach_g8_without_changing_model
+teams/05-architecture/tests/test_week2_kas_v2.py::ModelIntegration::test_team7_step_zero_and_committed_resume_with_real_kas_head
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_step_zero_commit_preserves_training_and_resumes
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_wall_clock_commits_and_bit_equal_resume
+  C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\cuda-test-deps\torch\distributed\checkpoint\state_dict_loader.py:142: UserWarning: torch.distributed is unavailable or uninitialized, assuming the intent is to load in a single process.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 failed, 294 passed, 9 warnings in 513.60s (0:08:33)

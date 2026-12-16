@@ -1,0 +1,198 @@
+{
+  "commit": "821c82ad",
+  "scope": "ISOLATED_LOCAL_SCREEN_NOT_END_TO_END_OR_QUALITY",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "torch": "2.5.1",
+  "rope_cache": {
+    "correctness": {
+      "output": {
+        "bit_equal": true,
+        "max_abs": 0.0
+      },
+      "input_gradient": {
+        "bit_equal": true,
+        "max_abs": 0.0
+      },
+      "parameter_gradients_bit_equal": true
+    },
+    "baseline": {
+      "round_median_ms": [
+        8.041150023927912,
+        8.290099969599396,
+        8.501099975546822
+      ],
+      "median_ms": 8.290099969599396
+    },
+    "candidate": {
+      "round_median_ms": [
+        7.186750008258969,
+        7.158449996495619,
+        7.283899991307408
+      ],
+      "median_ms": 7.186750008258969
+    },
+    "before_over_after": 1.1535255797227488,
+    "overlap": "G6 already documented RoPE caching in pending step-caches work"
+  },
+  "evaluation_dropout": {
+    "same_object": true,
+    "same_storage": true,
+    "rng_unchanged": true,
+    "verdict": "already zero-copy; no tensor work to optimize"
+  },
+  "fixed_constant_cache": {
+    "correctness": {
+      "logits": {
+        "bit_equal": true,
+        "max_abs": 0.0
+      },
+      "loss": {
+        "bit_equal": true,
+        "max_abs": 0.0
+      },
+      "input_gradient": {
+        "bit_equal": true,
+        "max_abs": 0.0
+      },
+      "parameter_gradients_bit_equal": true
+    },
+    "baseline": {
+      "round_median_ms": [
+        7.40810000570491,
+        7.677400019019842,
+        7.624500023666769
+      ],
+      "median_ms": 7.624500023666769
+    },
+    "candidate": {
+      "round_median_ms": [
+        7.4693000060506165,
+        7.490799995139241,
+        7.5857999618165195
+      ],
+      "median_ms": 7.490799995139241
+    },
+    "before_over_after": 1.0178485647212963,
+    "cache_bytes": 4201492,
+    "warning": "prototype FP32 only; production needs dtype/device/load invalidation and shared-codec policy"
+  },
+  "eval_chunk_sweep": {
+    "scope": "head+loss only, model.eval/no_grad, 1024 fixed synthetic hidden states, vocab131072 width512",
+    "rows": [
+      {
+        "chunk": 128,
+        "timing": {
+          "round_median_ms": [
+            54.70709997462109,
+            55.860400025267154,
+            55.71899999631569
+          ],
+          "median_ms": 55.71899999631569
+        },
+        "peak_extra_bytes": 273681920,
+        "nll": {
+          "bit_equal": false,
+          "max_abs": 1.9073486328125e-06
+        },
+        "nll_sum_abs_diff": 1.9073486328125e-06
+      },
+      {
+        "chunk": 256,
+        "timing": {
+          "round_median_ms": [
+            66.25819997861981,
+            66.40279997373,
+            66.86639995314181
+          ],
+          "median_ms": 66.40279997373
+        },
+        "peak_extra_bytes": 547359744,
+        "nll": {
+          "bit_equal": false,
+          "max_abs": 1.9073486328125e-06
+        },
+        "nll_sum_abs_diff": 1.33514404296875e-05
+      },
+      {
+        "chunk": 512,
+        "timing": {
+          "round_median_ms": [
+            68.9354999922216,
+            68.52889998117462,
+            68.75850004144013
+          ],
+          "median_ms": 68.75850004144013
+        },
+        "peak_extra_bytes": 1094715392,
+        "nll": {
+          "bit_equal": true,
+          "max_abs": 0.0
+        },
+        "nll_sum_abs_diff": 0.0
+      },
+      {
+        "chunk": 1024,
+        "timing": {
+          "round_median_ms": [
+            69.52710001496598,
+            69.29189997026697,
+            69.39479999709874
+          ],
+          "median_ms": 69.39479999709874
+        },
+        "peak_extra_bytes": 2189426688,
+        "nll": {
+          "bit_equal": false,
+          "max_abs": 1.9073486328125e-06
+        },
+        "nll_sum_abs_diff": 1.9073486328125e-06
+      }
+    ],
+    "warning": "not full evaluate timing or heldout BPB; chunk GEMM shapes may change rounding"
+  },
+  "actual_evaluate_integration": {
+    "fixture": "synthetic deterministic hidden-state lookup plus real full-vocabulary KAS head; no transformer cost or quality claim",
+    "rows": [
+      {
+        "chunk": 128,
+        "metrics": {
+          "val/nll_nats": 12190.80645942688,
+          "val/utf8_bytes": 1024,
+          "val/scored_tokens": 1024,
+          "val/bpb": 17.175406272902638,
+          "val/perplexity": 148017.29929354944
+        }
+      },
+      {
+        "chunk": 256,
+        "metrics": {
+          "val/nll_nats": 12190.806463241577,
+          "val/utf8_bytes": 1024,
+          "val/scored_tokens": 1024,
+          "val/bpb": 17.175406278277098,
+          "val/perplexity": 148017.29984495684
+        }
+      },
+      {
+        "chunk": 512,
+        "metrics": {
+          "val/nll_nats": 12190.806484222412,
+          "val/utf8_bytes": 1024,
+          "val/scored_tokens": 1024,
+          "val/bpb": 17.175406307836614,
+          "val/perplexity": 148017.30287769763
+        }
+      },
+      {
+        "chunk": 1024,
+        "metrics": {
+          "val/nll_nats": 12190.80648612976,
+          "val/utf8_bytes": 1024,
+          "val/scored_tokens": 1024,
+          "val/bpb": 17.175406310523844,
+          "val/perplexity": 148017.30315340136
+        }
+      }
+    ]
+  }
+}

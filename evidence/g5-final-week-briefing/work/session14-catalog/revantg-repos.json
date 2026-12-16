@@ -1,0 +1,50 @@
+{
+  "login": "revantg",
+  "contributions": 10,
+  "repositories_checked": 35,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "revantg/tsai-skills",
+      "branch": "main",
+      "score": 5,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/revantg/tsai-skills"
+    },
+    {
+      "repo": "revantg/gpt2-training-loop",
+      "branch": "main",
+      "score": 5,
+      "description": "Session 10 (ERA V5): make a small GPT training loop tell the truth about itself: shapes, a hand-checked gradient, the accumulation bug, grad-norm early warning, honest MFU, and 0.1 in fp32/bf16/fp8",
+      "fork": false,
+      "url": "https://github.com/revantg/gpt2-training-loop"
+    },
+    {
+      "repo": "revantg/india-first-40b-model-design",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 3 assignment: data design for a 40B India-first model. Live: https://india-first-40b.surge.sh/",
+      "fork": false,
+      "url": "https://github.com/revantg/india-first-40b-model-design"
+    },
+    {
+      "repo": "revantg/llm-pre-training-curriculum-mixture",
+      "branch": "master",
+      "score": 5,
+      "description": "TSAI ERA V5 Session 5 data mixture and curriculum specification",
+      "fork": false,
+      "url": "https://github.com/revantg/llm-pre-training-curriculum-mixture"
+    },
+    {
+      "repo": "revantg/kronecker-output-comparison",
+      "branch": "main",
+      "score": 5,
+      "description": "ERA V5 Session 7: trained comparison of BPE, Kronecker-input, and vocabulary-free byte-output language models",
+      "fork": false,
+      "url": "https://github.com/revantg/kronecker-output-comparison"
+    }
+  ],
+  "known": []
+}

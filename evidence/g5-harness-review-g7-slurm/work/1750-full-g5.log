@@ -1,0 +1,44 @@
+........................................................................ [  8%]
+.................s..........................................................................s.................. [ 20%]
+................................ssss........................s........... [ 28%]
+.s...s.................................................................. [ 36%]
+............................................s............................................................................... [ 50%]
+........................................................ [ 57%]
+s................................................. [ 62%]
+.................................................s....s [ 69%]
+sss........................................................... [ 76%]
+......................................................ssF........F.......................... [ 86%]
+.....................................ssss..........s.......... [ 93%]
+Traceback (most recent call last):
+  File "C:\Users\udisi\miniforge3\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\udisi\miniforge3\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\pytest\__main__.py", line 9, in <module>
+    raise SystemExit(_console_main())
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\_pytest\config\__init__.py", line 286, in _console_main
+    code = _main(prog=_get_prog_name(sys.argv))
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\_pytest\config\__init__.py", line 262, in _main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\pluggy\_caller.py", line 197, in __call__
+    return self._hookexec(
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\pluggy\_execution.py", line 195, in _multicall
+    raise exception
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\pluggy\_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\_pytest\main.py", line 380, in pytest_cmdline_main
+    return wrap_session(config, _main)
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\_pytest\main.py", line 368, in wrap_session
+    config.hook.pytest_sessionfinish(
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\pluggy\_caller.py", line 197, in __call__
+    return self._hookexec(
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\pluggy\_execution.py", line 195, in _multicall
+    raise exception
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+    teardown.throw(exception)
+  File "C:\Users\udisi\Documents\Codex\2026-11-28\g5-native-muon-idle-guard\work\venv-current\lib\site-packages\_pytest\logging.py", line 901, in pytest_sessionfinish
+    return (yield)

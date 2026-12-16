@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "synthetic_dead_feature_alarm_triggered": true,
+  "injected_nan_activation_detected": true,
+  "scope": "Native alarm positive controls on disposable tiny CPU model; no distributed crash-recovery test"
+}

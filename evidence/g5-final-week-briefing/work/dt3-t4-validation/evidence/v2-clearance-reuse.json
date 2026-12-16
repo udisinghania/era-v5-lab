@@ -1,0 +1,180 @@
+{
+  "status": "PASS_REUSE_EXISTING_APPROVED_V2_EVIDENCE",
+  "source": "teams/09-evaluation/results/decontam_shards.md",
+  "source_sha256": "acf00f4140c9e114085129720ef7a6a193d5374c16d83ef383d1a0f42eeba29b",
+  "source_url": "https://github.com/theschoolofai/era-v5-lab/blob/main/teams/09-evaluation/results/decontam_shards.md",
+  "scope": "full",
+  "fingerprint_version": "v2",
+  "set_sha256": "2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a",
+  "shards": 41,
+  "documents": 1200725,
+  "flagged": 0,
+  "canary_hits": 0,
+  "checks": [
+    {
+      "shard_id": "code-cpp-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "code-cpp-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "code-go-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "code-go-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "code-java-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "code-java-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "code-js-ts-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "code-js-ts-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "code-python-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "code-python-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "code-rust-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "code-rust-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "en-dclm-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "en-dclm-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "en-fineweb-edu-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "en-fineweb-edu-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "en-nemotroncc-synth-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "en-nemotroncc-synth-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "en-nemotroncc-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "en-nemotroncc-train-000001",
+      "match": true
+    },
+    {
+      "shard_id": "ind-bn-fw2-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-bn-sangraha-v-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-gu-fw2-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-hi-fw2-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-hi-hplt-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-hi-indiccorp-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-hi-sangraha-s-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-hi-sangraha-v-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-kn-fw2-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-kn-sangraha-s-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-kn-sangraha-v-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-mr-fw2-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-mr-sangraha-v-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-sa-fw2-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-ta-sangraha-v-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-te-fw2-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-te-sangraha-s-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "ind-te-sangraha-v-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "math-finemath-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "math-megamath-train-000000",
+      "match": true
+    },
+    {
+      "shard_id": "sci-finepdfs-train-000000",
+      "match": true
+    }
+  ],
+  "note": "Existing G9 receipt rows match all downloaded payload hashes/counts. No new full-corpus scan is needed for unchanged/subset selections of these exact documents under approved v2."
+}

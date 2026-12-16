@@ -1,0 +1,11 @@
+{
+ "world": 1,
+ "pp": 1,
+ "dp": 1,
+ "tp": 1,
+ "zero_stage": 0,
+ "config_sha256": "3b4aa2d478ac9397c6be13818674e836058d3ca6ab60d88973740c835e6e56b3",
+ "torch": "2.5.1",
+ "step": 6,
+ "frozen_sha256": null
+}

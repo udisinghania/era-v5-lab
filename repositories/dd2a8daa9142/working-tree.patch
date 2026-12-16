@@ -1,0 +1,180 @@
+diff --git a/teams/05-architecture/harness/train_week2.py b/teams/05-architecture/harness/train_week2.py
+index 10a500823..78def7bd1 100644
+--- a/teams/05-architecture/harness/train_week2.py
++++ b/teams/05-architecture/harness/train_week2.py
+@@ -30,7 +30,7 @@ from week2.optim import Optimizers, build_optimizer, describe, lr_scale, router_
+ from week2 import tst as tst_mod
+ from week2.team7_checkpoints import CheckpointProgress, write_native_checkpoint
+ from week2.precommit import claim_for_start
+-from week2.attempt import attempt_record
++from week2.attempt import attempt_record, new_attempt_id
+ from week2 import mixture_source
+ 
+ 
+@@ -944,6 +944,7 @@ def main():
+     tokens = 0
+     rollback_events = []
+     source_attempt = None
++    rollback_attempt_id = None
+ 
+     def checkpoint_exit(code, cause, detail):
+         print(detail, file=sys.stderr)
+@@ -991,9 +992,14 @@ def main():
+                         f"The checkpoint has the router on {saved}; this run puts it on {now} "
+                         "(optim.router_adamw_ablation). Its optimizer state cannot carry across: start a fresh run.",
+                     )
++        # Rollback destination identity must be chosen before restore. Finalize
++        # parent/step/reason only after restore, reusing this same invocation ID.
++        if rollback_requested:
++            rollback_attempt_id = new_attempt_id()
+         try:
+             info = checkpointer.restore(
+-                model, optimizers, progress, probe, from_step=args.from_step, allow_env_change=args.resume_allow_change
++                model, optimizers, progress, probe, from_step=args.from_step, allow_env_change=args.resume_allow_change,
++                **({"new_branch": f"rollback-{rollback_attempt_id}"} if rollback_requested else {}),
+             )
+             if info is None:
+                 checkpoint_exit(EXIT_FATAL, "CheckpointError", "No committed Team 7 checkpoint for this run ID")
+@@ -1057,6 +1063,7 @@ def main():
+         rows, completed,
+         "rollback" if rollback_requested else "resume" if checkpoint is not None or args.resume_committed else "fresh",
+         source_attempt, stage_initializer=bool(args.growth_initial or args.puzzle_initial),
++        attempt_id=rollback_attempt_id,
+     )
+     manifest["attempt"] = attempt
+     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
+diff --git a/teams/05-architecture/harness/week2/attempt.py b/teams/05-architecture/harness/week2/attempt.py
+index daf4320ee..437cc665d 100644
+--- a/teams/05-architecture/harness/week2/attempt.py
++++ b/teams/05-architecture/harness/week2/attempt.py
+@@ -4,22 +4,28 @@ from uuid import uuid4
+ import torch.distributed as dist
+ 
+ 
+-def attempt_record(rows, start_step, reason, saved_attempt=None, *, stage_initializer=False):
++def new_attempt_id():
++    """Allocate once per invocation, sharing the ID before any rollback restore."""
++    distributed = dist.is_available() and dist.is_initialized()
++    ids = [uuid4().hex if not distributed or dist.get_rank() == 0 else None]
++    if distributed:
++        dist.broadcast_object_list(ids, src=0)
++    return ids[0]
++
++
++def attempt_record(rows, start_step, reason, saved_attempt=None, *, stage_initializer=False, attempt_id=None):
+     """Describe this invocation without relabeling any restored metrics.
+ 
+     Prefer the last row's producer, not the checkpoint writer (a restore can
+     save without training). With no rows, checkpoint metadata preserves step-zero
+     lineage. Legacy rows without IDs deliberately leave the parent unknown.
+     """
+-    distributed = dist.is_available() and dist.is_initialized()
+-    ids = [uuid4().hex if not distributed or dist.get_rank() == 0 else None]
+-    if distributed:
+-        dist.broadcast_object_list(ids, src=0)
++    invocation_id = attempt_id if attempt_id is not None else new_attempt_id()
+     source = rows[-1] if rows else (saved_attempt or {})
+     parent = source.get("attempt_id") if rows else source.get("id")
+     if not isinstance(parent, str) or not parent:
+         parent = None
+-    record = {"id": ids[0], "parent_id": parent, "start_step": start_step}
++    record = {"id": invocation_id, "parent_id": parent, "start_step": start_step}
+     # Initializers start a new stage. Keep attribution, but do not invent its
+     # reason or mislabel it as a continuation of the previous stage.
+     if not stage_initializer:
+diff --git a/teams/05-architecture/tests/test_week2_attempt.py b/teams/05-architecture/tests/test_week2_attempt.py
+index c933c2cec..4581b389e 100644
+--- a/teams/05-architecture/tests/test_week2_attempt.py
++++ b/teams/05-architecture/tests/test_week2_attempt.py
+@@ -38,6 +38,13 @@ class AttemptRecordTests(unittest.TestCase):
+         self.assertEqual(before[1], random.getstate())
+         self.assertTrue(np.array_equal(before[2][1], np.random.get_state()[1]))
+ 
++    def test_preallocated_rollback_id_is_reused_without_second_uuid_or_broadcast(self):
++        with patch("week2.attempt.new_attempt_id", side_effect=AssertionError("second ID")):
++            record = attempt_record([{"step": 1, "attempt_id": "source"}], 1, "rollback", attempt_id="a" * 32)
++        self.assertEqual(record["id"], "a" * 32)
++        self.assertEqual(record["parent_id"], "source")
++        self.assertEqual(record["reason"], "rollback")
++
+     def test_parent_is_row_producer_not_no_update_checkpoint_writer(self):
+         rows = [{"step": 1, "attempt_id": "producer"}]
+         a = attempt_record(rows, 1, "resume", {"id": "checkpoint-writer"})
+@@ -133,6 +140,47 @@ class AttemptIntegrationTests(unittest.TestCase):
+             self.assertEqual(extra["loader"]["history"]["attempt"], c)
+             self.assertEqual(extra["loader"]["history"]["rows"], rolled_rows)
+ 
++    def test_repeated_rollbacks_get_unique_branches_and_resume_keeps_destination(self):
++        with TemporaryDirectory() as temp, self.trainer(Path(temp)) as (run, committed):
++            root = Path(temp)
++            first, _, _ = run("first", *committed, "--checkpoint-at-start", "--stop-after", "1")
++            later, _, later_state = run("later", *committed, "--resume-committed")
++            store = root / "store/lineage"
++            old = {str(p.relative_to(store)): p.read_bytes() for p in store.rglob("*") if p.is_file()
++                   and p.parts[-1] not in ("latest.json", "commits.jsonl")}
++            r1, _, state1 = run("rollback-one", *committed, "--resume-committed", "--from-step", "1")
++            r2, _, state2 = run("rollback-two", *committed, "--resume-committed", "--from-step", "0")
++            b1, b2 = ("rollback-" + m["attempt"]["id"] for m in (r1, r2))
++            self.assertNotEqual(b1, b2)
++            self.assertEqual(r1["team7_checkpoint"]["branch"], b1)
++            self.assertEqual(r2["team7_checkpoint"]["branch"], b2)
++            # Both restore original main checkpoints, so event counts repeat;
++            # destination identity must not be derived from that count.
++            self.assertEqual(len(r1["rollback_events"]), 1)
++            self.assertEqual(len(r2["rollback_events"]), 1)
++            for m, b in ((r1, b1), (r2, b2)):
++                self.assertEqual(m["rollback_events"][-1]["branch"], b)
++                self.assertTrue(m["rollback_events"][-1]["from_path"].startswith("main/"))
++            for m, state in ((r1, state1), (r2, state2)):
++                self.assertEqual(state["trace"], later_state["trace"])
++                self.assertEqual(m["status"], "DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT")
++                for key in state["model"]:
++                    self.assertTrue(torch.equal(state["model"][key], later_state["model"][key]))
++            entries = [json.loads(line) for line in (store / "commits.jsonl").read_text().splitlines()]
++            self.assertEqual({e["branch"] for e in entries}, {"main", b1, b2})
++            for e in entries:
++                manifest = json.loads((store / e["path"] / "MANIFEST.json").read_text())
++                self.assertEqual(manifest["branch"], e["branch"])
++                self.assertTrue(e["path"].startswith(e["branch"] + "/"))
++            for path, before in old.items():
++                self.assertEqual((store / path).read_bytes(), before)
++            resumed, _, _ = run("resumed", *committed, "--resume-committed")
++            self.assertEqual(resumed["team7_checkpoint"]["branch"], b2)
++            self.assertNotEqual(resumed["attempt"]["id"], r2["attempt"]["id"])
++            self.assertEqual(resumed["attempt"]["reason"], "resume")
++            self.assertEqual(resumed["rollback_events"], r2["rollback_events"])
++            self.assertTrue(json.loads((store / "latest.json").read_text())["path"].startswith(b2 + "/"))
++
+     def test_initializer_policy_keeps_manifest_rows_and_checkpoint_lineage(self):
+         # Exercise the real trainer's initializer metadata policy. Scientific initializer
+         # construction/validation is outside this monitoring-metadata fixture.
+diff --git a/teams/05-architecture/tests/test_week2_rollback.py b/teams/05-architecture/tests/test_week2_rollback.py
+index b69bbee49..07865e054 100644
+--- a/teams/05-architecture/tests/test_week2_rollback.py
++++ b/teams/05-architecture/tests/test_week2_rollback.py
+@@ -149,7 +149,7 @@ class RollbackTests(unittest.TestCase):
+                 record = summary(stopped)['rollback_events'][-1]
+                 self.assertEqual(record['from_path'], source['path'])
+                 self.assertEqual(record['tokens'], sum(row.get('train/scored_tokens', 0) for row in checkpoint['rows']))
+-                self.assertEqual(record['branch'], source['branch'])
++                self.assertEqual(record['branch'], 'rollback-' + json.loads((stopped/'manifest.json').read_text())['attempt']['id'])
+                 self.assertFalse(record['replay_guaranteed'])
+                 self.assertNotIn('skip_batches', record)
+                 # Restore an older step despite newer commits; losses/model match uninterrupted training.
+@@ -159,7 +159,7 @@ class RollbackTests(unittest.TestCase):
+                 self.assertFalse(summary(rolled)['eligible_for_quality_comparison'])
+                 self.assertEqual((store/source['path']/'MANIFEST.json').read_bytes(), source_manifest)
+                 self.assertEqual(summary(rolled)['run_id'], 'rollback')
+-                self.assertEqual({entry['branch'] for entry in entries()}, {'main'})
++                self.assertEqual({entry['branch'] for entry in entries()}, {'main', 'rollback-' + json.loads((rolled/'manifest.json').read_text())['attempt']['id']})
+                 manifest = json.loads((rolled/'manifest.json').read_text())
+                 self.assertEqual(manifest['status'], 'DRAFT_ROLLBACK_NOT_A_QUALITY_RESULT')
+                 self.assertEqual(manifest['team7_checkpoint']['restore']['from_path'], source['path'])
+@@ -168,6 +168,7 @@ class RollbackTests(unittest.TestCase):
+                 self.assertEqual(len((rolled/'losses.txt').read_text().splitlines()), 5)
+                 inherited = run('inherited', *resume)
+                 self.assertEqual(summary(inherited)['rollback_events'], summary(rolled)['rollback_events'])
++                self.assertEqual(json.loads((inherited/'manifest.json').read_text())['team7_checkpoint']['branch'], manifest['team7_checkpoint']['branch'])
+                 native = run('native', '--resume', str(rolled/'checkpoint.pt'))
+                 self.assertEqual(summary(native)['rollback_events'], summary(rolled)['rollback_events'])
+                 for changed in (False, True):

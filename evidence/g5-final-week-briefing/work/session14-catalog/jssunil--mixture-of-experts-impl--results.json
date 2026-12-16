@@ -1,0 +1,226 @@
+{
+  "repo": "jssunil/mixture-of-experts-impl",
+  "path": "results",
+  "url": "https://github.com/jssunil/mixture-of-experts-impl/tree/main/results",
+  "branch": "main",
+  "commit": "59df83f7e058e1ae701195c95d10d9dde12132c9",
+  "items": [
+    {
+      "name": "pilot",
+      "path": "results/pilot",
+      "contentType": "directory"
+    },
+    {
+      "name": "plots",
+      "path": "results/plots",
+      "contentType": "directory"
+    },
+    {
+      "name": "continue_stage.log",
+      "path": "results/continue_stage.log",
+      "contentType": "file"
+    },
+    {
+      "name": "conversion.json",
+      "path": "results/conversion.json",
+      "contentType": "file"
+    },
+    {
+      "name": "dense.csv",
+      "path": "results/dense.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "dense.json",
+      "path": "results/dense.json",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_cont.csv",
+      "path": "results/dense_cont.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_cont.json",
+      "path": "results/dense_cont.json",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_cont_val.csv",
+      "path": "results/dense_cont_val.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_val.csv",
+      "path": "results/dense_val.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_wide.csv",
+      "path": "results/dense_wide.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_wide.json",
+      "path": "results/dense_wide.json",
+      "contentType": "file"
+    },
+    {
+      "name": "dense_wide_val.csv",
+      "path": "results/dense_wide_val.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "diagnose_jump.json",
+      "path": "results/diagnose_jump.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_aux.csv",
+      "path": "results/moe_aux.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_aux.json",
+      "path": "results/moe_aux.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_aux_experts.json",
+      "path": "results/moe_aux_experts.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_aux_experts.md",
+      "path": "results/moe_aux_experts.md",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_aux_load.json",
+      "path": "results/moe_aux_load.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_aux_val.csv",
+      "path": "results/moe_aux_val.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_copy.csv",
+      "path": "results/moe_copy.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_copy.json",
+      "path": "results/moe_copy.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_copy_experts.json",
+      "path": "results/moe_copy_experts.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_copy_experts.md",
+      "path": "results/moe_copy_experts.md",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_copy_load.json",
+      "path": "results/moe_copy_load.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_copy_val.csv",
+      "path": "results/moe_copy_val.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r10.csv",
+      "path": "results/moe_r10.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r10.json",
+      "path": "results/moe_r10.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r10_load.json",
+      "path": "results/moe_r10_load.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r10_val.csv",
+      "path": "results/moe_r10_val.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r25.csv",
+      "path": "results/moe_r25.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r25.json",
+      "path": "results/moe_r25.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r25_load.json",
+      "path": "results/moe_r25_load.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r25_val.csv",
+      "path": "results/moe_r25_val.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r50.csv",
+      "path": "results/moe_r50.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r50.json",
+      "path": "results/moe_r50.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r50_load.json",
+      "path": "results/moe_r50_load.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r50_val.csv",
+      "path": "results/moe_r50_val.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r50z.csv",
+      "path": "results/moe_r50z.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r50z.json",
+      "path": "results/moe_r50z.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r50z_load.json",
+      "path": "results/moe_r50z_load.json",
+      "contentType": "file"
+    },
+    {
+      "name": "moe_r50z_val.csv",
+      "path": "results/moe_r50z_val.csv",
+      "contentType": "file"
+    },
+    {
+      "name": "params.json",
+      "path": "results/params.json",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

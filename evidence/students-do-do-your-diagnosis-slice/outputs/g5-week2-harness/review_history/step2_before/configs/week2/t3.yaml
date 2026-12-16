@@ -1,0 +1,60 @@
+intended:  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  profile: T3  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  source_commit: 5730f972c614619206359937c9befbacb3cb4af6  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  status: baseline_choices_pending  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+model:  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  vocab_size: 131072  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  n_embd: 640  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  n_layer: 10  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  n_head: 10  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  n_kv_head: 2  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  block_size: 2048  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  embedding: g4_raw_ke  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  ke_max_pos: 32  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  activation: swiglu  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  position: rope  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  rope_theta: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  rotary_fraction: 1.0  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  norm_eps: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  head_mode: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  tie_embeddings: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  head_weight_chunk_size: 512  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  reversible: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  mtp: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  mtp_weight: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  attn_impl: eager  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  ce_impl: torch  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  moe:  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+    num_experts: 16  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+    top_k: 2  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+    num_shared: 1  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+    ffn_hidden: 896  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+    bias: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+    dispatch: loop  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+    bias_gamma: 0.0  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+optim:  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  name: adamw  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  lr: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  betas:  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  - 0.9  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  - 0.999  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  eps: 1.0e-08  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  weight_decay: 0.0  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  schedule: constant  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+run:  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  seed: 1234  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  batch_size: 8  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  micro_batch_size: 1  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  dtype: bf16  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  steps: 1221  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  grad_clip: 1.0  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  eval_every_steps: 50  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  compile: false  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  max_time_min: 120  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  flush_every_steps: 10  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+approval:  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  status: pending  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  reference: null  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+evaluation:  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  boundary_policy: bos_then_all_text_tokens_document_isolated  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md
+  approved: false  # source: TSAI test sizes and G5 plan 5730f97; nulls are unresolved choices; new runtime knobs documented in HARNESS_WEEK2.md

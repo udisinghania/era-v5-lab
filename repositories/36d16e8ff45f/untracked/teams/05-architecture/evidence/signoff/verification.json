@@ -1,0 +1,126 @@
+{
+  "revision": "G5-prehandover-signoff",
+  "config_errors": 0,
+  "pending_size_fields": 34,
+  "leaf_settings": 235,
+  "parent_settings": 28,
+  "unit_tests": 104,
+  "unit_tests_exit_code": 0,
+  "skipped_tests": 0,
+  "devices": {
+    "cpu": {
+      "pairs": {
+        "full_b": {
+          "loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          },
+          "total_loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          }
+        },
+        "xai_off": {
+          "loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          },
+          "total_loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          }
+        },
+        "resumed": {
+          "loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          },
+          "total_loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          }
+        }
+      },
+      "strictly_decreasing_ce": true,
+      "strictly_decreasing_total": true,
+      "nan_count": 0,
+      "first_ce": 11.696767171223959,
+      "last_ce": 9.538369920518663,
+      "steps": 30,
+      "gpu": null,
+      "final_model_sha256": "5e18c81a87fea1e96712fd3037c4a00702c17452d526accadb941d9ae40a717c",
+      "source_hashes_match_current": true
+    },
+    "cuda": {
+      "pairs": {
+        "full_b": {
+          "loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          },
+          "total_loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          }
+        },
+        "xai_off": {
+          "loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          },
+          "total_loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          }
+        },
+        "resumed": {
+          "loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          },
+          "total_loss.txt": {
+            "byte_identical": true,
+            "unified_diff": "",
+            "native_git_diff_exit": 0,
+            "native_git_diff_stdout_bytes": 0
+          }
+        }
+      },
+      "strictly_decreasing_ce": true,
+      "strictly_decreasing_total": true,
+      "nan_count": 0,
+      "first_ce": 11.696767171223959,
+      "last_ce": 9.538361443413628,
+      "steps": 30,
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "final_model_sha256": "288d23fc1e6e996d736a374d5ade7386b83c20b78e7430b1ea6f938e3035134b",
+      "source_hashes_match_current": true
+    }
+  },
+  "reversibility_implemented": false,
+  "G4_KE2_delivered": false,
+  "G8_external_logger_integrated": false,
+  "production_runtime_certified": false
+}

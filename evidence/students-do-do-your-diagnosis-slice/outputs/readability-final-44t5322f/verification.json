@@ -1,0 +1,37 @@
+{
+  "base": "2077ea8",
+  "changed": [
+    "teams/05-architecture/harness/check_week2.py",
+    "teams/05-architecture/harness/train_week2.py",
+    "teams/05-architecture/harness/week2/artifacts.py",
+    "teams/05-architecture/harness/week2/config.py",
+    "teams/05-architecture/harness/week2/data.py",
+    "teams/05-architecture/harness/week2/evaluation.py",
+    "teams/05-architecture/harness/week2/model.py",
+    "teams/05-architecture/harness/week2/optim.py",
+    "teams/05-architecture/harness/week2/scoring.py",
+    "teams/05-architecture/tests/test_week2_artifacts.py",
+    "teams/05-architecture/tests/test_week2_attention.py",
+    "teams/05-architecture/tests/test_week2_bpb.py",
+    "teams/05-architecture/tests/test_week2_model.py",
+    "teams/05-architecture/tests/test_week2_optim.py",
+    "teams/05-architecture/tests/test_week2_scoring.py",
+    "teams/05-architecture/tests/test_week2_smoke_defaults.py"
+  ],
+  "runs": {
+    "exp1/lr_1e-3": {
+      "losses": [
+        "0x1.77bd740000000p+3",
+        "0x1.b87b6a0000000p+2"
+      ],
+      "model_hash": "e903b59aa4ca722165243a6b0330d81b646b255f34d7b4cbbcf46a2f003cfb59"
+    },
+    "muon_screen/muon_1e-2": {
+      "losses": [
+        "0x1.77bd740000000p+3",
+        "0x1.1d27dc0000000p+3"
+      ],
+      "model_hash": "a3cbb5b43e796976ce55c9c85fa595d91b0bf6d7d4be7c5169625bf6e889098c"
+    }
+  }
+}

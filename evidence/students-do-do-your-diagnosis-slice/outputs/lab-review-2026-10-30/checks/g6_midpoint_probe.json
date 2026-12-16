@@ -1,0 +1,8 @@
+{
+  "scope": "Fresh controlled CPU FP32 three-layer MoE midpoint probe, custom backward versus ordinary autograd; not a full G6 pytest run or independent FP64 oracle",
+  "output_relative_error": 0.0,
+  "input_gradient_relative_error": 6.667666241355619e-08,
+  "max_parameter_gradient_relative_error": 2.2221399831323652e-07,
+  "reconstruction_error": 1.4949707249911626e-08,
+  "implementation_present": true
+}

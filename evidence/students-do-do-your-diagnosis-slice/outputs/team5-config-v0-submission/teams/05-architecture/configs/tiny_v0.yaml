@@ -1,0 +1,37 @@
+# Fully filled tiny CONTROL config, not TSAI production sizes. Seed 1234.
+# Every leaf is a default followed by its source comment.
+
+model:
+  embedding: "kronecker"  # source: Current user requirement, 25 Oct 2026; reference input implementation only, KE2 contract pending G4.
+  vocab_size: 131072  # source: Actual supplied Brahmic artifact vocabulary; this fixes only the reference-tokenizer contract.
+  pos_dim: 32  # source: Local exact-byte audit: supplied reference tokenizer tokens fit 32 bytes; NOT a claim about incoming KE2.
+  hidden_size: 96  # source: Team 5 minimal low-cost control: 3 heads x 32 channels; not a production model size.
+  layers: 2  # source: Team 5 minimal multi-block routing control; not a production depth.
+  heads: 3  # source: Team 5 32-channel head control at width 96; not a production head count.
+  experts: 2  # source: Team 5 minimal nontrivial routed control; not a production expert count.
+  top_k: 1  # source: Team 5 tiny top-1 reference for simple correctness testing; final routing decision open.
+  intermediate_size: 192  # source: Team 5 2x hidden-width expert control; not a production FFN size.
+  context_length: 64  # source: Team 5 short-window engineering control; not a final context allocation.
+  rope_theta: 10000.0  # source: Team 5 provisional RoPE reference baseline; RoFormer https://arxiv.org/abs/2104.09864; not a frozen architecture choice.
+  norm_eps: 1.0e-05  # source: Team 5 provisional numerical-stability hypothesis for the reference RMSNorm; review in experiments.
+
+training:
+  seed: 1234  # source: Instructor week-1 gate: compare two runs with seed 1234 using empty loss diff.
+  global_batch: 4  # source: Team 5 tiny-control engineering default: permits 1/2/4-rank divisibility; not a final training batch.
+  micro_batch: 1  # source: Team 5 low-memory engineering control; not a production sizing decision.
+  steps: 50  # source: Team 5 short reproducibility control; no model-capability claim.
+  learning_rate: 0.0003  # source: Team 5 new provisional tiny-run hypothesis; validate stability independently; not tuned or lab-approved.
+  beta1: 0.9  # source: PyTorch 2.5.1 AdamW constructor default; https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py
+  beta2: 0.999  # source: PyTorch 2.5.1 AdamW constructor default; https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py
+  eps: 1.0e-08  # source: PyTorch 2.5.1 AdamW constructor default; https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py
+  weight_decay: 0.01  # source: PyTorch 2.5.1 AdamW constructor default; https://github.com/pytorch/pytorch/blob/v2.5.1/torch/optim/adamw.py
+  gradient_clip: 0.5  # source: Team 5 new provisional conservative clipping hypothesis for the tiny control; measure before adoption.
+  router_aux_coefficient: 0.01  # source: Team 5 provisional balancing strength; top-1 balancing formulation inspired by https://arxiv.org/abs/2101.03961, not a full recipe.
+  precision: "fp32"  # source: Team 5 deterministic reference control before lower-precision experiments.
+  schedule: "constant"  # source: Team 5 short-run control; no inherited warmup/decay schedule.
+  eval_every: 10  # source: Team 5 collect five evaluation events during the 50-step reference.
+  eval_windows: 32  # source: Team 5 fixed held-out engineering subset; not full multilingual evaluation.
+  flush_every: 10  # source: Current G8 requirement: writer flushes every 10 steps.
+
+tokenizer:
+  identifier: "theschoolofai/BrahmicTokenizer-131K"  # source: Current user requirement and local tokenizer README; pin actual artifact fingerprint in each run.

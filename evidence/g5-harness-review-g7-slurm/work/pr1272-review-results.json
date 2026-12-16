@@ -1,0 +1,16 @@
+{
+  "pr": 1272,
+  "head": "261915caf7693f17e5f0502b4bfe4cf2406ed11b",
+  "main": "0a98dcbd7f713557b9cec76e8495267d40f186ce",
+  "merge": "clean",
+  "tests": {
+    "linux_queue_passed": 59,
+    "g5_precommit_passed": 9,
+    "g5_precommit_subtests": 2,
+    "monitoring_passed": 8,
+    "torch": "2.14.1+cpu"
+  },
+  "limitation": "Combined Linux monitoring/health collection failed because Linux NumPy unavailable; monitoring rerun on Windows CPU passed; health not rerun. No target Slurm/CUDA/S3 validation.",
+  "blocker": "TSAI-required real Checkpointer plus claim_for_start five-case joint test is not committed.",
+  "minor": "Runbook still describes merged PR847 as draft."
+}

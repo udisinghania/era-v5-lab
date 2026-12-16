@@ -1,0 +1,190 @@
+=== PDF PAGE 1 ===
+A single graphics card has a fixed amount of memory. The largest cards
+available to us hold 80 GB. Our model has about 30 billion numbers in it, and
+every one of those numbers has to be stored somewhere while the model is
+being trained. This session is about what happens when the thing you are
+training is larger than the machine you are training it on.
+Start with the arithmetic, because it settles the question quickly. Each weight
+in the model carries more than just itself. It carries a record of how it should
+change, a high-accuracy copy of itself, and two running averages that the
+training procedure keeps between steps.
+Session 12: Distributed Trining I,
+Dt Prllel nd ZeRO
+1. Introduction
+C o u r s e s
+E R A
+V 5
+S e s s i o n  1 2  -  D i s t r i b u t e d  T r  i n i n g  I ,  D  t   P  r  l l e l   n d
+Z e R O
+Tble of Contents
+Mrk Complete
+9/16/26, 8:12 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 1/31
+
+=== PDF PAGE 13 ===
+Look again at what data parallelism stores. Every GPU holds the full 16 bytes
+for every weight, and the copies are identical. Eight GPUs therefore hold
+eight identical copies of 447 GiB of state, which is 3,576 GiB of memory to
+store 447 GiB of information.
+Most of that is never needed in eight places. During the update, each GPU
+applies the same average to the same weights and produces the same
+answer, so seven of the eight are repeating work already being done. The
+idea is to give each GPU responsibility for one slice of the weights, let it keep
+only the state for that slice, and have it fetch anything else it needs when it
+needs it. Every GPU receives a different slice, so all eight hold the same
+amount of state and none of them sits idle.
+That idea is called ZeRO, which stands for Zero Redundancy Optimizer. It
+was published by Microsoft in 2019. It describes an arrangement of storage,
+and Section 9 covers the software that implements it.
+The detail. ZeRO is applied in three stages, and each stage removes one
+more class of duplicated state.
+Stage 1 splits the optimizer state, which is the 32-bit weight copy and the two
+running averages, twelve of the sixteen bytes. Each GPU keeps one slice and
+updates only that slice. The updated slices are then shared out so every GPU
+has the current weights again.
+Stage 2 splits the gradients as well. A GPU only ever needs the gradients for
+the slice of weights it is responsible for updating, so the others are discarded
+as soon as they have been sent where they are needed.
+. ZeRO Stges 1, 2 nd 
+9/16/26, 8:12 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 13/31
+
+=== PDF PAGE 14 ===
+Stage 3 splits the weights themselves. Each GPU stores one slice of the
+model. When the forward pass reaches a layer, the GPUs collect that layer's
+weights from each other, use them, and discard them again immediately.
+BYTES PER WEIGHT, 8
+GPUS
+0B MODEL PER
+GPU COMMUNICATION
+data
+parallelism 16.00 447.0 GiB 2P
+ZeRO-1 5.50 153.7 GiB 2P
+ZeRO-2 3.75 104.8 GiB 2P
+ZeRO-3 2.00 55.9 GiB 3P
+Stages 1 and 2 return ten of the sixteen bytes at the communication volume
+data parallelism was already paying. The reason is the equivalence from
+Section 4. Data parallelism performs an all-reduce, which is internally a
+reduce-scatter and an all-gather. Stages 1 and 2 perform those same two
+phases and simply keep the intermediate slice instead of discarding it. Stage
+3 adds a further all-gather of the weights in the forward pass and again in the
+backward pass, which raises the total from 2P to 3P.
+Crry this forwrd: stges 1 nd 2 cost nothing extr in
+communiction, nd stge  costs hlf s much gin.
+9/16/26, 8:12 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 14/31
+
+=== PDF PAGE 15 ===
+ 
+ZeRO stges. Eight GPUs nd eight weights, where GPU k owns
+weight k. Step through the stges nd count the solid cells in one GPU
+box. The division shown beneth the figure produces the bytes per
+weight from tht count.
+9/16/26, 8:12 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 15/31
+
+=== PDF PAGE 16 ===
+Applying the table above to our own model narrows the choice to two
+arrangements.
+8 GPUS 1 GPUS 2 GPUS  GPUS
+data parallelism 447.0 GiB 447.0 GiB 447.0 GiB 447.0 GiB
+ZeRO-1 153.7 GiB 132.7 GiB 122.2 GiB 117.0 GiB
+ZeRO-2 104.8 GiB 80.3 GiB 68.1 GiB 62.0 GiB
+ZeRO-3 55.9 GiB 27.9 GiB 14.0 GiB 7.0 GiB
+A card holds 74.5 GiB. Data parallelism and ZeRO-1 never fit, at any number
+of GPUs. Both leave the weights and the gradients replicated on every card,
+which is four bytes per weight. Four bytes across 30 billion weights is 111.8
+GiB, and that figure is the same on one card as on a thousand. ZeRO-2 fits
+from 32 GPUs upward. ZeRO-3 fits from 8.
+That floor is set by the model size alone. Four bytes per weight fills a 74.5 GiB
+card exactly at 20 billion parameters, so a 20B model sits on the boundary
+and our 30B model sits past it. Dragging the model size in the widget below
+crosses that line.
+7. The Memory Ldder
+9/16/26, 8:12 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 16/31
+
+=== PDF PAGE 17 ===
+The detail. Those figures cover the training state only. Activations are
+additional, and their size is set by the batch size and the sequence length.
+Room has to be left for them, which pushes the practical threshold above
+what the table alone suggests. The common technique for controlling
+activation memory is to discard intermediate results during the forward pass
+and recompute them during the backward pass, at a cost of roughly 30
+percent more compute.
+Crry this forwrd: t 0 billion prmeters the choice is between
+ZeRO-2 on mny GPUs nd ZeRO- on fewer, becuse the
+rrngements below them do not fit t ll.
+9/16/26, 8:12 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 17/31
+
+=== PDF PAGE 27 ===
+The previous run, LightningLM v0.1, used DeepSpeed at ZeRO stage 2. The
+configuration is worth reading because it records a set of decisions made
+under real constraints.
+SETTING VALUE
+stage 2
+arithmetic format bf16
+sequences per GPU 2
+accumulation steps 2
+global batch 32, which resolves to 8 GPUs
+peak learning rate 3e-4 with 500 warmup steps
+weight decay 0.0
+gradient clipping 1.0
+bucket sizes 2e8 bytes
+The detail. Three of those entries are the interesting ones. overlap_comm
+was enabled, which is the technique of Section 10. round_robin_gradients
+was enabled, and it appears in the filename of the configuration as an out-of-
+12. Wht V Rn
+9/16/26, 8:12 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 27/31
+
+=== PDF PAGE 28 ===
+memory fix, which records that the run hit a memory ceiling and was rescued
+by changing the order in which gradient buckets were assigned. Weight
+decay was set to zero, which was a deliberate choice for that architecture.
+A stage 3 configuration exists in the same repository, with offload of both the
+optimizer state and the parameters to system memory. It was verified on four
+16 GB cards and it never ran the production model.
+Crry this forwrd: the previous run reched stge 2 on eight GPUs
+nd never needed stge , nd our model is lrge enough tht this is
+no longer the cse.
+Three things follow from the arithmetic in this session.
+Our model does not fit under data parallelism or under ZeRO-1 at any world
+size, so the starting point is ZeRO-2 from 32 GPUs or ZeRO-3 from 8.
+Communication is measured as a fraction of step time and logged from the
+first step, because Section 5 shows that fraction rising as the hardware gets
+1. V5 Decisions
+9/16/26, 8:12 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 28/31
+
+=== PDF PAGE 29 ===
+faster. Gradient bucketing and overlap are enabled from the start, since they
+reduce the fraction without reducing the volume.
+Four questions remain open.
+QUESTION WHAT WOULD SETTLE IT
+ZeRO-2 on 32 GPUs,
+or ZeRO-3 on 8?
+A measured step time for both on our real architecture,
+with activation memory included.
+How many GPUs per
+node, and how many
+nodes?
+Section 5 shows a nine-fold difference between the
+two interconnects, so the answer follows from how
+much traffic can be kept inside a node.
+Is 8-bit arithmetic
+committed from the
+start?
+A short run in bf16 and in MXFP8 on the same
+architecture, comparing loss and step time. This
+commits us to Blackwell hardware.
+Does any state go to
+system memory?
+Whether the run is memory-bound or communication-
+bound once the stage is chosen.
+Work with your agents and create a simple 32 virtual GPUs (can be your CPU
+threads or Colab GPU). Then write a demo model that runs on top of these.
+1. Assignment
+9/16/26, 8:12 PM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms12nq9x5m0t7a4yr8gh/lesson 29/31

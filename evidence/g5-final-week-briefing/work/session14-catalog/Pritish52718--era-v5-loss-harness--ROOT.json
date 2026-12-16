@@ -1,0 +1,31 @@
+{
+  "repo": "Pritish52718/era-v5-loss-harness",
+  "path": "",
+  "url": "https://github.com/Pritish52718/era-v5-loss-harness/tree/main",
+  "branch": "main",
+  "commit": "ac35668f26a2da1c671554343c20f905d3ba257c",
+  "items": [
+    {
+      "name": "figures",
+      "path": "figures",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "loss_harness.ipynb",
+      "path": "loss_harness.ipynb",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

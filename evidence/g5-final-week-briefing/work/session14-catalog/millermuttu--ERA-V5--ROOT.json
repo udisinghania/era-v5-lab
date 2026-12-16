@@ -1,0 +1,137 @@
+{
+  "repo": "millermuttu/ERA-V5",
+  "path": "",
+  "url": "https://github.com/millermuttu/ERA-V5/tree/master",
+  "branch": "master",
+  "commit": "10295e696c1e80e2e24f85657ef7d774b77ff04b",
+  "items": [
+    {
+      "name": ".github/workflows",
+      "path": ".github/workflows",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "CAP/reference",
+      "path": "CAP/reference",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session1",
+      "path": "Session1",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session10",
+      "path": "Session10",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session11",
+      "path": "Session11",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session12/reference",
+      "path": "Session12/reference",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session13",
+      "path": "Session13",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session14",
+      "path": "Session14",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session15/reference",
+      "path": "Session15/reference",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session16/reference",
+      "path": "Session16/reference",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "Session2",
+      "path": "Session2",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session3",
+      "path": "Session3",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session4",
+      "path": "Session4",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session5",
+      "path": "Session5",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session6",
+      "path": "Session6",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session7",
+      "path": "Session7",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session8",
+      "path": "Session8",
+      "contentType": "directory"
+    },
+    {
+      "name": "Session9/reference",
+      "path": "Session9/reference",
+      "contentType": "directory",
+      "hasSimplifiedPath": true
+    },
+    {
+      "name": "openspec",
+      "path": "openspec",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "AGENTS.md",
+      "path": "AGENTS.md",
+      "contentType": "file"
+    },
+    {
+      "name": "CLAUDE.md",
+      "path": "CLAUDE.md",
+      "contentType": "file"
+    },
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

@@ -1,0 +1,914 @@
+{
+ "async_save": true,
+ "branch": "main",
+ "committed_at": 1795461093.8624377,
+ "env": {
+  "code_sha256": "1040c0c64817581ba48bcb2c7748e0098c0921162029289451b212ab1594e1a1",
+  "config_sha256": "2c7af19359f58f44e228ca5730143edfc737816780c9f7d8dd02348919465eaf",
+  "cuda": "none",
+  "embedding_policy_id": "none",
+  "git_dirty": true,
+  "git_sha": "e199fad8e7dfe70072fee173b67229fd5ba4363a",
+  "git_sha_source": "git",
+  "image_digest": "unknown",
+  "nccl": "none",
+  "numpy": "2.2.5",
+  "omp_num_threads": "1",
+  "python": "3.12.5",
+  "tokenizer_sha": "unknown",
+  "torch": "2.5.1+cpu"
+ },
+ "files": {
+  ".metadata": {
+   "bytes": 36568,
+   "sha256": "73cd50e82584975ff5cf797141ae3db738c0eb3ad48b9ce886472d2759e5ddc9"
+  },
+  "__0_0.distcp": {
+   "bytes": 109809368,
+   "sha256": "9644d19cdd01ebff7e66a99714d6e7c925437aa129b47e5ab1dea644d94d0d80"
+  },
+  "extra_rank0.json": {
+   "bytes": 37537,
+   "sha256": "6effb7213dc16c2dc36b099e7805bde7db602f1e66b4cc149a2088275bee60a3"
+  }
+ },
+ "frozen": {
+  "codec.G": "10181fe0-05d67795",
+  "codec.Phi": "19782862-1fec8cdc",
+  "embedding.lengths": "43e9239b-06790ac2",
+  "embedding.rows": "63e75972-523b504f"
+ },
+ "keys": {
+  "model.blocks.0.attn.k.weight": [
+   [
+    16,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.attn.o.weight": [
+   [
+    32,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.attn.q.weight": [
+   [
+    32,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.attn.v.weight": [
+   [
+    16,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.0.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.0.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.0.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.1.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.1.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.1.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.2.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.2.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.2.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.3.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.3.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.experts.3.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.router.weight": [
+   [
+    4,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.router_bias": [
+   [
+    4
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.shared.0.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.shared.0.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.moe.shared.0.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.n1.weight": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.0.n2.weight": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.k.weight": [
+   [
+    16,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.o.weight": [
+   [
+    32,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.q.weight": [
+   [
+    32,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.attn.v.weight": [
+   [
+    16,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.0.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.0.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.0.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.1.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.1.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.1.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.2.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.2.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.2.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.3.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.3.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.experts.3.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.router.weight": [
+   [
+    4,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.router_bias": [
+   [
+    4
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.shared.0.down.weight": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.shared.0.gate.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.moe.shared.0.up.weight": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.n1.weight": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.blocks.1.n2.weight": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.codec.G": [
+   [
+    256,
+    64
+   ],
+   "torch.float64"
+  ],
+  "model.codec.Phi": [
+   [
+    32,
+    32
+   ],
+   "torch.float64"
+  ],
+  "model.embedding.lengths": [
+   [
+    131072
+   ],
+   "torch.int64"
+  ],
+  "model.embedding.projection.weight": [
+   [
+    32,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "model.embedding.rows": [
+   [
+    131072,
+    32
+   ],
+   "torch.uint8"
+  ],
+  "model.head.W_out": [
+   [
+    32,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "model.head.beta": [
+   [
+    33
+   ],
+   "torch.float32"
+  ],
+  "model.head.tok_c": [
+   [
+    64,
+    32
+   ],
+   "torch.float32"
+  ],
+  "model.head.tok_u": [
+   [
+    131072,
+    64
+   ],
+   "torch.float32"
+  ],
+  "model.head.unigram": [
+   [
+    131072
+   ],
+   "torch.float32"
+  ],
+  "model.norm.weight": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.k.weight.buf": [
+   [
+    16,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.o.weight.buf": [
+   [
+    32,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.q.weight.buf": [
+   [
+    32,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.attn.v.weight.buf": [
+   [
+    16,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.0.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.0.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.0.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.1.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.1.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.1.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.2.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.2.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.2.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.3.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.3.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.experts.3.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.router.weight.buf": [
+   [
+    4,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.shared.0.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.shared.0.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.moe.shared.0.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n1.weight.exp_avg": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n1.weight.exp_avg_sq": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n2.weight.exp_avg": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n2.weight.exp_avg_sq": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.0.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.k.weight.buf": [
+   [
+    16,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.o.weight.buf": [
+   [
+    32,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.q.weight.buf": [
+   [
+    32,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.attn.v.weight.buf": [
+   [
+    16,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.0.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.0.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.0.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.1.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.1.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.1.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.2.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.2.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.2.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.3.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.3.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.experts.3.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.router.weight.buf": [
+   [
+    4,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.shared.0.down.weight.buf": [
+   [
+    32,
+    48
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.shared.0.gate.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.moe.shared.0.up.weight.buf": [
+   [
+    48,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n1.weight.exp_avg": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n1.weight.exp_avg_sq": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n1.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n2.weight.exp_avg": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n2.weight.exp_avg_sq": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.blocks.1.n2.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.embedding.projection.weight.exp_avg": [
+   [
+    32,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.embedding.projection.weight.exp_avg_sq": [
+   [
+    32,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.embedding.projection.weight.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.W_out.exp_avg": [
+   [
+    32,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.W_out.exp_avg_sq": [
+   [
+    32,
+    2048
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.W_out.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.beta.exp_avg": [
+   [
+    33
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.beta.exp_avg_sq": [
+   [
+    33
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.beta.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_c.exp_avg": [
+   [
+    64,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_c.exp_avg_sq": [
+   [
+    64,
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_c.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_u.exp_avg": [
+   [
+    131072,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_u.exp_avg_sq": [
+   [
+    131072,
+    64
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.tok_u.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.head.unigram.exp_avg": [
+   [
+    131072
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.unigram.exp_avg_sq": [
+   [
+    131072
+   ],
+   "torch.float32"
+  ],
+  "optim.state.head.unigram.step": [
+   [],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.exp_avg": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.exp_avg_sq": [
+   [
+    32
+   ],
+   "torch.float32"
+  ],
+  "optim.state.norm.weight.step": [
+   [],
+   "torch.float32"
+  ]
+ },
+ "loader_global": true,
+ "next_batch": {
+  "position": 1,
+  "sha256": "b71f8981239ea7959e6c95ca6d921abfeab90f97df63e1988d139e371fbb4560"
+ },
+ "probe_loss": {
+  "cpu": "40661a3400000000"
+ },
+ "reason": "final",
+ "run_id": "kas-v2-cli",
+ "schema": "v5-ckpt/2",
+ "stall_s": 8.016,
+ "state_digest": "f472b0b461fa0d48f5764ec8fd8f6a56e31f528d03a5a3f8c9e4d814ab791b09",
+ "step": 3,
+ "store": "local",
+ "tokens": 18,
+ "total_bytes": 109883473,
+ "world_size": 1
+}

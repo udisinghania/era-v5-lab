@@ -1,0 +1,56 @@
+{
+  "model.reversible": {
+    "owner": "G5 lead / TSAI",
+    "supported": [
+      false
+    ],
+    "note": "true preserved as an explicit unsupported choice, not silently replaced"
+  },
+  "model.mtp": {
+    "owner": "G5 lead",
+    "supported": [
+      true,
+      false
+    ]
+  },
+  "model.mtp_weight": {
+    "owner": "G5 lead",
+    "note": "required only when MTP enabled"
+  },
+  "model.expert_bias": {
+    "owner": "G5 lead / G6",
+    "supported": [
+      true,
+      false
+    ]
+  },
+  "model.rope_theta": {
+    "owner": "G5 lead / attention owner",
+    "note": "finite positive number"
+  },
+  "model.head_mode": {
+    "owner": "G5 lead / G4 / EXP-5",
+    "supported": [
+      "untied_dense",
+      "projected_ke2_tied"
+    ],
+    "note": "Neither option is asserted to be the approved tied baseline"
+  },
+  "model.moe.bias_gamma": {
+    "owner": "G5 lead / G6",
+    "supported": [
+      0.0
+    ],
+    "note": "dynamic bias controller not implemented; nonzero fails"
+  },
+  "evaluation.boundary_policy": {
+    "owner": "data owner / G5 lead",
+    "supported": [
+      "bos_document_chunk_previous_token"
+    ]
+  },
+  "optim.lr": {
+    "owner": "experiment owner",
+    "note": "explicit experiment value, no inherited timing LR"
+  }
+}

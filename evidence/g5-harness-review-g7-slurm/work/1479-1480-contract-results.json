@@ -1,0 +1,74 @@
+{
+  "first": {
+    "g5_reason": "fresh",
+    "g5_start_step": 0,
+    "g5_producer_ids": 1,
+    "g8_has_producer_id": false,
+    "g8_uses_manifest_uuid": false,
+    "rollback_count": 0,
+    "g8_new_rollback": 0,
+    "g8_inserted_steps": [
+      0,
+      1
+    ]
+  },
+  "later": {
+    "g5_reason": "resume",
+    "g5_start_step": 1,
+    "g5_producer_ids": 2,
+    "g8_has_producer_id": false,
+    "g8_uses_manifest_uuid": false,
+    "rollback_count": 0,
+    "g8_new_rollback": 0,
+    "g8_inserted_steps": [
+      2,
+      3
+    ]
+  },
+  "rollback-one": {
+    "g5_reason": "rollback",
+    "g5_start_step": 1,
+    "g5_producer_ids": 2,
+    "g8_has_producer_id": false,
+    "g8_uses_manifest_uuid": false,
+    "rollback_count": 1,
+    "g8_new_rollback": 1,
+    "g8_inserted_steps": [
+      2,
+      3
+    ]
+  },
+  "rollback-two": {
+    "g5_reason": "rollback",
+    "g5_start_step": 0,
+    "g5_producer_ids": 2,
+    "g8_has_producer_id": false,
+    "g8_uses_manifest_uuid": false,
+    "rollback_count": 1,
+    "g8_new_rollback": 0,
+    "g8_inserted_steps": [
+      1
+    ]
+  },
+  "old_branch_score_after_retraining": {
+    "expected_surviving_eval_step": 411,
+    "observed_eval_step": 959,
+    "old_score_step": 959
+  },
+  "validation": {
+    "combined_merge": "clean",
+    "windows_targeted": {
+      "passed": 123,
+      "failed": 4,
+      "skipped": 5,
+      "failures": "newline/path-sensitive watcher fixtures"
+    },
+    "linux_watcher_lag_panel": {
+      "passed": 80,
+      "skipped": 4,
+      "failed": 0
+    },
+    "live_clickhouse": false,
+    "pr_changes": false
+  }
+}

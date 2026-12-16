@@ -1,0 +1,33 @@
+For Our reference model, per token, in 16-bit:
+KV
+HEADS
+CACHE PER
+TOKEN
+ONE 2,78-TOKEN
+SEQUENCE
+full multi-head attention 32 768 KiB 24 GiB
+Our reference model
+(GQA) 4 96 KiB 3 GiB
+multi-query attention 1 24 KiB 0.75 GiB
+So 4 KV heads cut the cache by 8×. The same card can serve 8× more
+sequences, or 8× longer ones.
+Why 4 and not 1. Multi-query attention, with one KV head for everyone, saves
+the most memory but costs quality. The GQA paper (Ainslie et al., 2023)
+showed that a small number of KV groups recovers almost all of full attention's
+quality while keeping almost all of the memory saving. Four to eight groups is
+the common choice now: Llama 3 uses 8, Qwen3-30B-A3B uses 4.
+It also saves parameters. The K and V projections are 2 × 2,048 × 512 = 2.1M
+per layer. With 32 KV heads they would be 16.8M.
+One detail that looks odd. 32 query heads × 128 dimensions = 4,096, which is
+wider than the hidden size of 2,048. Qwen3 does this on purpose: the query
+projection widens 2,048 to 4,096, and the output projection brings it back. So
+the heads are not a slice of the hidden size here, which is why the attention
+parameters come to 18.87M per layer rather than a figure you would get from
+2,048 alone.
+One practical constraint. The KV-head count also limits tensor parallelism. With
+4 KV heads, splitting attention across 4 GPUs puts one KV head on each, and
+splitting across 8 forces copies. Our layout uses expert parallelism and no
+tensor parallelism, so this doesn't bite here.
+2 (K and V)×4 heads×128×2 bytes×48 layers=96 KiB
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 4/53

@@ -1,0 +1,19 @@
+A micro-batch is the group of sequences one GPU processes in one forward
+and backward pass.
+Expert parallelism places different experts on different GPUs. It is written with
+its degree, for example EP = 8.
+An all-to-all is a communication step in which every GPU sends a different
+piece of data to every other GPU. Dispatch is the all-to-all that sends tokens to
+their experts. Combine is the all-to-all that brings the results back.
+Crry this forwrd: n expert is  smll feed-forwrd network, the router
+scores ll of them for every token, nd top-k keeps the best few.
+A standard layer runs attention and then one feed-forward network. A mixture-
+of-experts layer keeps the attention exactly as it is and replaces the feed-
+forward network with a router and a set of experts.
+                    one token, 2,048 numbers wide
+                                │
+                                ▼
+                   ┌───────────  ROUTER ───────────┐
+. The Mixture-of-Experts Lyer
+9/26/26, 9:50 AM Axiom — Learning OS
+https://axiom.theschoolofai.in/courses/cmq97i5kn032208o8xu5dab4q/sessions/cms14nr1z7o2v9c6at0jk/lesson 8/53

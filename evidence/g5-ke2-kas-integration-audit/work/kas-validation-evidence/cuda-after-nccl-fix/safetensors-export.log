@@ -1,0 +1,13 @@
+{
+  "step": 3,
+  "strict_load": true,
+  "native_model_hash": "759addd5a9eb1d4343c60d9e701b4ca305a340937737f8ff7b82433b5487e215",
+  "exported_model_hash": "759addd5a9eb1d4343c60d9e701b4ca305a340937737f8ff7b82433b5487e215",
+  "weights_match": true,
+  "saved_probe_devices": [
+    "cuda:NVIDIA GeForce RTX 3070 Laptop GPU"
+  ],
+  "export_probe_device": "cpu",
+  "same_device_probe_available": false,
+  "scope": "Team 7 safetensors weight exchange, not a G12 folded HF export"
+}

@@ -1,0 +1,5 @@
+import pathlib
+r=pathlib.Path('outputs/team5-week1-audited-v3/teams/05-architecture')
+p=r/'harness/check_config.py';s=p.read_text(encoding='utf8').replace("    labels=cur['domain_labels'];", "    require(t['precision']=='fp32' and c['model']['residual']=='standard','unsupported precision/residual reference')\n    require(0<c['model']['norm_eps']<=0.001 and 0<opt['adamw']['eps']<=0.001 and 0<opt['muon']['eps']<=0.001,'invalid numerical epsilon')\n    require(c['embedding']['type']=='kronecker' and opt['policy'] in ('adamw','muon_adamw'),'unsupported embedding/optimizer')\n    def finite(obj):\n        if isinstance(obj,dict):return all(finite(v) for v in obj.values())\n        if isinstance(obj,list):return all(finite(v) for v in obj)\n        return not isinstance(obj,float) or math.isfinite(obj)\n    require(finite(c),'nonfinite config value')\n    labels=cur['domain_labels'];")
+p.write_text(s,encoding='utf8')
+p=r/'harness/model.py';s=p.read_text(encoding='utf8').replace('F.linear(h,self.embedding(token_ids))',"F.linear(h,self.embedding(token_ids)*self.c['embedding']['output_scale'])");p.write_text(s,encoding='utf8')

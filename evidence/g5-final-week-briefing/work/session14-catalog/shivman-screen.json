@@ -1,0 +1,103 @@
+{
+  "login": "shivman",
+  "contributions": 31,
+  "candidate_repositories": 13,
+  "repositories_screened": [
+    {
+      "repo": "shivman/linear-to-moe-A14ERAV5",
+      "error": null,
+      "url": "https://github.com/shivman/linear-to-moe-A14ERAV5/tree/main"
+    },
+    {
+      "repo": "shivman/reversible-20m-A13ERAV5",
+      "error": null,
+      "url": "https://github.com/shivman/reversible-20m-A13ERAV5/tree/main"
+    },
+    {
+      "repo": "shivman/zero-32-virtual-gpus-A12ERAV5",
+      "error": null,
+      "url": "https://github.com/shivman/zero-32-virtual-gpus-A12ERAV5/tree/main"
+    },
+    {
+      "repo": "shivman/adam-by-hand-A11ERAV5",
+      "error": null,
+      "url": "https://github.com/shivman/adam-by-hand-A11ERAV5/tree/main"
+    },
+    {
+      "repo": "shivman/truth-telling-loop-A10ERAV5",
+      "error": null,
+      "url": "https://github.com/shivman/truth-telling-loop-A10ERAV5/tree/main"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "shivman/linear-to-moe-A14ERAV5",
+      "path": "",
+      "url": "https://github.com/shivman/linear-to-moe-A14ERAV5/tree/main",
+      "branch": "main",
+      "commit": "fd60f43535e030cb7622ef4dc4e20837cb180278",
+      "items": [
+        {
+          "name": "data",
+          "path": "data",
+          "contentType": "directory"
+        },
+        {
+          "name": "figures",
+          "path": "figures",
+          "contentType": "directory"
+        },
+        {
+          "name": "logs",
+          "path": "logs",
+          "contentType": "directory"
+        },
+        {
+          "name": ".gitignore",
+          "path": ".gitignore",
+          "contentType": "file"
+        },
+        {
+          "name": "README.md",
+          "path": "README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "extras.py",
+          "path": "extras.py",
+          "contentType": "file"
+        },
+        {
+          "name": "moe_loop.py",
+          "path": "moe_loop.py",
+          "contentType": "file"
+        },
+        {
+          "name": "requirements.txt",
+          "path": "requirements.txt",
+          "contentType": "file"
+        },
+        {
+          "name": "results.json",
+          "path": "results.json",
+          "contentType": "file"
+        },
+        {
+          "name": "results_extras.json",
+          "path": "results_extras.json",
+          "contentType": "file"
+        },
+        {
+          "name": "session14_linear_to_moe.ipynb",
+          "path": "session14_linear_to_moe.ipynb",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

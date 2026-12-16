@@ -1,0 +1,8 @@
+{
+  "loss_trace_byte_identical": true,
+  "final_model_sha256_identical": true,
+  "total_loss_trace_byte_identical": true,
+  "split_step": 10,
+  "total_steps": 20,
+  "checkpoint_bytes": 2187272079
+}

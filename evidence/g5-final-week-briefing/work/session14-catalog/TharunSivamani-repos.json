@@ -1,0 +1,31 @@
+{
+  "login": "TharunSivamani",
+  "contributions": 38,
+  "repositories_checked": 54,
+  "complete_repo_listing": true,
+  "errors": [],
+  "candidates": [
+    {
+      "repo": "TharunSivamani/Dense-to-MoE",
+      "branch": "main",
+      "score": 9,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/TharunSivamani/Dense-to-MoE"
+    },
+    {
+      "repo": "TharunSivamani/ERA-V1",
+      "branch": "main",
+      "score": 4,
+      "description": "",
+      "fork": false,
+      "url": "https://github.com/TharunSivamani/ERA-V1"
+    }
+  ],
+  "known": [
+    [
+      "TharunSivamani/Dense-to-MoE",
+      ""
+    ]
+  ]
+}

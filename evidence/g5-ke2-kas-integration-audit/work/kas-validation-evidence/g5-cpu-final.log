@@ -1,0 +1,31 @@
+.................................................s...................... [ 25%]
+...........sss.......................................................... [ 51%]
+........................................................................ [ 76%]
+.............................sss.................................        [100%]
+============================== warnings summary ===============================
+teams/05-architecture/tests/test_week2_kas_v2.py::ModelIntegration::test_team7_step_zero_and_committed_resume_with_real_kas_head
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_step_zero_commit_preserves_training_and_resumes
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_wall_clock_commits_and_bit_equal_resume
+  C:\Users\udisi\Documents\Codex\2026-11-17\g5-harness-small-prs\work\pinned-test-deps\torch\distributed\checkpoint\state_dict_saver.py:143: UserWarning: torch.distributed is unavailable or uninitialized, assuming the intent is to save in a single process.
+    warnings.warn(
+
+teams/05-architecture/tests/test_week2_kas_v2.py::ModelIntegration::test_team7_step_zero_and_committed_resume_with_real_kas_head
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_step_zero_commit_preserves_training_and_resumes
+teams/05-architecture/tests/test_week2_team7_checkpoints.py::Team7CheckpointTests::test_wall_clock_commits_and_bit_equal_resume
+  C:\Users\udisi\Documents\Codex\2026-11-17\g5-harness-small-prs\work\pinned-test-deps\torch\distributed\checkpoint\state_dict_loader.py:142: UserWarning: torch.distributed is unavailable or uninitialized, assuming the intent is to load in a single process.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] teams\05-architecture\tests\test_week2_bpb.py:98: CUDA checkpoint mapping required
+SKIPPED [1] teams\05-architecture\tests\test_week2_kas_cuda.py:85: CUDA GPU required
+SKIPPED [1] teams\05-architecture\tests\test_week2_kas_cuda.py:63: CUDA GPU required
+SKIPPED [1] teams\05-architecture\tests\test_week2_kas_cuda.py:39: CUDA GPU required
+SKIPPED [1] teams\05-architecture\tests\test_week2_tokenizer_release.py:137: C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\kas-validation\teams\03-tokenizer\release\tokenizer.json is absent (see teams/03-tokenizer/release/README.md)
+SKIPPED [1] teams\05-architecture\tests\test_week2_tokenizer_release.py:127: C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\kas-validation\teams\03-tokenizer\release\tokenizer.json is absent (see teams/03-tokenizer/release/README.md)
+SKIPPED [1] teams\05-architecture\tests\test_week2_tokenizer_release.py:133: C:\Users\udisi\Documents\Codex\2026-11-21\g5-ke2-kas-integration-audit\work\kas-validation\teams\03-tokenizer\release\tokenizer.json is absent (see teams/03-tokenizer/release/README.md)
+274 passed, 7 skipped, 6 warnings in 262.58s (0:04:22)
+Exception ignored in: <function Console.__del__ at 0x000002975F3E7240>
+Traceback (most recent call last):
+  File "C:\Users\udisi\AppData\Roaming\Python\Python312\site-packages\pyreadline3\console\console.py", line 255, in __del__
+OSError: [WinError -1073741816] Windows Error 0xc0000008

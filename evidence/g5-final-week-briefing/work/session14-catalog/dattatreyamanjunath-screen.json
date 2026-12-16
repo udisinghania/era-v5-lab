@@ -1,0 +1,78 @@
+{
+  "login": "dattatreyamanjunath",
+  "contributions": 1,
+  "candidate_repositories": 2,
+  "repositories_screened": [
+    {
+      "repo": "dattatreyamanjunath/ERA-V5",
+      "error": null,
+      "url": "https://github.com/dattatreyamanjunath/ERA-V5"
+    },
+    {
+      "repo": "dattatreyamanjunath/tsai_assignments",
+      "error": null,
+      "url": "https://github.com/dattatreyamanjunath/tsai_assignments"
+    }
+  ],
+  "submissions": [
+    {
+      "repo": "dattatreyamanjunath/ERA-V5",
+      "path": "assignment-14",
+      "url": "https://github.com/dattatreyamanjunath/ERA-V5/tree/HEAD/assignment-14",
+      "branch": "37314bd0f11c534eca52385bbd94e643560d07eb",
+      "commit": "37314bd0f11c534eca52385bbd94e643560d07eb",
+      "items": [
+        {
+          "name": "moe_upcycling",
+          "path": "assignment-14/moe_upcycling",
+          "contentType": "directory"
+        },
+        {
+          "name": "README.md",
+          "path": "assignment-14/README.md",
+          "contentType": "file"
+        },
+        {
+          "name": "assignment14_zero_simulation.ipynb",
+          "path": "assignment-14/assignment14_zero_simulation.ipynb",
+          "contentType": "file"
+        },
+        {
+          "name": "zero_comm_buildup.png",
+          "path": "assignment-14/zero_comm_buildup.png",
+          "contentType": "file"
+        },
+        {
+          "name": "zero_comm_measured.png",
+          "path": "assignment-14/zero_comm_measured.png",
+          "contentType": "file"
+        },
+        {
+          "name": "zero_comm_pattern.png",
+          "path": "assignment-14/zero_comm_pattern.png",
+          "contentType": "file"
+        },
+        {
+          "name": "zero_comparison.png",
+          "path": "assignment-14/zero_comparison.png",
+          "contentType": "file"
+        },
+        {
+          "name": "zero_perf.png",
+          "path": "assignment-14/zero_perf.png",
+          "contentType": "file"
+        },
+        {
+          "name": "zero_timing.png",
+          "path": "assignment-14/zero_timing.png",
+          "contentType": "file"
+        }
+      ],
+      "readme_text": "Assignment 14: ZeRO Distributed Training Simulation\n\n\nWe simulate 32 virtual GPUs (CPU threads) running a small GPT-style transformer and walk through all four distributed training strategies \u2014 DDP, ZeRO-1, ZeRO-2, and ZeRO-3 \u2014 measuring how memory and communication change at each stage.\n\n\n\n\nThe Model\n\n\nA 4-layer MiniGPT with ~3.7M parameters. Small enough to run on a laptop, large enough to make the memory math meaningful.\n\n\n\n\nWhat We're Measuring\n\n\nModern mixed-precision Adam training needs \n16 bytes per parameter\n:\n\n\n\n\n\n\n\n\nWhat\n\n\nDtype\n\n\nBytes/param\n\n\n\n\n\n\n\n\n\n\nParameters\n\n\nfp16\n\n\n2\n\n\n\n\n\n\nGradients\n\n\nfp16\n\n\n2\n\n\n\n\n\n\nMaster weights\n\n\nfp32\n\n\n4\n\n\n\n\n\n\nAdam momentum (m)\n\n\nfp32\n\n\n4\n\n\n\n\n\n\nAdam variance (v)\n\n\nfp32\n\n\n4\n\n\n\n\n\n\n\n\nZeRO's entire job is to ask: does every GPU really need all 16 bytes? The answer turns out to be no \u2014 you just need the right communication to compensate.\n\n\n\n\nStage-by-Stage Observations\n\n\nDDP (Baseline)\n\n\nEvery GPU holds a complete copy of everything: params, gradients, optimizer states. After the backward pass, gradients are all-reduced so all GPUs stay in sync, and then each one runs an identical optimizer step locally.\n\n\n\n\nMemory per GPU\n: 56.7 MB\n\n\nCommunication\n: one all-reduce on gradients = \n2P\n (where P \u2248 one model copy in fp16)\n\n\nThis is the simplest setup, but it scales terribly \u2014 doubling the model size doubles memory on every single GPU.\n\n\n\n\n\n\nZeRO Stage 1 \u2014 Shard the Optimizer States\n\n\nThe insight here is that optimizer states (master weights + Adam m + v = 12 bytes/param) are only needed locally by the GPU that runs the optimizer update. So we split them across GPUs \u2014 each GPU owns 1/32 of the optimizer state and updates only that slice.\n\n\n\n\nMemory per GPU\n: 15.5 MB (\n3.7\u00d7 less than DDP\n)\n\n\nCommunication\n: all-reduce on gradients (2P) + all-gather to redistribute updated params (1P) = \n3P total\n\n\nThe bad news: this is actually \nmore\n communication than DDP for \nless\n memory saving than later stages. ZeRO-1 is the weakest trade of the three stages and rarely the right stopping point in practice.\n\n\n\n\n\n\nZeRO Stage 2 \u2014 Also Shard the Gradients\n\n\nAfter the backward pass, each GPU only needs the gradient slice that corresponds to its optimizer shard. So instead of all-reducing the full gradient (which leaves every GPU with a full copy it doesn't need), we do a \nreduce-scatter\n \u2014 each GPU ends up with only its 1/N slice.\n\n\n\n\nMemory per GPU\n: 8.6 MB (\n6.6\u00d7 less than DDP\n)\n\n\nCommunication\n: reduce-scatter on gradients (1P) + all-gather on updated params (1P) = \n2P total\n\n\n\n\nThis is the result worth pausing on. \nZeRO-2 cuts memory by 6.6\u00d7 at literally the same communication cost as DDP.\n The reduce-scatter replaces the first half of the all-reduce, and the all-gather replaces the second half \u2014 so the total bytes transferred don't change. There is no good reason to use DDP over ZeRO-2 for large models. It's a free lunch.\n\n\n\n\nZeRO Stage 3 \u2014 Also Shard the Parameters\n\n\nThe most aggressive stage. Each GPU holds only 1/32 of the model parameters. Before the forward pass, the full parameters are all-gathered layer by layer and then discarded. During the backward pass, gradients are reduce-scattered. The optimizer step is purely local.\n\n\n\n\nMemory per GPU\n: 1.77 MB (\n32\u00d7 less than DDP\n \u2014 exactly 1/N, the theoretical maximum)\n\n\nCommunication\n: all-gather before forward (1P) + all-gather during backward (1P) + reduce-scatter (1P) = \n3P total\n\n\n\n\nThe 32\u00d7 memory reduction is real, but so is the cost. The extra all-gather now sits on the \ncritical path of the forward pass\n \u2014 the model literally cannot run until the parameters arrive. This is harder to overlap with computation compared to ZeRO-2, where the communication only happens after the backward pass. ZeRO-3 is the right choice when the model simply doesn't fit on a single GPU any other way.\n\n\n\n\nThe Communication Story: P \u2192 2P \u2192 3P\n\n\nLet P = the cost of one ring all-reduce over the full model (\u2248 7 MB in our case):\n\n\nDDP     \u2192 2P   one all-reduce on gradients\nZeRO-1  \u2192 3P   same all-reduce + one all-gather for updated params\nZeRO-2  \u2192 2P   reduce-scatter + all-gather (same total as DDP, different shape)\nZeRO-3  \u2192 3P   all-gather (fwd) + reduce-scatter + all-gather (bwd)\n\n\n\nZeRO-2 = DDP in communication cost is the key insight from the original DeepSpeed paper. ZeRO-1 and ZeRO-3 both pay 3P \u2014 ZeRO-1 because it still does a full all-reduce and then adds a gather, ZeRO-3 because it has to fetch parameters before every forward pass.\n\n\n\n\nMemory Scaling with More GPUs\n\n\nZeRO-3's memory saving scales linearly with GPU count \u2014 32 GPUs means 32\u00d7 savings, 64 GPUs means 64\u00d7 savings. DDP gets no benefit at all. This is why ZeRO-3 becomes increasingly attractive as cluster size grows: the more GPUs you add, the cheaper each one becomes to run.\n\n\n\n\nA Note on the Timing Numbers\n\n\nThe optimizer step showed >1 second in the simulation, dwarfing everything else. That's a CPU simulation artifact \u2014 we loop over 32 \"GPU\" copies sequentially in Python. In real distributed training, each GPU runs its own optimizer step in parallel, so the effective optimizer time is the cost for one GPU's shard, not 32 in series. The forward (~27ms), backward (~84ms), and communication (~64ms) timings are the meaningful ones for understanding relative overhead.\n\n\n\n\nWhen to Use Which\n\n\n\n\n\n\n\n\nStrategy\n\n\nUse when\n\n\n\n\n\n\n\n\n\n\nDDP\n\n\nModel fits comfortably on one GPU, you want the simplest setup\n\n\n\n\n\n\nZeRO-1\n\n\nOptimizer states are the bottleneck, but gradients fit fine\n\n\n\n\n\n\nZeRO-2\n\n\nModel is large but fits in GPU memory \u2014 best memory/communication trade-off\n\n\n\n\n\n\nZeRO-3\n\n\nModel doesn't fit on a single GPU at all \u2014 LLMs, large VLMs\n\n\n\n\n\n\n\n",
+      "error": null
+    }
+  ],
+  "discovery_complete": true,
+  "errors": [],
+  "candidate_limit": 5
+}

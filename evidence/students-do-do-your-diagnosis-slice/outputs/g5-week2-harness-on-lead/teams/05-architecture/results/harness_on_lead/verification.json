@@ -1,0 +1,121 @@
+{
+  "scope": "Lead-arm adapter/config/artifact/unit verification; no large-model training",
+  "unit_tests": 52,
+  "unit_skips": 0,
+  "checks": [
+    {
+      "name": "unit_tests",
+      "command": [
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\tests",
+        "-p",
+        "test_week2*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "pending_config_blocks",
+      "command": [
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\harness\\check_week2.py",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\arms\\t1.yaml"
+      ],
+      "exit_code": 1,
+      "expected": 1
+    },
+    {
+      "name": "preflight_t1",
+      "command": [
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\harness\\check_week2.py",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\arms\\t1.yaml",
+        "--resolution",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\week2\\smoke_resolution.yaml",
+        "--lr",
+        "0.001",
+        "--tokenizer",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\tokenizer_v0.json",
+        "--byte-table",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\raw_table_v0_P32.npz"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "preflight_t2",
+      "command": [
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\harness\\check_week2.py",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\arms\\t2.yaml",
+        "--resolution",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\week2\\smoke_resolution.yaml",
+        "--lr",
+        "0.001",
+        "--tokenizer",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\tokenizer_v0.json",
+        "--byte-table",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\raw_table_v0_P32.npz"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "preflight_t3",
+      "command": [
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\harness\\check_week2.py",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\arms\\t3.yaml",
+        "--resolution",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\week2\\smoke_resolution.yaml",
+        "--lr",
+        "0.001",
+        "--tokenizer",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\tokenizer_v0.json",
+        "--byte-table",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\team5-pilot-tokenizer-v0-2026-11-01\\artifacts\\raw_table_v0_P32.npz"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "lead_lr_arm",
+      "command": [
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\harness\\check_week2.py",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\arms\\exp1\\lr_3e-3.yaml",
+        "--resolution",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\week2\\smoke_resolution.yaml"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "accepted_week1_config",
+      "command": [
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-08-01\\now\\outputs\\Assignment_6\\.trainenv\\Scripts\\python.exe",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\harness\\check_config.py",
+        "C:\\Users\\udisi\\Documents\\Codex\\2026-10-24\\students-do-do-your-diagnosis-slice\\outputs\\g5-week2-harness-on-lead\\teams\\05-architecture\\configs\\config_v0.yaml"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    }
+  ],
+  "source_sha256": {
+    "harness/week2/config.py": "fcb87164e5d4745bebcc25c1ee1e8ba82d2f6b42b577fa0ed478d6610d5fa9c1",
+    "harness/train_week2.py": "dfd325b7c458c69aa93a38f12fdbca782e60c9f01bfa607d5fd3b93714d86cf0",
+    "harness/check_week2.py": "c7e0b6e8f6720cfdfed99ee8696cbe74a753c8cca4a56a8622942cca9f3abe24",
+    "configs/week2/runtime.yaml": "f69487e2796a2241aa3490a42f6599cc7d54ec638984ff15a6d5540694a5167f"
+  },
+  "remaining": [
+    "Integration of lead d15edd8 arm pins into target checkout",
+    "Full-vocabulary tied real-data runtime and repetitions",
+    "Official holdout and G8 integration",
+    "Baseline agreements"
+  ]
+}

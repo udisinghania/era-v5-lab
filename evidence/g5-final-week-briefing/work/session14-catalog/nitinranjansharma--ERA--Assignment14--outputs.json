@@ -1,0 +1,26 @@
+{
+  "repo": "nitinranjansharma/ERA",
+  "path": "Assignment14/outputs",
+  "url": "https://github.com/nitinranjansharma/ERA/tree/main/Assignment14/outputs",
+  "branch": "main",
+  "commit": "1d66b06ba48d6bb23be008d74c1ddc8fa689a148",
+  "items": [
+    {
+      "name": "checkpoints",
+      "path": "Assignment14/outputs/checkpoints",
+      "contentType": "directory"
+    },
+    {
+      "name": "figures",
+      "path": "Assignment14/outputs/figures",
+      "contentType": "directory"
+    },
+    {
+      "name": "metrics",
+      "path": "Assignment14/outputs/metrics",
+      "contentType": "directory"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

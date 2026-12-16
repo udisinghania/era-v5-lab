@@ -1,0 +1,1082 @@
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  
+  
+  09-evaluation: Terminal-Bench 2 and BFCL v3 readers for fingerprints v2 (B1) by rahulni · Pull Request #184 · theschoolofai/era-v5-lab · GitHub
+  
+  
+    
+  
+    
+  
+  
+    
+  
+  
+    
+  
+    
+    
+      
+      
+    
+    
+      
+  
+      
+        
+  
+  
+  
+        
+  
+    
+  
+  
+    
+    
+  
+  
+  
+  
+  
+  
+  
+  
+      
+      
+    
+      Skip to content
+      
+      
+  
+  
+      
+        
+  
+  
+            
+                
+  
+  
+Navigation Menu
+Sign in
+Products
+Platform
+GitHubRepository hosting, code review, and collaboration
+CopilotAI coding agent for tasks, projects, and automated work
+Build & Ship
+ActionsCI/CD and automation
+Code QualityQuality analysis, fixes, and enforcement
+CodespacesCloud development environments
+Secure
+Code SecurityVulnerability detection and remediation
+Secret ProtectionSecret scanning and leak prevention
+All Features
+Developers
+Learn
+Documentation
+Training
+Certifications
+Build
+Build with Copilot
+Customize Copilot
+Integrations
+Explore
+Trending repos
+GitHub Sponsors
+Developer articles
+Changelog
+ChangelogYour source for the latest features, improvements, and fixes across GitHub products, all in one place.
+Businesses
+By Stage
+Enterprises
+Team
+Startups
+Nonprofits
+By Industry
+Healthcare
+Financial services
+Manufacturing
+Government
+See all industries
+Evaluate GitHub
+Why GitHub
+Customer Stories
+Business insights
+Trust Center
+Add-ons
+GitHub Advanced SecurityEnterprise-grade code security
+Copilot for businessEnterprise-grade AI features
+Premium SupportEnterprise-grade 24/7 support
+Resources
+Learn & Connect
+Documentation
+Resource center
+Blog
+Events & webinars
+Community Forum
+Customer Stories
+Integrations
+Support
+Customer support
+Training
+GitHub Status
+Company
+About
+Partners
+Changelog
+GitHub Universe
+GitHub UniverseThe event for developers, by developers — talks, workshops, and what’s next for GitHub.
+Pricing
+Search/
+Sign inSign up
+Appearance settings
+      
+  
+    
+          You signed in with another tab or window. Reload to refresh your session.
+          You signed out in another tab or window. Reload to refresh your session.
+          You switched accounts on another tab or window. Reload to refresh your session.
+      
+Dismiss alert
+  
+    
+  
+    
+  
+  
+    
+    
+    
+      
+{{ message }}
+    
+  
+    
+  
+        
+    
+      
+    
+  
+  
+theschoolofai
+era-v5-lab
+Repository navigation
+Code
+Issues10 (10)
+Pull requests53 (53)
+Actions
+Projects
+Security and quality
+Insights
+More items
+  
+    
+    
+    
+    
+  
+  
+09-evaluation: Terminal-Bench 2 and BFCL v3 readers for fingerprints v2 (B1) - #184#184
+Merged
+rahulni merged 1 commit into
+theschoolofai:maintheschoolofai/era-v5-lab:mainfrom 
+rahulni:team09-b1-tb2-bfclrahulni/era-v5-lab:team09-b1-tb2-bfclCopy head branch name to clipboardNov 3, 2026
+ConversationCommits1 (1)ChecksFiles changed
+Merged
+09-evaluation: Terminal-Bench 2 and BFCL v3 readers for fingerprints v2 (B1)#184
+rahulni merged 1 commit into
+theschoolofai:maintheschoolofai/era-v5-lab:mainfrom 
+rahulni:team09-b1-tb2-bfclrahulni/era-v5-lab:team09-b1-tb2-bfclCopy head branch name to clipboard
+Conversation
+  
+  
+          
+  
+      
+      
+      
+            rahulni
+      
+      
+      commented
+        Nov 1, 2026
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+  
+    Collaborator
+        
+    
+          
+        
+  
+    
+      
+Week-2 task B1: readers for Terminal-Bench 2 and BFCL v3, so that fingerprints v2 (A2) can include them. No fingerprint files change in this PR.
+Changes
+decontam/registry.py
+A per-file format key that overrides the file extension. BFCL's .json files are JSON Lines.
+Reader task_dirs: a .tar.gz of task folders gives one row per folder with a task.toml (id, instruction, solution, canary). The archive is read in memory and never extracted.
+Filter user_turns: the user messages of BFCL's nested question field.
+decontam/benchmarks.toml: both rows fully pinned. The header documents the new key, reader and filter.
+Terminal-Bench 2: the GitHub archive of harbor-framework/terminal-bench-2 @ 2fd12b8, sha256 pinned. Fingerprints instruction.md (prose), solution/solve.sh (code) and the canary string; not environment/ or tests/.
+BFCL v3: the 17 scored files of ShishirPatil/gorilla @ cd9429c (the last commit with v3 data), by raw URL and sha256. The Hugging Face copy differs in 8 of the 17 files, so it is not used. Fingerprints the user turns. Function docs and possible_answer/ are left out: in the live categories the function docs are real-world APIs shared by many items, so they would cause false hits.
+decontam/tests/test_decontam.py: 4 tests (the reader, the format key, the filter, and that both rows validate once active).
+Both rows stay planned until A2. test_shipped_set_matches_the_registry requires the active rows to match the shipped set. Switching them to active now would fail pytest on main until v2 ships. A2 sets status = "active" and deletes reason in the PR that ships fingerprints v2.
+Checks (31 Oct, on a scratch copy of the toml with both rows active; output in a scratch folder)
+Terminal-Bench 2
+BFCL v3
+Items
+89
+4,441 (non-live 1,390 + live 2,251 + multi-turn 800)
+N-grams
+114,129
+136,956
+Items without a 13-word run
+0
+728 (625 stored whole as short texts; about 100 questions under 8 words get no fingerprint)
+The counts match the Verification table of benchmarks_v1.md.
+All 18 downloads matched their pinned sha256. Two builds are byte-identical. The largest file is 2.42 MB.
+Planted documents: a Terminal-Bench instruction, a Terminal-Bench solution, a BFCL question and the Terminal-Bench canary string are all flagged; clean text is not. The bare BIG-bench GUID is not attributed to Terminal-Bench.
+False hits: 0 of 1,000 documents (sample packs code-cpp and en-nemotroncc-synth, 500 each).
+pytest teams/09-evaluation/decontam/tests -q: 34 passed, 1 skipped.
+No GPU is needed: building both takes about 8 s on a CPU.
+🤖 Generated with Claude Code
+  
+      
+          
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+                    
+          
+  
+    
+      
+        
+    All reactions
+          
+        
+    
+        
+  
+    
+      
+  
+  
+      
+  
+    
+  
+  
+    
+      
+  
+        
+  
+      
+        
+          09-evaluation: Terminal-Bench 2 and BFCL v3 readers for fingerprints …
+          
+                  …
+      
+      
+        
+    
+    
+    
+  
+      
+      
+        
+          
+    
+    
+  
+  
+    
+        
+      
+        
+          e05d0b8
+      
+  
+      …v2 (B1)
+registry.py: per-file 'format' key, task_dirs reader for a .tar.gz of task folders (read in memory, never extracted), user_turns filter. benchmarks.toml: both rows pinned (18 files by URL and sha256), kept 'planned' until A2 ships v2. Four new tests.
+  
+      
+  
+  
+  
+  
+    
+      
+  
+      
+      
+      
+            rahulni
+      
+      
+      commented
+        Nov 1, 2026
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+  
+    Collaborator
+        
+  Author
+    
+      
+        
+  
+      
+@Nisarg189, for A2 (fingerprints v2): this PR adds the Terminal-Bench 2 and BFCL v3 readers. Their rows in decontam/benchmarks.toml are fully pinned but stay planned until v2. In the A2 PR, please:
+set status = "active" for terminal_bench_2 and bfcl_v3, and delete their reason line;
+set VERSION = "v2" in decontam/fpset.py, so the build writes to fingerprints/v2/ and the tests check v2;
+check the v2 MANIFEST.json: terminal_bench_2 has 89 items and bfcl_v3 has 4,441.
+Do all three in the same PR as the v2 files, because test_shipped_set_matches_the_registry fails if the active rows and the shipped set change separately. Both benchmarks download from GitHub (about 48 MB, no Hugging Face token needed), and building the two takes about 8 seconds on a CPU.
+      
+  
+        
+            
+            
+              
+  
+      
+      
+        
+    All reactions
+          
+        
+    
+            
+      
+      
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+    
+      
+  
+  
+    
+  
+        
+              
+        
+        
+              rahulni
+                requested a review
+  from theschoolofai
+    as a code owner
+          November 1, 2026 09:59          
+      
+      
+  
+  
+  
+  
+    
+      
+  
+      
+      
+      
+            github-actions
+    Bot
+      
+      
+      commented
+        Nov 1, 2026
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+        
+    
+      
+        
+  
+      
+pr-guard: all checks pass.
+      
+  
+        
+            
+            
+              
+  
+      
+      
+        
+    All reactions
+          
+        
+    
+            
+      
+      
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+    
+      
+  
+  
+    
+  
+  
+      
+    
+Nisarg189
+    mentioned this pull request
+      Nov 1, 2026
+  
+    
+      09-evaluation: spec-v1 normalizer from Team 1 (A1)
+      #189
+  
+      
+   Merged
+  
+  
+      
+  
+  
+  
+  
+    
+      
+  
+      
+      
+      
+            Nisarg189
+      
+      
+      commented
+        Nov 1, 2026
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+  
+    Contributor
+        
+    
+      
+        
+  
+      
+Checked locally on top of this PR, with both rows set to active and VERSION = "v2": all 18 sha256 values match, terminal_bench_2 has 89 items, bfcl_v3 has 4,441, and the tests give 43 passed, 1 skipped.
+One correction for the bfcl_v3 note: the build gives 728 items with no n-gram, not "about 100". 606 of them are under 8 words, and 409 of those are in live_irrelevance (882 items). The others have 8 to 12 words but are not stored (shared text or Chinese with no spaces). Can you update the note, or tell me if this is expected?
+      
+  
+        
+            
+            
+              
+  
+      
+      
+        
+    All reactions
+          
+        
+    
+            
+      
+      
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+    
+      
+  
+  
+        
+  
+    
+  
+              
+                    theschoolofai
+              
+              approved these changes
+              
+                    Nov 2, 2026
+              
+            
+            
+                  
+    View reviewed changes
+            
+          
+  
+  
+                      
+  
+      
+      
+      
+            theschoolofai
+      
+      
+      left a comment
+      
+  
+  
+    
+      
+    
+  
+        
+  
+              Copy link
+  
+            
+      
+              Copy Markdown
+  
+        
+    
+    
+        
+  
+    Owner
+        
+    
+                  
+                      
+  
+  
+  
+      
+    
+    
+There was a problem hiding this comment.
+  
+ 
+  
+      
+    
+    Choose a reason for hiding this comment
+    
+      The reason will be displayed to describe this comment to others. Learn more.
+    
+        
+        Choose a reason
+        Spam
+Abuse
+Off Topic
+Outdated
+Duplicate
+Resolved
+Low Quality
+        
+    Hide comment
+  
+  
+      
+TSAI review (head of this PR, tested with current main merged in locally). Approved.
+pytest decontam/tests gives 34 passed, 1 skipped.
+TSAI downloaded two pinned files and checked them: the Terminal-Bench 2 archive at 2fd12b8 and BFCL_v3_multi_turn_base.json at cd9429c. Both sha256 values are equal to the values in benchmarks.toml.
+The task_dirs reader reads the archive in memory and never extracts it, so a bad path in the archive cannot write a file.
+Only instruction.md and solve.sh are fingerprinted, not environment/ or tests/. This is correct, because the environment files are common shell and Docker text that would flag clean documents.
+Both rows stay planned until A2 builds fingerprints v2, and the shipped-set test protects this.
+Next (A2): add these two rows and G5 held-out v1 (PR #191) to fingerprints v2.
+Lead: merge this PR.
+TSAI Lab
+    
+  
+                    
+  
+    
+    
+  
+    
+    Sorry, something went wrong.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+                      
+                    
+  
+    
+      
+        
+    All reactions
+          
+        
+    
+                  
+      
+  
+  
+  
+      
+  
+ 
+    
+  
+            Hide details
+          View details
+    
+        
+              
+        
+              rahulni
+            merged commit 837769f
+          into
+          
+    theschoolofai:main
+        Nov 3, 2026
+          
+            1 check passed
+      
+      
+        
+          
+    
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+      
+  
+  
+    
+  
+    
+  Nisarg189 
+      added a commit
+        to Nisarg189/era-v5-lab
+      that referenced
+      this pull request
+    
+      Nov 3, 2026
+    
+      
+  
+    
+      
+  
+        
+  
+      
+        
+          Merge main into eval-normalize-spec-v1-Nisarg189
+          
+            …
+      
+      
+          
+    
+    
+  
+      
+      
+          
+    
+    
+  
+  
+    
+      
+      
+        
+          d03c8a1
+      
+  
+      Main now has the Terminal-Bench 2 and BFCL v3 readers (theschoolofai#184). One conflict:
+the imports at the top of tests/test_decontam.py. Keep all four (hashlib,
+io, shutil, tarfile).
+    
+  
+  
+    
+  
+  
+      
+    
+Nisarg189
+    mentioned this pull request
+      Nov 4, 2026
+  
+    
+      09-evaluation: fingerprints v2 with g9-v2 and the G5 held-out set (A2)
+      #280
+  
+      
+   Merged
+  
+  
+  
+  
+    
+  
+    
+  theschoolofai 
+      pushed a commit
+      that referenced
+      this pull request
+    
+      Nov 4, 2026
+    
+      
+  
+    
+      
+  
+        
+  
+      
+        
+          09-evaluation: fingerprints v2 with g9-v2 and the G5 held-out set (A2)
+          
+            …
+      
+      
+          
+    
+    
+  
+      
+      
+      
+      
+        
+          8f13b15
+      
+  
+      - normalize.py: g9-v2 = the Team 1 spec-v1 words with ZWJ and ZWNJ removed
+  from each word. Only the match key changes, the training text keeps them.
+  Benchmark items often have joiners, web text almost never does (23 of
+  19,000 sample docs), so a copy without them must still match.
+- benchmarks.toml: Terminal-Bench 2 and BFCL v3 active (readers from #184).
+  New protected set heldout_g5_v1 (G5 held-out v1, #191, pinned sha256),
+  with a skip list of 5 common passages that applies to it only.
+- fpset.py: VERSION v2, SET_NORMALIZE per version, per-benchmark
+  boilerplate files, Fingerprints(exclude=...).
+- decontam_check.py: --exclude, to check the held-out file without its
+  own entry.
+- registry.py: a relative local path is relative to the repo root.
+- fingerprints/v2: 19 benchmarks + 1 protected set, 133,285 items,
+  set_sha256 2826a3b883210c653979103c09ce1c79e40fc4f7034b54027f2836482370d22a
+  (the same on two builds).
+Checks: 90 passed, 1 skipped. 38 sample packs: 20 flagged, the same 20
+docs as v1. Held-out file with --exclude heldout_g5_v1: 0 of 1,059 flagged.
+    
+  
+    
+  
+  
+  
+  
+    
+      This file contains hidden or bidirectional Unicode text that may be interpreted or compiled differently than what appears below. To review, open the file in an editor that reveals hidden Unicode characters.
+      Learn more about bidirectional Unicode characters
+  
+            Show hidden characters
+  
+    
+  
+  
+    Sign up for free
+    to join this conversation on GitHub.
+    Already have an account?
+    Sign in to comment
+  
+    
+  
+    
+    
+  
+    Reviewers
+    
+      
+  
+    
+  
+  
+    theschoolofai
+    
+        
+      
+    theschoolofai approved these changes
+      
+    
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+  
+  
+      
+    Assignees
+        
+    No one assigned
+  
+  
+  
+    Labels
+    
+    None yet
+  
+  
+    
+    Projects
+        
+    None yet
+  
+  
+  
+  
+    Milestone
+      No milestone
+    
+          
+  
+    
+      
+          
+    Development
+            
+Successfully merging this pull request may close these issues.
+  
+    
+  
+    
+      
+              Uh oh!
+      
+There was an error while loading. Please reload this page.
+  
+      
+  
+      
+  
+        
+  
+    
+      3 participants
+    
+        
+        
+        
+    
+  
+  
+  
+Add this suggestion to a batch that can be applied as a single commit.This suggestion is invalid because no changes were made to the code.Suggestions cannot be applied while the pull request is closed.Suggestions cannot be applied while viewing a subset of changes.Only one suggestion per line can be applied in a batch.Add this suggestion to a batch that can be applied as a single commit.Applying suggestions on deleted lines is not supported.You must change the existing code in this line in order to create a valid suggestion.Outdated suggestions cannot be applied.This suggestion has been applied or marked resolved.Suggestions cannot be applied from pending reviews.Suggestions cannot be applied on multi-line comments.Suggestions cannot be applied while the pull request is queued to merge.Suggestion cannot be applied right now. Please check back later.
+  
+    
+  
+  
+  
+Footer
+  
+  
+    
+      
+    
+      
+        © 2026 GitHub, Inc.
+    
+    
+      Footer navigation
+      
+          
+            Terms
+          
+            Privacy
+            
+              Security
+            
+              Status
+          
+            Community
+          
+            Docs
+          
+            Contact
+          
+  
+      Manage cookies
+  
+  
+    
+        Do not share my personal information
+    
+      
+  
+    
+  
+    
+    
+    
+    
+    You can’t perform that action at this time.
+    
+    
+      
+    
+      
+    
+    
+  
+  
+    
+    
+    
+      
+    
+  
+    
+    
+      
+    
+    
+    
+  

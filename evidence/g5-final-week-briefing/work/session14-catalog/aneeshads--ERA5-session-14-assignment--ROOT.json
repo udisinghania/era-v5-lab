@@ -1,0 +1,41 @@
+{
+  "repo": "aneeshads/ERA5-session-14-assignment",
+  "path": "",
+  "url": "https://github.com/aneeshads/ERA5-session-14-assignment/tree/main",
+  "branch": "main",
+  "commit": "cc989747d11a5addfeda7c94c6114e921f4f1899",
+  "items": [
+    {
+      "name": "figures",
+      "path": "figures",
+      "contentType": "directory"
+    },
+    {
+      "name": "run-output",
+      "path": "run-output",
+      "contentType": "directory"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "Session-14-assignment.ipynb",
+      "path": "Session-14-assignment.ipynb",
+      "contentType": "file"
+    },
+    {
+      "name": "build_notebook.py",
+      "path": "build_notebook.py",
+      "contentType": "file"
+    },
+    {
+      "name": "notebook_src.py",
+      "path": "notebook_src.py",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}

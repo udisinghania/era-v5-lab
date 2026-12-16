@@ -1,0 +1,41 @@
+{
+  "repo": "dhruv369/ERA_Portfolio",
+  "path": "",
+  "url": "https://github.com/dhruv369/ERA_Portfolio",
+  "branch": null,
+  "commit": null,
+  "items": [
+    {
+      "name": ".vscode",
+      "path": ".vscode",
+      "contentType": "directory"
+    },
+    {
+      "name": "Assignments",
+      "path": "Assignments",
+      "contentType": "directory"
+    },
+    {
+      "name": ".gitignore",
+      "path": ".gitignore",
+      "contentType": "file"
+    },
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "contentType": "file"
+    },
+    {
+      "name": "netlify.toml",
+      "path": "netlify.toml",
+      "contentType": "file"
+    },
+    {
+      "name": "requirements.txt",
+      "path": "requirements.txt",
+      "contentType": "file"
+    }
+  ],
+  "readme_text": "",
+  "error": null
+}
