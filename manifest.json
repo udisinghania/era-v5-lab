@@ -193,6 +193,42 @@
   },
   {
     "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\g5-merged-lab5-check",
+    "file": "repositories/b24c879f9fd8/committed-source.patch.part0000",
+    "bytes": 524288,
+    "sha256": "134902ba2e1dc76fd25683207be670ee053f47b9b01d83bd77b3f903c61d871b"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\g5-merged-lab5-check",
+    "file": "repositories/b24c879f9fd8/committed-source.patch.part0001",
+    "bytes": 524288,
+    "sha256": "a2035c8dd3f19a0bd7b0826947a6169df8b6541bf103b58f67c7e5067e77f5ba"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\g5-merged-lab5-check",
+    "file": "repositories/b24c879f9fd8/committed-source.patch.part0002",
+    "bytes": 524288,
+    "sha256": "36b877bb1cd5c62e932ea15367fdccce810d387018a77aafde80fa1e52c39886"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\g5-merged-lab5-check",
+    "file": "repositories/b24c879f9fd8/committed-source.patch.part0003",
+    "bytes": 524288,
+    "sha256": "9374d2d16964dc8ed334f7bb0ce8407b3adc403c47571613e90b04e38bd2b9cf"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\g5-merged-lab5-check",
+    "file": "repositories/b24c879f9fd8/committed-source.patch.part0004",
+    "bytes": 524288,
+    "sha256": "d334e20f9178549787b7d86f7d49242f93b0fa01e3706cc0e24500d237d24db0"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\g5-merged-lab5-check",
+    "file": "repositories/b24c879f9fd8/committed-source.patch.part0005",
+    "bytes": 58535,
+    "sha256": "110d097c4530ac5d89bb82375edf63dbc178584ccb740d621f939d41fcec51ef"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\g5-merged-lab5-check",
     "file": "repositories/b24c879f9fd8/recovery.json",
     "bytes": 248,
     "sha256": "1c442931b1495260f505ce44827b31fb0750c6ef20cbed3673a0952a178f015d"
@@ -220,6 +256,36 @@
     "file": "repositories/b67295bd2e57/recovery.json",
     "bytes": 245,
     "sha256": "cc758c87ea68873b4b8b7f1821d8c51704242b23942b9f4cfa62b6361fe217de"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-plug-integration",
+    "file": "repositories/ce8ce0743b93/committed-source.patch.part0000",
+    "bytes": 524288,
+    "sha256": "e24f8d3d6389c886a2303479803702adbdb4806abab532cfff5acea2d3f01da8"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-plug-integration",
+    "file": "repositories/ce8ce0743b93/committed-source.patch.part0001",
+    "bytes": 524288,
+    "sha256": "42573ecd11f0ae7652b7b75844d20527bb80d876cd078ea71d4688a42aa8b449"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-plug-integration",
+    "file": "repositories/ce8ce0743b93/committed-source.patch.part0002",
+    "bytes": 524288,
+    "sha256": "01c0d5d81fb7c56dafcc4fc36f528ed9f61228676864c69aed7d8356238ef03d"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-plug-integration",
+    "file": "repositories/ce8ce0743b93/committed-source.patch.part0003",
+    "bytes": 524288,
+    "sha256": "a904f379ddf1673667691e1e68279fd87abeb774ff1e98e24f200d4fdbfa328f"
+  },
+  {
+    "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-plug-integration",
+    "file": "repositories/ce8ce0743b93/committed-source.patch.part0004",
+    "bytes": 406881,
+    "sha256": "f0b536ed1da5d9bae1cac33695119fce7ff9fd770c20f770155a077c9ac8a479"
   },
   {
     "source": "C:\\Users\\udisi\\Documents\\Codex\\2026-11-28\\g5-final-week-briefing\\work\\growth-plug-integration",

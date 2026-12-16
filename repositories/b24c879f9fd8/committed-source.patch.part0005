@@ -1,0 +1,1134 @@
+),tokens=4),
++                dict(id='control',kind='continue',parent='dense',model=model(),tokens=4,comparison='upcycle'),
++                dict(id='moe',kind='upcycle',parent='dense',model=model(experts=8),tokens=4,
++                     conversion=dict(seed_offset=1000),comparison='upcycle')])
++
++    def tearDown(self):
++        for name in self.names:
++            arm=(TEAM/'configs/arms'/('study-'+name)).resolve()
++            if arm.exists():
++                assert arm.is_relative_to((TEAM/'configs/arms').resolve()) and arm.name.startswith('study-test-')
++                shutil.rmtree(arm)
++            runtime=TEAM/'configs'/('runtime-study-'+name+'.yaml')
++            if runtime.exists():runtime.unlink()
++        self.temp.cleanup()
++
++    def frozen(self,plan=None):
++        plan=plan or self.plan;self.names.append(plan['study_id'])
++        path=self.root/(plan['study_id']+'.json');path.write_text(json.dumps(plan),encoding='utf8')
++        out=self.root/(plan['study_id']+'-frozen')
++        return freeze(path,REPO,out),out/'frozen-study.json'
++
++    def test_two_seed_paired_exposures_and_native_sampler_match(self):
++        manifest,_=self.frozen()
++        self.assertEqual(len(manifest['payload']['stages']),6)
++        with ShardWindows(self.root/'train.shard-windows.json',Artifacts(),2,engineering=True) as data:
++            for s in manifest['payload']['stages']:
++                sampler=BatchStream(data,2,s['seed'])
++                sampler.load_state_dict({k:(v.tolist() if k=='order' else v) for k,v in expected_sampler(manifest,s['key']).items()})
++                targets=eos=0
++                for _ in range(s['budget']['steps']):
++                    _,y,_=sampler.next('cpu');targets+=int((y!=-100).sum());eos+=int((y==10).sum())
++                self.assertEqual(targets,s['budget']['loss_targets'])
++                self.assertEqual(eos,s['budget']['eos_targets'])
++                self.assertEqual(sampler_hash(sampler.state_dict()),s['budget']['final_sampler_sha256'])
++                self.assertEqual(sampler_hash(sampler.state_dict()),sampler_hash(expected_sampler(manifest,s['key'],s['budget']['steps'])))
++
++    def test_changed_input_and_changed_seal_are_rejected(self):
++        manifest,path=self.frozen();load_frozen(path)
++        (self.root/'validation.jsonl').write_text('{"changed":true}',encoding='utf8')
++        with self.assertRaisesRegex(StudyError,'input changed'):load_frozen(path)
++        manifest['payload']['seeds']=[99];path.write_text(json.dumps(manifest),encoding='utf8')
++        with self.assertRaisesRegex(StudyError,'seal'):load_frozen(path)
++
++    def test_changed_generated_config_is_rejected(self):
++        manifest,path=self.frozen()
++        arm=Path(manifest['payload']['stages'][0]['arm']['path']);arm.write_text(arm.read_text()+'\n# changed\n')
++        with self.assertRaisesRegex(StudyError,'input changed'):load_frozen(path)
++
++    def test_unmatched_comparison_and_bad_graph_fail(self):
++        plan=copy.deepcopy(self.plan);plan['stages'][2]['tokens']=100
++        with self.assertRaisesRegex(StudyError,'limited|Unmatched'):self.frozen(plan)
++        plan=copy.deepcopy(self.plan);plan['stages'][1]['parent']='future'
++        with self.assertRaisesRegex(StudyError,'parent'):self.frozen(plan)
++
++    def test_scientific_gate_stops_before_creating_a_run(self):
++        plan=copy.deepcopy(self.plan);plan['mode']='scientific';plan['protocol']['budget_scope']='per_stage';plan['protocol']['device']='cuda'
++        manifest,path=self.frozen(plan)
++        self.assertIn('Training input is an engineering fixture',manifest['payload']['launch_blockers'])
++        self.assertTrue(any('Team7' in b for b in manifest['payload']['launch_blockers']))
++        with self.assertRaisesRegex(StudyError,'Scientific launch blocked'):execute(path,self.root/'run',device='cuda')
++        self.assertFalse((self.root/'run').exists())
++
++    def test_scientific_single_seed_is_rejected(self):
++        plan=copy.deepcopy(self.plan);plan.update(mode='scientific',seeds=[1234])
++        with self.assertRaisesRegex(StudyError,'two seeds'):self.frozen(plan)
++
++if __name__=='__main__':unittest.main()
+diff --git a/teams/05-architecture/tests/test_shard_windows.py b/teams/05-architecture/tests/test_shard_windows.py
+new file mode 100644
+index 000000000..8ea196312
+--- /dev/null
++++ b/teams/05-architecture/tests/test_shard_windows.py
+@@ -0,0 +1,82 @@
++"""EOS-target accounting, integrity and replay for the engineering shard bridge."""
++import hashlib
++import json
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++import numpy as np
++import torch
++
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'harness'))
++from week2.data import BatchStream, WINDOW_DTYPE
++from week2.shard_windows import ShardWindows
++
++class Artifacts:
++    lengths=np.full(11,2,dtype=np.int16)
++    pad_id=0
++    class Tokenizer:
++        def token_to_id(self,name):return 10
++    tokenizer=Tokenizer()
++    def identity(self):return {'test_artifacts':True}
++
++def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
++
++def fixture(root):
++    cache=root/'windows';cache.mkdir()
++    np.array([1,2,10,3,10],dtype='<u4').tofile(cache/'tokens.bin')
++    np.array([(0,2,0,0),(2,1,2,0),(3,2,0,0)],dtype=WINDOW_DTYPE).tofile(cache/'windows.bin')
++    (cache/'document_hashes.bin').write_bytes(b'a'*32+b'b'*32)
++    identity={'artifacts':Artifacts().identity(),'seq_len':2,'boundary_policy':'bos_then_text_and_eos'}
++    metadata={'identity':identity,'summary':{'tokens':5,'windows':3,'raw_bytes':6,'document_count':2,'slice_raw_bytes':{}},
++        'slice_names':[None],'files':{name:{'sha256':digest(cache/name),'bytes':(cache/name).stat().st_size}
++        for name in ['tokens.bin','windows.bin','document_hashes.bin']}}
++    (cache/'metadata.json').write_text(json.dumps(metadata),encoding='utf8')
++    declaration={'schema':'g5-shard-windows/1','purpose':'engineering_preflight_only',
++        'boundary_policy':'bos_then_text_and_eos','eos_id':10,'seq_len':2,
++        'cache_directory':'windows','metadata_sha256':digest(cache/'metadata.json')}
++    path=root/'train.shard-windows.json';path.write_text(json.dumps(declaration),encoding='utf8')
++    return path
++
++class ShardTests(unittest.TestCase):
++    def test_eos_is_a_scored_target_with_zero_bytes_and_no_cross_document_input(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            path=fixture(Path(tmp));data=ShardWindows(path,Artifacts(),2,engineering=True)
++            self.assertEqual(data.windows[0],([0,1],[1,2],[2,2]))
++            self.assertEqual(data.windows[1],([2],[10],[0]))
++            self.assertEqual(data.windows[2],([0,3],[3,10],[2,0]))
++            x,y,lengths=data.batch([1,2],torch.device('cpu'))
++            self.assertEqual(y.tolist(),[[10,-100],[3,10]])
++            self.assertEqual(int(lengths.sum()),2)
++            self.assertEqual(int((y!=-100).sum()),3)
++            logits=torch.zeros(2,2,11,requires_grad=True)
++            loss=torch.nn.functional.cross_entropy(logits.flatten(0,1),y.flatten(),ignore_index=-100,reduction='sum')
++            loss.backward()
++            self.assertLess(float(logits.grad[0,0,10]),0)
++            self.assertEqual(float(logits.grad[0,1].abs().sum()),0)
++            data.close()
++
++    def test_unapproved_mode_and_sequence_mismatch_fail_closed(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            path=fixture(Path(tmp))
++            with self.assertRaisesRegex(ValueError,'engineering-only'):ShardWindows(path,Artifacts(),2)
++            with self.assertRaisesRegex(ValueError,'mismatch'):ShardWindows(path,Artifacts(),3,engineering=True)
++
++    def test_payload_corruption_is_rejected(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp);path=fixture(root)
++            with (root/'windows/tokens.bin').open('r+b') as stream:stream.write(b'\x03')
++            with self.assertRaisesRegex(ValueError,'checksum'):ShardWindows(path,Artifacts(),2,engineering=True)
++
++    def test_sampler_resume_preserves_eos_and_piece_order(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            path=fixture(Path(tmp));data=ShardWindows(path,Artifacts(),2,engineering=True)
++            first=BatchStream(data,2,1234);first.next('cpu');state=first.state_dict()
++            expected=[first.next('cpu') for _ in range(4)]
++            resumed=BatchStream(data,2,1235);resumed.load_state_dict(state)
++            for batch in expected:
++                for a,b in zip(batch,resumed.next('cpu')):self.assertTrue(torch.equal(a,b))
++            data.close()
++
++if __name__=='__main__':unittest.main()
+diff --git a/teams/05-architecture/tests/test_trained_recovery_runner.py b/teams/05-architecture/tests/test_trained_recovery_runner.py
+new file mode 100644
+index 000000000..c0c18fc94
+--- /dev/null
++++ b/teams/05-architecture/tests/test_trained_recovery_runner.py
+@@ -0,0 +1,50 @@
++"""Tiny CPU checks of the new trained-state replay loop, not trained evidence."""
++import copy
++from pathlib import Path
++import sys
++import numpy as np
++import pytest
++import torch
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"harness"))
++from test_week2_model import fixture
++from trained_recovery_runner import capture, restore, step_once
++from week2.model import LanguageModel
++from week2.optim import build_optimizer
++from week2.data import BatchStream
++from week2.growth_optimizer import tree_sha256
++
++class Dataset:
++    windows=list(range(7))
++    def batch(self,indices,device):
++        x=torch.tensor([[2+i%5,3,4,5] for i in indices],device=device)
++        return x,x.roll(-1,1),torch.ones_like(x)
++
++def host():
++    cfg,rows,lengths=fixture(); cfg['optim'].update(name='muon',muon_lr=.006,head_sgd=False,weight_decay=0.)
++    m=LanguageModel(cfg['model'],rows,lengths)
++    return m,build_optimizer(m,cfg['optim']),BatchStream(Dataset(),2,1234)
++
++def test_partial_backward_is_discarded_and_replay_preserves_full_state():
++    torch.set_num_threads(1);torch.manual_seed(1234)
++    m,o,s=host();step_once(m,o,s,'cpu',1.,1,1.)
++    source=copy.deepcopy(capture(m,o,s,0,[],{'test':'trained-proxy'}))
++    for step in range(1,7):step_once(m,o,s,'cpu',min(step/2,1.),1,1.)
++    full=capture(m,o,s,6,[],{'test':'trained-proxy'})
++    a,b,c=host();restore(source,a,b,c)
++    for step in range(1,3):step_once(a,b,c,'cpu',min(step/2,1.),1,1.)
++    committed=copy.deepcopy(capture(a,b,c,2,[],{'test':'trained-proxy'}))
++    def crash():raise RuntimeError('interruption after backward')
++    with pytest.raises(RuntimeError,match='after backward'):step_once(a,b,c,'cpu',1.,1,1.,crash)
++    a,b,c=host();restore(committed,a,b,c)
++    for step in range(3,7):step_once(a,b,c,'cpu',1.,1,1.)
++    resumed=capture(a,b,c,6,[],{'test':'trained-proxy'})
++    assert {k:tree_sha256(v) for k,v in full.items()}=={k:tree_sha256(v) for k,v in resumed.items()}
++    assert tree_sha256(full['model'])!=tree_sha256(source['model'])
++
++def test_zero_target_batch_is_rejected_before_update():
++    class Empty(Dataset):
++        def batch(self,indices,device):
++            x,y,z=super().batch(indices,device);y.fill_(-100);return x,y,z
++    m,o,s=host();s=BatchStream(Empty(),2,1234);before=tree_sha256(m.state_dict())
++    with pytest.raises(ValueError,match='Empty'):step_once(m,o,s,'cpu',1.,1,1.)
++    assert tree_sha256(m.state_dict())==before
+diff --git a/teams/05-architecture/tests/test_week2_growth_depth.py b/teams/05-architecture/tests/test_week2_growth_depth.py
+new file mode 100644
+index 000000000..6c8a08e02
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_growth_depth.py
+@@ -0,0 +1,165 @@
++"""Layer-map and head-role mechanics; no trained loss/recovery claims."""
++
++import copy
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++import numpy as np
++import torch
++
++TEAM = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(TEAM / "harness"))
++from week2.growth_depth import build_depth_growth, load_depth_growth
++from week2.growth_reference import state_sha256
++from week2.model import LanguageModel
++from test_week2_growth_reference import specification
++
++
++MAPS = {"terminal_stack": [0, 1, 1], "interposed": [0, 0, 1], "interior_end": [0, 1, 0]}
++
++
++def models(layer_map=None, source_pattern=None, target_pattern=None, mtp=False):
++    layer_map = MAPS["terminal_stack"] if layer_map is None else layer_map
++    torch.manual_seed(1234)
++    src = specification()
++    src["moe"].update(num_experts=8, top_k=2, ffn_hidden=4)
++    src["mtp"] = mtp
++    source_pattern = ["G", "G"] if source_pattern is None else source_pattern
++    src["attn_pattern"] = source_pattern
++    if "L" in source_pattern:
++        src.update(attn_window=4, attn_sink=True)
++    dst = copy.deepcopy(src)
++    dst["n_layer"] = len(layer_map)
++    dst["attn_pattern"] = ([source_pattern[index] for index in layer_map]
++                           if target_pattern is None else target_pattern)
++    rows = np.random.default_rng(7).integers(0, 256, (31, 4), dtype=np.uint8)
++    lengths = np.full(31, 4, dtype=np.int16)
++    with patch("week2.kas_v2.initialize_prior", return_value={"test_only": True}):
++        source, target = LanguageModel(src, rows, lengths), LanguageModel(dst, rows, lengths)
++    with torch.no_grad():
++        # Nonzero, distinct buffers ensure router state follows the source layer.
++        for i, block in enumerate(source.blocks):
++            block.moe.router_bias.fill_(0.01 * (i + 1))
++        source.norm.weight.fill_(1.25)
++    return source, target
++
++
++class DepthGrowthTests(unittest.TestCase):
++    def test_all_three_maps_match_independent_composition_and_input_gradients(self):
++        for name, mapping in MAPS.items():
++            with self.subTest(mapping=name):
++                source, target = models(mapping)
++                state, receipt = build_depth_growth(source, target, layer_map=mapping)
++                load_depth_growth(source, target, state, receipt, layer_map=mapping)
++                source.eval()
++                target.eval()
++                x = torch.randn(2, 5, 16, requires_grad=True)
++                other = x.detach().clone().requires_grad_()
++                valid = torch.ones(2, 5, dtype=torch.bool)
++                valid[0, -2:] = False
++                expected = x
++                for index in mapping:
++                    expected = source.blocks[index](expected, valid)
++                expected = source.head(source.norm(expected))
++                actual = target.head(target.hidden_from_embeddings(other, valid))
++                torch.testing.assert_close(actual[valid], expected[valid], atol=1e-4, rtol=1e-4)
++                weights = torch.randn_like(actual)
++                original_grad = torch.autograd.grad((expected * weights).sum(), x)[0]
++                grown_grad = torch.autograd.grad((actual * weights).sum(), other)[0]
++                torch.testing.assert_close(grown_grad, original_grad, atol=1e-4, rtol=1e-4)
++
++    def test_buffer_head_auxiliary_head_and_optimizer_intents_follow_roles(self):
++        source, target = models(MAPS["interposed"], mtp=True)
++        state, receipt = build_depth_growth(source, target, layer_map=MAPS["interposed"])
++        load_depth_growth(source, target, state, receipt, layer_map=MAPS["interposed"])
++        self.assertEqual([layer["is_new_copy"] for layer in receipt["layers"]], [False, True, False])
++        self.assertEqual(receipt["layers"][1]["optimizer_intent"], "reset_new_layer_state")
++        for index, parent in enumerate(MAPS["interposed"]):
++            self.assertTrue(torch.equal(target.blocks[index].moe.router_bias, source.blocks[parent].moe.router_bias))
++        for name in ("head.W_out", "head.unigram", "norm.weight", "mtp_head.weight"):
++            self.assertTrue(torch.equal(target.state_dict()[name], source.state_dict()[name]))
++        self.assertTrue(all(parameter.requires_grad for parameter in target.parameters()))
++
++    def test_head_validation_required_even_for_terminal_maps(self):
++        for name, mapping in MAPS.items():
++            source, target = models(mapping)
++            _, receipt = build_depth_growth(source, target, layer_map=mapping)
++            head = receipt["head_transfer"]
++            self.assertEqual(head["ends_on_source_terminal"], name != "interior_end")
++            self.assertTrue(head["heldout_interface_validation_required"])
++            self.assertEqual(head["recovery_status"], "not_tested")
++
++    def test_builder_preserves_source_target_and_rng(self):
++        source, target = models()
++        source_hash, target_hash = state_sha256(source.state_dict()), state_sha256(target.state_dict())
++        rng = torch.get_rng_state().clone()
++        state, _ = build_depth_growth(source, target, layer_map=MAPS["terminal_stack"])
++        state["head.W_out"].zero_()
++        self.assertEqual(state_sha256(source.state_dict()), source_hash)
++        self.assertEqual(state_sha256(target.state_dict()), target_hash)
++        self.assertTrue(torch.equal(rng, torch.get_rng_state()))
++
++    def test_invalid_maps_rejected(self):
++        source, target = models()
++        for mapping in ([0, 1], [0, 1, 2], [0, -1, 1], [0, True, 1], [0, 0, 0], "011"):
++            with self.subTest(mapping=mapping), self.assertRaises(ValueError):
++                build_depth_growth(source, target, layer_map=mapping)
++
++    def test_hybrid_attention_matching_and_mismatch(self):
++        mapping = MAPS["terminal_stack"]
++        source, target = models(mapping, source_pattern=["G", "L"])
++        state, receipt = build_depth_growth(source, target, layer_map=mapping)
++        load_depth_growth(source, target, state, receipt, layer_map=mapping)
++        self.assertEqual([row["attention_role"] for row in receipt["layers"]], ["G", "L", "L"])
++        source, target = models(mapping, source_pattern=["G", "L"], target_pattern=["G", "L", "G"])
++        with self.assertRaisesRegex(ValueError, "role mismatch"):
++            build_depth_growth(source, target, layer_map=mapping)
++
++    def test_runtime_attention_window_mismatch_rejected(self):
++        source, target = models(source_pattern=["G", "L"])
++        target.blocks[2].attn.window = 2
++        with self.assertRaisesRegex(ValueError, "Runtime layer"):
++            build_depth_growth(source, target, layer_map=MAPS["terminal_stack"])
++
++    def test_changed_expert_configuration_rejected(self):
++        source, target = models()
++        target.spec["moe"]["top_k"] = 1
++        with self.assertRaisesRegex(ValueError, "cannot change"):
++            build_depth_growth(source, target, layer_map=MAPS["terminal_stack"])
++
++    def test_pending_router_counter_rejected(self):
++        source, target = models()
++        source.blocks[0].moe._balance_load = torch.ones(8)
++        with self.assertRaisesRegex(ValueError, "update boundary"):
++            build_depth_growth(source, target, layer_map=MAPS["terminal_stack"])
++
++    def test_unknown_block_role_rejected(self):
++        source, target = models()
++        target.blocks[2].register_parameter("surprise", torch.nn.Parameter(torch.zeros(1)))
++        with self.assertRaisesRegex(ValueError, "Unsupported block tensor role"):
++            build_depth_growth(source, target, layer_map=MAPS["terminal_stack"])
++
++    def test_wrong_map_and_corruption_rejected_before_loading(self):
++        source, target = models()
++        mapping = MAPS["terminal_stack"]
++        state, receipt = build_depth_growth(source, target, layer_map=mapping)
++        wrong = dict(state)
++        wrong["head.W_out"] = wrong["head.W_out"] + 0.01
++        missing = dict(state)
++        del missing["blocks.2.moe.router_bias"]
++        edited = copy.deepcopy(receipt)
++        edited["head_transfer"]["heldout_interface_validation_required"] = False
++        before = state_sha256(target.state_dict())
++        cases = ((state, receipt, MAPS["interior_end"]), (wrong, receipt, mapping),
++                 (missing, receipt, mapping), (state, edited, mapping))
++        for candidate, note, indices in cases:
++            with self.assertRaises(ValueError):
++                load_depth_growth(source, target, candidate, note, layer_map=indices)
++            self.assertEqual(before, state_sha256(target.state_dict()))
++
++
++if __name__ == "__main__":
++    torch.set_num_threads(2)
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_growth_experts.py b/teams/05-architecture/tests/test_week2_growth_experts.py
+new file mode 100644
+index 000000000..2f22335cd
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_growth_experts.py
+@@ -0,0 +1,109 @@
++"""Expert-family growth mechanics; not router-recovery or quality evidence."""
++
++import copy
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++import torch
++
++TEAM = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(TEAM / "harness"))
++from week2.growth_experts import build_expert_growth, load_expert_growth
++from week2.growth_reference import state_sha256
++from week2.model import LanguageModel
++from test_week2_growth_depth import models as depth_models
++
++
++def models():
++    source, _ = depth_models()
++    spec = copy.deepcopy(source.spec)
++    spec["moe"]["num_experts"] = 16
++    with patch("week2.kas_v2.initialize_prior", return_value={"test_only": True}):
++        target = LanguageModel(spec, source.embedding.rows.numpy(), source.embedding.lengths.numpy())
++    return source, target
++
++
++class ExpertGrowthTests(unittest.TestCase):
++    def test_zero_perturbation_clones_exactly_and_scales_balance_bias(self):
++        source, target = models()
++        state, receipt = build_expert_growth(source, target, seed=123, perturbation_rms=0)
++        load_expert_growth(source, target, state, receipt, seed=123, perturbation_rms=0)
++        self.assertEqual(receipt["parent_map"], list(range(8)) * 2)
++        for index, block in enumerate(target.blocks):
++            for child, expert in enumerate(block.moe.experts):
++                parent = source.blocks[index].moe.experts[child % 8]
++                for role in ("gate", "up", "down"):
++                    self.assertTrue(torch.equal(getattr(expert, role).weight, getattr(parent, role).weight))
++            self.assertTrue(torch.equal(block.moe.router.weight, source.blocks[index].moe.router.weight.repeat(2, 1)))
++            self.assertTrue(torch.equal(block.moe.router_bias, source.blocks[index].moe.router_bias.repeat(2) / 2))
++        self.assertTrue(torch.equal(source.head.W_out, target.head.W_out))
++
++    def test_reproducible_seeded_clones_and_rng_preservation(self):
++        source, target = models()
++        before_source, before_target = state_sha256(source.state_dict()), state_sha256(target.state_dict())
++        rng = torch.get_rng_state().clone()
++        state, receipt = build_expert_growth(source, target, seed=123)
++        repeated, note = build_expert_growth(source, target, seed=123)
++        self.assertEqual(state_sha256(state), state_sha256(repeated))
++        self.assertEqual(receipt, note)
++        self.assertTrue(torch.equal(rng, torch.get_rng_state()))
++        self.assertEqual(before_source, state_sha256(source.state_dict()))
++        self.assertEqual(before_target, state_sha256(target.state_dict()))
++        self.assertFalse(torch.equal(state["blocks.0.moe.experts.0.up.weight"], state["blocks.0.moe.experts.8.up.weight"]))
++
++    def test_copy_only_diagnostic_exposes_clone_family_crowding(self):
++        source, target = models()
++        state, receipt = build_expert_growth(source, target, seed=123, perturbation_rms=0)
++        load_expert_growth(source, target, state, receipt, seed=123, perturbation_rms=0)
++        x = torch.randn(30, 16)
++        scores = (x @ target.blocks[0].moe.router.weight.t()).softmax(-1)
++        chosen = scores.topk(2, dim=-1).indices
++        self.assertTrue(bool(((chosen[:, 0] % 8) == (chosen[:, 1] % 8)).all()))
++        source.eval()
++        target.eval()
++        valid = torch.ones(1, 30, dtype=torch.bool)
++        original = source.blocks[0].moe(x[None], valid)
++        grown = target.blocks[0].moe(x[None], valid)
++        self.assertGreater(float((grown - original).abs().max()), 1e-5)
++
++    def test_changed_seed_only_affects_experts_and_router(self):
++        source, target = models()
++        first, _ = build_expert_growth(source, target, seed=123)
++        second, _ = build_expert_growth(source, target, seed=124)
++        changed = [key for key in first if not torch.equal(first[key], second[key])]
++        self.assertTrue(changed)
++        self.assertTrue(all(".experts." in key or key.endswith("router.weight") for key in changed))
++
++    def test_incompatible_counts_and_other_changes_rejected(self):
++        for field, value in (("num_experts", 12), ("num_experts", 8), ("top_k", 1), ("ffn_hidden", 8), ("num_shared", 1)):
++            source, target = models()
++            target.spec["moe"][field] = value
++            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
++                build_expert_growth(source, target, seed=123)
++
++    def test_wrong_clone_or_receipt_rejected_before_loading(self):
++        source, target = models()
++        state, receipt = build_expert_growth(source, target, seed=123)
++        altered = dict(state)
++        a, b = "blocks.0.moe.experts.8.up.weight", "blocks.0.moe.experts.9.up.weight"
++        altered[a], altered[b] = altered[b], altered[a]
++        bad_receipt = copy.deepcopy(receipt)
++        bad_receipt["parent_map"][8] = 1
++        before = state_sha256(target.state_dict())
++        for candidate, note in ((altered, receipt), (state, bad_receipt)):
++            with self.assertRaises(ValueError):
++                load_expert_growth(source, target, candidate, note, seed=123)
++            self.assertEqual(before, state_sha256(target.state_dict()))
++
++    def test_pending_router_update_rejected(self):
++        source, target = models()
++        target.blocks[0].moe._balance_load = torch.ones(16)
++        with self.assertRaisesRegex(ValueError, "update boundary"):
++            build_expert_growth(source, target, seed=123)
++
++
++if __name__ == "__main__":
++    torch.set_num_threads(2)
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_growth_native.py b/teams/05-architecture/tests/test_week2_growth_native.py
+new file mode 100644
+index 000000000..22629d997
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_growth_native.py
+@@ -0,0 +1,122 @@
++"""Native stage declarations, hash binding and transition boundaries.
++
++Uses tiny synthetic native-format fixtures; the separate integration check runs
++the actual trainer with real p1536/pilot text and the #913+#899 dependency snapshot.
++"""
++import copy
++import hashlib
++import json
++from pathlib import Path
++import random
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++import numpy as np
++import torch
++
++TEAM = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(TEAM/'harness'))
++from week2.growth_native import convert_native_stage, file_sha256, read_stage
++from week2.growth_optimizer import audit_optimizer, tree_sha256
++from week2.team7_checkpoints import write_native_checkpoint
++from growth_recovery_fixture import identity_for, model_for, optimizer_for, settings, stream_for, update, progress
++
++
++class NativeGrowthTests(unittest.TestCase):
++    def setUp(self):
++        torch.manual_seed(1234)
++        self.temp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.temp.cleanup)
++        self.root = Path(self.temp.name)
++        self.parent, self.template = self.root/'parent', self.root/'template'
++        model = model_for('dense')
++        rows, lengths = model.embedding.rows.numpy(), model.embedding.lengths.numpy()
++        class Artifacts:
++            bytes = rows
++            def identity(self):
++                return {'fixture': 'tiny-native-unit-table'}
++        self.artifacts = Artifacts()
++        self.artifacts.lengths = lengths
++        optimizer, stream, state = optimizer_for(model), stream_for(), progress()
++        for _ in range(2):
++            update(model, optimizer, stream, state, 'dense')
++        self.snapshot(self.parent, model, optimizer, stream, state, dict(schema_version=1, kind='dense',stage_id='dense'))
++        self.stage = dict(schema_version=1, kind='upcycle', stage_id='sparse',
++                          parent=dict(checkpoint_sha256=file_sha256(self.parent/'checkpoint.pt'),
++                                      manifest_sha256=file_sha256(self.parent/'manifest.json')),
++                          conversion=dict(seed=101234))
++        target = model_for('upcycle')
++        self.snapshot(self.template,target,optimizer_for(target),stream_for(),progress(),self.stage)
++
++    def snapshot(self, directory, model, optimizer, stream, state, stage):
++        directory.mkdir()
++        identity = dict(config=dict(model=copy.deepcopy(model.spec),optim=settings(),run=dict(seed=1234)),
++                        artifacts=self.artifacts.identity(),train_sha256='train',heldout_sha256='validation',
++                        sources={'test-code':'fixed'},device='cpu',torch=str(torch.__version__),smoke=True,growth_stage=stage)
++        digest = hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
++        checkpoint = dict(identity_sha256=digest,run_id=stage['stage_id'],model=model.state_dict(),optimizer=optimizer.state_dict(),
++                          stream=stream.state_dict(),torch_rng=torch.get_rng_state(),cuda_rng=None,
++                          python_rng=random.getstate(),numpy_rng=np.random.get_state(),step=state['step'],
++                          rows=[{'train/scored_tokens':state['scored_tokens']}] if state['step'] else [],
++                          trace=[1.0]*state['step'],ntp_trace=[1.0]*state['step'],wall_seconds=0.0,
++                          growth_native=dict(schema_version=1,identity=identity,optimizer_layout=audit_optimizer(model,optimizer)['layout'],lineage={}))
++        write_native_checkpoint(checkpoint,directory/'checkpoint.pt')
++        (directory/'manifest.json').write_text(json.dumps({**identity,'identity_sha256':digest,'run_id':stage['stage_id']}),encoding='utf-8')
++
++    def convert(self):
++        with patch('week2.kas_v2.initialize_prior',return_value={'test_only':True}), \
++             patch('week2.growth_native.checked_native_optimizer',side_effect=lambda model,opts:optimizer_for(model)):
++            return convert_native_stage(self.parent,self.template,self.root/'converted',self.artifacts)
++
++    def test_step_zero_conversion_retains_data_rng_and_records_lineage(self):
++        result = self.convert()
++        self.assertEqual(result['status'],'PREPARED_NOT_TRAINED')
++        source = torch.load(self.parent/'checkpoint.pt',weights_only=False)
++        target = torch.load(self.root/'converted/checkpoint.pt',weights_only=False)
++        self.assertEqual(target['step'],0)
++        self.assertEqual(target['rows'],[])
++        self.assertEqual(target['trace'],[])
++        self.assertEqual(tree_sha256(target['stream']),tree_sha256(source['stream']))
++        self.assertTrue(torch.equal(target['torch_rng'],source['torch_rng']))
++        self.assertGreater(target['growth_native']['lineage']['source_cumulative_tokens'],0)
++        self.assertEqual(target['identity_sha256'],json.loads((self.template/'manifest.json').read_text())['identity_sha256'])
++
++    def test_parent_checksum_change_rejected(self):
++        with (self.parent/'checkpoint.pt').open('ab') as stream:
++            stream.write(b'changed')
++        with self.assertRaisesRegex(ValueError,'Pinned parent'):
++            self.convert()
++        self.assertFalse((self.root/'converted').exists())
++
++    def test_companion_manifest_change_rejected(self):
++        (self.parent/'manifest.json').write_text('{}')
++        with self.assertRaisesRegex(ValueError,'Pinned parent'):
++            self.convert()
++
++    def test_reusing_output_rejected(self):
++        self.convert()
++        with self.assertRaisesRegex(ValueError,'fresh directory'):
++            self.convert()
++
++    def test_stage_schema_requires_explicit_parent_and_conversion(self):
++        path = self.root/'stage.json'
++        for stage in ([],dict(schema_version=1,kind='upcycle',stage_id='x'),
++                      dict(schema_version=1,kind='dense',stage_id='x',conversion={'seed':1}),
++                      {**self.stage,'conversion':{'seed':1,'unexpected':True}},
++                      {**self.stage,'conversion':{}},
++                      {**self.stage,'kind':'depth','conversion':{}}):
++            path.write_text(json.dumps(stage))
++            with self.subTest(stage=stage),self.assertRaises((ValueError, AttributeError)):
++                read_stage(path)
++
++    def test_declared_stage_roundtrip(self):
++        path = self.root/'stage.json'
++        path.write_text(json.dumps(self.stage))
++        self.assertEqual(read_stage(path),self.stage)
++
++
++if __name__ == '__main__':
++    torch.set_num_threads(1)
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_growth_reference.py b/teams/05-architecture/tests/test_week2_growth_reference.py
+new file mode 100644
+index 000000000..34e0872ee
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_growth_reference.py
+@@ -0,0 +1,185 @@
++"""Copy-reference mechanics only; not trained-source or architecture evidence."""
++
++import copy
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++import numpy as np
++import torch
++
++TEAM = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(TEAM / "harness"))
++from week2.model import LanguageModel, MoE
++from week2.growth_reference import build_copy_reference, load_copy_reference, state_sha256
++
++
++def specification():
++    return dict(n_embd=16, n_layer=2, n_head=4, n_kv_head=2,
++                norm_eps=1e-5, rope_theta=10000.0, block_size=8,
++                head_mode="kas_v2", vocab_size=31, mtp=False,
++                moe=dict(num_experts=1, top_k=1, num_shared=0,
++                         ffn_hidden=32, bias=False, bias_gamma=0.0))
++
++
++def models():
++    torch.manual_seed(1234)
++    src = specification()
++    dst = copy.deepcopy(src)
++    dst["moe"].update(num_experts=8, top_k=8, ffn_hidden=4)
++    rows = np.random.default_rng(7).integers(0, 256, (31, 4), dtype=np.uint8)
++    lengths = np.full(31, 4, dtype=np.int16)
++    # Small synthetic vocabulary has no released unigram counts. The full-size
++    # integration runner uses the actual table and unpatched KAS initializer.
++    with patch("week2.kas_v2.initialize_prior", return_value={"test_only": True}):
++        return LanguageModel(src, rows, lengths), LanguageModel(dst, rows, lengths)
++
++
++class FunctionalDenseTests(unittest.TestCase):
++    def test_one_expert_outputs_and_gradients_equal_plain_swiglu(self):
++        torch.manual_seed(4)
++        moe = MoE(specification())
++        plain = copy.deepcopy(moe.experts[0])
++        x = torch.randn(2, 5, 16, requires_grad=True)
++        other = x.detach().clone().requires_grad_()
++        valid = torch.tensor([[1, 1, 1, 0, 0], [1, 1, 1, 1, 1]], dtype=torch.bool)
++        actual = moe(x, valid)
++        expected = plain(other) * valid[..., None]
++        torch.testing.assert_close(actual, expected, atol=1e-5, rtol=1e-4)
++        weights = torch.randn_like(actual)
++        (actual * weights).sum().backward()
++        (expected * weights).sum().backward()
++        torch.testing.assert_close(x.grad, other.grad, atol=1e-5, rtol=1e-4)
++        for name, parameter in plain.named_parameters():
++            torch.testing.assert_close(dict(moe.experts[0].named_parameters())[name].grad,
++                                       parameter.grad, atol=1e-5, rtol=1e-4)
++        self.assertIsNotNone(moe.router.weight.grad)
++        self.assertEqual(int(torch.count_nonzero(moe.router.weight.grad)), 0)
++
++
++class CopyReferenceTests(unittest.TestCase):
++    def setUp(self):
++        self.source, self.target = models()
++        self.state, self.receipt = build_copy_reference(self.source, self.target)
++
++    def test_whole_model_valid_logits_and_all_roles(self):
++        before = state_sha256(self.source.state_dict())
++        load_copy_reference(self.source, self.target, self.state, self.receipt)
++        self.source.eval()
++        self.target.eval()
++        ids = torch.randint(0, 31, (2, 8))
++        valid = torch.ones_like(ids, dtype=torch.bool)
++        valid[0, -3:] = False
++        with torch.no_grad():
++            expected, actual = self.source(ids, valid), self.target(ids, valid)
++        torch.testing.assert_close(actual[valid], expected[valid], atol=1e-4, rtol=1e-4)
++        self.assertEqual(before, state_sha256(self.source.state_dict()))
++        self.assertEqual(len(self.receipt["entries"]), len(self.target.state_dict()))
++        self.assertTrue(torch.equal(self.target.head.W_out, self.source.head.W_out))
++        self.assertTrue(torch.equal(self.target.codec.G, self.source.codec.G))
++
++    def test_partitioned_ffn_input_and_inherited_parameter_gradients(self):
++        load_copy_reference(self.source, self.target, self.state, self.receipt)
++        src, dst = self.source.blocks[0].moe, self.target.blocks[0].moe
++        x = torch.randn(2, 5, 16, requires_grad=True)
++        other = x.detach().clone().requires_grad_()
++        valid = torch.ones(2, 5, dtype=torch.bool)
++        valid[0, -2:] = False
++        weights = torch.randn_like(x)
++        (src(x, valid) * weights).sum().backward()
++        (dst(other, valid) * weights).sum().backward()
++        torch.testing.assert_close(other.grad, x.grad, atol=1e-5, rtol=1e-4)
++        for role in ("gate", "up", "down"):
++            original = getattr(src.experts[0], role).weight.grad
++            gradients = [getattr(expert, role).weight.grad for expert in dst.experts]
++            axis = 1 if role == "down" else 0
++            reconstructed = torch.cat(gradients, dim=axis) * (8 if role == "down" else 1)
++            torch.testing.assert_close(reconstructed, original, atol=1e-5, rtol=1e-4)
++
++    def test_builder_does_not_mutate_or_alias_models(self):
++        before_source = state_sha256(self.source.state_dict())
++        before_target = state_sha256(self.target.state_dict())
++        rng = torch.get_rng_state().clone()
++        state, _ = build_copy_reference(self.source, self.target)
++        state["head.W_out"].zero_()
++        self.assertEqual(before_source, state_sha256(self.source.state_dict()))
++        self.assertEqual(before_target, state_sha256(self.target.state_dict()))
++        self.assertTrue(torch.equal(rng, torch.get_rng_state()))
++
++    def assert_rejected(self, state, receipt=None):
++        before = state_sha256(self.target.state_dict())
++        with self.assertRaises(ValueError):
++            load_copy_reference(self.source, self.target, state,
++                                self.receipt if receipt is None else receipt)
++        self.assertEqual(before, state_sha256(self.target.state_dict()))
++
++    def test_missing_router_bias_cannot_use_compatibility_fallback(self):
++        state = dict(self.state)
++        del state["blocks.0.moe.router_bias"]
++        self.assert_rejected(state)
++
++    def test_extra_key_rejected(self):
++        self.assert_rejected({**self.state, "unknown.weight": torch.ones(1)})
++
++    def test_wrong_shape_dtype_or_nonfinite_rejected(self):
++        for value in (self.state["head.W_out"][:1], self.state["head.W_out"].double(),
++                      torch.full_like(self.state["head.W_out"], float("nan"))):
++            with self.subTest(shape=tuple(value.shape), dtype=value.dtype):
++                self.assert_rejected({**self.state, "head.W_out": value})
++
++    def test_same_shape_wrong_role_rejected(self):
++        state = dict(self.state)
++        a, b = "blocks.0.moe.experts.0.gate.weight", "blocks.0.moe.experts.0.up.weight"
++        state[a], state[b] = state[b], state[a]
++        self.assert_rejected(state)
++
++    def test_expert_permutation_rejected_even_when_sum_is_equivalent(self):
++        state = dict(self.state)
++        for role in ("gate", "up", "down"):
++            a = f"blocks.0.moe.experts.0.{role}.weight"
++            b = f"blocks.0.moe.experts.1.{role}.weight"
++            state[a], state[b] = state[b], state[a]
++        self.assert_rejected(state)
++
++    def test_receipt_tampering_rejected(self):
++        receipt = copy.deepcopy(self.receipt)
++        next(entry for entry in receipt["entries"] if entry["action"] == "partition")["start"] = 1
++        self.assert_rejected(self.state, receipt)
++
++    def test_sparse_or_shared_target_not_claimed_equivalent(self):
++        self.target.spec["moe"]["top_k"] = 2
++        self.target.blocks[0].moe.topk = 2
++        with self.assertRaisesRegex(ValueError, "all target experts"):
++            build_copy_reference(self.source, self.target)
++
++    def test_changed_attention_or_head_contract_rejected(self):
++        self.target.spec["rope_theta"] = 50000.0
++        with self.assertRaisesRegex(ValueError, "Non-growth"):
++            build_copy_reference(self.source, self.target)
++
++    def test_output_rescaling_overflow_rejected(self):
++        with torch.no_grad():
++            self.source.blocks[0].moe.experts[0].down.weight.fill_(torch.finfo(torch.float32).max / 2)
++        with self.assertRaisesRegex(ValueError, "Mapping produced a nonfinite"):
++            build_copy_reference(self.source, self.target)
++
++    def test_nonzero_dense_balancing_bias_rejected(self):
++        self.source.blocks[0].moe.router_bias.fill_(0.1)
++        with self.assertRaisesRegex(ValueError, "zero balancing bias"):
++            build_copy_reference(self.source, self.target)
++
++    def test_different_same_shape_byte_table_rejected(self):
++        self.target.embedding.rows[0, 0] ^= 1
++        with self.assertRaisesRegex(ValueError, "static buffer mismatch"):
++            build_copy_reference(self.source, self.target)
++
++    def test_nonpersistent_head_buffer_mismatch_rejected(self):
++        self.target.head.indices[0] += 1
++        with self.assertRaisesRegex(ValueError, "static buffer mismatch"):
++            build_copy_reference(self.source, self.target)
++
++
++if __name__ == "__main__":
++    torch.set_num_threads(2)
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_growth_sparse.py b/teams/05-architecture/tests/test_week2_growth_sparse.py
+new file mode 100644
+index 000000000..52fb95c4e
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_growth_sparse.py
+@@ -0,0 +1,149 @@
++"""Seeded sparse conversion mechanics, not training or recovery evidence."""
++
++import copy
++from pathlib import Path
++import random
++import sys
++import unittest
++
++import numpy as np
++import torch
++
++TEAM = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(TEAM / "harness"))
++from week2.growth_reference import state_sha256
++from week2.growth_sparse import build_sparse_upcycle, load_sparse_upcycle
++from test_week2_growth_reference import models
++
++
++class SparseUpcycleTests(unittest.TestCase):
++    def setUp(self):
++        self.source, self.target = models()
++        self.target.spec["moe"]["top_k"] = 2
++        for block in self.target.blocks:
++            block.moe.topk = 2
++        self.settings = dict(seed=101234, perturbation_rms=0.001, router_std=0.01)
++
++    def build(self, **overrides):
++        return build_sparse_upcycle(self.source, self.target, **{**self.settings, **overrides})
++
++    def test_repeatable_independent_of_global_rng_and_target_initialization(self):
++        first, receipt = self.build()
++        torch.manual_seed(789)
++        with torch.no_grad():
++            for parameter in self.target.parameters():
++                parameter.normal_()
++        second, repeated = self.build()
++        self.assertEqual(state_sha256(first), state_sha256(second))
++        self.assertEqual(receipt, repeated)
++        load_sparse_upcycle(self.source, self.target, first, receipt, **self.settings)
++
++    def test_seed_changes_only_experts_and_new_router(self):
++        first, _ = self.build()
++        second, _ = self.build(seed=101235)
++        changed = [key for key in first if not torch.equal(first[key], second[key])]
++        self.assertTrue(changed)
++        self.assertTrue(any(".experts." in key for key in changed))
++        self.assertTrue(any(key.endswith("router.weight") for key in changed))
++        self.assertTrue(all(".experts." in key or key.endswith("router.weight") for key in changed))
++
++    def test_no_perturbation_inherits_every_expert_exactly(self):
++        state, receipt = self.build(perturbation_rms=0.0)
++        src = self.source.state_dict()
++        for entry in receipt["entries"]:
++            key = entry["target_key"]
++            if entry["action"] == "partition_and_perturb":
++                expected = src[entry["source_key"]].narrow(entry["axis"], entry["start"], 4) * entry["scale"]
++                self.assertTrue(torch.equal(state[key], expected), key)
++                self.assertEqual(entry["perturbation"]["realized_delta_rms"], 0)
++            elif entry["action"] == "copy":
++                self.assertTrue(torch.equal(state[key], src[entry["source_key"]]), key)
++        self.assertEqual(len(receipt["entries"]), len(self.target.state_dict()))
++
++    def test_realized_perturbation_matches_requested_rms(self):
++        state, receipt = self.build()
++        src = self.source.state_dict()
++        for entry in receipt["entries"]:
++            if entry["action"] != "partition_and_perturb":
++                continue
++            inherited = src[entry["source_key"]].narrow(entry["axis"], entry["start"], 4)
++            actual = state[entry["target_key"]] / entry["scale"]
++            delta_rms = float((actual - inherited).double().square().mean().sqrt())
++            requested = entry["perturbation"]["requested_delta_rms"]
++            self.assertAlmostEqual(delta_rms / requested, 1.0, delta=1e-4)
++
++    def test_zero_inherited_partition_does_not_get_random_weights(self):
++        with torch.no_grad():
++            self.source.blocks[0].moe.experts[0].gate.weight[:4].zero_()
++        state, _ = self.build()
++        self.assertEqual(int(torch.count_nonzero(state["blocks.0.moe.experts.0.gate.weight"])), 0)
++
++    def test_source_target_and_global_rng_preserved_by_builder(self):
++        source_hash = state_sha256(self.source.state_dict())
++        target_hash = state_sha256(self.target.state_dict())
++        rng, python_rng, numpy_rng = torch.get_rng_state().clone(), random.getstate(), np.random.get_state()
++        cuda_rng = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else []
++        self.build()
++        self.assertEqual(source_hash, state_sha256(self.source.state_dict()))
++        self.assertEqual(target_hash, state_sha256(self.target.state_dict()))
++        self.assertTrue(torch.equal(rng, torch.get_rng_state()))
++        self.assertEqual(python_rng, random.getstate())
++        actual_numpy = np.random.get_state()
++        self.assertEqual(numpy_rng[0], actual_numpy[0])
++        self.assertTrue(np.array_equal(numpy_rng[1], actual_numpy[1]))
++        self.assertEqual(numpy_rng[2:], actual_numpy[2:])
++        for a, b in zip(cuda_rng, torch.cuda.get_rng_state_all() if cuda_rng else []):
++            self.assertTrue(torch.equal(a, b))
++
++    def test_independent_manual_topk_equation_and_gradients(self):
++        state, receipt = self.build()
++        load_sparse_upcycle(self.source, self.target, state, receipt, **self.settings)
++        moe = self.target.blocks[0].moe
++        x = torch.randn(2, 5, 16, requires_grad=True)
++        other = x.detach().clone().requires_grad_()
++        valid = torch.ones(2, 5, dtype=torch.bool)
++        valid[0, -2:] = False
++        scores = (other @ moe.router.weight.t()).softmax(-1)
++        gates, chosen = scores.topk(2, dim=-1)
++        gates = gates / gates.sum(-1, keepdim=True)
++        weights = torch.zeros_like(scores).scatter(-1, chosen, gates)
++        expected = sum(expert(other) * weights[..., i, None] for i, expert in enumerate(moe.experts))
++        expected = expected * valid[..., None]
++        actual = moe(x, valid)
++        torch.testing.assert_close(actual, expected, atol=1e-5, rtol=1e-4)
++        upstream = torch.randn_like(x)
++        actual_grad = torch.autograd.grad((actual * upstream).sum(), x)[0]
++        expected_grad = torch.autograd.grad((expected * upstream).sum(), other)[0]
++        torch.testing.assert_close(actual_grad, expected_grad, atol=1e-5, rtol=1e-4)
++
++    def test_corrupted_state_or_receipt_rejected_before_target_changes(self):
++        state, receipt = self.build()
++        altered = dict(state)
++        key = "blocks.0.moe.experts.0.gate.weight"
++        altered[key] = state[key] + 0.01
++        missing = dict(state)
++        del missing["blocks.0.moe.router_bias"]
++        tampered = copy.deepcopy(receipt)
++        tampered["policy"]["seed"] += 1
++        original = state_sha256(self.target.state_dict())
++        for candidate, note in ((altered, receipt), (missing, receipt), (state, tampered)):
++            with self.assertRaises(ValueError):
++                load_sparse_upcycle(self.source, self.target, candidate, note, **self.settings)
++            self.assertEqual(original, state_sha256(self.target.state_dict()))
++
++    def test_wrong_seed_rejected(self):
++        state, receipt = self.build()
++        with self.assertRaisesRegex(ValueError, "mapped-value"):
++            load_sparse_upcycle(self.source, self.target, state, receipt, **{**self.settings, "seed": 12})
++
++    def test_invalid_policies_rejected(self):
++        for invalid in (dict(seed=True), dict(seed=-1), dict(seed=2**63), dict(seed=1.5),
++                        dict(perturbation_rms=-1), dict(perturbation_rms=float("nan")),
++                        dict(router_std=0), dict(router_std=float("inf"))):
++            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
++                self.build(**invalid)
++
++
++if __name__ == "__main__":
++    torch.set_num_threads(2)
++    unittest.main()
+diff --git a/teams/05-architecture/tests/test_week2_growth_state.py b/teams/05-architecture/tests/test_week2_growth_state.py
+new file mode 100644
+index 000000000..39bd03dda
+--- /dev/null
++++ b/teams/05-architecture/tests/test_week2_growth_state.py
+@@ -0,0 +1,157 @@
++"""Role-aware state transfer and atomic same-stage recovery mechanics."""
++
++import copy
++import json
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++import torch
++
++TEAM = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(TEAM / "harness"))
++from week2.growth_checkpoint import _capture_rng, load_stage_checkpoint, save_stage_checkpoint
++from week2.growth_optimizer import audit_optimizer, optimizer_members, tree_sha256
++from week2.growth_reference import tensor_sha256
++from growth_recovery_fixture import identity_for, model_for, optimizer_for, prepare, progress, stream_for, update
++
++
++class StateTests(unittest.TestCase):
++    def setUp(self):
++        torch.manual_seed(1234)
++        self.model, self.optimizer, self.stream, self.progress, self.lineage = prepare("dense")
++        self.identity = identity_for("dense", self.model, self.lineage)
++        for _ in range(2):
++            update(self.model, self.optimizer, self.stream, self.progress, "dense")
++        self.folder = tempfile.TemporaryDirectory()
++        self.addCleanup(self.folder.cleanup)
++        self.directory = Path(self.folder.name)
++
++    def fresh(self):
++        model = model_for("dense")
++        return model, optimizer_for(model), stream_for()
++
++    def save(self, **kwargs):
++        return save_stage_checkpoint(self.directory, self.model, self.optimizer, self.stream,
++                                     self.identity, self.progress, **kwargs)
++
++    def test_scalar_tensor_and_structured_hashes(self):
++        self.assertEqual(tensor_sha256(torch.tensor(1.0)), tensor_sha256(torch.tensor(1.0)))
++        self.assertNotEqual(tree_sha256([1, 2]), tree_sha256((1, 2)))
++        self.assertNotEqual(tree_sha256({1: 2}), tree_sha256({"1": 2}))
++
++    def test_native_legacy_membership_cannot_sneak_in(self):
++        bad = optimizer_for(self.model)
++        embedding = self.model.embedding.projection.weight
++        bad.named[0][1].param_groups[0]["params"] = [p for p in bad.named[0][1].param_groups[0]["params"] if p is not embedding]
++        bad.named[1][1].param_groups[0]["params"].append(embedding)
++        with self.assertRaisesRegex(ValueError, "must use muon"):
++            audit_optimizer(self.model, bad)
++
++    def test_checkpoint_restores_everything_and_exact_next_update(self):
++        saved = self.save()
++        self.assertGreater(saved["optimizer_audit"]["nonzero_muon_buffers"], 0)
++        original_rng = tree_sha256(_capture_rng())
++        update(self.model, self.optimizer, self.stream, self.progress, "dense")
++        expected = tree_sha256((self.model.state_dict(), self.optimizer.state_dict(), self.stream.state_dict(), self.progress, _capture_rng()))
++        model, optimizer, stream = self.fresh()
++        restored = load_stage_checkpoint(self.directory, model, optimizer, stream, self.identity)
++        self.assertEqual(original_rng, tree_sha256(_capture_rng()))
++        update(model, optimizer, stream, restored["progress"], "dense")
++        actual = tree_sha256((model.state_dict(), optimizer.state_dict(), stream.state_dict(), restored["progress"], _capture_rng()))
++        self.assertEqual(expected, actual)
++
++    def test_identical_retry_reuses_payload(self):
++        self.save()
++        self.assertTrue(self.save()["payload_reused"])
++
++    def test_uncommitted_payload_replays_and_is_reused(self):
++        self.save()
++        update(self.model, self.optimizer, self.stream, self.progress, "dense")
++        def interrupt(point):
++            if point == "after_payload":
++                raise RuntimeError("interrupted before manifest")
++        with self.assertRaises(RuntimeError):
++            self.save(publication_hook=interrupt)
++        model, optimizer, stream = self.fresh()
++        restored = load_stage_checkpoint(self.directory, model, optimizer, stream, self.identity)
++        self.assertEqual(restored["progress"]["step"], 2)
++        update(model, optimizer, stream, restored["progress"], "dense")
++        retry = save_stage_checkpoint(self.directory, model, optimizer, stream, self.identity, restored["progress"])
++        self.assertTrue(retry["payload_reused"])
++
++    def test_interruption_after_manifest_keeps_new_checkpoint(self):
++        self.save()
++        update(self.model, self.optimizer, self.stream, self.progress, "dense")
++        def interrupt(point):
++            if point == "after_manifest":
++                raise RuntimeError("interrupted after commit")
++        with self.assertRaises(RuntimeError):
++            self.save(publication_hook=interrupt)
++        model, optimizer, stream = self.fresh()
++        result = load_stage_checkpoint(self.directory, model, optimizer, stream, self.identity)
++        self.assertEqual(result["progress"]["step"], 3)
++
++    def test_wrong_identity_rejected_before_mutation(self):
++        self.save()
++        model, optimizer, stream = self.fresh()
++        before = tree_sha256((model.state_dict(), optimizer.state_dict(), stream.state_dict()))
++        identity = copy.deepcopy(self.identity)
++        identity["lineage_sha256"] = "different source"
++        with self.assertRaises(ValueError):
++            load_stage_checkpoint(self.directory, model, optimizer, stream, identity)
++        self.assertEqual(before, tree_sha256((model.state_dict(), optimizer.state_dict(), stream.state_dict())))
++
++    def test_corrupt_payload_rejected(self):
++        self.save()
++        manifest = json.loads((self.directory / "checkpoint.json").read_text())
++        (self.directory / manifest["payload"]).write_bytes(b"incomplete checkpoint")
++        model, optimizer, stream = self.fresh()
++        with self.assertRaisesRegex(ValueError, "checksum"):
++            load_stage_checkpoint(self.directory, model, optimizer, stream, self.identity)
++
++    def test_pending_router_update_rejected(self):
++        self.model.blocks[0].moe._balance_load = torch.ones(1)
++        with self.assertRaisesRegex(ValueError, "router updates"):
++            self.save()
++
++    def test_bad_sampler_and_inconsistent_lr_rejected(self):
++        self.stream.order[0] = self.stream.order[1]
++        with self.assertRaisesRegex(ValueError, "Sampler"):
++            self.save()
++        self.stream = stream_for()
++        self.optimizer.named[0][1].param_groups[0]["lr"] = 0.2
++        with self.assertRaisesRegex(ValueError, "schedule progress"):
++            self.save()
++
++    def test_depth_copy_and_reset_intents_are_executed(self):
++        model, optimizer, _, _, lineage = prepare("depth_interposed")
++        receipt = lineage["optimizer_migration"]
++        self.assertGreater(receipt["copied_parameters"], 0)
++        self.assertGreater(receipt["reset_parameters"], 0)
++        members, _ = optimizer_members(model, optimizer)
++        for entry in receipt["entries"]:
++            _, inner, parameter = members[entry["target_key"]]
++            state = inner.state.get(parameter, {})
++            self.assertEqual(tree_sha256(state), entry["state_sha256"])
++            if entry["target_key"].startswith("blocks.1."):
++                self.assertEqual(entry["action"], "reset")
++                self.assertFalse(state)
++        self.assertTrue(members["head.W_out"][1].state.get(members["head.W_out"][2]))
++
++    def test_all_growth_kinds_transfer_without_changing_frozen_groups(self):
++        for stage in ("upcycle", "depth_stack", "depth_interior", "expert_warm", "expert_no_warm", "combined"):
++            with self.subTest(stage=stage):
++                model, optimizer, _, state, lineage = prepare(stage)
++                audit_optimizer(model, optimizer)
++                self.assertEqual(state["step"], 0)
++                self.assertEqual(state["scored_tokens"], 0)
++                self.assertGreater(state["cumulative_scored_tokens"], 0)
++                self.assertTrue(lineage["optimizer_migration"]["entries"])
++
++
++if __name__ == "__main__":
++    torch.set_num_threads(1)
++    torch.use_deterministic_algorithms(True)
++    unittest.main()
